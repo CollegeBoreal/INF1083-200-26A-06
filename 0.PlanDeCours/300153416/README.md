@@ -51,9 +51,7 @@ Les étudiants développeront leur capacité à :
 * Communiquer efficacement dans un contexte professionnel.
 * Gérer leur temps et leurs ressources efficacement.
 
-## Résumé en une phrase
-INF1083 prépare les étudiants à concevoir, programmer, déboguer et déployer des applications hybrides et web modernes tout en appliquant les meilleures pratiques de l'industrie.
-![Mon image](./mon-dossier/images/image1.png)
+
 <img width="2040" height="1536" alt="z" src="https://github.com/user-attachments/assets/9c56901f-35d8-4a6c-998a-75994798184b" />
 
 
