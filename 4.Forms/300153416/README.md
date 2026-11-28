@@ -1,4 +1,15 @@
-﻿# Laboratoire 4 : Forms - Khalil Rouabah (300153416)
+﻿# Laboratoire 4 : Forms – Khalil Rouabah (300153416)
+
+## Présentation et objectif
+Ce laboratoire s'inscrit dans le cadre du cours *INF1083* et porte sur la conception et l'utilisation des formulaires dans une application hybride développée avec *NativeScript Angular* (B300153416). L'objectif principal est de mettre en place un formulaire réactif structuré, de valider les champs obligatoires et de récupérer les données saisies par l'utilisateur lors de l'interaction avec l'interface.
+
+## Architecture et mise en œuvre
+* *Interface utilisateur (home.component.html) :* Mise en place d'un conteneur StackLayout lié à un FormGroup (signUpForm), incluant un champ TextField pour l'adresse courriel (email avec keyboardType="email"), un champ TextField pour le nom d'utilisateur (username) et un bouton sign up déclenchant l'événement (tap).
+* *Logique réactive (home.component.ts) :* Importation de ReactiveFormsModule, FormBuilder, FormGroup et Validators, initialisation du formulaire dans ngOnInit() avec Validators.required sur les deux champs, puis affichage des valeurs dans la console via console.log(JSON.stringify(this.signUpForm.value)) dans la méthode onButtonTap().
+* *Tests et exécution :* Déploiement et test du projet B300153416 sur l'émulateur Android, saisie des informations de test et vérification de la sortie JSON générée dans la console.
+
+## Organisation dans le dépôt
+Les fichiers de documentation (README.md) et la capture d'écran du résultat (images/resultat.png) sont organisés dans le dossier 4.Forms/300153416/ sur la branche main, tandis que le projet local reste hors du dépôt.
 
 cd C:\Users\Sam\INF1083-200-26A-06\4.Forms
 
