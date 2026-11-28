@@ -54,3 +54,5 @@ Les étudiants développeront leur capacité à :
 INF1083 prépare les étudiants à concevoir, programmer, déboguer et déployer des applications hybrides et web modernes tout en appliquant les meilleures pratiques de l'industrie.
 
 ![Mon image](./mon-dossier/images/image1.png)
+<img width="2040" height="1536" alt="z" src="https://github.com/user-attachments/assets/2efe8efb-6acd-4ec0-b665-897b2f212534" />
+
