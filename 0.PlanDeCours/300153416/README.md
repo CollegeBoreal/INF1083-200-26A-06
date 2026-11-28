@@ -1,5 +1,4 @@
-﻿# INF1083 - Khalil Rouabah (300153416)
- # INF1083 – Développement d'applications (Automne 2026)
+﻿# INF1083 – Développement d'applications (Automne 2026)
 
 ## Présentation du cours
 Ce cours initie les étudiants au développement d'applications hybrides et web, de la conception jusqu'au déploiement, avec un accent sur les interfaces graphiques, les bases de données et les bonnes pratiques de développement.
@@ -38,9 +37,9 @@ Ce cours initie les étudiants au développement d'applications hybrides et web,
 | Laboratoire : Programmation d'interface graphique | 10 % |
 | Projet : Application hybride et web simple | 25 % |
 | Projet : Application hybride et web avec contenu généré | 25 % |
-| **Total** | **100 %** |
+| *Total* | *100 %* |
 
-**Note de passage :** 60 % (C-)
+*Note de passage :* 60 % (C-)
 
 ## Compétences développées
 Les étudiants développeront leur capacité à :
@@ -51,7 +50,7 @@ Les étudiants développeront leur capacité à :
 * Communiquer efficacement dans un contexte professionnel.
 * Gérer leur temps et leurs ressources efficacement.
 
+## Résumé en une phrase
+INF1083 prépare les étudiants à concevoir, programmer, déboguer et déployer des applications hybrides et web modernes tout en appliquant les meilleures pratiques de l'industrie.
 
-<img width="2040" height="1536" alt="z" src="https://github.com/user-attachments/assets/9c56901f-35d8-4a6c-998a-75994798184b" />
-
-
+![Mon image](./mon-dossier/images/image1.png)
