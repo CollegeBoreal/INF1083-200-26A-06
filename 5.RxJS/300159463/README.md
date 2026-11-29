@@ -1,134 +1,143 @@
 
+
+
+
 # Laboratoire 5 – RxJS
 
 ## 🇩🇿 Découvrir la Kabylie
 
 **Matricule :** 300159463  
 **Cours :** INF1083  
+**Projet :** b300159463
 
-## 1. Introduction
+## Introduction
 
-Dans ce laboratoire, j'ai développé une application mobile permettant de rechercher des villes de la Kabylie, une région située au nord de l'Algérie.
+Dans ce laboratoire, j'ai développé une application mobile avec NativeScript, Angular et RxJS permettant de rechercher des villes de la Kabylie, une région située au nord de l'Algérie.
 
-J'ai personnalisé le projet afin de découvrir différentes villes kabyles, comme Tizi Ouzou, Béjaïa et Azazga.
+J'ai choisi de personnaliser mon application pour découvrir les villes kabyles et afficher leurs informations géographiques à partir d'une API externe.
 
-L'application utilise RxJS pour gérer les requêtes HTTP et récupérer les informations géographiques depuis une API externe.
+## 1. Création du projet NativeScript
 
-## 2. Objectifs
+J'ai créé mon projet en utilisant le modèle de navigation par onglets.
 
-- Créer une application mobile avec NativeScript et Angular.
-- Utiliser les Observables de RxJS.
-- Effectuer des requêtes HTTP avec HttpClient.
-- Récupérer et filtrer les données provenant d'une API.
-- Afficher les résultats de recherche sur Android.
+![Création du projet]
 
-## 3. Création du projet
+<img width="676" height="702" alt="Capture d’écran 2026-11-12 101302" src="https://github.com/user-attachments/assets/4973773c-3057-467a-bb00-2263247377a6" />
 
-J'ai créé un projet NativeScript avec le modèle de navigation par onglets en utilisant la commande suivante :
 
-```powershell
-ns create b300159463 --template @nativescript/template-tab-navigation-ng
-```
-
-![Création du projet](images/01-projet.png)
-
-## 4. Création de la classe Ville
+## 2. Création de la classe Ville
 
 J'ai créé le fichier `ville.ts` dans le dossier `shared`.
 
-Cette classe permet de représenter une ville avec quatre propriétés :
+Cette classe contient quatre propriétés : l'identifiant, le nom, la wilaya et la description de la ville.
 
-- id : identifiant de la ville.
-- nom : nom de la ville.
-- wilaya : wilaya de la ville.
-- description : informations géographiques.
+![Classe Ville]
 
-![Classe Ville](images/02-ville.png)
+<img width="678" height="720" alt="Capture d’écran 2026-11-12 113111" src="https://github.com/user-attachments/assets/e2258037-fb42-4aed-9462-14f4750a832a" />
 
-## 5. Création du service RxJS
 
-J'ai créé le fichier `ville.service.ts` pour effectuer les requêtes HTTP et récupérer les informations des villes.
+## 3. Création du service RxJS
 
-Ce service utilise :
+J'ai créé le fichier `ville.service.ts` pour récupérer les informations des villes à partir d'une API externe.
 
-- HttpClient pour communiquer avec une API.
-- HttpParams pour définir les paramètres de recherche.
-- Observable pour gérer les données asynchrones.
-- map pour transformer les résultats.
+J'ai utilisé HttpClient, HttpParams, Observable et l'opérateur map de RxJS pour récupérer, filtrer et transformer les données.
 
-Initialement, j'ai utilisé l'API Nominatim d'OpenStreetMap.
+<img width="671" height="715" alt="Capture d’écran 2026-11-19 095305" src="https://github.com/user-attachments/assets/74cab295-cb10-49a7-aa53-7b622bb23c60" />
 
-![Service RxJS initial](images/03-service-initial.png)
 
-Après avoir rencontré une erreur 403 Forbidden, j'ai remplacé cette API par Open-Meteo Geocoding.
+Initialement, j'ai utilisé l'API Nominatim d'OpenStreetMap. Après avoir rencontré une erreur 403 Forbidden, j'ai remplacé cette API par Open-Meteo Geocoding.
 
-La nouvelle API permet de rechercher des villes algériennes et de filtrer les résultats selon les wilayas sélectionnées.
+## 4. Configuration du module HTTP
 
-## 6. Configuration de HttpClient
+J'ai ajouté NativeScriptHttpClientModule dans le fichier `app.module.ts` pour permettre à mon application d'effectuer des requêtes HTTP.
 
-Dans le fichier `app.module.ts`, j'ai ajouté NativeScriptHttpClientModule afin de permettre à l'application d'effectuer des requêtes HTTP.
+<img width="1365" height="717" alt="Capture d’écran 2026-11-19 095655" src="https://github.com/user-attachments/assets/4b627b27-345c-421e-a3a9-4518d5610c95" />
 
-![Configuration HttpClient](images/04-httpclient.png)
+## 5. Création de l'interface utilisateur
 
-## 7. Création de l'interface utilisateur
+J'ai personnalisé le fichier `search.component.html` pour créer une interface de recherche des villes kabyles.
 
-Dans le fichier `search.component.html`, j'ai créé une interface contenant :
+Mon interface contient :
 
-- Le titre Découvrir la Kabylie.
-- Un champ de saisie du nom de la ville.
+- Un titre : Découvrir la Kabylie.
+- Un champ de saisie.
 - Un bouton Rechercher.
-- Un message d'information ou d'erreur.
-- Une liste permettant d'afficher les résultats.
+- Une liste des résultats.
+- Un message en cas d'erreur.
 
-![Interface utilisateur](images/05-interface.png)
 
-## 8. Configuration du module Search
+<img width="1365" height="715" alt="Capture d’écran 2026-11-19 095812" src="https://github.com/user-attachments/assets/ab00047f-353d-41a8-a094-f343a5229ac3" />
 
-Dans le fichier `search.module.ts`, j'ai ajouté NativeScriptFormsModule pour permettre la liaison entre le champ de saisie et le composant Angular avec ngModel.
 
-J'ai également corrigé une erreur Angular NG6008 en ajoutant `standalone: false` dans le composant SearchComponent.
+## 6. Configuration du module Search
 
-![Configuration du module Search](images/06-module.png)
+J'ai configuré le fichier `search.module.ts` afin de permettre l'utilisation des formulaires Angular.
 
-## 9. Exécution sur Android
+<img width="1361" height="715" alt="Capture d’écran 2026-11-19 100012" src="https://github.com/user-attachments/assets/5502da1e-461a-424a-9dd3-5dbeb689927a" />
 
-J'ai utilisé Android Studio et l'émulateur Pixel 10a pour tester mon application.
 
-Pour lancer le projet, j'ai utilisé la commande :
+J'ai ajouté NativeScriptFormsModule pour utiliser ngModel et récupérer le nom de la ville saisi par l'utilisateur.
 
-```powershell
-ns run android
-```
+<img width="1364" height="720" alt="Capture d’écran 2026-11-19 100215" src="https://github.com/user-attachments/assets/9ccda514-49cb-40ed-bf0b-7c1b0dd51e01" />
 
-J'ai rencontré quelques problèmes de connexion avec l'émulateur. J'ai utilisé ADB et effectué un démarrage à froid pour résoudre les problèmes de démarrage.
 
-## 10. Résultat final
+## 7. Correction des erreurs
 
-Après avoir corrigé les erreurs, j'ai testé la recherche de la ville de Tizi Ouzou.
+Pendant la réalisation de mon laboratoire, j'ai rencontré plusieurs problèmes :
+
+- Des problèmes de connexion avec l'émulateur Android.
+- Une erreur Angular NG6008.
+- Une erreur HTTP 403 Forbidden.
+
+Pour résoudre ces problèmes, j'ai vérifié la connexion Android avec ADB, ajouté `standalone: false` dans SearchComponent et remplacé l'API Nominatim par Open-Meteo.
+
+## 8. Résultat final sur Android
+
+J'ai exécuté mon application sur l'émulateur Pixel 10a avec la commande `ns run android`.
+
+J'ai testé la recherche de la ville de Tizi Ouzou.
 
 L'application affiche correctement :
 
-- Nom : Tizi-Ouzou.
-- Wilaya : Wilaya de Tizi Ouzou.
-- Description : Tizi-Ouzou, Wilaya de Tizi Ouzou, Algérie.
+- **Nom :** Tizi-Ouzou.
+- **Wilaya :** Wilaya de Tizi Ouzou.
+- **Description :** Tizi-Ouzou, Wilaya de Tizi Ouzou, Algérie.
 
-![Résultat final sur Android](images/07-resultat.png)
+<img width="1365" height="715" alt="Capture d’écran 2026-11-19 100303" src="https://github.com/user-attachments/assets/a1a8ba7e-c500-4ad7-a961-56538ebd7d66" />
 
-## 11. Conclusion
 
-Ce laboratoire m'a permis de mieux comprendre le fonctionnement de RxJS, des Observables et des requêtes HTTP dans une application mobile NativeScript.
 
-J'ai également appris à intégrer une API externe, à filtrer les données et à résoudre des erreurs liées à Angular et à Android.
 
-Grâce à cette application, j'ai pu mettre en pratique les notions du cours tout en valorisant la région de la Kabylie et ses villes.
 
-## 12. Références
 
-- https://nativescript.org/
-- https://angular.dev/
-- https://rxjs.dev/
-- https://open-meteo.com/
+<img width="277" height="585" alt="Capture d’écran 2026-11-29 142652" src="https://github.com/user-attachments/assets/8bbfc7af-48c8-4b90-907f-f8e005d6b53a" />
+
+
+## 9. Technologies utilisées
+
+- NativeScript
+- Angular
+- TypeScript
+- RxJS
+- HttpClient
+- Open-Meteo Geocoding
+- Android Studio
+- Visual Studio Code
+- Git et GitHub
+
+## 10. Conclusion
+
+Ce laboratoire m'a permis de comprendre le fonctionnement de RxJS et des Observables dans une application mobile.
+
+J'ai appris à effectuer des requêtes HTTP, à récupérer des données depuis une API externe, à filtrer les résultats et à les afficher dans une interface utilisateur.
+
+J'ai également appris à résoudre différentes erreurs de compilation et de connexion.
+
+Je suis satisfait du résultat obtenu, car j'ai réussi à créer une application fonctionnelle et personnalisée qui permet de découvrir les villes de ma région, la Kabylie.
 
 ---
 
-Réalisé par : 300159463 🇩🇿
+**Réalisé par : 300159463**
+
+🇩🇿 Découvrir la Kabylie
+
