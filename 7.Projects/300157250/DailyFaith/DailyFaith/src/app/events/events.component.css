@@ -8,7 +8,9 @@ ActionBar {
     padding: 20;
 }
 
-/* En-tête */
+/* ==========================================
+   EN-TETE
+   ========================================== */
 
 .header-card {
     background-color: #183B32;
@@ -41,7 +43,58 @@ ActionBar {
     margin-top: 10;
 }
 
-/* Statistiques */
+/* ==========================================
+   ACTUALISATION
+   ========================================== */
+
+.refresh-button {
+    background-color: #FFFFFF;
+    color: #183B32;
+    border-width: 1;
+    border-color: #A88A50;
+    border-radius: 12;
+    font-size: 14;
+    font-weight: bold;
+    padding: 12;
+    margin-bottom: 20;
+}
+
+/* ==========================================
+   CHARGEMENT
+   ========================================== */
+
+.loading-indicator {
+    color: #A88A50;
+    width: 35;
+    height: 35;
+    horizontal-align: center;
+    margin-top: 15;
+    margin-bottom: 10;
+}
+
+.loading-text {
+    color: #8A806D;
+    font-size: 13;
+    text-align: center;
+    margin-bottom: 15;
+}
+
+/* ==========================================
+   GESTION DES ERREURS
+   ========================================== */
+
+.error-message {
+    background-color: #FCE8E6;
+    color: #B42318;
+    border-radius: 10;
+    font-size: 13;
+    padding: 15;
+    margin-bottom: 15;
+}
+
+/* ==========================================
+   STATISTIQUES
+   ========================================== */
 
 .statistics {
     margin-bottom: 20;
@@ -54,6 +107,15 @@ ActionBar {
     border-color: #E3DCCB;
     padding: 20;
     margin: 5;
+}
+
+.stat-icon {
+    font-family: "Font Awesome 6 Free", "fa-solid-900";
+    font-weight: 900;
+    color: #A88A50;
+    font-size: 22;
+    text-align: center;
+    margin-bottom: 10;
 }
 
 .stat-number {
@@ -70,7 +132,9 @@ ActionBar {
     margin-top: 8;
 }
 
-/* Filtres */
+/* ==========================================
+   FILTRES
+   ========================================== */
 
 .filters {
     margin-bottom: 20;
@@ -97,7 +161,16 @@ ActionBar {
     margin: 4;
 }
 
-/* Carte événement */
+.counter {
+    color: #183B32;
+    font-size: 17;
+    font-weight: bold;
+    margin-bottom: 15;
+}
+
+/* ==========================================
+   CARTES DES EVENEMENTS
+   ========================================== */
 
 .event-card {
     background-color: #FFFFFF;
@@ -108,7 +181,9 @@ ActionBar {
     margin-bottom: 20;
 }
 
-/* Informations de l'église */
+/* ==========================================
+   INFORMATIONS DE L'EGLISE
+   ========================================== */
 
 .church-header {
     margin-bottom: 15;
@@ -152,7 +227,35 @@ ActionBar {
     margin-bottom: 18;
 }
 
-/* Informations événement */
+/* ==========================================
+   BADGES FIREBASE ET LOCAL
+   ========================================== */
+
+.firebase-badge {
+    background-color: #E5F3E9;
+    color: #287447;
+    font-size: 10;
+    font-weight: bold;
+    border-radius: 6;
+    padding: 5 8;
+    margin-top: 8;
+    horizontal-align: left;
+}
+
+.local-badge {
+    background-color: #F4E8CF;
+    color: #94743B;
+    font-size: 10;
+    font-weight: bold;
+    border-radius: 6;
+    padding: 5 8;
+    margin-top: 8;
+    horizontal-align: left;
+}
+
+/* ==========================================
+   INFORMATIONS DE L'EVENEMENT
+   ========================================== */
 
 .event-title {
     color: #183B32;
@@ -184,7 +287,9 @@ ActionBar {
     margin-bottom: 20;
 }
 
-/* Participants */
+/* ==========================================
+   PARTICIPANTS
+   ========================================== */
 
 .participants-card {
     background-color: #F7F4EC;
@@ -199,6 +304,10 @@ ActionBar {
     font-weight: bold;
 }
 
+/* ==========================================
+   BOUTONS DE PARTICIPATION
+   ========================================== */
+
 .participate-button {
     background-color: #183B32;
     color: #FFFFFF;
@@ -209,7 +318,7 @@ ActionBar {
 }
 
 .registered-button {
-    background-color: #E8EDE7;
+    background-color: #E5F3E9;
     color: #183B32;
     border-radius: 12;
     border-width: 1;
@@ -226,11 +335,15 @@ ActionBar {
     margin-top: 10;
 }
 
-/* Aucun événement */
+/* ==========================================
+   AUCUN EVENEMENT
+   ========================================== */
 
 .empty-card {
     background-color: #FFFFFF;
     border-radius: 18;
+    border-width: 1;
+    border-color: #E3DCCB;
     padding: 25;
     margin-bottom: 20;
 }
@@ -257,4 +370,16 @@ ActionBar {
     text-align: center;
     margin-top: 12;
     margin-bottom: 20;
+}
+
+/* ==========================================
+   BOUTONS DESACTIVES
+   ========================================== */
+
+.refresh-button:disabled,
+.filter-button:disabled,
+.filter-active:disabled,
+.participate-button:disabled,
+.registered-button:disabled {
+    opacity: 0.5;
 }

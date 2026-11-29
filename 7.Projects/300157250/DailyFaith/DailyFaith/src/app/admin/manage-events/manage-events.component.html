@@ -27,9 +27,49 @@
 
     </StackLayout>
 
+    <!-- Actualisation -->
+
+    <Button
+      [text]="loading ? 'Chargement...' : 'Actualiser les événements'"
+      [isEnabled]="!busy"
+      (tap)="loadEvents()"
+      class="refresh-button">
+    </Button>
+
+    <!-- Chargement -->
+
+    @if (loading) {
+
+      <ActivityIndicator
+        [busy]="loading"
+        class="loading-indicator">
+      </ActivityIndicator>
+
+      <Label
+        text="Chargement de vos événements..."
+        class="loading-text"
+        textWrap="true">
+      </Label>
+
+    }
+
+    <!-- Erreurs -->
+
+    @if (errorMessage) {
+
+      <Label
+        [text]="errorMessage"
+        class="error-message"
+        textWrap="true">
+      </Label>
+
+    }
+
     <!-- Statistiques -->
 
-    <GridLayout columns="*, *, *" class="stats-container">
+    <GridLayout
+      columns="*, *, *"
+      class="stats-container">
 
       <StackLayout col="0" class="stat-card">
 
@@ -90,300 +130,411 @@
 
     </GridLayout>
 
-    <!-- Filtrer par église -->
+    @if (!loading) {
 
-    <Label
-      text="MES ÉGLISES"
-      class="section-title">
-    </Label>
+      <!-- Filtres par église -->
 
-    <ScrollView orientation="horizontal">
+      <Label
+        text="MES ÉGLISES"
+        class="section-title">
+      </Label>
 
-      <StackLayout
-        orientation="horizontal"
-        class="filters">
+      <ScrollView orientation="horizontal">
 
-        <Button
-          text="Toutes"
-          [class]="selectedChurchId === null ? 'filter-active' : 'filter-button'"
-          (tap)="selectChurch(null)">
-        </Button>
-
-        @for (church of churches; track church.id) {
+        <StackLayout
+          orientation="horizontal"
+          class="filters">
 
           <Button
-            [text]="church.name"
-            [class]="selectedChurchId === church.id ? 'filter-active' : 'filter-button'"
-            (tap)="selectChurch(church.id)">
+            text="Toutes"
+            [class]="selectedChurchId === null ? 'filter-active' : 'filter-button'"
+            [isEnabled]="!busy"
+            (tap)="selectChurch(null)">
           </Button>
 
-        }
-
-      </StackLayout>
-
-    </ScrollView>
-
-    <!-- Liste des événements -->
-
-    <Label
-      [text]="events.length + ' événement(s)'"
-      class="counter">
-    </Label>
-
-    @for (event of events; track event.id) {
-
-      <StackLayout class="event-card">
-
-        <!-- Église -->
-
-        <GridLayout columns="30, *" class="church-header">
-
-          <Label
-            col="0"
-            text="&#xf51d;"
-            class="detail-icon">
-          </Label>
-
-          <Label
-            col="1"
-            [text]="getChurchName(event)"
-            class="church-name"
-            textWrap="true">
-          </Label>
-
-        </GridLayout>
-
-        <StackLayout class="separator"></StackLayout>
-
-        <!-- Titre -->
-
-        <Label
-          [text]="event.title"
-          class="event-title"
-          textWrap="true">
-        </Label>
-
-        <!-- Date -->
-
-        <GridLayout columns="30, *" class="detail-row">
-
-          <Label
-            col="0"
-            text="&#xf073;"
-            class="detail-icon">
-          </Label>
-
-          <Label
-            col="1"
-            [text]="event.date"
-            class="details"
-            textWrap="true">
-          </Label>
-
-        </GridLayout>
-
-        <!-- Heure -->
-
-        <GridLayout columns="30, *" class="detail-row">
-
-          <Label
-            col="0"
-            text="&#xf017;"
-            class="detail-icon">
-          </Label>
-
-          <Label
-            col="1"
-            [text]="event.time"
-            class="details"
-            textWrap="true">
-          </Label>
-
-        </GridLayout>
-
-        <!-- Lieu -->
-
-        <GridLayout columns="30, *" class="detail-row">
-
-          <Label
-            col="0"
-            text="&#xf3c5;"
-            class="detail-icon">
-          </Label>
-
-          <Label
-            col="1"
-            [text]="event.location"
-            class="details"
-            textWrap="true">
-          </Label>
-
-        </GridLayout>
-
-        <!-- Participants -->
-
-        <GridLayout columns="30, *" class="participants-card">
-
-          <Label
-            col="0"
-            text="&#xf0c0;"
-            class="detail-icon">
-          </Label>
-
-          <Label
-            col="1"
-            [text]="getParticipantsCount(event) + ' participant(s)'"
-            class="participants-text">
-          </Label>
-
-        </GridLayout>
-
-        <!-- Description -->
-
-        <Label
-          [text]="event.description"
-          class="description"
-          textWrap="true">
-        </Label>
-
-        <!-- Formulaire de modification -->
-
-        @if (editingId === event.id) {
-
-          <StackLayout class="edit-form">
-
-            <Label
-              text="Modifier l'événement"
-              class="edit-title">
-            </Label>
-
-            <Label
-              text="Nom de l'événement"
-              class="field-label">
-            </Label>
-
-            <TextField
-              [text]="title"
-              (textChange)="onTitleChange($event)"
-              class="input">
-            </TextField>
-
-            <Label
-              text="Date"
-              class="field-label">
-            </Label>
-
-            <TextField
-              [text]="date"
-              (textChange)="onDateChange($event)"
-              class="input">
-            </TextField>
-
-            <Label
-              text="Heure"
-              class="field-label">
-            </Label>
-
-            <TextField
-              [text]="time"
-              (textChange)="onTimeChange($event)"
-              class="input">
-            </TextField>
-
-            <Label
-              text="Lieu"
-              class="field-label">
-            </Label>
-
-            <TextField
-              [text]="location"
-              (textChange)="onLocationChange($event)"
-              class="input">
-            </TextField>
-
-            <Label
-              text="Description"
-              class="field-label">
-            </Label>
-
-            <TextView
-              [text]="description"
-              (textChange)="onDescriptionChange($event)"
-              class="description-input">
-            </TextView>
+          @for (church of churches; track church.id) {
 
             <Button
-              text="Enregistrer"
-              (tap)="saveEvent()"
-              class="save-button">
+              [text]="church.name + (isOnlineChurch(church) ? ' · Firebase' : ' · Local')"
+              [class]="selectedChurchId === church.id ? 'filter-active' : 'filter-button'"
+              [isEnabled]="!busy"
+              (tap)="selectChurch(church.id)">
             </Button>
 
-            <Button
-              text="Annuler"
-              (tap)="cancelEdit()"
-              class="cancel-button">
-            </Button>
+          }
 
-          </StackLayout>
+        </StackLayout>
 
-        } @else {
+      </ScrollView>
 
-          <GridLayout columns="*, *">
+      <!-- Compteur -->
 
-            <Button
+      <Label
+        [text]="events.length + ' événement(s) affiché(s)'"
+        class="counter">
+      </Label>
+
+      <!-- Liste des événements -->
+
+      @for (event of events; track getEventKey(event)) {
+
+        <StackLayout class="event-card">
+
+          <!-- Église -->
+
+          <GridLayout
+            columns="30, *"
+            class="church-header">
+
+            <Label
               col="0"
-              text="Modifier"
-              (tap)="editEvent(event)"
-              class="edit-button">
-            </Button>
+              text="&#xf51d;"
+              class="detail-icon">
+            </Label>
 
-            <Button
-              col="1"
-              text="Supprimer"
-              (tap)="deleteEvent(event)"
-              class="delete-button">
-            </Button>
+            <StackLayout col="1">
+
+              <Label
+                [text]="getChurchName(event)"
+                class="church-name"
+                textWrap="true">
+              </Label>
+
+              @if (isOnlineEvent(event)) {
+
+                <Label
+                  text="● FIREBASE"
+                  class="firebase-badge">
+                </Label>
+
+              } @else {
+
+                <Label
+                  text="● LOCAL"
+                  class="local-badge">
+                </Label>
+
+              }
+
+            </StackLayout>
 
           </GridLayout>
 
-        }
+          <StackLayout class="separator"></StackLayout>
 
-      </StackLayout>
+          <!-- Titre -->
 
-    } @empty {
+          <Label
+            [text]="event.title"
+            class="event-title"
+            textWrap="true">
+          </Label>
 
-      <StackLayout class="empty-card">
+          <!-- Date -->
 
-        <Label
-          text="&#xf073;"
-          class="empty-icon">
-        </Label>
+          <GridLayout
+            columns="30, *"
+            class="detail-row">
 
-        <Label
-          text="Aucun événement"
-          class="empty-title">
-        </Label>
+            <Label
+              col="0"
+              text="&#xf073;"
+              class="detail-icon">
+            </Label>
 
-        <Label
-          text="Aucun événement n'a encore été publié pour cette sélection."
-          class="empty-message"
-          textWrap="true">
-        </Label>
+            <Label
+              col="1"
+              [text]="event.date"
+              class="details"
+              textWrap="true">
+            </Label>
 
-      </StackLayout>
+          </GridLayout>
+
+          <!-- Heure -->
+
+          <GridLayout
+            columns="30, *"
+            class="detail-row">
+
+            <Label
+              col="0"
+              text="&#xf017;"
+              class="detail-icon">
+            </Label>
+
+            <Label
+              col="1"
+              [text]="event.time"
+              class="details"
+              textWrap="true">
+            </Label>
+
+          </GridLayout>
+
+          <!-- Lieu -->
+
+          <GridLayout
+            columns="30, *"
+            class="detail-row">
+
+            <Label
+              col="0"
+              text="&#xf3c5;"
+              class="detail-icon">
+            </Label>
+
+            <Label
+              col="1"
+              [text]="event.location"
+              class="details"
+              textWrap="true">
+            </Label>
+
+          </GridLayout>
+
+          <!-- Participants -->
+
+          <GridLayout
+            columns="30, *"
+            class="participants-card">
+
+            <Label
+              col="0"
+              text="&#xf0c0;"
+              class="detail-icon">
+            </Label>
+
+            <Label
+              col="1"
+              [text]="getParticipantsCount(event) + ' participant(s)'"
+              class="participants-text"
+              textWrap="true">
+            </Label>
+
+          </GridLayout>
+
+          <!-- Description -->
+
+          <Label
+            [text]="event.description"
+            class="description"
+            textWrap="true">
+          </Label>
+
+          <!-- Formulaire de modification -->
+
+          @if (isEditing(event)) {
+
+            <StackLayout class="edit-form">
+
+              <Label
+                text="Modifier l'événement"
+                class="edit-title">
+              </Label>
+
+              <Label
+                text="Nom de l'événement"
+                class="field-label">
+              </Label>
+
+              <TextField
+                [text]="title"
+                (textChange)="onTitleChange($event)"
+                [editable]="!busy"
+                [maxLength]="200"
+                class="input">
+              </TextField>
+
+              <Label
+                text="Date"
+                class="field-label">
+              </Label>
+
+              <TextField
+                [text]="date"
+                (textChange)="onDateChange($event)"
+                [editable]="!busy"
+                [maxLength]="50"
+                class="input">
+              </TextField>
+
+              <Label
+                text="Heure"
+                class="field-label">
+              </Label>
+
+              <TextField
+                [text]="time"
+                (textChange)="onTimeChange($event)"
+                [editable]="!busy"
+                [maxLength]="30"
+                class="input">
+              </TextField>
+
+              <Label
+                text="Lieu"
+                class="field-label">
+              </Label>
+
+              <TextField
+                [text]="location"
+                (textChange)="onLocationChange($event)"
+                [editable]="!busy"
+                [maxLength]="300"
+                class="input">
+              </TextField>
+
+              <Label
+                text="Description"
+                class="field-label">
+              </Label>
+
+              <TextView
+                [text]="description"
+                (textChange)="onDescriptionChange($event)"
+                [editable]="!busy"
+                [maxLength]="10000"
+                class="description-input">
+              </TextView>
+
+              <Label
+                [text]="description.length + ' / 10000 caractères'"
+                class="character-count">
+              </Label>
+
+              @if (saving) {
+
+                <ActivityIndicator
+                  [busy]="saving"
+                  class="loading-indicator">
+                </ActivityIndicator>
+
+                <Label
+                  text="Enregistrement des modifications..."
+                  class="loading-text"
+                  textWrap="true">
+                </Label>
+
+              }
+
+              <Button
+                [text]="saving ? 'Enregistrement...' : 'Enregistrer'"
+                [isEnabled]="canSave"
+                (tap)="saveEvent()"
+                class="save-button">
+              </Button>
+
+              <Button
+                text="Annuler"
+                [isEnabled]="!busy"
+                (tap)="cancelEdit()"
+                class="cancel-button">
+              </Button>
+
+            </StackLayout>
+
+          } @else {
+
+            <!-- Boutons de gestion -->
+
+            <GridLayout columns="*, *">
+
+              <Button
+                col="0"
+                text="Modifier"
+                [isEnabled]="!busy"
+                (tap)="editEvent(event)"
+                class="edit-button">
+              </Button>
+
+              <Button
+                col="1"
+                text="Supprimer"
+                [isEnabled]="!busy"
+                (tap)="deleteEvent(event)"
+                class="delete-button">
+              </Button>
+
+            </GridLayout>
+
+          }
+
+        </StackLayout>
+
+      } @empty {
+
+        <StackLayout class="empty-card">
+
+          <Label
+            text="&#xf073;"
+            class="empty-icon">
+          </Label>
+
+          @if (errorMessage) {
+
+            <Label
+              text="Données indisponibles"
+              class="empty-title"
+              textWrap="true">
+            </Label>
+
+            <Label
+              text="Veuillez actualiser les événements."
+              class="empty-message"
+              textWrap="true">
+            </Label>
+
+          } @else {
+
+            <Label
+              text="Aucun événement"
+              class="empty-title">
+            </Label>
+
+            <Label
+              text="Aucun événement n'a encore été publié pour cette sélection."
+              class="empty-message"
+              textWrap="true">
+            </Label>
+
+          }
+
+        </StackLayout>
+
+      }
 
     }
 
-    <!-- Boutons -->
+    <!-- Suppression en cours -->
+
+    @if (deleting) {
+
+      <ActivityIndicator
+        [busy]="deleting"
+        class="loading-indicator">
+      </ActivityIndicator>
+
+      <Label
+        text="Opération de suppression en cours..."
+        class="loading-text"
+        textWrap="true">
+      </Label>
+
+    }
+
+    <!-- Navigation -->
 
     <Button
       text="+ Créer un événement"
+      [isEnabled]="!busy"
       class="create-button"
       (tap)="createEvent()">
     </Button>
 
     <Button
       text="Retour au tableau de bord"
+      [isEnabled]="!busy"
       class="back-button"
       (tap)="goBack()">
     </Button>

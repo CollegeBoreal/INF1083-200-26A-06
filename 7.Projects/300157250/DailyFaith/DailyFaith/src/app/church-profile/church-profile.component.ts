@@ -48,6 +48,10 @@ import {
   OnlineComment
 } from '../services/interaction-firestore.service';
 
+import { FirestoreEvent, EventFirestoreService } from '../services/event-firestore.service';
+
+type ProfileEvent = ChurchEvent | FirestoreEvent;
+
 type FeedMessage = Message | OnlinePublication;
 
 interface OnlineLikeState {
@@ -93,6 +97,13 @@ export class ChurchProfileComponent implements OnInit {
 
   publicationsReady = false;
 
+  onlineEvents: FirestoreEvent[] = [];
+  eventsLoading = false;
+  eventsReady = false;
+  eventsError = '';
+  participationStates = new Map<string, { count: number; registered: boolean }>();
+  participationLoading = new Set<string>();
+
   activeTab: 'publications' | 'events' = 'publications';
 
   // Likes Firebase
@@ -126,7 +137,8 @@ export class ChurchProfileComponent implements OnInit {
     private eventService: EventService,
     private cdr: ChangeDetectorRef,
     private publicationFeed: PublicationFeedService,
-    private interactionService: InteractionFirestoreService
+    private interactionService: InteractionFirestoreService,
+    private eventFirestoreService: EventFirestoreService
   ) {}
 
   // ==========================================
@@ -204,7 +216,7 @@ export class ChurchProfileComponent implements OnInit {
             return;
           }
 
-          await this.loadOnlinePublications();
+          await Promise.all([this.loadOnlinePublications(), this.loadOnlineEvents()]);
 
           console.log(
             'DAILY FAITH : Profil Firebase chargé.',
@@ -239,6 +251,9 @@ export class ChurchProfileComponent implements OnInit {
         this.onlineChurch = undefined;
 
         this.localChurch = undefined;
+        this.onlineEvents = [];
+        this.eventsReady = false;
+        this.participationStates.clear();
 
         this.onlinePublications = [];
 
@@ -490,62 +505,129 @@ export class ChurchProfileComponent implements OnInit {
   // EVENEMENTS
   // ==========================================
 
-  get events(): ChurchEvent[] {
+  async loadOnlineEvents(): Promise<void> {
+    const church = this.onlineChurch;
+    const uid = this.authService.getCurrentUser()?.uid;
+    if (!church || !uid || !this.isCurrentSession(uid) ||
+        this.eventsLoading || this.participationLoading.size > 0) return;
 
-    if (!this.localChurch) {
-
-      return [];
+    this.eventsLoading = true;
+    this.eventsReady = false;
+    this.eventsError = '';
+    this.onlineEvents = [];
+    this.participationStates.clear();
+    this.cdr.markForCheck();
+    try {
+      const events = await this.eventFirestoreService.getChurchEvents(church.id);
+      if (!this.isCurrentSession(uid)) return;
+      this.onlineEvents = events;
+      await Promise.all(events.map(async event => {
+        try {
+          await this.loadParticipation(event);
+        } catch (error) {
+          console.error('DAILY FAITH : Erreur participants profil', error);
+        }
+      }));
+      if (!this.isCurrentSession(uid)) return;
+      this.eventsReady = true;
+      console.log('DAILY FAITH : Événements profil Firebase =', events.length);
+    } catch (error) {
+      console.error('DAILY FAITH : Erreur événements profil', error);
+      this.eventsError = 'Impossible de charger les événements.';
+    } finally {
+      if (!this.isCurrentSession(uid)) {
+        this.onlineEvents = [];
+        this.participationStates.clear();
+        this.eventsReady = false;
+      }
+      this.eventsLoading = false;
+      this.cdr.markForCheck();
     }
+  }
 
-    return this.eventService
-      .getChurchEvents(this.localChurch.id)
+  isOnlineEvent(event: ProfileEvent): event is FirestoreEvent {
+    return typeof event.id === 'string';
+  }
+
+  get events(): ProfileEvent[] {
+    if (this.online) return this.onlineEvents;
+    if (!this.localChurch) return [];
+    return this.eventService.getChurchEvents(this.localChurch.id)
       .sort((a, b) => b.id - a.id);
   }
 
-  // Nombre d'événements
-
   get eventsCount(): number | string {
-
-    return this.online
-      ? '—'
-      : this.events.length;
+    return this.online && !this.eventsReady ? '—' : this.events.length;
   }
 
-  // Nombre de participants
-
-  getParticipantsCount(event: ChurchEvent): number {
-
-    return this.eventService.getParticipantsCount(event);
+  private async loadParticipation(event: FirestoreEvent): Promise<void> {
+    const uid = this.authService.getCurrentUser()?.uid;
+    if (!uid || !this.isCurrentSession(uid)) return;
+    const [count, registered] = await Promise.all([
+      this.eventFirestoreService.getParticipantsCount(event.churchId, event.id),
+      this.eventFirestoreService.isRegistered(event.churchId, event.id)
+    ]);
+    if (!this.isCurrentSession(uid)) return;
+    this.participationStates.set(event.id, { count, registered });
+    this.cdr.markForCheck();
   }
 
-  // Vérifier la participation
-
-  isRegistered(event: ChurchEvent): boolean {
-
-    return this.eventService.isRegistered(event);
+  getParticipantsCount(event: ProfileEvent): number | string {
+    return this.isOnlineEvent(event)
+      ? this.participationStates.get(event.id)?.count ?? '—'
+      : this.eventService.getParticipantsCount(event);
   }
 
-  // Autorisation de participation
+  isRegistered(event: ProfileEvent): boolean {
+    return this.isOnlineEvent(event)
+      ? this.participationStates.get(event.id)?.registered ?? false
+      : this.eventService.isRegistered(event);
+  }
+
+  isParticipationLoading(event: ProfileEvent): boolean {
+    return this.isOnlineEvent(event) && this.participationLoading.has(event.id);
+  }
+
+  hasParticipationState(event: ProfileEvent): boolean {
+    return !this.isOnlineEvent(event) || this.participationStates.has(event.id);
+  }
 
   get canParticipate(): boolean {
-
-    return !this.online &&
-      this.authService.isLoggedIn() &&
-      !this.authService.isAdmin();
+    return this.authService.isLoggedIn() &&
+      this.authService.getCurrentUser()?.role === 'member';
   }
 
-  // Participer à un événement
-
-  participate(event: ChurchEvent) {
-
-    if (!this.canParticipate) {
-
+  async participate(event: ProfileEvent): Promise<void> {
+    if (!this.canParticipate || this.loading || this.eventsLoading ||
+        this.isParticipationLoading(event)) return;
+    if (!this.isOnlineEvent(event)) {
+      this.eventService.toggleParticipation(event);
+      this.cdr.markForCheck();
       return;
     }
-
-    this.eventService.toggleParticipation(event);
-
+    const uid = this.authService.getCurrentUser()?.uid;
+    if (!uid || !this.isCurrentSession(uid) ||
+        !this.onlineEvents.some(item => item.id === event.id)) return;
+    this.participationLoading.add(event.id);
     this.cdr.markForCheck();
+    try {
+      if (!this.hasParticipationState(event)) {
+        await this.loadParticipation(event);
+        return;
+      }
+      await this.eventFirestoreService.toggleParticipation(event.churchId, event.id);
+      if (!this.isCurrentSession(uid)) return;
+      await this.loadParticipation(event);
+    } catch (error) {
+      this.participationStates.delete(event.id);
+      console.error('DAILY FAITH : Erreur participation profil', error);
+      if (this.isCurrentSession(uid)) {
+        await alert('Impossible de confirmer votre participation. Veuillez réessayer.');
+      }
+    } finally {
+      this.participationLoading.delete(event.id);
+      this.cdr.markForCheck();
+    }
   }
 
   // ==========================================
@@ -1516,7 +1598,9 @@ export class ChurchProfileComponent implements OnInit {
     if (
       this.followLoading ||
       this.publicationsLoading ||
-      this.interactionsLoading
+      this.interactionsLoading ||
+      this.eventsLoading ||
+      this.participationLoading.size > 0
     ) {
 
       return;

@@ -977,14 +977,54 @@
       } @else {
 
         <!-- ====================================== -->
-        <!-- EVENEMENTS DE L'EGLISE                  -->
-        <!-- ====================================== -->
+        <!-- EVENEMENTS DE L'EGLISE -->
+
+        @if (online) {
+
+          <Button
+            [text]="eventsLoading
+              ? 'Chargement...'
+              : 'Actualiser les événements'"
+            backgroundColor="#183B32"
+            color="#FFFFFF"
+            borderRadius="12"
+            height="44"
+            marginBottom="15"
+            [isEnabled]="!eventsLoading && participationLoading.size === 0"
+            (tap)="loadOnlineEvents()">
+          </Button>
+
+          @if (eventsLoading) {
+
+            <ActivityIndicator
+              [busy]="true"
+              color="#183B32">
+            </ActivityIndicator>
+
+            <Label
+              text="Chargement des événements..."
+              class="empty-text">
+            </Label>
+
+          }
+
+          @if (eventsError) {
+
+            <Label
+              [text]="eventsError"
+              color="#B91C1C"
+              textWrap="true"
+              textAlignment="center"
+              marginBottom="15">
+            </Label>
+
+          }
+
+        }
 
         @for (event of events; track event.id) {
 
           <StackLayout class="event-card">
-
-            <!-- En-tête -->
 
             <GridLayout
               columns="30, *"
@@ -998,13 +1038,20 @@
 
               <Label
                 col="1"
-                text="ÉVÉNEMENT DE L'ÉGLISE"
-                class="event-category">
+                class="event-category"
+                text="ÉVÉNEMENT DE L'ÉGLISE">
               </Label>
 
             </GridLayout>
 
-            <!-- Titre -->
+            <Label
+              [text]="online
+                ? '● Événement Firebase'
+                : 'Événement local'"
+              [color]="online ? '#15803D' : '#A88A50'"
+              fontSize="12"
+              marginBottom="10">
+            </Label>
 
             <Label
               [text]="event.title"
@@ -1082,7 +1129,7 @@
               textWrap="true">
             </Label>
 
-            <!-- Nombre de participants -->
+            <!-- Participants -->
 
             <GridLayout
               columns="30, *"
@@ -1102,17 +1149,46 @@
 
             </GridLayout>
 
+            @if (isParticipationLoading(event)) {
+
+              <ActivityIndicator
+                [busy]="true"
+                color="#183B32"
+                height="30">
+              </ActivityIndicator>
+
+            }
+
+            @if (!eventsLoading &&
+                 !isParticipationLoading(event) &&
+                 !hasParticipationState(event)) {
+
+              <Label
+                text="Impossible de vérifier la participation. Veuillez réessayer ou actualiser."
+                color="#B91C1C"
+                fontSize="12"
+                textWrap="true"
+                marginBottom="10">
+              </Label>
+
+            }
+
             <!-- Participation du membre -->
 
             @if (canParticipate) {
 
               <Button
-                [text]="isRegistered(event)
-                  ? '✓ Participation confirmée'
-                  : 'Participer'"
+                [text]="isParticipationLoading(event)
+                  ? 'Veuillez patienter...'
+                  : !hasParticipationState(event)
+                    ? 'Réessayer'
+                    : isRegistered(event)
+                      ? '✓ Participation confirmée'
+                      : 'Participer'"
                 [class]="isRegistered(event)
                   ? 'registered-button'
                   : 'participate-button'"
+                [isEnabled]="!eventsLoading && !isParticipationLoading(event)"
                 (tap)="participate(event)">
               </Button>
 
@@ -1132,29 +1208,34 @@
 
         } @empty {
 
-          <StackLayout class="empty-card">
+          @if (!online ||
+               (eventsReady && !eventsLoading && !eventsError)) {
 
-            <Label
-              text="&#xf073;"
-              class="empty-icon">
-            </Label>
+            <StackLayout class="empty-card">
 
-            <Label
-              text="Aucun événement"
-              class="empty-title">
-            </Label>
+              <Label
+                text="&#xf073;"
+                class="empty-icon">
+              </Label>
 
-            <Label
-              [text]="online
-                ? 'Les événements Firebase seront disponibles prochainement.'
-                : 'Cette église n’a pas encore publié d’événement.'"
-              class="empty-text"
-              textWrap="true">
-            </Label>
+              <Label
+                text="Aucun événement"
+                class="empty-title">
+              </Label>
 
-          </StackLayout>
+              <Label
+                text="Cette église n’a pas encore publié d’événement."
+                class="empty-text"
+                textWrap="true">
+              </Label>
+
+            </StackLayout>
+
+          }
 
         }
+
+        
 
       }
 

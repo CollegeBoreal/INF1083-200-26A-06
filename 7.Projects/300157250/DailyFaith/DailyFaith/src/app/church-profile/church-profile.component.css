@@ -624,4 +624,112 @@ Button:disabled {
     height: 48;
     margin-top: 10;
     margin-bottom: 25;
+}/* ========================================== */
+/* EVENEMENTS FIREBASE - DAILY FAITH V3       */
+/* ========================================== */
+
+.event-card {
+    background-color: #FFFFFF;
+    border-radius: 20;
+    border-width: 1;
+    border-color: #E3DCCB;
+    padding: 20;
+    margin-bottom: 20;
+}
+
+.event-header {
+    background-color: #F7F4EC;
+    border-radius: 10;
+    padding: 12;
+    margin-bottom: 15;
+}
+
+.event-category {
+    color: #8C703C;
+    font-size: 12;
+    font-weight: bold;
+}
+
+.event-title {
+    color: #183B32;
+    font-size: 23;
+    font-weight: bold;
+    margin-top: 8;
+    margin-bottom: 18;
+}
+
+.event-detail {
+    margin-bottom: 14;
+}
+
+.event-icon {
+    font-family: "Font Awesome 6 Free", "fa-solid-900";
+    font-weight: 900;
+    color: #A88A50;
+    font-size: 17;
+}
+
+.event-info {
+    color: #183B32;
+    font-size: 15;
+}
+
+.event-description {
+    color: #374151;
+    font-size: 15;
+    margin-top: 12;
+    margin-bottom: 20;
+}
+
+.event-participants {
+    background-color: #EDF3EF;
+    border-radius: 12;
+    border-width: 1;
+    border-color: #D7E4DC;
+    padding: 14;
+    margin-bottom: 15;
+}
+
+.event-participants-text {
+    color: #183B32;
+    font-size: 14;
+    font-weight: bold;
+}
+
+.participate-button {
+    background-color: #183B32;
+    color: #FFFFFF;
+    border-radius: 14;
+    font-size: 15;
+    font-weight: bold;
+    height: 50;
+    margin-top: 5;
+}
+
+.registered-button {
+    background-color: #E8F5E9;
+    color: #15803D;
+    border-width: 1;
+    border-color: #15803D;
+    border-radius: 14;
+    font-size: 14;
+    font-weight: bold;
+    height: 50;
+    margin-top: 5;
+}
+
+.participation-help {
+    color: #777777;
+    font-size: 12;
+    text-align: center;
+    margin-top: 10;
+    margin-bottom: 5;
+}
+
+.participate-button:disabled {
+    opacity: 0.5;
+}
+
+.registered-button:disabled {
+    opacity: 0.5;
 }

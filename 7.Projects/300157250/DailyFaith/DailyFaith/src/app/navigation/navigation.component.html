@@ -1,15 +1,17 @@
-
-<GridLayout columns="*, *, *, *, *" class="navbar">
+<GridLayout columns="*, *, *, *, *, *" class="navbar">
 
   @for (tab of tabs; track tab.page; let i = $index) {
 
     <StackLayout
+
       [col]="i"
+
       [class]="isActive(tab.page) ? 'nav-item-active' : 'nav-item'"
+
       (tap)="navigate(tab.page)">
 
       <GridLayout
-        width="48"
+        width="40"
         height="34"
         horizontalAlignment="center">
 

@@ -42,29 +42,127 @@
         textWrap="true">
       </Label>
 
-      @for (church of churches; track church.id) {
+      <!-- Actualisation -->
 
-        <GridLayout
-          columns="60, *, 30"
-          [class]="selectedChurchId === church.id ? 'church-selected' : 'church-card'"
-          (tap)="selectChurch(church)">
+      <Button
+        [text]="loading ? 'Chargement...' : 'Actualiser les églises'"
+        [isEnabled]="!loading && !publishing"
+        (tap)="loadChurches()"
+        class="refresh-button">
+      </Button>
 
-          <GridLayout col="0" class="church-logo">
+      <!-- Chargement -->
 
-            @if (church.logo) {
+      @if (loading) {
 
-              <Image
-                [src]="getLogoPath(church)"
-                class="church-image"
-                stretch="aspectFill">
-              </Image>
+        <ActivityIndicator
+          [busy]="loading"
+          class="loading-indicator">
+        </ActivityIndicator>
 
-            } @else {
+        <Label
+          text="Chargement de vos églises..."
+          class="loading-text"
+          textWrap="true">
+        </Label>
+
+      }
+
+      <!-- Erreur Firebase -->
+
+      @if (errorMessage) {
+
+        <Label
+          [text]="errorMessage"
+          class="error-message"
+          textWrap="true">
+        </Label>
+
+      }
+
+      <!-- Liste des églises -->
+
+      @if (!loading) {
+
+        @for (church of churches; track church.id) {
+
+          <GridLayout
+            columns="60, *, 30"
+            [class]="selectedChurchId === church.id ? 'church-selected' : 'church-card'"
+            [isEnabled]="!publishing"
+            (tap)="selectChurch(church)">
+
+            <!-- Logo -->
+
+            <GridLayout
+              col="0"
+              class="church-logo"
+              verticalAlignment="center">
+
+              @if (church.logo) {
+
+                <Image
+                  [src]="getLogoPath(church)"
+                  class="church-image"
+                  stretch="aspectFill">
+                </Image>
+
+              } @else {
+
+                <Label
+                  text="&#xf51d;"
+                  class="church-icon"
+                  horizontalAlignment="center"
+                  verticalAlignment="center">
+                </Label>
+
+              }
+
+            </GridLayout>
+
+            <!-- Informations -->
+
+            <StackLayout
+              col="1"
+              verticalAlignment="center">
 
               <Label
-                text="&#xf51d;"
-                class="church-icon"
-                horizontalAlignment="center"
+                [text]="church.name"
+                [class]="selectedChurchId === church.id ? 'selected-name' : 'church-name'"
+                textWrap="true">
+              </Label>
+
+              <Label
+                [text]="'@' + church.username"
+                class="church-username">
+              </Label>
+
+              @if (isOnlineChurch(church)) {
+
+                <Label
+                  text="● FIREBASE"
+                  class="firebase-badge">
+                </Label>
+
+              } @else {
+
+                <Label
+                  text="● LOCAL"
+                  class="local-badge">
+                </Label>
+
+              }
+
+            </StackLayout>
+
+            <!-- Église sélectionnée -->
+
+            @if (selectedChurchId === church.id) {
+
+              <Label
+                col="2"
+                text="&#xf058;"
+                class="check-icon"
                 verticalAlignment="center">
               </Label>
 
@@ -72,49 +170,26 @@
 
           </GridLayout>
 
-          <StackLayout
-            col="1"
-            verticalAlignment="center">
+        } @empty {
+
+          @if (!errorMessage) {
 
             <Label
-              [text]="church.name"
-              [class]="selectedChurchId === church.id ? 'selected-name' : 'church-name'"
+              text="Vous devez créer une église avant de publier un événement."
+              class="empty-message"
               textWrap="true">
             </Label>
 
-            <Label
-              [text]="'@' + church.username"
-              class="church-username">
-            </Label>
-
-          </StackLayout>
-
-          @if (selectedChurchId === church.id) {
-
-            <Label
-              col="2"
-              text="&#xf058;"
-              class="check-icon"
-              verticalAlignment="center">
-            </Label>
+            <Button
+              text="+ Créer mon église"
+              class="publish-button"
+              [isEnabled]="!publishing"
+              (tap)="createChurch()">
+            </Button>
 
           }
 
-        </GridLayout>
-
-      } @empty {
-
-        <Label
-          text="Vous devez créer une église avant de publier un événement."
-          class="empty-message"
-          textWrap="true">
-        </Label>
-
-        <Button
-          text="+ Créer mon église"
-          class="publish-button"
-          (tap)="createChurch()">
-        </Button>
+        }
 
       }
 
@@ -122,7 +197,7 @@
 
     <!-- Formulaire -->
 
-    @if (churches.length > 0) {
+    @if (!loading && churches.length > 0) {
 
       <StackLayout class="form-card">
 
@@ -130,6 +205,32 @@
           text="INFORMATIONS DE L'ÉVÉNEMENT"
           class="section-title">
         </Label>
+
+        <!-- Mode de publication -->
+
+        @if (selectedChurchId !== null) {
+
+          @if (typeofSelectedChurchIsOnline()) {
+
+            <Label
+              text="Cet événement sera publié en ligne avec Firebase."
+              class="online-info"
+              textWrap="true">
+            </Label>
+
+          } @else {
+
+            <Label
+              text="Cet événement sera enregistré sur cet appareil."
+              class="local-info"
+              textWrap="true">
+            </Label>
+
+          }
+
+        }
+
+        <!-- Nom -->
 
         <Label
           text="Nom de l'événement"
@@ -140,8 +241,12 @@
           hint="Ex : Culte du dimanche"
           [text]="title"
           (textChange)="onTitleChange($event)"
+          [editable]="!publishing"
+          [maxLength]="200"
           class="input">
         </TextField>
+
+        <!-- Date -->
 
         <Label
           text="Date"
@@ -152,8 +257,12 @@
           hint="Ex : 6 décembre 2026"
           [text]="date"
           (textChange)="onDateChange($event)"
+          [editable]="!publishing"
+          [maxLength]="50"
           class="input">
         </TextField>
+
+        <!-- Heure -->
 
         <Label
           text="Heure"
@@ -164,8 +273,12 @@
           hint="Ex : 10 h 00"
           [text]="time"
           (textChange)="onTimeChange($event)"
+          [editable]="!publishing"
+          [maxLength]="30"
           class="input">
         </TextField>
+
+        <!-- Lieu -->
 
         <Label
           text="Lieu"
@@ -176,8 +289,12 @@
           hint="Ex : Église principale"
           [text]="location"
           (textChange)="onLocationChange($event)"
+          [editable]="!publishing"
+          [maxLength]="300"
           class="input">
         </TextField>
+
+        <!-- Description -->
 
         <Label
           text="Description"
@@ -188,11 +305,38 @@
           hint="Décrivez votre événement..."
           [text]="description"
           (textChange)="onDescriptionChange($event)"
+          [editable]="!publishing"
+          [maxLength]="10000"
           class="description-input">
         </TextView>
 
+        <Label
+          [text]="description.length + ' / 10000 caractères'"
+          class="character-count">
+        </Label>
+
+        <!-- Publication en cours -->
+
+        @if (publishing) {
+
+          <ActivityIndicator
+            [busy]="publishing"
+            class="loading-indicator">
+          </ActivityIndicator>
+
+          <Label
+            text="Publication de votre événement..."
+            class="loading-text"
+            textWrap="true">
+          </Label>
+
+        }
+
+        <!-- Bouton publier -->
+
         <Button
-          text="Publier l'événement"
+          [text]="publishing ? 'Publication en cours...' : 'Publier l’événement'"
+          [isEnabled]="canPublish"
           (tap)="publishEvent()"
           class="publish-button">
         </Button>
@@ -201,8 +345,11 @@
 
     }
 
+    <!-- Retour -->
+
     <Button
       text="Retour au tableau de bord"
+      [isEnabled]="!loading && !publishing"
       (tap)="cancel()"
       class="cancel-button">
     </Button>

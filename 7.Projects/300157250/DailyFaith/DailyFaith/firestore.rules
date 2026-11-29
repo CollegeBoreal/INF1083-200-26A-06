@@ -268,6 +268,125 @@ service cloud.firestore {
       }
 
       // ==========================================
+      // EVENEMENTS FIREBASE
+      // ==========================================
+
+      match /events/{eventId} {
+
+        function isChurchOwner() {
+          return isAdmin() &&
+            get(/databases/$(database)/documents/churches/$(churchId))
+              .data.ownerUid == request.auth.uid;
+        }
+
+        function eventExists() {
+          return exists(
+            /databases/$(database)/documents/churches/$(churchId)/events/$(eventId)
+          );
+        }
+
+        function validEvent(data) {
+
+          return data.keys().hasAll([
+            'title',
+            'date',
+            'time',
+            'location',
+            'description',
+            'authorUid',
+            'createdAt',
+            'updatedAt'
+          ])
+
+          && data.keys().hasOnly([
+            'title',
+            'date',
+            'time',
+            'location',
+            'description',
+            'authorUid',
+            'createdAt',
+            'updatedAt'
+          ])
+
+          && data.title is string
+          && data.title.size() > 0
+          && data.title.size() <= 200
+
+          && data.date is string
+          && data.date.size() > 0
+          && data.date.size() <= 50
+
+          && data.time is string
+          && data.time.size() > 0
+          && data.time.size() <= 30
+
+          && data.location is string
+          && data.location.size() > 0
+          && data.location.size() <= 300
+
+          && data.description is string
+          && data.description.size() > 0
+          && data.description.size() <= 10000
+
+          && data.authorUid is string
+          && data.createdAt is timestamp
+          && data.updatedAt is timestamp;
+        }
+
+        allow read: if isSignedIn();
+
+        allow create: if isChurchOwner()
+          && validEvent(request.resource.data)
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+
+        allow update: if isChurchOwner()
+          && validEvent(request.resource.data)
+          && request.resource.data.authorUid == resource.data.authorUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time;
+
+        allow delete: if isChurchOwner();
+
+        // ==========================================
+        // PARTICIPANTS AUX EVENEMENTS
+        // ==========================================
+
+        match /participants/{userId} {
+
+          function isMember() {
+            return isSignedIn() &&
+              get(/databases/$(database)/documents/users/$(request.auth.uid))
+                .data.role == 'member';
+          }
+
+          allow read: if isSignedIn()
+            && eventExists();
+
+          allow create: if isMember()
+            && eventExists()
+            && request.auth.uid == userId
+
+            && request.resource.data.keys().hasAll([
+              'registeredAt'
+            ])
+
+            && request.resource.data.keys().hasOnly([
+              'registeredAt'
+            ])
+
+            && request.resource.data.registeredAt == request.time;
+
+          allow delete: if isSignedIn()
+            && request.auth.uid == userId;
+
+          allow update: if false;
+        }
+      }
+
+      // ==========================================
       // ABONNEMENTS
       // ==========================================
 

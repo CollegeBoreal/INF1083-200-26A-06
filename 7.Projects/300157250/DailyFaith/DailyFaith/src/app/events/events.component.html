@@ -6,7 +6,7 @@
 
     <StackLayout class="container">
 
-      <!-- En-tête -->
+      <!-- EN-TÊTE -->
 
       <StackLayout class="header-card">
 
@@ -17,7 +17,8 @@
 
         <Label
           text="Mes événements"
-          class="header-title">
+          class="header-title"
+          textWrap="true">
         </Label>
 
         <Label
@@ -28,11 +29,56 @@
 
       </StackLayout>
 
-      <!-- Statistiques -->
+      <!-- ACTUALISATION -->
 
-      <GridLayout columns="*, *" class="statistics">
+      <Button
+        [text]="loading ? 'Chargement...' : 'Actualiser les événements'"
+        [isEnabled]="!busy"
+        (tap)="loadEvents()"
+        class="refresh-button">
+      </Button>
+
+      <!-- CHARGEMENT -->
+
+      @if (loading) {
+
+        <ActivityIndicator
+          [busy]="loading"
+          class="loading-indicator">
+        </ActivityIndicator>
+
+        <Label
+          text="Chargement des événements de vos communautés..."
+          class="loading-text"
+          textWrap="true">
+        </Label>
+
+      }
+
+      <!-- GESTION DES ERREURS -->
+
+      @if (errorMessage) {
+
+        <Label
+          [text]="errorMessage"
+          class="error-message"
+          textWrap="true">
+        </Label>
+
+      }
+
+      <!-- STATISTIQUES -->
+
+      <GridLayout
+        columns="*, *"
+        class="statistics">
 
         <StackLayout col="0" class="stat-card">
+
+          <Label
+            text="&#xf073;"
+            class="stat-icon">
+          </Label>
 
           <Label
             [text]="totalEvents"
@@ -49,6 +95,11 @@
         <StackLayout col="1" class="stat-card">
 
           <Label
+            text="&#xf0c0;"
+            class="stat-icon">
+          </Label>
+
+          <Label
             [text]="totalRegistered"
             class="stat-number">
           </Label>
@@ -62,14 +113,17 @@
 
       </GridLayout>
 
-      <!-- Filtres -->
+      <!-- FILTRES -->
 
-      <GridLayout columns="*, *" class="filters">
+      <GridLayout
+        columns="*, *"
+        class="filters">
 
         <Button
           col="0"
           text="Tous"
           [class]="activeFilter === 'all' ? 'filter-active' : 'filter-button'"
+          [isEnabled]="!busy"
           (tap)="selectFilter('all')">
         </Button>
 
@@ -77,231 +131,337 @@
           col="1"
           text="Mes participations"
           [class]="activeFilter === 'registered' ? 'filter-active' : 'filter-button'"
+          [isEnabled]="!busy"
           (tap)="selectFilter('registered')">
         </Button>
 
       </GridLayout>
 
-      <!-- Liste des événements -->
+      @if (!loading) {
 
-      @for (event of events; track event.id) {
+        <!-- COMPTEUR -->
 
-        <StackLayout class="event-card">
+        <Label
+          [text]="events.length + ' événement(s) affiché(s)'"
+          class="counter">
+        </Label>
 
-          <!-- Église -->
+        <!-- LISTE DES EVENEMENTS -->
 
-          <GridLayout
-            columns="55, *, 25"
-            class="church-header"
-            (tap)="viewChurch(event)">
+        @for (event of events; track getEventKey(event)) {
 
-            <GridLayout col="0" class="church-logo">
+          <StackLayout class="event-card">
 
-              @if (getChurchLogo(event)) {
+            <!-- INFORMATIONS DE L'EGLISE -->
 
-                <Image
-                  [src]="getChurchLogo(event)"
-                  class="church-image"
-                  stretch="aspectFill">
-                </Image>
+            <GridLayout
+              columns="55, *, 25"
+              class="church-header"
+              (tap)="viewChurch(event)">
 
-              } @else {
+              <GridLayout
+                col="0"
+                class="church-logo">
+
+                @if (getChurchLogo(event)) {
+
+                  <Image
+                    [src]="getChurchLogo(event)"
+                    class="church-image"
+                    stretch="aspectFill">
+                  </Image>
+
+                } @else {
+
+                  <Label
+                    text="&#xf51d;"
+                    class="church-icon"
+                    horizontalAlignment="center"
+                    verticalAlignment="center">
+                  </Label>
+
+                }
+
+              </GridLayout>
+
+              <StackLayout
+                col="1"
+                verticalAlignment="center">
 
                 <Label
-                  text="&#xf51d;"
-                  class="church-icon"
-                  horizontalAlignment="center"
-                  verticalAlignment="center">
+                  [text]="getChurchName(event)"
+                  class="church-name"
+                  textWrap="true">
                 </Label>
 
-              }
+                <Label
+                  text="Événement de la communauté"
+                  class="church-subtitle"
+                  textWrap="true">
+                </Label>
+
+                @if (isOnlineEvent(event)) {
+
+                  <Label
+                    text="● FIREBASE"
+                    class="firebase-badge">
+                  </Label>
+
+                } @else {
+
+                  <Label
+                    text="● LOCAL"
+                    class="local-badge">
+                  </Label>
+
+                }
+
+              </StackLayout>
+
+              <Label
+                col="2"
+                text="&#xf054;"
+                class="detail-icon"
+                verticalAlignment="center">
+              </Label>
 
             </GridLayout>
 
-            <StackLayout
-              col="1"
-              verticalAlignment="center">
+            <StackLayout class="separator"></StackLayout>
 
-              <Label
-                [text]="getChurchName(event)"
-                class="church-name"
-                textWrap="true">
-              </Label>
-
-              <Label
-                text="Événement de la communauté"
-                class="church-subtitle"
-                textWrap="true">
-              </Label>
-
-            </StackLayout>
+            <!-- TITRE -->
 
             <Label
-              col="2"
-              text="&#xf054;"
-              class="detail-icon"
-              verticalAlignment="center">
+              [text]="event.title"
+              class="event-title"
+              textWrap="true">
             </Label>
 
-          </GridLayout>
+            <!-- DATE -->
 
-          <StackLayout class="separator"></StackLayout>
+            <GridLayout
+              columns="30, *"
+              class="detail-row">
 
-          <!-- Titre -->
+              <Label
+                col="0"
+                text="&#xf073;"
+                class="detail-icon">
+              </Label>
 
-          <Label
-            [text]="event.title"
-            class="event-title"
-            textWrap="true">
-          </Label>
+              <Label
+                col="1"
+                [text]="event.date"
+                class="details"
+                textWrap="true">
+              </Label>
 
-          <!-- Date -->
+            </GridLayout>
 
-          <GridLayout columns="30, *" class="detail-row">
+            <!-- HEURE -->
+
+            <GridLayout
+              columns="30, *"
+              class="detail-row">
+
+              <Label
+                col="0"
+                text="&#xf017;"
+                class="detail-icon">
+              </Label>
+
+              <Label
+                col="1"
+                [text]="event.time"
+                class="details"
+                textWrap="true">
+              </Label>
+
+            </GridLayout>
+
+            <!-- LIEU -->
+
+            <GridLayout
+              columns="30, *"
+              class="detail-row">
+
+              <Label
+                col="0"
+                text="&#xf3c5;"
+                class="detail-icon">
+              </Label>
+
+              <Label
+                col="1"
+                [text]="event.location"
+                class="details"
+                textWrap="true">
+              </Label>
+
+            </GridLayout>
+
+            <!-- DESCRIPTION -->
 
             <Label
-              col="0"
+              [text]="event.description"
+              class="description"
+              textWrap="true">
+            </Label>
+
+            <!-- PARTICIPANTS -->
+
+            <GridLayout
+              columns="30, *"
+              class="participants-card">
+
+              <Label
+                col="0"
+                text="&#xf0c0;"
+                class="detail-icon">
+              </Label>
+
+              <Label
+                col="1"
+                [text]="getParticipantsCount(event) + ' participant(s)'"
+                class="participants-text"
+                textWrap="true">
+              </Label>
+
+            </GridLayout>
+
+            <!-- CHARGEMENT PARTICIPATION -->
+
+            @if (isParticipationLoading(event)) {
+
+              <ActivityIndicator
+                [busy]="true"
+                class="loading-indicator">
+              </ActivityIndicator>
+
+              <Label
+                text="Actualisation de votre participation..."
+                class="loading-text"
+                textWrap="true">
+              </Label>
+
+            }
+
+            <!-- ERREUR PARTICIPATION -->
+
+            @if (hasParticipationError(event)) {
+
+              <Label
+                text="Impossible de récupérer votre participation. Veuillez actualiser."
+                class="error-message"
+                textWrap="true">
+              </Label>
+
+            }
+
+            <!-- BOUTON PARTICIPATION -->
+
+            <Button
+              [text]="getParticipationButtonText(event)"
+              [class]="isRegistered(event) ? 'registered-button' : 'participate-button'"
+              [isEnabled]="canParticipate(event)"
+              (tap)="participate(event)">
+            </Button>
+
+            @if (
+              isRegistered(event) &&
+              !isParticipationLoading(event) &&
+              !hasParticipationError(event)
+            ) {
+
+              <Label
+                text="Appuyez de nouveau pour annuler votre participation."
+                class="participation-help"
+                textWrap="true">
+              </Label>
+
+            }
+
+          </StackLayout>
+
+        } @empty {
+
+          <!-- AUCUN EVENEMENT -->
+
+          <StackLayout class="empty-card">
+
+            <Label
               text="&#xf073;"
-              class="detail-icon">
+              class="empty-icon">
             </Label>
 
-            <Label
-              col="1"
-              [text]="event.date"
-              class="details"
-              textWrap="true">
-            </Label>
+            @if (errorMessage || participationErrors.size > 0) {
 
-          </GridLayout>
+              <Label
+                text="Données indisponibles"
+                class="empty-title"
+                textWrap="true">
+              </Label>
 
-          <!-- Heure -->
+              <Label
+                text="Certaines informations n'ont pas pu être chargées."
+                class="empty-text"
+                textWrap="true">
+              </Label>
 
-          <GridLayout columns="30, *" class="detail-row">
+              <Button
+                text="Réessayer"
+                class="participate-button"
+                [isEnabled]="!busy"
+                (tap)="loadEvents()">
+              </Button>
 
-            <Label
-              col="0"
-              text="&#xf017;"
-              class="detail-icon">
-            </Label>
+            } @else {
 
-            <Label
-              col="1"
-              [text]="event.time"
-              class="details">
-            </Label>
+              <Label
+                [text]="activeFilter === 'registered' ? 'Aucune participation' : 'Aucun événement'"
+                class="empty-title"
+                textWrap="true">
+              </Label>
 
-          </GridLayout>
+              <Label
+                [text]="activeFilter === 'registered' ? 'Vous ne participez encore à aucun événement de vos communautés.' : 'Les événements de vos églises suivies apparaîtront ici.'"
+                class="empty-text"
+                textWrap="true">
+              </Label>
 
-          <!-- Lieu -->
+              @if (activeFilter === 'registered') {
 
-          <GridLayout columns="30, *" class="detail-row">
+                <Button
+                  text="Voir tous les événements"
+                  class="participate-button"
+                  [isEnabled]="!busy"
+                  (tap)="selectFilter('all')">
+                </Button>
 
-            <Label
-              col="0"
-              text="&#xf3c5;"
-              class="detail-icon">
-            </Label>
+              } @else {
 
-            <Label
-              col="1"
-              [text]="event.location"
-              class="details"
-              textWrap="true">
-            </Label>
+                <Button
+                  text="Découvrir des églises"
+                  class="participate-button"
+                  [isEnabled]="!busy"
+                  (tap)="discoverChurches()">
+                </Button>
 
-          </GridLayout>
+              }
 
-          <Label
-            [text]="event.description"
-            class="description"
-            textWrap="true">
-          </Label>
+            }
 
-          <!-- Participants -->
+          </StackLayout>
 
-          <GridLayout
-            columns="30, *"
-            class="participants-card">
-
-            <Label
-              col="0"
-              text="&#xf0c0;"
-              class="detail-icon">
-            </Label>
-
-            <Label
-              col="1"
-              [text]="getParticipantsCount(event) + ' participant(s)'"
-              class="participants-text">
-            </Label>
-
-          </GridLayout>
-
-          <!-- Bouton participation -->
-
-          <Button
-            [text]="isRegistered(event) ? '✓ Participation confirmée' : 'Participer'"
-            [class]="isRegistered(event) ? 'registered-button' : 'participate-button'"
-            (tap)="participate(event)">
-          </Button>
-
-          @if (isRegistered(event)) {
-
-            <Label
-              text="Appuyez de nouveau pour annuler."
-              class="participation-help"
-              textWrap="true">
-            </Label>
-
-          }
-
-        </StackLayout>
-
-      } @empty {
-
-        <StackLayout class="empty-card">
-
-          <Label
-            text="&#xf073;"
-            class="empty-icon">
-          </Label>
-
-          <Label
-            [text]="activeFilter === 'registered' ? 'Aucune participation' : 'Aucun événement'"
-            class="empty-title">
-          </Label>
-
-          <Label
-            [text]="activeFilter === 'registered' ? 'Vous ne participez encore à aucun événement de vos communautés.' : 'Les événements de vos églises suivies apparaîtront ici.'"
-            class="empty-text"
-            textWrap="true">
-          </Label>
-
-          @if (activeFilter === 'registered') {
-
-            <Button
-              text="Voir tous les événements"
-              class="participate-button"
-              (tap)="selectFilter('all')">
-            </Button>
-
-          } @else {
-
-            <Button
-              text="Découvrir des églises"
-              class="participate-button"
-              (tap)="discoverChurches()">
-            </Button>
-
-          }
-
-        </StackLayout>
+        }
 
       }
 
     </StackLayout>
 
   </ScrollView>
+
+  <!-- BARRE DE NAVIGATION -->
 
   <ns-navigation row="1"></ns-navigation>
 

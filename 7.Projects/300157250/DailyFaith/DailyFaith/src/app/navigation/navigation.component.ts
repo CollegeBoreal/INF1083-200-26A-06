@@ -1,4 +1,5 @@
 import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
+
 import { Router } from '@angular/router';
 
 import {
@@ -16,7 +17,6 @@ import { NotificationService } from '../services/notification.service';
   templateUrl: './navigation.component.html',
   styleUrls: ['./navigation.component.css']
 })
-
 export class NavigationComponent {
 
   tabs = [
@@ -37,6 +37,12 @@ export class NavigationComponent {
       page: 'my-churches',
       icon: '\uf51d',
       title: 'Églises'
+    },
+
+    {
+      page: 'events',
+      icon: '\uf073',
+      title: 'Événements'
     },
 
     {
@@ -71,14 +77,18 @@ export class NavigationComponent {
 
   }
 
-  navigate(page: string) {
+  navigate(page: string): void {
 
     if (this.isActive(page)) {
+
       return;
+
     }
 
     this.router.navigate(['/' + page], {
+
       clearHistory: true
+
     });
 
   }
