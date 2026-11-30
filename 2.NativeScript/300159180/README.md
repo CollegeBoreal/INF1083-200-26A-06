@@ -84,3 +84,10 @@ Le résultat permet de vérifier que les données personnalisées sont utilisée
 Ce projet a permis de pratiquer la création d'une application mobile avec NativeScript et Angular, la personnalisation d'un service Angular, la gestion de données et l'exécution sur un émulateur Android.
 
 **Projet étudiant — B300159180**
+
+
+<img width="960" height="540" alt="nativescript" src="https://github.com/user-attachments/assets/efb8eb1a-cb1e-4e4b-bb09-326390d07e46" />
+
+<img width="960" height="540" alt="native" src="https://github.com/user-attachments/assets/702cce80-29e5-4c8f-a0bc-444d35bce2e9" />
+
+
