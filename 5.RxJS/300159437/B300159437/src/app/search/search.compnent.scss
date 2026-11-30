@@ -1,0 +1,83 @@
+
+.title {
+    color: #ffffff;
+    font-size: 30;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 15;
+}
+
+.subtitle {
+    color: #a8b8d2;
+    font-size: 15;
+    text-align: center;
+    margin-top: 10;
+    margin-bottom: 30;
+}
+
+.search-card {
+    background-color: #c8cdd8;
+    border-radius: 18;
+    padding: 20;
+}
+
+.field-label {
+    color: #b6c8e5;
+    font-size: 12;
+    font-weight: bold;
+    margin-bottom: 12;
+}
+
+.country-input {
+    background-color: #ffffff;
+    color: #4d5a74;
+    border-radius: 10;
+    padding: 14;
+    font-size: 16;
+    margin-bottom: 15;
+}
+
+.search-button {
+    background-color: #52658e;
+    color: #ffffff;
+    border-radius: 10;
+    height: 54;
+    font-size: 16;
+    font-weight: bold;
+}
+
+.result-card {
+    background-color: #223454;
+    border-radius: 20;
+    padding: 25;
+    margin-top: 20;
+}
+
+.result-label {
+    color: #a9c4e8;
+    font-size: 12;
+    text-align: center;
+}
+
+.country-name {
+    color: #ffffff;
+    font-size: 26;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 12;
+}
+
+.capital-name {
+    color: #60a5fa;
+    font-size: 32;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 12;
+}
+
+.error-message {
+    color: #fca5a5;
+    font-size: 14;
+    text-align: center;
+    margin-top: 15;
+}
