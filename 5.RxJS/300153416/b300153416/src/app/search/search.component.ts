@@ -1,16 +1,32 @@
-import { Component, OnInit } from '@angular/core'
+﻿import { Component, OnInit, NO_ERRORS_SCHEMA } from '@angular/core';
+import { NativeScriptCommonModule, NativeScriptFormsModule } from '@nativescript/angular';
+import { ApicallService } from '../shared/apicall.service';
+import { Country } from '../shared/country';
 
 @Component({
-  standalone: false,
-  selector: 'Search',
-  templateUrl: './search.component.html',
+    selector: 'Search',
+    templateUrl: './search.component.html',
+    standalone: true,
+    imports: [NativeScriptCommonModule, NativeScriptFormsModule],
+    schemas: [NO_ERRORS_SCHEMA]
 })
 export class SearchComponent implements OnInit {
-  constructor() {
-    // Use the constructor to inject services.
-  }
+    nomCapitale: string = 'Ottawa';
+    pays: Array<Country> = [];
 
-  ngOnInit(): void {
-    // Use the "ngOnInit" handler to initialize data for the view.
-  }
+    constructor(private apiService: ApicallService) {}
+
+    ngOnInit(): void {}
+
+    rechercherCapitale() {
+        this.apiService.searchCountryByName(this.nomCapitale).subscribe({
+            next: (data: Country[]) => {
+                this.pays = data;
+            },
+            error: () => {
+                this.pays = [];
+            }
+        });
+    }
 }
+
