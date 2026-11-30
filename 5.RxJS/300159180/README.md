@@ -113,36 +113,43 @@ Créez le dossier `docs/images/` à la racine du projet. Enregistrez vos capture
 
 ** l'écran Search avec le champ de saisie et le bouton Search, sans résultat.
 
-![alt text](image.png)
+<img width="307" height="540" alt="image" src="https://github.com/user-attachments/assets/7eb4eabb-1399-487e-ae18-68f32f7240a7" />
+
 
 ### 2. Recherche de Ottawa
 
-![alt text](5xpvs.png)
+<img width="307" height="540" alt="image" src="https://github.com/user-attachments/assets/45fe8594-d893-449a-b7bb-ae9fbe91694c" />
+
 
 
 ### 3. Recherche de Paris
 
  l'écran affichant le résultat `France` et `Paris`.
 
-![alt text](5xps.png)
+<img width="307" height="501" alt="5xps" src="https://github.com/user-attachments/assets/a13a5445-ed54-483a-aa9a-e8182fe28767" />
+
 
 ### 4. Recherche de Algiers
 
  l'écran affichant le résultat `Algeria` et `Algiers`.
- ![alt text](5pvs.png)
+
+ <img width="307" height="501" alt="5pvs" src="https://github.com/user-attachments/assets/53f5d874-1a18-4a1e-801b-96cf5de44ee3" />
+
 
 
 ### 5. Test avec un champ vide
 
  le champ vide après avoir appuyé sur Search, sans résultat affiché.
 
-![alt text](image-1.png)
+<img width="307" height="532" alt="image-1" src="https://github.com/user-attachments/assets/919386ce-dde2-465e-a2a6-b4149a82cea1" />
+
 
 ### 6. Test avec une valeur inexistante
 
  la recherche avec une valeur qui ne correspond à aucune capitale et aucun résultat affiché.
 
-![alt text](image-2.png)
+<img width="307" height="532" alt="image-2" src="https://github.com/user-attachments/assets/7a0cd988-1d6d-4cca-9f66-f640d0341086" />
+
 
 ---
 
