@@ -1,0 +1,121 @@
+<ActionBar class="action-bar">
+    <NavigationButton visibility="hidden"></NavigationButton>
+    <GridLayout columns="50, *">
+        <Label class="action-bar-title"
+               text="Recherche"
+               colSpan="2">
+        </Label>
+        <Label class="fas"
+               text="&#xf0c9;"
+               (tap)="onDrawerButtonTap()">
+        </Label>
+    </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, auto, auto, auto, *"
+    backgroundColor="#F1F5F9">
+
+    <StackLayout row="0"
+        backgroundColor="#0F766E"
+        padding="20">
+
+        <Label text="Travel Explorer"
+            fontSize="28"
+            fontWeight="bold"
+            color="white">
+        </Label>
+
+        <Label text="Découvrez votre prochaine destination"
+            fontSize="14"
+            color="#CCFBF1"
+            textWrap="true">
+        </Label>
+
+    </StackLayout>
+
+    <GridLayout row="1"
+        columns="*, auto"
+        margin="15">
+
+        <TextField col="0"
+            hint="Nom du pays (ex: Japan)"
+            [(ngModel)]="name"
+            backgroundColor="white"
+            borderRadius="10"
+            padding="12"
+            color="#0F172A">
+        </TextField>
+
+        <Button col="1"
+            text="Rechercher"
+            (tap)="searchCountry()"
+            [isEnabled]="!loading"
+            backgroundColor="#0F766E"
+            color="white"
+            borderRadius="10">
+        </Button>
+
+    </GridLayout>
+
+    <ActivityIndicator row="2"
+        [busy]="loading"
+        color="#0F766E">
+    </ActivityIndicator>
+
+    <Label row="3"
+        [text]="message"
+        color="#DC2626"
+        textAlignment="center"
+        textWrap="true">
+    </Label>
+
+    <ListView row="4" [items]="countries">
+
+        <ng-template let-item="item">
+
+            <GridLayout columns="100, *"
+                backgroundColor="white"
+                margin="10"
+                padding="12"
+                borderRadius="12">
+
+                <Image col="0"
+                    [src]="item.flag"
+                    width="90"
+                    height="65"
+                    stretch="aspectFit">
+                </Image>
+
+                <StackLayout col="1" padding="10">
+
+                    <Label [text]="item.name"
+                        fontSize="21"
+                        fontWeight="bold"
+                        color="#0F766E">
+                    </Label>
+
+                    <Label [text]="'Capitale : ' + item.capital"
+                        color="#334155">
+                    </Label>
+
+                    <Label [text]="'Continent : ' + item.region"
+                        color="#334155">
+                    </Label>
+
+                    <Label [text]="'Population : ' + item.population"
+                        color="#334155">
+                    </Label>
+
+                    <Label [text]="'Monnaie : ' + item.currency"
+                        color="#334155">
+                    </Label>
+
+                </StackLayout>
+
+            </GridLayout>
+
+        </ng-template>
+
+    </ListView>
+
+</GridLayout>
