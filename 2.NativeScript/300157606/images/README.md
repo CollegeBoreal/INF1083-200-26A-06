@@ -3,6 +3,18 @@ Nom:Bouzidi
 Prénom :Ouahiba
 Matricule : 300157606 | Projet : B300157606
 
+
+Travail réalisé
+
+Création du dossier personnel
+Création du projet B300157606
+Configuration de Java et Android SDK
+Exécution de l’application sur Android
+Personnalisation de l’interface et gestion des clics
+Création d’une liste de destinations touristiques
+Navigation vers une page de détails et affichage des images
+
+
 Introduction
 
   Dans ce travail pratique, j’ai installé et vérifié les outils nécessaires à Native Script, testé une application sur un émulateur Android et préparé les fichiers du projet avec Git.
@@ -91,119 +103,199 @@ Capture 12 — Diagnostic Native Script
 J’ai vérifié la configuration de Native Script et d’Android. Le diagnostic ne signale aucun problème.
 
 
-Capture 13 — Premier lancement de l’application
 
-<img width="414" height="493" alt="etape 13" src="https://github.com/user-attachments/assets/9c3de3ab-1b8d-4b9b-a518-df2af79d5a36" />
+Capture 13: Ouverture du projet
 
-J’ai lancé mon application Native Script dans l’émulateur Android.
+J’ai ouvert le dossier B300157606 dans Visual Studio Code.
 
+<img width="752" height="84" alt="1" src="https://github.com/user-attachments/assets/93cc2aaf-547e-4495-b1dc-3656d3dfde46" />
 
-Capture 14 — Informations de l’émulateur
 
-<img width="717" height="419" alt="etape 14" src="https://github.com/user-attachments/assets/a656553c-179f-4461-89c8-45f49d885ab2" />
+Capture 14: Version de NativeScript
 
-J’ai consulté les informations affichées lors du démarrage de l’émulateur.
+La commande `ns.cmd --version` affiche la version 9.1.2.
 
 
-Capture 15 — Informations de l’émulateur (suite)
+<img width="659" height="101" alt="2" src="https://github.com/user-attachments/assets/e8f25678-e41b-4292-ad21-52b660440bd0" />
 
-<img width="227" height="398" alt="etape15 (2)" src="https://github.com/user-attachments/assets/e3e59057-0e9e-464a-9b79-15bc59a29344" />
 
-J’ai observé les paramètres techniques de l’émulateur Android.
+Capture 15: Vérification du SDK
 
-Capture 16 — Test du bouton TAP
 
-<img width="267" height="497" alt="etape16 (2)" src="https://github.com/user-attachments/assets/a884b12a-f39a-4a9c-9fee-0ca3bfd2e950" />
+J’ai vérifié le dossier build-tools du SDK Android. La variable ANDROID_SDK_ROOT ne renvoyait pas encore de valeur.
 
-J’ai appuyé sur le bouton TAP et obtenu le message de réussite dans l’application.
+<img width="668" height="203" alt="3" src="https://github.com/user-attachments/assets/a9fd0297-ec06-40ff-bc91-da007c19ce6f" />
 
-Capture 17 — Écran d’accueil Android
 
-<img width="451" height="136" alt="etape17 (2) - Copie" src="https://github.com/user-attachments/assets/f04ec40f-fa84-4ddd-ba18-fe2f4646bb83" />
+Capture 16: Configuration Android
 
-J’ai vérifié que l’émulateur revient correctement à son écran d’accueil.
 
+J’ai configuré ANDROID_HOME et ANDROID_SDK_ROOT. `ns.cmd doctor android` indique « No issues were detected ».
 
-Capture 18 — Vérification des nouveaux fichiers Git
+<img width="667" height="404" alt="4" src="https://github.com/user-attachments/assets/aaf1717f-6128-4e37-b4c3-420ebf557bd4" />
 
-<img width="470" height="128" alt="etape18 (2)" src="https://github.com/user-attachments/assets/19d38cfb-8808-45a2-9e04-a13bd9255c46" />
 
-J’ai utilisé git status --short pour repérer les fichiers non encore suivis par Git.
+Capture 17: Variables persistantes
 
 
-Capture 19 — Vérification des fichiers ignorés
+J’ai enregistré les variables au niveau utilisateur et vérifié ANDROID_HOME.
 
-<img width="468" height="413" alt="etape19 (2)" src="https://github.com/user-attachments/assets/824808da-136f-402a-bd9b-8b4019d15524" />
+<img width="656" height="136" alt="5" src="https://github.com/user-attachments/assets/e79b0be7-1d24-4dbe-8e54-1cd8950e36fb" />
 
-J’ai utilisé git check-ignore pour vérifier que node_modules est ignoré.
 
+Capture 18: Détection de l’émulateur
 
-Capture 20 — Fichiers préparés pour Git
 
-<img width="433" height="430" alt="etape20 (2)" src="https://github.com/user-attachments/assets/872477f8-d0c5-4edd-934d-e6a81e0b3753" />
+La commande `adb devices` affiche emulator-5554 avec l’état device.
 
-J’ai vérifié la liste des nouveaux fichiers préparés pour le commit.
+<img width="728" height="179" alt="6" src="https://github.com/user-attachments/assets/b811cb88-758b-4e55-9ce0-167a1ca452ff" />
 
 
-Capture 21 — Liste des fichiers du projet
+Capture 19: Application installée
 
-<img width="452" height="347" alt="etape21 (2)" src="https://github.com/user-attachments/assets/2d3dea37-7130-404a-a730-8e85193fe5c0" />
 
-J’ai affiché les fichiers de l’application native Script , notamment les ressources iOS et les fichiers de configuration.
+L’icône B300157606 apparaît dans l’émulateur. La commande adb shell monkey sert à lancer l’application.
 
+<img width="905" height="500" alt="7" src="https://github.com/user-attachments/assets/00c59a03-52b9-40d6-bf54-c991b5a04e1a" />
 
-Capture 22 — Liste des fichiers indexés
 
-<img width="451" height="257" alt="etape22 (2)" src="https://github.com/user-attachments/assets/6bf21a1a-a970-4b5d-bb53-0fb28976f8b2" />
+Capture 20: Première exécution
 
-J’ai utilisé git diff --cached --name-only pour afficher les fichiers prêts à être enregistrés.
 
+La compilation réussit et l’application initiale affiche le bouton TAP et le compteur.
 
-Capture 23 — Première tentative de commit
+<img width="908" height="487" alt="8" src="https://github.com/user-attachments/assets/7046b983-8f44-4744-a043-9c591b27d4c1" />
 
-<img width="445" height="195" alt="etape23" src="https://github.com/user-attachments/assets/8ed94f18-2a2e-4c2f-b560-16b248956c94" />
 
-J’ai essayé de créer un commit, mais Git a demandé mon nom et mon adresse courriel.
+Capture 21: Personnalisation
 
-Capture 24 — Configuration de mon identité Git
 
-<img width="407" height="101" alt="etape24" src="https://github.com/user-attachments/assets/3e5a3248-4400-4175-99ab-34e8e7ce5812" />
+J’ai affiché mon nom, mon matricule et le titre du TP dans main-page.xml.
 
-J’ai configuré mon nom et mon adresse courriel, puis vérifié les valeurs enregistrées.
+<img width="917" height="506" alt="9" src="https://github.com/user-attachments/assets/0253463c-9b31-45b5-861e-701b07702b68" />
 
 
-Capture 25 — Vérification du commit local
+Capture 22 : Modification du compteur
 
-<img width="462" height="340" alt="etape25" src="https://github.com/user-attachments/assets/55ed1331-e21e-4936-ae4a-2063e407e00a" />
+J’ai modifié main-view-model.js pour préparer le compteur en français. À cette étape, l’ancien message reste visible.
 
-J’ai utilisé git status. Le dépôt est propre et un commit local reste à envoyer vers GitHub.
+<img width="918" height="497" alt="10" src="https://github.com/user-attachments/assets/2c006d24-de96-4724-a759-0fb562fb5d76" />
 
 
-Capture 26 — Structure du dossier de travail
+Capture 23: Validation du compteur
 
-<img width="743" height="500" alt="etape26" src="https://github.com/user-attachments/assets/1d7c18dc-a5e0-41bf-8d9e-a286efd35f79" />
 
-J’ai utilisé dir pour vérifier le projet B300157606, le dossier images et le fichier README.md.
+Après redémarrage, le message Nombre de clics : 3 confirme le fonctionnement.
 
+<img width="803" height="477" alt="11" src="https://github.com/user-attachments/assets/b1531bea-8191-44d3-8050-ae86044d02e6" />
 
-Capture 27 — Diagnostic Android
 
-<img width="475" height="313" alt="etape27" src="https://github.com/user-attachments/assets/8bc9de6c-8511-4259-bd3f-122c57cd7ff5" />
+Capture 24: Création de la liste
 
-J’ai exécuté ns.cmd doctor android. Aucun problème de configuration n’a été détecté.
 
+J’ai créé l’interface Destinations touristiques avec ListView. La liste est encore vide à cette étape.
 
-Capture 28 — Compilation et synchronisation
+<img width="927" height="500" alt="12" src="https://github.com/user-attachments/assets/f1e5441a-7850-4a2e-ad88-1e3663c2610e" />
 
-<img width="473" height="271" alt="etape28" src="https://github.com/user-attachments/assets/87b990ac-b9bc-47ab-896d-4bd7fd7a4f01" />
 
-J’ai vérifié que la compilation a réussi et que l’application a été synchronisée avec l’émulateur.
+Capture 25: Affichage de la liste
 
-Capture 29 — Vérification du fichier README.md
 
-J’ai ouvert README.md avec Notepad et vérifié qu’il est présent dans mon dossier de travail.
+Les cinq destinations et leurs descriptions apparaissent après la liaison du modèle de données.
 
+<img width="785" height="483" alt="13" src="https://github.com/user-attachments/assets/a585a56f-dbd9-4306-8abd-6af1a3803ba4" />
 
-Conclusion:
 
-  Ce TP m’a permis de configurer mon environnement NativeScript, de lancer et tester une application Android et de préparer les fichiers pour Git. Le commit local est créé, mais son envoi sur GitHub doit encore être confirmé.
+Capture 26: Navigation vers les détails
+
+
+La sélection de Toronto ouvre la page de détails. Le nom et la description apparaissent, mais pas encore la photo.
+
+<img width="796" height="473" alt="14" src="https://github.com/user-attachments/assets/9236d7b2-ef25-4a3e-b468-b4cfe8b95b8b" />
+
+
+Capture 27: Ajout des ressources
+
+
+J’ai ajouté les fichiers images dans app/images. Le terminal confirme leur transfert.
+
+<img width="884" height="473" alt="15" src="https://github.com/user-attachments/assets/2ff5c245-a70c-4d07-9bb1-c7d7181b494e" />
+
+
+Capture 28: Correction et test de Toronto
+
+
+Après correction, la photo de Toronto apparaît avec la description et le bouton Retour.
+
+<img width="672" height="480" alt="16" src="https://github.com/user-attachments/assets/41eb887a-32da-4067-837b-cbce7e2dd431" />
+
+
+Capture 29: Test de Paris
+
+
+La photo de Paris, sa description et le bouton Retour sont affichés.
+
+<img width="231" height="454" alt="17" src="https://github.com/user-attachments/assets/2d9255fb-5f50-4ff0-8988-a1f01680fb24" />
+
+
+Capture 30: Test d’Alger
+
+
+La photo d’Alger, sa description et le bouton Retour sont affichés.
+
+<img width="235" height="365" alt="18" src="https://github.com/user-attachments/assets/2d04e134-b806-423e-8094-383d958ae9cf" />
+
+
+
+Capture 31: Test d’Istanbul
+
+
+La photo d’Istanbul, sa description et le bouton Retour sont affichés.
+
+<img width="233" height="411" alt="19" src="https://github.com/user-attachments/assets/80d8a170-0163-4a6a-8b4b-1b3417e92d3f" />
+
+
+Capture 32: Test de Rome
+
+
+La photo de Rome, sa description et le bouton Retour sont affichés.
+
+<img width="232" height="409" alt="20" src="https://github.com/user-attachments/assets/2d57d3bb-fbd5-401e-9b6c-b83353fd96a4" />
+
+
+
+Conclusion
+
+
+	Ce travail pratique m'a permis de découvrir le développement d'applications mobiles avec NativeScript.
+J'ai créé mon projet B300157606, configuré Java et Android SDK, puis corrigé les problèmes rencontrés lors de l'exécution de mon application sur l'émulateur Android.
+J'ai ensuite personnalisé mon application avec mon nom, mon prénom et mon matricule. J'ai créé une liste de cinq destinations touristiques : Toronto, Paris, Alger, Istanbul et Rome.
+J'ai également ajouté les images, les descriptions et la navigation entre la page principale et les pages de détails.
+Après avoir effectué les corrections nécessaires, j'ai testé les cinq destinations et vérifié le bon fonctionnement des images et du bouton Retour.
+Ce TP m'a permis d'améliorer mes connaissances en NativeScript, JavaScript, XML et en développement d'applications mobiles.
+La partie pratique de mon application est terminée et fonctionne correctement sur l'émulateur Android.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
