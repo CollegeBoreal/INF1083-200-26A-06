@@ -1,4 +1,4 @@
-# INF1083 – Laboratoire 8.Forms : ReactiveForms
+﻿# INF1083 – Laboratoire 4.Forms : ReactiveForms
 
 **Collège Boréal**  
 **Étudiant :** Salhi Oualid  
@@ -105,3 +105,5 @@ Ce laboratoire m'a permis de comprendre le fonctionnement des formulaires réact
 J'ai appris à créer un formulaire, récupérer les données saisies, appliquer des règles de validation et améliorer l'interface graphique avec CSS.
 
 L'application a été testée avec succès sur un émulateur Android.
+
+
