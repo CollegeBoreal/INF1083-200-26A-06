@@ -14,7 +14,7 @@ INF 1083-200 Développement d'applications
 | :four:  | 22-oct | [4.Forms](4.Forms)                               | [🎉](4.Forms/.scripts/Participation.md)                        | 1️⃣0️⃣
 | :five:  | 05-nov | [5.RxJS](5.RxJS)                                 | [🎉](5.RxJS/.scripts/Participation.md)                         | 2️⃣0️⃣
 | :six:   | 12-nov | [6.Animations](6.Animations)                     | [🎉](6.Animations/.scripts/Participation.md)                   | 2️⃣0️⃣
-| :six:   | 01-dec | [7.Projects](7.Projects)                         | [🎉](7.Projects/.scripts/Participation.md)                     | 3️⃣0️⃣
+| :seven: | 01-dec | [7.Projects](7.Projects)                         | [🎉](7.Projects/.scripts/Participation.md)                     | 3️⃣0️⃣
 
 ## 🎯 Ce que les étudiants apprendront
 
