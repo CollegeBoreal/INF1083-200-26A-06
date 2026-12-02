@@ -1,0 +1,23 @@
+<ActionBar [title]="l.t('espace.laboratoires')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('labo.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <GridLayout *ngFor="let lab of labos; let i = index" columns="auto, *, auto" class="carte" (tap)="ouvrir(lab)" (loaded)="apparaitre($event, i)">
+      <Label col="0" text="&#xf120;" class="icone texte-accent" verticalAlignment="center" style="font-size: 22"></Label>
+      <StackLayout col="1" style="margin-left: 12">
+        <Label [text]="l.base === 'fr' ? lab.titre_fr : lab.titre_en" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="l.t('prog2.specialite.' + lab.specialite) + ' · ' + l.t('sim.niveau.' + lab.niveau) + ' · ' + lab.duree_minutes + ' min'" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="lab.en_cours" [text]="l.t('labo.enCours')" class="badge" style="margin-top: 6" horizontalAlignment="left"></Label>
+      </StackLayout>
+      <StackLayout col="2" verticalAlignment="center">
+        <Label *ngIf="lab.meilleur != null" [text]="lab.meilleur + ' %'" class="prix" [class.texte-accent]="lab.reussi" [class.texte-ambre]="!lab.reussi" horizontalAlignment="right"></Label>
+        <Label *ngIf="lab.reussi" [text]="'✓ ' + l.t('labo.reussi')" class="badge badge-vert"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Label [text]="l.t('labo.simulation')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+  </StackLayout>
+</ScrollView>

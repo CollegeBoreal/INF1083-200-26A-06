@@ -1,0 +1,57 @@
+<ActionBar [title]="l.t('espace.portail')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <!-- Carte de l'étudiant : son nom et son numéro -->
+    <GridLayout *ngIf="cs.compte" columns="56, *" class="carte carte-recommandee" style="margin-top: 8">
+      <Label col="0" text="&#xf501;" class="icone pastille" verticalAlignment="center"></Label>
+      <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
+        <Label [text]="cs.compte.prenom + ' ' + cs.compte.nom" textWrap="true" class="nom"></Label>
+        <Label [text]="cs.compte.publicId" class="formation-meta mono"></Label>
+        <Label [text]="l.t('portail.carte')" class="badge badge-vert" style="margin-top: 6"></Label>
+      </StackLayout>
+    </GridLayout>
+    <Label [text]="l.t('portail.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xf19d;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('portail.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+
+    <StackLayout *ngFor="let i of liste; let k = index" class="carte" (loaded)="apparaitre($event, k)">
+      <GridLayout columns="58, *">
+        <GridLayout col="0" class="formation-symbole fond-accent-doux">
+          <Image *ngIf="symbole(i)" [src]="symbole(i)" class="formation-symbole-image" stretch="aspectFit"></Image>
+        </GridLayout>
+        <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
+          <Label [text]="l.tr(i.titre)" textWrap="true" class="nom"></Label>
+          <Label [text]="periode(i)" textWrap="true" class="formation-meta"></Label>
+          <Label [text]="i.publicId" class="formation-meta"></Label>
+        </StackLayout>
+      </GridLayout>
+      <Label [text]="l.t('portail.statut.' + i.statut)" class="badge" style="margin-top: 10"
+        [class.badge-vert]="i.statut === 'confirmee' || i.statut === 'terminee'" [class.badge-rouge]="i.statut === 'annulee'"></Label>
+
+      <GridLayout columns="*, 12, *" style="margin-top: 12">
+        <StackLayout col="0" class="mini-stat">
+          <Label [text]="moyenne(i)" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('portail.moyenne')" class="formation-meta"></Label>
+        </StackLayout>
+        <StackLayout col="2" class="mini-stat">
+          <Label [text]="presence(i)" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('portail.presence')" class="formation-meta"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <StackLayout *ngIf="i.notes.length" style="margin-top: 10">
+        <Label [text]="l.t('portail.notes')" class="etiquette"></Label>
+        <GridLayout *ngFor="let n of i.notes" columns="*, auto" style="margin-top: 6">
+          <Label col="0" [text]="n.item" textWrap="true" class="option-texte" style="margin-left: 0"></Label>
+          <Label col="1" [text]="note(n)" class="formation-meta"></Label>
+        </GridLayout>
+      </StackLayout>
+
+      <Label *ngIf="annulable(i)" [text]="l.t('portail.annuler')" class="etat-liste hors-ligne" style="margin-top: 12" (tap)="annuler($event, i)"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

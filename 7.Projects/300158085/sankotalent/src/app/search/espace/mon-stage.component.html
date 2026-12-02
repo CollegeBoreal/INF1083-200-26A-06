@@ -1,0 +1,82 @@
+<ActionBar [title]="l.t('espace.monStage')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste" style="margin-top: 8"></Label>
+
+    <!-- Mes stages (stagiaire ou mentor) -->
+    <StackLayout *ngFor="let s of stages; let i = index" class="carte carte-recommandee" style="margin-top: 12" (loaded)="apparaitre($event, i)">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="s.promotion" textWrap="true" class="nom"></Label>
+          <Label [text]="s.numero + ' · ' + s.ville + ' · ' + date(s.debut) + ' → ' + date(s.fin)" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('stage.statut.' + s.statut)" class="badge" verticalAlignment="top" [class.badge-vert]="s.statut === 'en_cours' || s.statut === 'admis' || s.statut === 'termine'" [class.badge-rouge]="s.statut === 'refuse'"></Label>
+      </GridLayout>
+      <Label [text]="s.role === 'mentor' ? l.t('stage.stagiaire') + ' : ' + s.stagiaire : l.t('stage.mentor') + ' : ' + (s.mentor || l.t('stage.aDesigner'))" textWrap="true" class="texte" style="margin-top: 8"></Label>
+      <Label *ngIf="s.projet" [text]="l.t('stage.projet') + ' : ' + s.projet" textWrap="true" class="texte"></Label>
+      <Label *ngIf="s.besoins" [text]="l.t('stage.besoins') + ' : ' + s.besoins" textWrap="true" class="formation-meta"></Label>
+
+      <GridLayout *ngIf="s.statut !== 'candidat' && s.statut !== 'refuse'" columns="*, 8, *, 8, *" style="margin-top: 10">
+        <StackLayout col="0" class="mini-stat"><Label [text]="'' + s.jours_presents" class="mini-stat-chiffre"></Label><Label [text]="l.t('stage.joursPresents')" textWrap="true" class="legende"></Label></StackLayout>
+        <StackLayout col="2" class="mini-stat"><Label [text]="'' + s.heures" class="mini-stat-chiffre"></Label><Label [text]="l.t('stage.heures')" textWrap="true" class="legende"></Label></StackLayout>
+        <StackLayout col="4" class="mini-stat"><Label [text]="s.allocation_due_usd + ' $'" class="mini-stat-chiffre"></Label><Label [text]="l.t('stage.allocation')" textWrap="true" class="legende"></Label></StackLayout>
+      </GridLayout>
+      <Label *ngIf="s.progression_moyenne" [text]="l.t('stage.progression').replace('{n}', s.progression_moyenne)" class="texte-accent" style="margin-top: 6"></Label>
+      <Label *ngIf="s.competences?.length" [text]="l.t('stage.competences') + ' : ' + s.competences.join(', ')" textWrap="true" class="texte" style="margin-top: 6"></Label>
+
+      <!-- Mentor : présence du jour -->
+      <GridLayout *ngIf="s.role === 'mentor' && (s.statut === 'admis' || s.statut === 'en_cours')" columns="*, 8, *" style="margin-top: 10">
+        <Button col="0" [text]="l.t('stage.present')" class="bouton" style="margin: 0" [isEnabled]="!envoi" (tap)="presence(s, true)"></Button>
+        <Button col="2" [text]="l.t('stage.absent')" class="bouton-secondaire" style="margin: 0" [isEnabled]="!envoi" (tap)="presence(s, false)"></Button>
+      </GridLayout>
+
+      <!-- Stagiaire : rapport de la semaine -->
+      <StackLayout *ngIf="s.role === 'stagiaire' && (s.statut === 'admis' || s.statut === 'en_cours')" style="margin-top: 10">
+        <Label [text]="l.t('stage.rapportSemaine')" class="etiquette"></Label>
+        <TextView class="champ champ-long" maxLength="3000" [hint]="l.t('stage.realise.ex')" [text]="realise" (textChange)="realise = $any($event).value"></TextView>
+        <TextField class="champ" maxLength="2000" [hint]="l.t('stage.difficultes.ex')" [text]="difficultes" (textChange)="difficultes = $any($event).value"></TextField>
+        <Button [text]="l.t('stage.envoyerRapport')" class="bouton" [isEnabled]="!envoi" (tap)="envoyerRapport(s)"></Button>
+      </StackLayout>
+
+      <!-- Rapports -->
+      <Label *ngIf="s.rapports.length" [text]="l.t('stage.rapports')" class="legende" style="margin-top: 14"></Label>
+      <StackLayout *ngFor="let r of s.rapports" class="ligne-recu">
+        <Label [text]="l.t('stage.semaineDu').replace('{date}', date(r.semaine))" class="nom" style="font-size: 14"></Label>
+        <Label [text]="r.realise" textWrap="true" class="texte"></Label>
+        <Label *ngIf="r.difficultes" [text]="l.t('stage.difficultes') + ' : ' + r.difficultes" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="r.commentaire" [text]="l.t('stage.mentor') + ' (' + r.progression + '/5) : ' + r.commentaire" textWrap="true" class="texte-accent"></Label>
+        <StackLayout *ngIf="s.role === 'mentor' && !r.commentaire">
+          <TextField class="champ" [hint]="l.t('stage.commentaire.ex')" [text]="commentaire(r).texte" (textChange)="commentaire(r).texte = $any($event).value"></TextField>
+          <WrapLayout style="margin-top: 6">
+            <GridLayout *ngFor="let n of [1, 2, 3, 4, 5]" class="puce" [class.active]="commentaire(r).note === n" (tap)="commentaire(r).note = n">
+              <Label [text]="'' + n" class="puce-texte"></Label>
+            </GridLayout>
+          </WrapLayout>
+          <Button [text]="l.t('stage.commenter')" class="bouton-secondaire" [isEnabled]="!envoi" (tap)="commenter(r)"></Button>
+        </StackLayout>
+      </StackLayout>
+    </StackLayout>
+
+    <!-- Promotions ouvertes -->
+    <Label [text]="l.t('stage.programme')" class="legende" style="margin-top: 24"></Label>
+    <Label [text]="l.t('stage.programme.texte')" textWrap="true" class="texte"></Label>
+    <Label *ngIf="!chargement && !promotions.length" [text]="l.t('stage.aucunePromotion')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+    <StackLayout *ngFor="let p of promotions" class="carte">
+      <Label [text]="p.nom" textWrap="true" class="nom"></Label>
+      <Label [text]="p.ville + ' · ' + date(p.debut) + ' → ' + date(p.fin) + ' · ' + p.places + ' ' + l.t('stage.places')" textWrap="true" class="formation-meta"></Label>
+      <Label [text]="l.t('stage.jusquau').replace('{date}', date(p.jusquau))" class="formation-meta"></Label>
+      <Label *ngIf="p.allocation_jour_usd > 0" [text]="l.t('stage.allocationJour').replace('{n}', p.allocation_jour_usd)" class="texte-accent"></Label>
+      <Label *ngIf="p.deja_postule" [text]="l.t('stage.dejaPostule')" class="badge badge-vert" style="margin-top: 8"></Label>
+      <ng-container *ngIf="!p.deja_postule">
+        <Button *ngIf="candidature !== p.id" [text]="l.t('stage.postuler')" class="bouton-secondaire" (tap)="candidature = p.id"></Button>
+        <StackLayout *ngIf="candidature === p.id">
+          <Label [text]="l.t('stage.motivation')" class="etiquette"></Label>
+          <TextView class="champ champ-long" maxLength="2000" [hint]="l.t('stage.motivation.ex')" [text]="motivation" (textChange)="motivation = $any($event).value"></TextView>
+          <Button [text]="l.t('stage.envoyerCandidature')" class="bouton" [isEnabled]="!envoi" (tap)="postuler(p)"></Button>
+        </StackLayout>
+      </ng-container>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

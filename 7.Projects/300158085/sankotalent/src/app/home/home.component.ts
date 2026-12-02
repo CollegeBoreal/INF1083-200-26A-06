@@ -5,6 +5,7 @@ import { LangueService } from '../shared/langue.service'
 import { apparaitre, pulser } from '../shared/animations'
 import { NavigationService } from '../shared/navigation.service'
 import { categorieDe, categorieParCle } from '../shared/categories'
+import { EconomieService } from '../shared/economie.service'
 
 @Component({
   standalone: false,
@@ -14,7 +15,7 @@ import { categorieDe, categorieParCle } from '../shared/categories'
 export class HomeComponent {
   apparaitre = apparaitre
 
-  constructor(public data: DataService, public l: LangueService, public nav: NavigationService, page: Page) {
+  constructor(public data: DataService, public l: LangueService, public nav: NavigationService, public eco: EconomieService, page: Page) {
     page.actionBarHidden = true
   }
 

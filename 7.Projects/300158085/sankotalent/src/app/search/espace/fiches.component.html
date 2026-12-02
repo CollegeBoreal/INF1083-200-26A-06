@@ -1,0 +1,42 @@
+<ActionBar [title]="l.t('espace.fiches')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('fiches.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xf571;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('fiches.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+
+    <StackLayout *ngIf="liste.length" class="resultat" (loaded)="zoomer($event)">
+      <Label [text]="l.t('fiches.total')" class="resultat-invite"></Label>
+      <Label [text]="totalNet + ' USD'" class="resultat-chiffre" style="font-size: 40"></Label>
+      <Label [text]="liste.length + ' ' + l.t('fiches.nombre')" class="resultat-detail"></Label>
+    </StackLayout>
+
+    <StackLayout *ngFor="let f of liste; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+      <GridLayout columns="*, auto" (tap)="basculer($event, f)">
+        <StackLayout col="0">
+          <Label [text]="l.t('fiches.type.' + f.type)" class="nom"></Label>
+          <Label [text]="f.publicId + ' · ' + date(f)" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="montant(f.net, f)" class="prix" verticalAlignment="center"></Label>
+      </GridLayout>
+
+      <StackLayout *ngIf="ouverte === f.id" style="margin-top: 12">
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.brut')" class="formation-meta"></Label><Label col="1" [text]="montant(f.brut, f)" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.commission')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(f.commission, f)" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.frais')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(f.frais, f)" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.net')" class="nom" style="font-size: 14"></Label><Label col="1" [text]="montant(f.net, f)" class="valeur-recu texte-accent"></Label></GridLayout>
+
+        <StackLayout class="qr-cadre" horizontalAlignment="center">
+          <Image *ngIf="qr" [src]="qr" width="170" height="170" stretch="aspectFit"></Image>
+        </StackLayout>
+        <Label [text]="l.t('fiches.qr')" textWrap="true" class="formation-meta" style="text-align: center"></Label>
+        <Button [text]="l.t('fiches.verifier')" class="bouton-secondaire" (tap)="verifier($event, f)"></Button>
+      </StackLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

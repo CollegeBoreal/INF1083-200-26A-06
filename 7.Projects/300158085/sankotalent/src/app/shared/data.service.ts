@@ -1,6 +1,13 @@
+import { URL_SUPABASE } from './compte.service'
 import { Injectable, NgZone } from '@angular/core'
 import { ApplicationSettings, Http } from '@nativescript/core'
 import { Texte } from './langue.service'
+
+import { appliquerSpecialites } from './categories'
+
+declare const SANKOTALENT_CLE_PUBLIQUE: string
+const URL_SPECIALITES = `${URL_SUPABASE}/rest/v1/specializations?select=key,name_fr,name_en&order=sort_order.asc`
+const CACHE_SPECIALITES = 'sankotalent.specialites.v1'
 
 // Liste publiée sur GitHub : la modifier met l'application à jour sans nouvelle version
 const URL_TALENTS = 'https://raw.githubusercontent.com/kevinmayele/sankotalent-data/main/talents.json'
@@ -106,6 +113,12 @@ export class DataService {
   horsLigne = false
 
   constructor(private zone: NgZone) {
+    try {
+      appliquerSpecialites(JSON.parse(ApplicationSettings.getString(CACHE_SPECIALITES, 'null')))
+    } catch {
+      // Le catalogue intégré reste disponible si le cache est illisible.
+    }
+    void this.chargerSpecialites()
     this.items = this.listeIntegree
     const cache = ApplicationSettings.getString(CLE_CACHE, '')
     if (cache) {
@@ -118,6 +131,23 @@ export class DataService {
       } catch (erreur) {
         // Cache illisible : on garde la liste intégrée
       }
+    }
+  }
+
+  private async chargerSpecialites(): Promise<void> {
+    if (!SANKOTALENT_CLE_PUBLIQUE) return
+    try {
+      const reponse = await Http.request({
+        url: URL_SPECIALITES, method: 'GET',
+        headers: { apikey: SANKOTALENT_CLE_PUBLIQUE }, timeout: 10000,
+      })
+      if (reponse.statusCode !== 200) throw new Error('Réponse HTTP ' + reponse.statusCode)
+      const lignes = reponse.content.toJSON()
+      if (!this.zone.run(() => appliquerSpecialites(lignes))) throw new Error('Catalogue invalide')
+      ApplicationSettings.setString(CACHE_SPECIALITES, JSON.stringify(lignes))
+      console.info('[SankoTalent] Catalogue des spécialités chargé depuis Supabase.')
+    } catch {
+      console.warn('[SankoTalent] Catalogue local des spécialités utilisé.')
     }
   }
 

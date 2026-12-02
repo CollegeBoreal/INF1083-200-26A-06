@@ -1,0 +1,48 @@
+<ActionBar [title]="l.t('espace.assistance')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <StackLayout class="examen-entete assistance-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+      <Label text="&#xf590;" class="icone entete-icone"></Label>
+      <Label [text]="l.t('ticket.titre')" class="formateur-titre" style="margin-top: 10"></Label>
+      <Label [text]="l.t('ticket.texte')" textWrap="true" class="formateur-texte"></Label>
+    </StackLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+
+    <!-- Nouveau ticket -->
+    <Button *ngIf="!nouveau && !chargement" [text]="l.t('ticket.nouveau')" class="bouton" (tap)="nouveau = true"></Button>
+    <StackLayout *ngIf="nouveau" class="carte" style="margin-top: 16">
+      <Label [text]="l.t('ticket.nouveau')" class="nom"></Label>
+      <Label [text]="l.t('ticket.categorie')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let c of categories" class="puce" [class.active]="categorie === c" (tap)="choisir($event, c)">
+          <Label [text]="l.t('ticket.cat.' + c)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <Label *ngIf="categorie === 'securite'" [text]="l.t('ticket.securite')" textWrap="true" class="etat-liste hors-ligne"></Label>
+      <Label [text]="l.t('ticket.sujet')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="200" [text]="sujet" (textChange)="sujet = $any($event).value"></TextField>
+      <Label [text]="l.t('ticket.message')" class="etiquette"></Label>
+      <TextView class="champ champ-long" [text]="message" (textChange)="message = $any($event).value"></TextView>
+      <Label [text]="l.t('ticket.prudence')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+      <Button [text]="l.t('ticket.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="envoyer($event)"></Button>
+    </StackLayout>
+
+    <!-- Mes tickets -->
+    <Label *ngIf="liste.length" [text]="l.t('ticket.mes')" class="legende" style="margin-top: 24"></Label>
+    <GridLayout *ngFor="let t of liste; let i = index" columns="*, auto" class="carte" [nsRouterLink]="['../ticket', t.id]" (loaded)="apparaitre($event, i + 1)">
+      <StackLayout col="0">
+        <Label [text]="t.sujet" textWrap="true" class="nom"></Label>
+        <Label [text]="t.publicId + ' · ' + l.t('ticket.cat.' + t.categorie)" class="formation-meta"></Label>
+        <WrapLayout style="margin-top: 6">
+          <Label [text]="l.t('ticket.statut.' + t.statut)" class="badge" style="margin-right: 6"
+            [class.badge-vert]="t.statut === 'resolu' || t.statut === 'ferme'"></Label>
+          <Label *ngIf="t.statut === 'ouvert' || t.statut === 'en_cours'" [text]="delai(t)" class="badge badge-gris"
+            [class.badge-rouge]="t.gravite === 'critique'"></Label>
+        </WrapLayout>
+      </StackLayout>
+      <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

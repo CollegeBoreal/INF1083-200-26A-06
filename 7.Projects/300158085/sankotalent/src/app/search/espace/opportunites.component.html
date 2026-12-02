@@ -1,0 +1,65 @@
+<ActionBar [title]="l.t('espace.opportunites')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('opp.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <WrapLayout style="margin-top: 12">
+      <GridLayout *ngFor="let t of types" class="puce" [class.active]="type === t" (tap)="filtrer(t)">
+        <Label [text]="l.t('opp.type.' + (t || 'tous'))" class="puce-texte"></Label>
+      </GridLayout>
+    </WrapLayout>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+
+    <StackLayout *ngIf="!chargement && !liste.length" class="carte vide">
+      <Label text="&#xf0b1;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('opp.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+
+    <StackLayout *ngFor="let o of liste; let i = index" class="carte" [class.carte-recommandee]="ouverte?.id === o.id" (loaded)="apparaitre($event, i)">
+      <GridLayout columns="*, auto" (tap)="basculer(o)">
+        <StackLayout col="0">
+          <Label [text]="o.titre" textWrap="true" class="nom"></Label>
+          <Label [text]="o.entreprise + ' · ' + o.ville + ' · ' + l.t('opp.mode.' + o.mode)" textWrap="true" class="formation-meta"></Label>
+          <Label [text]="l.t('opp.limite').replace('{date}', date(o.date_limite)) + (o.remuneration ? ' · ' + o.remuneration : '')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('opp.type.' + o.type)" class="badge" verticalAlignment="top"></Label>
+      </GridLayout>
+      <StackLayout *ngIf="ouverte?.id === o.id">
+        <Label [text]="o.description" textWrap="true" class="texte" style="margin-top: 10"></Label>
+        <Label *ngIf="o.deja_postule" [text]="l.t('opp.dejaPostule')" class="badge badge-vert" style="margin-top: 10"></Label>
+        <ng-container *ngIf="!o.deja_postule">
+          <Label [text]="l.t('opp.message')" class="etiquette"></Label>
+          <TextView class="champ champ-long" maxLength="1500" [hint]="l.t('opp.message.ex')" [text]="message" (textChange)="message = $any($event).value"></TextView>
+          <Label [text]="l.t('opp.partage')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+          <Button [text]="l.t('opp.postuler')" class="bouton" [isEnabled]="!envoi" (tap)="postuler()"></Button>
+        </ng-container>
+      </StackLayout>
+    </StackLayout>
+
+    <Label *ngIf="candidatures.length" [text]="l.t('opp.mesCandidatures')" class="legende" style="margin-top: 24"></Label>
+    <GridLayout *ngFor="let c of candidatures" columns="*, auto" class="carte">
+      <StackLayout col="0">
+        <Label [text]="c.opportunite?.titre || c.public_id" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="c.public_id" class="formation-meta"></Label>
+        <Label *ngIf="c.statut === 'envoyee' || c.statut === 'vue'" [text]="l.t('opp.retirer')" class="texte-accent" style="margin-top: 6" (tap)="retirer(c)"></Label>
+      </StackLayout>
+      <Label col="1" [text]="l.t('opp.statut.' + c.statut)" class="badge" verticalAlignment="top"
+             [class.badge-vert]="c.statut === 'retenue' || c.statut === 'preselectionnee' || c.statut === 'entretien'" [class.badge-rouge]="c.statut === 'non_retenue'"></Label>
+    </GridLayout>
+
+    <ng-container *ngIf="copies.length && entreprisesCandidatees.length">
+      <Label [text]="l.t('copie.partager')" class="legende" style="margin-top: 24"></Label>
+      <Label [text]="l.t('copie.partager.note')" textWrap="true" class="formation-meta"></Label>
+      <StackLayout *ngFor="let k of copies" class="carte">
+        <Label [text]="(l.base === 'fr' ? k.examen_fr : k.examen_en) + ' · ' + k.pourcentage + ' %'" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="k.numero" class="formation-meta"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let e of entreprisesCandidatees" class="puce" [class.active]="partagee(k, e)" (tap)="basculerPartage(k, e)">
+            <Label [text]="(partagee(k, e) ? '✓ ' : '') + e.nom" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+      </StackLayout>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,38 @@
+<ActionBar [title]="l.t('sanko.page')">
+  <ActionItem ios.position="right" android.position="actionBar" [text]="l.t('sanko.recommencer')" (tap)="recommencer($event)"></ActionItem>
+</ActionBar>
+
+<GridLayout rows="*, auto, auto">
+  <ScrollView row="0" #defilement>
+    <StackLayout class="ecran" style="padding-bottom: 20">
+      <!-- Présentation de Sanko -->
+      <GridLayout columns="52, *" class="sanko-entete" (loaded)="apparaitre($event, 0)">
+        <GridLayout col="0" class="sanko-avatar"><Label text="S" class="sanko-avatar-texte"></Label></GridLayout>
+        <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
+          <Label text="Sanko" class="nom"></Label>
+          <Label [text]="l.t(sanko.iaEnLigne ? 'sanko.statut.ia' : 'sanko.statut.local')" class="formation-meta"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <StackLayout *ngFor="let b of sanko.bulles; let i = index" (loaded)="apparaitre($event, 0)">
+        <Label [text]="b.texte" textWrap="true" [class]="b.auteur === 'moi' ? 'bulle bulle-moi' : 'bulle bulle-sanko'"
+          [horizontalAlignment]="b.auteur === 'moi' ? 'right' : 'left'"></Label>
+        <Button *ngIf="b.action" [text]="libelleAction(b)" class="bulle-action" horizontalAlignment="left" (tap)="agir($event, b)"></Button>
+        <WrapLayout *ngIf="b.suggestions && i === sanko.bulles.length - 1" style="margin-top: 8">
+          <GridLayout *ngFor="let s of b.suggestions" class="puce" (tap)="suggestion($event, s)">
+            <Label [text]="l.t(s)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+      </StackLayout>
+
+      <Label *ngIf="ecrit" [text]="l.t('sanko.ecrit')" class="bulle bulle-sanko bulle-attente" horizontalAlignment="left"></Label>
+    </StackLayout>
+  </ScrollView>
+
+  <GridLayout row="1" columns="*, 10, auto" class="sanko-saisie">
+    <TextField col="0" class="champ" style="margin: 0" [hint]="l.t('sanko.ecrire')" [text]="saisie" returnKeyType="send"
+      (textChange)="saisie = $any($event).value" (returnPress)="envoyer()"></TextField>
+    <Button col="2" text="&#xf1d8;" class="icone sanko-envoyer" [isEnabled]="!ecrit" (tap)="envoyer()"></Button>
+  </GridLayout>
+  <Label row="2" [text]="l.t('sanko.avertissement')" textWrap="true" class="formation-meta sanko-pied"></Label>
+</GridLayout>

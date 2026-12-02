@@ -1,0 +1,61 @@
+<ActionBar [title]="incident?.publicId || l.t('espace.incidents')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <ActivityIndicator *ngIf="!incident && !erreur" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+
+    <ng-container *ngIf="incident">
+      <StackLayout class="carte" (loaded)="apparaitre($event, 0)">
+        <Label [text]="incident.titre" textWrap="true" class="nom"></Label>
+        <Label [text]="l.t('incident.type.' + incident.type) + ' · ' + date(incident.survenuLe)" textWrap="true" class="formation-meta"></Label>
+        <WrapLayout style="margin-top: 8">
+          <Label [text]="l.t('ticket.gravite.' + incident.gravite)" class="badge badge-gris" style="margin-right: 6" [class.badge-rouge]="incident.gravite === 'critique'"></Label>
+          <Label *ngIf="incident.reference" [text]="incident.reference" class="badge"></Label>
+        </WrapLayout>
+        <Label [text]="incident.description" textWrap="true" class="sous-titre" style="margin-top: 10"></Label>
+        <Label *ngIf="incident.statut === 'declare' || incident.statut === 'pris_en_charge'" [text]="l.t('ticket.reponseAvant') + ' ' + date(incident.reponseDue)"
+          textWrap="true" class="etat-liste" style="margin-top: 10"></Label>
+      </StackLayout>
+
+      <!-- Frise des étapes -->
+      <Label [text]="l.t('incident.suivi')" class="legende" style="margin-top: 20"></Label>
+      <StackLayout class="carte">
+        <GridLayout *ngFor="let s of ordre; let last = last" columns="28, *" style="margin-bottom: 4">
+          <StackLayout col="0" horizontalAlignment="center">
+            <Label class="frise-point" [class.frise-atteinte]="atteinte(s)" [text]="atteinte(s) ? '&#xf00c;' : ''"></Label>
+            <StackLayout *ngIf="!last" class="frise-trait" [class.frise-atteinte]="atteinte(s)"></StackLayout>
+          </StackLayout>
+          <Label col="1" [text]="l.t('incident.statut.' + s)" class="option-texte" [class.texte-ambre]="incident.statut === s"></Label>
+        </GridLayout>
+      </StackLayout>
+
+      <StackLayout *ngIf="incident.resolution" class="carte">
+        <Label [text]="l.t('incident.resolution')" class="etiquette" style="margin-top: 0"></Label>
+        <Label [text]="incident.resolution" textWrap="true" class="sous-titre"></Label>
+      </StackLayout>
+
+      <!-- Historique et échanges -->
+      <Label [text]="l.t('ticket.echanges')" class="legende" style="margin-top: 20"></Label>
+      <StackLayout *ngFor="let e of etapes">
+        <Label [text]="(e.statut ? l.t('incident.statut.' + e.statut) + ' — ' : '') + e.note" textWrap="true"
+          [class]="e.moi ? 'bulle bulle-moi' : 'bulle bulle-support'" [horizontalAlignment]="e.moi ? 'right' : 'left'"></Label>
+        <Label [text]="(e.moi ? l.t('ticket.moi') : l.t('ticket.support')) + ' · ' + date(e.date)" class="formation-meta" [horizontalAlignment]="e.moi ? 'right' : 'left'"></Label>
+      </StackLayout>
+
+      <StackLayout *ngIf="ouvert" class="carte">
+        <TextView class="champ champ-long" [hint]="l.t('incident.ajouter')" [text]="message" (textChange)="message = $any($event).value"></TextView>
+        <Button [text]="l.t('ticket.envoyerReponse')" class="bouton-secondaire" [isEnabled]="!envoi" (tap)="envoyer($event)"></Button>
+      </StackLayout>
+
+      <!-- Incident résolu : fermer en notant, ou rouvrir -->
+      <StackLayout *ngIf="incident.statut === 'resolu'" class="carte">
+        <Label [text]="l.t('incident.noter')" textWrap="true" class="nom"></Label>
+        <GridLayout columns="*, *, *, *, *" style="margin-top: 10">
+          <Label *ngFor="let e of etoiles; let i = index" [col]="i" text="&#xf005;" class="icone etoile" (tap)="noter($event, e)"></Label>
+        </GridLayout>
+        <Label *ngIf="incident.reouvertures < 2" [text]="l.t('incident.rouvrir.lien')" class="etat-liste hors-ligne" style="margin-top: 14" (tap)="rouvrir($event)"></Label>
+      </StackLayout>
+      <Label *ngIf="incident.statut === 'ferme'" [text]="l.t('ticket.merci') + ' ' + (incident.satisfaction || '') + ' / 5'" class="etat-liste" style="margin-top: 12; margin-bottom: 24"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

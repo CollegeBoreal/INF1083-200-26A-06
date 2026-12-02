@@ -1,0 +1,27 @@
+<ActionBar [title]="l.t('espace.notifications')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('notif.langue')" class="etiquette" style="margin-top: 8"></Label>
+    <WrapLayout style="margin-top: 6">
+      <GridLayout *ngFor="let c of langues" class="puce" [class.active]="langue === c" (tap)="choisirLangue(c)">
+        <Label [text]="nomLangue(c)" class="puce-texte"></Label>
+      </GridLayout>
+    </WrapLayout>
+    <Label *ngIf="langue && langue !== 'fr' && langue !== 'en'" [text]="l.t('notif.langue.note')" textWrap="true" class="formation-meta"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xf0f3;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('espace.notifications.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+    <GridLayout *ngFor="let n of liste; let i = index" columns="44, *" class="carte" [class.non-lue]="!n.lue" (loaded)="apparaitre($event, i)">
+      <Label col="0" [text]="icone(n)" class="icone pastille cyan" verticalAlignment="top"></Label>
+      <StackLayout col="1" style="margin-left: 12">
+        <Label [text]="titre(n)" textWrap="true" class="nom"></Label>
+        <Label *ngIf="corps(n)" [text]="corps(n)" textWrap="true" class="sous-titre" style="margin-top: 2"></Label>
+        <Label *ngIf="n.titreLocal" [text]="l.t(enFrancais.has(n.id) ? 'notif.voirTraduction' : 'notif.voirOriginal')" class="texte-accent" (tap)="basculer(n)"></Label>
+        <Label [text]="quand(n)" class="formation-meta"></Label>
+      </StackLayout>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

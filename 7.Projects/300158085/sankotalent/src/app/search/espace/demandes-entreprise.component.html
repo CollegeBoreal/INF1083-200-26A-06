@@ -1,0 +1,99 @@
+<ActionBar [title]="l.t('espace.demandes')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('dem.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+    <Label *ngIf="!chargement && !verifiee" [text]="l.t('offre.nonVerifiee')" textWrap="true" class="etat-liste hors-ligne" style="margin-top: 10"></Label>
+
+    <ng-container *ngIf="!chargement && verifiee">
+      <!-- Où sont les talents vérifiés de la spécialité (nombres seulement, migration 0030) -->
+      <Label [text]="l.t('dem.provinces')" class="legende" style="margin-top: 18"></Label>
+      <StackLayout class="carte">
+        <WrapLayout>
+          <GridLayout *ngFor="let s of specialites" class="puce" [class.active]="specialiteCarte === s" (tap)="chargerProvinces(s)">
+            <Label [text]="l.t('prog2.specialite.' + s)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label *ngIf="!provinces.length" [text]="l.t('dem.provinces.aucun')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+        <GridLayout *ngFor="let p of provinces" columns="110, *, 36" style="margin-top: 8">
+          <Label col="0" [text]="p.province" class="formation-meta" verticalAlignment="center"></Label>
+          <GridLayout col="1" class="jauge" [columns]="largeurProvince(p.talents)" verticalAlignment="center">
+            <GridLayout col="0" class="jauge-remplie"></GridLayout>
+          </GridLayout>
+          <Label col="2" [text]="'' + p.talents" class="nom" style="font-size: 14; text-align: right" verticalAlignment="center"></Label>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Nouvelle demande -->
+      <Button *ngIf="!formulaire" [text]="l.t('dem.nouvelle')" class="bouton" (tap)="formulaire = true"></Button>
+      <StackLayout *ngIf="formulaire" class="carte" style="margin-top: 12">
+        <Label [text]="l.t('dem.specialite')" class="etiquette" style="margin-top: 0"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let s of specialites" class="puce" [class.active]="f.specialization === s" (tap)="f.specialization = s">
+            <Label [text]="l.t('prog2.specialite.' + s)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('dem.urgence')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let u of ['projet', 'urgente']" class="puce" [class.active]="f.urgency === u" (tap)="f.urgency = u">
+            <Label [text]="l.t('dem.urgence.' + u)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('inscription.ville')" class="etiquette"></Label>
+        <ListPicker class="roue" [items]="villes" [selectedIndex]="villes.indexOf(f.city)" (selectedIndexChange)="f.city = villes[$any($event).value]"></ListPicker>
+        <Label [text]="l.t('dem.titre')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="200" [hint]="l.t('dem.titre.ex')" [text]="f.title" (textChange)="f.title = $any($event).value"></TextField>
+        <Label [text]="l.t('dem.description')" class="etiquette"></Label>
+        <TextView class="champ" style="height: 110" maxLength="8000" [hint]="l.t('dem.description.ex')" [text]="f.description" (textChange)="f.description = $any($event).value"></TextView>
+        <Label [text]="l.t('dem.devis.texte')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+        <Button [text]="l.t('dem.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="creer()"></Button>
+        <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="formulaire = false"></Button>
+      </StackLayout>
+    </ng-container>
+
+    <!-- Mes demandes : étapes et argent -->
+    <Label *ngIf="demandes.length" [text]="l.t('dem.mes')" class="legende" style="margin-top: 22"></Label>
+    <StackLayout *ngFor="let d of demandes; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="d.title" textWrap="true" class="nom"></Label>
+          <Label [text]="d.public_id + ' · ' + l.t('prog2.specialite.' + d.specialization) + ' · ' + d.city" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('dem.statut.' + d.status)" class="badge" [class.badge-vert]="d.status === 'validee'" verticalAlignment="top"></Label>
+      </GridLayout>
+
+      <!-- Frise des étapes : franchies en vert -->
+      <GridLayout *ngIf="rang(d) >= 0" columns="*, *, *, *, *, *" style="margin-top: 10">
+        <StackLayout *ngFor="let e of etapes; let k = index" [col]="k">
+          <GridLayout height="5" [class]="k <= rang(d) ? 'jauge-remplie' : 'jauge'" style="margin-right: 3"></GridLayout>
+          <Label [text]="l.t('dem.etape.' + e)" textWrap="true" class="formation-meta" style="font-size: 10; margin-top: 3" [class.texte-accent]="k === rang(d)"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <!-- Suivi de l'argent -->
+      <ng-container *ngIf="d.milestones.length">
+        <GridLayout columns="*, *, *" style="margin-top: 12">
+          <StackLayout col="0"><Label [text]="l.t('dem.argent.total')" class="formation-meta"></Label><Label [text]="usd(total(d))" class="nom" style="font-size: 14"></Label></StackLayout>
+          <StackLayout col="1"><Label [text]="l.t('dem.argent.reserve')" class="formation-meta"></Label><Label [text]="usd(total(d, ['fonds_reserves', 'livre', 'valide']))" class="nom" style="font-size: 14"></Label></StackLayout>
+          <StackLayout col="2"><Label [text]="l.t('dem.argent.verse')" class="formation-meta"></Label><Label [text]="usd(total(d, ['verse']))" class="nom texte-accent" style="font-size: 14"></Label></StackLayout>
+        </GridLayout>
+        <GridLayout *ngFor="let m of d.milestones" columns="*, auto" class="ligne-recu">
+          <StackLayout col="0">
+            <Label [text]="m.position + '. ' + m.title + ' · ' + usd(+m.amount_usd)" textWrap="true" class="texte"></Label>
+            <Label [text]="l.t('dem.jalon.' + m.status)" class="formation-meta" [class.texte-accent]="m.status === 'verse' || m.status === 'valide'"></Label>
+          </StackLayout>
+          <Label col="1" *ngIf="m.status === 'a_payer' && (d.status === 'devis_accepte' || d.status === 'en_cours')" [text]="l.t('dem.payer')" class="texte-accent" verticalAlignment="center" (tap)="payer($event, m)"></Label>
+          <Label col="1" *ngIf="m.status === 'livre'" [text]="l.t('dem.valider')" class="texte-accent" verticalAlignment="center" (tap)="valider($event, m)"></Label>
+        </GridLayout>
+      </ng-container>
+      <Label *ngIf="d.urgency === 'urgente' && !d.assigned_to && (d.status === 'devis_accepte' || d.status === 'en_cours')" [text]="'⚡ ' + l.t('garde.recherche')" textWrap="true" class="formation-meta texte-ambre" style="margin-top: 8"></Label>
+      <Label *ngIf="d.status === 'soumise'" [text]="l.t('dem.attenteDevis')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <Button *ngIf="d.assigned_to && d.milestones.length" [text]="l.t('contrat.ouvrir')" class="bouton-secondaire" [nsRouterLink]="['../contrat', d.id]"></Button>
+      <Button *ngIf="peutEvaluer(d)" [text]="l.t('avis.bouton.pro')" class="bouton-secondaire" (tap)="evaluer($event, d)"></Button>
+      <Button *ngIf="d.status === 'devis_envoye'" [text]="l.t('dem.accepter') + ' · ' + usd(total(d))" class="bouton" (tap)="accepter($event, d)"></Button>
+    </StackLayout>
+    <Label *ngIf="!chargement && verifiee && !demandes.length" [text]="l.t('dem.aucune')" textWrap="true" class="formation-meta" style="margin-top: 14"></Label>
+  </StackLayout>
+</ScrollView>

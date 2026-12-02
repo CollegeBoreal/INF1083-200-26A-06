@@ -1,0 +1,96 @@
+<ActionBar [title]="l.t('espace.observatoire')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('obs.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+    <Label *ngIf="!chargement && !r" [text]="l.t('obs.aucun')" textWrap="true" class="etat-liste"></Label>
+
+    <ng-container *ngIf="r">
+      <Label [text]="l.t('obs.trimestre').replace('{t}', r.trimestre).replace('{s}', '' + r.seuil)" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+
+      <Label [text]="l.t('obs.demande')" class="legende" style="margin-top: 20"></Label>
+      <Label *ngIf="!r.specialites_demandees.length" [text]="l.t('obs.vide')" class="formation-meta"></Label>
+      <GridLayout *ngFor="let s of r.specialites_demandees" columns="120, *, 36" style="margin-top: 8">
+        <Label col="0" [text]="spec(s.specialite)" class="formation-meta" verticalAlignment="center"></Label>
+        <GridLayout col="1" class="jauge" [columns]="largeurDemande(s.demandes, r.specialites_demandees)" verticalAlignment="center">
+          <GridLayout col="0" class="jauge-remplie"></GridLayout>
+        </GridLayout>
+        <Label col="2" [text]="'' + s.demandes" class="nom" style="font-size: 14; text-align: right" verticalAlignment="center"></Label>
+      </GridLayout>
+      <Label *ngIf="r.villes_demandees.length" [text]="l.t('obs.villes') + ' ' + villes()" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+
+      <Label [text]="l.t('obs.salaires')" class="legende" style="margin-top: 22"></Label>
+      <Label [text]="l.t('obs.salaires.note')" textWrap="true" class="formation-meta"></Label>
+      <Label *ngIf="!r.salaires_nationaux.length" [text]="l.t('obs.pasAssez')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+      <StackLayout *ngFor="let x of r.salaires_nationaux" style="margin-top: 10">
+        <Label [text]="spec(x.specialite) + ' · ' + l.t('obs.mediane') + ' ' + usd(x.mediane) + ' · ' + usd(x.p25) + ' – ' + usd(x.p75) + ' (' + x.n + ')'" textWrap="true" class="nom" style="font-size: 14"></Label>
+        <GridLayout class="jauge" [columns]="colonnesFourchette(x, r.salaires_nationaux)" style="margin-top: 4">
+          <GridLayout col="1" class="jauge-remplie"></GridLayout>
+        </GridLayout>
+      </StackLayout>
+      <Label *ngIf="r.groupes_masques > 0" [text]="l.t('obs.masques').replace('{n}', '' + r.groupes_masques)" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+
+      <!-- Rapport complet -->
+      <Button *ngIf="r.complet_disponible && !complet" [text]="l.t('obs.complet.ouvrir')" class="bouton" (tap)="ouvrirComplet()"></Button>
+      <Label *ngIf="!r.complet_disponible" [text]="l.t('obs.complet.reserve')" textWrap="true" class="formation-meta" style="margin-top: 14"></Label>
+      <ng-container *ngIf="complet">
+        <Label [text]="l.t('obs.parVille')" class="legende" style="margin-top: 22"></Label>
+        <Label *ngIf="!complet.par_ville.length" [text]="l.t('obs.pasAssez')" textWrap="true" class="formation-meta"></Label>
+        <GridLayout *ngFor="let x of complet.par_ville" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="spec(x.specialite) + ' · ' + x.ville" textWrap="true" class="texte"></Label>
+          <Label col="1" [text]="usd(x.p25) + ' – ' + usd(x.p75) + ' · ' + usd(x.mediane)" class="nom" style="font-size: 14"></Label>
+        </GridLayout>
+        <Label [text]="l.t('obs.parNiveau')" class="legende" style="margin-top: 18"></Label>
+        <Label *ngIf="!complet.par_niveau.length" [text]="l.t('obs.pasAssez')" textWrap="true" class="formation-meta"></Label>
+        <GridLayout *ngFor="let x of complet.par_niveau" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="spec(x.specialite) + ' · ' + l.t('obs.niveau.' + x.niveau)" textWrap="true" class="texte"></Label>
+          <Label col="1" [text]="usd(x.p25) + ' – ' + usd(x.p75) + ' · ' + usd(x.mediane)" class="nom" style="font-size: 14"></Label>
+        </GridLayout>
+        <Label [text]="l.t('obs.complet.legende')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      </ng-container>
+    </ng-container>
+
+    <!-- Déclaration volontaire et anonyme -->
+    <StackLayout *ngIf="peutDeclarer && !chargement" class="carte" style="margin-top: 24">
+      <Label [text]="l.t('obs.decl.titre')" class="nom"></Label>
+      <Label [text]="l.t('obs.decl.texte')" textWrap="true" class="texte"></Label>
+      <ng-container *ngIf="maDeclaration && !formulaire">
+        <Label [text]="l.t('obs.decl.actuelle').replace('{a}', '' + maDeclaration.annee).replace('{m}', usd(maDeclaration.salaire_mensuel_usd)).replace('{s}', spec(maDeclaration.specialization)).replace('{v}', maDeclaration.ville)" textWrap="true" class="texte-accent" style="margin-top: 8"></Label>
+        <WrapLayout style="margin-top: 6">
+          <Label [text]="l.t('obs.decl.modifier')" class="texte-accent" style="margin-right: 16" (tap)="formulaire = true"></Label>
+          <Label [text]="l.t('obs.decl.supprimer')" class="texte-accent" (tap)="supprimer()"></Label>
+        </WrapLayout>
+      </ng-container>
+      <Button *ngIf="!maDeclaration && !formulaire" [text]="l.t('obs.decl.ouvrir')" class="bouton-secondaire" (tap)="formulaire = true"></Button>
+      <StackLayout *ngIf="formulaire">
+        <Label [text]="l.t('dem.specialite')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let s of specialites" class="puce" [class.active]="d.specialite === s" (tap)="d.specialite = s">
+            <Label [text]="spec(s)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('obs.niveau')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let n of niveaux" class="puce" [class.active]="d.niveau === n" (tap)="d.niveau = n">
+            <Label [text]="l.t('obs.niveau.' + n)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('offre.lieu')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="60" [text]="d.ville" (textChange)="d.ville = $any($event).value"></TextField>
+        <Label [text]="l.t('obs.decl.montant')" class="etiquette"></Label>
+        <GridLayout columns="*, 8, auto">
+          <TextField col="0" class="champ" keyboardType="number" maxLength="10" [text]="d.montant" (textChange)="d.montant = $any($event).value"></TextField>
+          <WrapLayout col="2" verticalAlignment="center">
+            <GridLayout *ngFor="let m of ['USD', 'CDF']" class="puce" [class.active]="d.devise === m" (tap)="d.devise = m">
+              <Label [text]="m" class="puce-texte"></Label>
+            </GridLayout>
+          </WrapLayout>
+        </GridLayout>
+        <Button [text]="l.t('obs.decl.envoyer')" class="bouton" (tap)="declarer()"></Button>
+        <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="formulaire = false"></Button>
+      </StackLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

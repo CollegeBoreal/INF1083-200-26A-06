@@ -7,6 +7,7 @@ import { LangueService } from '../../shared/langue.service'
 import { apparaitre, pulser, zoomer } from '../../shared/animations'
 import { Categorie, categorieDe, categorieParCle } from '../../shared/categories'
 import { ouvrirCarteLieu } from '../../shared/carte'
+import { EconomieService } from '../../shared/economie.service'
 
 @Component({
   standalone: false,
@@ -20,7 +21,7 @@ export class ItemDetailComponent implements OnInit {
   apparaitre = apparaitre
   zoomer = zoomer
 
-  constructor(private _data: DataService, private _route: ActivatedRoute, public l: LangueService) {}
+  constructor(private _data: DataService, private _route: ActivatedRoute, public l: LangueService, public eco: EconomieService) {}
 
   ngOnInit(): void {
     const id = +this._route.snapshot.params['id']
@@ -52,7 +53,7 @@ export class ItemDetailComponent implements OnInit {
       return
     }
     const corps =
-      this.l.langue === 'fr'
+      this.l.base === 'fr'
         ? `Bonjour ${this.item.name},\n\nJ'ai vu votre profil sur SankoTalent et j'aimerais discuter d'un besoin en ${specialite.toLowerCase()}.\n\nCordialement,`
         : `Hello ${this.item.name},\n\nI saw your profile on SankoTalent and would like to discuss a need in ${specialite.toLowerCase()}.\n\nBest regards,`
     await compose({

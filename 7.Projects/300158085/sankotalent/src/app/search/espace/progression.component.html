@@ -1,0 +1,117 @@
+<ActionBar [title]="l.t('espace.progression')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('prog2.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- Tableau de bord : dossier, étape du recrutement, radar des compétences (migration 0029) -->
+    <ng-container *ngIf="tableau && !chargement">
+      <Label [text]="l.t('tdb.titre')" class="legende" style="margin-top: 18"></Label>
+      <GridLayout columns="130, *" class="carte">
+        <WebView col="0" [src]="html.anneau" height="130" width="130" (loaded)="preparerWebView($event)"></WebView>
+        <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
+          <Label [text]="l.t('tdb.etape').replace('{n}', '' + tableau.etape)" class="nom"></Label>
+          <Label [text]="l.t('etape.' + tableau.etape)" textWrap="true" class="texte-accent"></Label>
+          <Label *ngIf="tableau.statut === 'non_retenue'" [text]="l.t('tdb.nonRetenue')" textWrap="true" class="formation-meta texte-ambre"></Label>
+          <Label *ngIf="tableau.etape < 17 && tableau.statut !== 'non_retenue'" [text]="l.t('tdb.prochaine') + ' : ' + l.t('etape.' + (tableau.etape + 1))" textWrap="true" class="formation-meta"></Label>
+          <!-- Frise des 17 étapes : franchies en vert, la suite en gris -->
+          <WrapLayout style="margin-top: 8">
+            <Label *ngFor="let e of etapes" [text]="e <= tableau.etape ? '●' : '○'" [class]="e <= tableau.etape ? 'texte-accent' : 'formation-meta'" style="font-size: 13; margin-right: 3"></Label>
+          </WrapLayout>
+        </StackLayout>
+      </GridLayout>
+      <StackLayout class="carte">
+        <Label [text]="l.t('tdb.radar')" class="nom" style="font-size: 15"></Label>
+        <Label [text]="l.t('tdb.radar.texte')" textWrap="true" class="formation-meta"></Label>
+        <WebView [src]="html.radar" height="330" style="margin-top: 6" (loaded)="preparerWebView($event)"></WebView>
+      </StackLayout>
+    </ng-container>
+
+    <!-- Courbe des examens : progression vers la certification visée (migration 0030) -->
+    <ng-container *ngIf="courbes.length && !chargement">
+      <Label [text]="l.t('tdb.courbes')" class="legende" style="margin-top: 18"></Label>
+      <StackLayout *ngFor="let c of courbes" class="carte">
+        <GridLayout columns="*, auto">
+          <Label col="0" [text]="l.t('prog2.specialite.' + c.specialite)" class="nom" style="font-size: 15"></Label>
+          <Label col="1" [text]="(c.dernier >= c.seuil ? '✓ ' : '') + l.t('tdb.dernier') + ' ' + c.dernier + ' %'" [class]="c.dernier >= c.seuil ? 'texte-accent' : 'formation-meta'"></Label>
+        </GridLayout>
+        <WebView [src]="c.html" height="175" style="margin-top: 6" (loaded)="preparerWebView($event)"></WebView>
+      </StackLayout>
+    </ng-container>
+
+    <ng-container *ngIf="plan && !chargement">
+      <!-- Objectifs -->
+      <Label [text]="l.t('prog2.objectifs')" class="legende" style="margin-top: 18"></Label>
+      <GridLayout *ngFor="let o of plan.objectifs" columns="*, auto" class="carte" [class.carte-recommandee]="!o.atteint_le">
+        <StackLayout col="0">
+          <Label [text]="l.t('prog2.objectif.' + o.objectif)" textWrap="true" class="nom"></Label>
+          <Label *ngIf="o.atteint_le" [text]="'✓ ' + l.t('prog2.atteint')" class="badge badge-vert" horizontalAlignment="left"></Label>
+          <Label *ngIf="!o.atteint_le && o.date_visee" [text]="l.t('prog2.visee').replace('{date}', date(o.date_visee)).replace('{n}', o.jours_restants)" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xf2ed;" class="icone" verticalAlignment="top" (tap)="retirerObjectif(o)"></Label>
+      </GridLayout>
+      <StackLayout class="carte">
+        <Button *ngIf="!nouvelObjectif" [text]="l.t('prog2.ajouterObjectif')" class="bouton-secondaire" style="margin: 0" (tap)="choisirObjectif()"></Button>
+        <ng-container *ngIf="nouvelObjectif">
+          <Label [text]="l.t('prog2.objectif.' + nouvelObjectif)" class="nom"></Label>
+          <Label [text]="l.t('prog2.dans')" class="etiquette"></Label>
+          <WrapLayout style="margin-top: 8">
+            <GridLayout *ngFor="let m of [1, 3, 6, 12]" class="puce" [class.active]="mois === m" (tap)="mois = m">
+              <Label [text]="l.t('prog2.mois').replace('{n}', '' + m)" class="puce-texte"></Label>
+            </GridLayout>
+          </WrapLayout>
+          <Button [text]="l.t('prog2.fixer')" class="bouton" (tap)="ajouterObjectif()"></Button>
+        </ng-container>
+      </StackLayout>
+
+      <!-- Diagnostic -->
+      <Label [text]="l.t('prog2.diagnostic')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout *ngIf="!plan.diagnostic.length" class="carte">
+        <Label [text]="l.t('prog2.diagnostic.vide')" textWrap="true" class="texte"></Label>
+      </StackLayout>
+      <StackLayout *ngFor="let d of plan.diagnostic" class="carte">
+        <GridLayout columns="*, auto">
+          <Label col="0" [text]="l.t('prog2.specialite.' + d.specialite)" class="nom"></Label>
+          <Label col="1" [text]="d.pourcentage + ' %'" class="prix" [class.texte-accent]="d.reussi"></Label>
+        </GridLayout>
+        <StackLayout *ngFor="let t of d.themes" style="margin-top: 8">
+          <GridLayout columns="*, auto">
+            <Label col="0" [text]="t.theme" class="texte"></Label>
+            <Label col="1" [text]="t.pourcentage + ' %' + (t.a_renforcer ? ' · ' + l.t('prog2.aRenforcer') : '')" class="formation-meta" [class.texte-ambre]="t.a_renforcer"></Label>
+          </GridLayout>
+          <GridLayout columns="*" class="jauge"><StackLayout class="jauge-remplie" [class.jauge-ambre]="t.a_renforcer" horizontalAlignment="left" [width]="(t.pourcentage || 1) + '%'"></StackLayout></GridLayout>
+        </StackLayout>
+      </StackLayout>
+
+      <!-- Formations SankoTalent -->
+      <ng-container *ngIf="plan.formations.length">
+        <Label [text]="l.t('prog2.formations')" class="legende" style="margin-top: 22"></Label>
+        <GridLayout *ngFor="let f of plan.formations" columns="auto, *, auto" class="carte" (tap)="formations()">
+          <Label col="0" [text]="f.code" class="formation-code fond-accent-doux texte-accent" width="58" height="40"></Label>
+          <Label col="1" [text]="l.base === 'fr' ? f.titre_fr : f.titre_en" textWrap="true" class="nom" style="margin-left: 12; font-size: 15" verticalAlignment="center"></Label>
+          <Label col="2" [text]="f.prix + ' $'" class="prix" verticalAlignment="center"></Label>
+        </GridLayout>
+      </ng-container>
+
+      <!-- Ressources -->
+      <GridLayout columns="*, auto" style="margin-top: 22">
+        <Label col="0" [text]="l.t('prog2.ressources')" class="legende"></Label>
+        <Label col="1" *ngIf="plan.ressources.length" [text]="termines + ' / ' + plan.ressources.length" class="legende"></Label>
+      </GridLayout>
+      <Label *ngIf="!plan.ressources.length" [text]="l.t('prog2.ressources.vide')" textWrap="true" class="formation-meta"></Label>
+      <StackLayout *ngFor="let r of plan.ressources; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+        <GridLayout columns="*, auto">
+          <StackLayout col="0" (tap)="ouvrir(r)">
+            <Label [text]="l.base === 'fr' ? r.titre_fr : r.titre_en" textWrap="true" class="nom" style="font-size: 15"></Label>
+            <Label [text]="r.fournisseur + ' · ' + (r.gratuit ? l.t('prog2.gratuit') : l.t('prog2.payant')) + (r.heures ? ' · ' + r.heures + ' h' : '')" textWrap="true" class="formation-meta"></Label>
+            <Label *ngIf="r.prioritaire" [text]="l.t('prog2.prioritaire')" class="badge" style="margin-top: 6" horizontalAlignment="left"></Label>
+          </StackLayout>
+          <Label col="1" [text]="r.valide ? '✓ ' + l.t('prog2.valide') : l.t('prog2.statut.' + (r.statut || 'a_faire'))" class="badge" verticalAlignment="top"
+                 [class.badge-vert]="r.valide || r.statut === 'termine'" (tap)="avancer(r)"></Label>
+        </GridLayout>
+      </StackLayout>
+      <Label [text]="l.t('prog2.validation')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

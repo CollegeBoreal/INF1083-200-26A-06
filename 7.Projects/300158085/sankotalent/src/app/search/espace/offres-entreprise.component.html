@@ -1,0 +1,178 @@
+<ActionBar [title]="l.t('espace.offresEntreprise')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('offre.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+
+    <!-- Enregistrer son entreprise (vérifiée ensuite par SANKOVEYA) -->
+    <StackLayout *ngIf="!chargement && !entreprises.length" class="carte carte-recommandee" style="margin-top: 12">
+      <Label [text]="l.t('offre.entreprise.titre')" class="nom"></Label>
+      <Label [text]="l.t('offre.entreprise.texte')" textWrap="true" class="formation-meta"></Label>
+      <Label [text]="l.t('offre.entreprise.nom')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="120" [text]="ent.name" (textChange)="ent.name = $any($event).value"></TextField>
+      <Label text="RCCM" class="etiquette"></Label>
+      <TextField class="champ" autocapitalizationType="allCharacters" [hint]="l.t('offre.entreprise.rccm.ex')" [text]="ent.rccm" (textChange)="ent.rccm = $any($event).value"></TextField>
+      <Label text="ID NAT" class="etiquette"></Label>
+      <TextField class="champ" autocapitalizationType="allCharacters" [text]="ent.id_nat" (textChange)="ent.id_nat = $any($event).value"></TextField>
+      <GridLayout columns="*, 8, *">
+        <StackLayout col="0"><Label [text]="l.t('offre.entreprise.ville')" class="etiquette"></Label>
+          <TextField class="champ" [text]="ent.city" (textChange)="ent.city = $any($event).value"></TextField></StackLayout>
+        <StackLayout col="2"><Label [text]="l.t('offre.entreprise.province')" class="etiquette"></Label>
+          <TextField class="champ" [text]="ent.province" (textChange)="ent.province = $any($event).value"></TextField></StackLayout>
+      </GridLayout>
+      <Button [text]="l.t('offre.entreprise.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="enregistrerEntreprise()"></Button>
+    </StackLayout>
+    <Label *ngIf="entreprises.length && !entreprise(f.company_id)?.verifiee" [text]="l.t('offre.nonVerifiee')" textWrap="true" class="etat-liste hors-ligne" style="margin-top: 10"></Label>
+
+    <!-- Mon entreprise (migrations 0039 et 0040) : la compléter avant vérification ; nom légal et RCCM figés ensuite -->
+    <StackLayout *ngFor="let m of mesInfos" class="carte" style="margin-top: 12">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="m.name" textWrap="true" class="nom"></Label>
+          <Label [text]="m.public_id + (m.city ? ' · ' + m.city : '') + (maFonction[m.id] ? ' · ' + maFonction[m.id] : '')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('monent.statut.' + m.verification)" class="badge" [class.badge-vert]="m.verification === 'verifiee'" [class.badge-rouge]="m.verification === 'refusee'" verticalAlignment="top"></Label>
+      </GridLayout>
+      <Label *ngIf="edition !== m.id" [text]="l.t('monent.modifier')" class="texte-accent" style="margin-top: 6" (tap)="ouvrirEdition(m)"></Label>
+      <StackLayout *ngIf="edition === m.id">
+        <Label [text]="l.t('entreprise.nom')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="150" [isEnabled]="m.verification !== 'verifiee'" [text]="ed.nom" (textChange)="ed.nom = $any($event).value"></TextField>
+        <GridLayout columns="*, 8, *">
+          <StackLayout col="0"><Label text="RCCM" class="etiquette"></Label>
+            <TextField class="champ" maxLength="60" autocapitalizationType="allCharacters" [isEnabled]="m.verification !== 'verifiee'" [text]="ed.rccm" (textChange)="ed.rccm = $any($event).value"></TextField></StackLayout>
+          <StackLayout col="2"><Label text="ID NAT" class="etiquette"></Label>
+            <TextField class="champ" maxLength="60" autocapitalizationType="allCharacters" [isEnabled]="m.verification !== 'verifiee'" [text]="ed.id_nat" (textChange)="ed.id_nat = $any($event).value"></TextField></StackLayout>
+        </GridLayout>
+        <GridLayout columns="*, 8, *">
+          <StackLayout col="0"><Label [text]="l.t('offre.entreprise.ville')" class="etiquette"></Label>
+            <TextField class="champ" maxLength="60" [text]="ed.ville" (textChange)="ed.ville = $any($event).value"></TextField></StackLayout>
+          <StackLayout col="2"><Label [text]="l.t('offre.entreprise.province')" class="etiquette"></Label>
+            <TextField class="champ" maxLength="60" [text]="ed.province" (textChange)="ed.province = $any($event).value"></TextField></StackLayout>
+        </GridLayout>
+        <Label [text]="l.t('entreprise.fonction')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="80" [hint]="l.t('entreprise.fonction.ex')" [text]="ed.fonction" (textChange)="ed.fonction = $any($event).value"></TextField>
+        <Label *ngIf="m.verification === 'verifiee'" [text]="l.t('monent.fige')" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="m.verification === 'refusee'" [text]="l.t('monent.refusee')" textWrap="true" class="formation-meta"></Label>
+        <Button [text]="l.t('monent.enregistrer')" class="bouton" [isEnabled]="!envoi" (tap)="enregistrerInfos(m)"></Button>
+        <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="edition = null"></Button>
+      </StackLayout>
+    </StackLayout>
+
+    <Button *ngIf="entreprises.length && !formulaire" [text]="l.t('offre.nouvelle')" class="bouton" (tap)="formulaire = true"></Button>
+
+    <!-- Nouvelle offre -->
+    <StackLayout *ngIf="formulaire" class="carte carte-recommandee" style="margin-top: 12">
+      <ng-container *ngIf="entreprises.length > 1">
+        <Label [text]="l.t('offre.entreprise')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let e of entreprises" class="puce" [class.active]="f.company_id === e.id" (tap)="f.company_id = e.id">
+            <Label [text]="e.nom" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+      </ng-container>
+      <Label [text]="l.t('offre.type')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let t of types" class="puce" [class.active]="f.type === t" (tap)="f.type = t">
+          <Label [text]="l.t('opp.type.' + t)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <Label [text]="l.t('offre.titre')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="120" [hint]="l.t('offre.titre.ex')" [text]="f.titre" (textChange)="f.titre = $any($event).value"></TextField>
+      <Label [text]="l.t('offre.description')" class="etiquette"></Label>
+      <TextView class="champ champ-long" maxLength="4000" [hint]="l.t('offre.description.ex')" [text]="f.description" (textChange)="f.description = $any($event).value"></TextView>
+      <Label [text]="l.t('offre.lieu')" class="etiquette"></Label>
+      <TextField class="champ" [text]="f.ville" (textChange)="f.ville = $any($event).value"></TextField>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let m of modes" class="puce" [class.active]="f.mode_travail === m" (tap)="f.mode_travail = m">
+          <Label [text]="l.t('opp.mode.' + m)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <Label [text]="l.t('offre.remuneration')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="80" [hint]="l.t('offre.remuneration.ex')" [text]="f.remuneration" (textChange)="f.remuneration = $any($event).value"></TextField>
+      <ng-container *ngIf="f.type === 'emploi'">
+        <Label [text]="l.t('offre.salaire')" class="etiquette"></Label>
+        <GridLayout columns="*, 8, *">
+          <TextField col="0" class="champ" keyboardType="number" maxLength="5" [hint]="l.t('offre.salaire.min')" [text]="f.salaireMin" (textChange)="f.salaireMin = $any($event).value"></TextField>
+          <TextField col="2" class="champ" keyboardType="number" maxLength="5" [hint]="l.t('offre.salaire.max')" [text]="f.salaireMax" (textChange)="f.salaireMax = $any($event).value"></TextField>
+        </GridLayout>
+        <Label [text]="l.t('offre.salaire.note')" textWrap="true" class="formation-meta"></Label>
+      </ng-container>
+      <Label [text]="l.t('offre.duree')" class="etiquette"></Label>
+      <TextField class="champ" keyboardType="number" maxLength="2" [text]="f.jours" (textChange)="f.jours = $any($event).value"></TextField>
+      <GridLayout columns="*, 8, *" style="margin-top: 8">
+        <Button col="0" [text]="l.t('offre.enregistrerBrouillon')" class="bouton-secondaire" style="margin: 0" [isEnabled]="!envoi" (tap)="creer(false)"></Button>
+        <Button col="2" [text]="l.t('offre.publier')" class="bouton" style="margin: 0" [isEnabled]="!envoi && !!entreprise(f.company_id)?.verifiee" (tap)="creer(true)"></Button>
+      </GridLayout>
+      <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="formulaire = false"></Button>
+    </StackLayout>
+
+    <Label *ngIf="offres.length > 1" [text]="l.t('export.toutes')" class="texte-accent" style="margin-top: 14" (tap)="exporter(null)"></Label>
+
+    <!-- Mes offres -->
+    <StackLayout *ngFor="let o of offres; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="o.titre" textWrap="true" class="nom"></Label>
+          <Label [text]="o.public_id + ' · ' + l.t('opp.type.' + o.type) + ' · ' + o.date_limite" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('offre.statut.' + o.statut)" class="badge" verticalAlignment="top" [class.badge-vert]="o.statut === 'publiee'"></Label>
+      </GridLayout>
+      <WrapLayout style="margin-top: 10">
+        <Label *ngIf="o.statut === 'brouillon'" [text]="l.t('offre.publier')" class="texte-accent" style="margin-right: 16" (tap)="statut(o, 'publiee')"></Label>
+        <Label *ngIf="o.statut === 'publiee'" [text]="l.t('offre.fermer')" class="texte-accent" style="margin-right: 16" (tap)="statut(o, 'fermee')"></Label>
+        <Label *ngIf="o.statut === 'publiee' || o.statut === 'fermee'" [text]="l.t('offre.pourvue')" class="texte-accent" style="margin-right: 16" (tap)="statut(o, 'pourvue')"></Label>
+        <Label *ngIf="o.statut !== 'brouillon'" [text]="ouverte === o.id ? l.t('offre.masquerCandidats') : l.t('offre.voirCandidats')" class="texte-accent" (tap)="voirCandidats(o)"></Label>
+      </WrapLayout>
+      <StackLayout *ngIf="ouverte === o.id" style="margin-top: 10">
+        <Label *ngIf="!candidats[o.id]?.length" [text]="l.t('offre.aucunCandidat')" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="candidats[o.id]?.length" [text]="l.t('export.offre')" class="texte-accent" style="margin-bottom: 6" (tap)="exporter(o)"></Label>
+        <StackLayout *ngFor="let c of candidats[o.id]" class="ligne-recu">
+          <GridLayout columns="*, auto">
+            <StackLayout col="0">
+              <Label [text]="c.nom + (c.titre ? ' · ' + c.titre : '')" textWrap="true" class="nom" style="font-size: 15"></Label>
+              <Label [text]="c.candidat_numero + ' · ' + (c.ville || '') + ' · ' + c.badges + ' ' + l.t('espace.badges').toLowerCase()" textWrap="true" class="formation-meta"></Label>
+              <Label *ngIf="c.score !== undefined" [text]="c.score + '/100 · ' + raisons(c, true)" textWrap="true" class="texte-accent" style="margin-top: 4"></Label>
+              <Label *ngIf="raisons(c, false)" [text]="raisons(c, false)" textWrap="true" class="formation-meta"></Label>
+              <Label *ngIf="c.message" [text]="c.message" textWrap="true" class="texte" style="margin-top: 4"></Label>
+            </StackLayout>
+            <Label col="1" [text]="l.t('opp.statut.' + c.statut)" class="badge" verticalAlignment="top"></Label>
+          </GridLayout>
+          <WrapLayout style="margin-top: 6">
+            <Label *ngIf="c.cv" [text]="l.t('offre.cv')" class="texte-accent" style="margin-right: 16" (tap)="document(c.cv)"></Label>
+            <Label *ngIf="c.video" [text]="l.t('offre.video')" class="texte-accent" style="margin-right: 16" (tap)="document(c.video, true)"></Label>
+            <Label [text]="l.t('offre.decider')" class="texte-accent" (tap)="decider(o, c)"></Label>
+          </WrapLayout>
+        </StackLayout>
+
+        <!-- Talents suggérés : score de correspondance expliqué (migration 0027) -->
+        <ng-container *ngIf="o.statut === 'publiee'">
+          <Label [text]="l.t('score.suggestions')" class="legende" style="margin-top: 16"></Label>
+          <Label [text]="l.t('score.suggestions.note')" textWrap="true" class="formation-meta"></Label>
+          <Label *ngIf="!suggestions[o.id]?.length" [text]="l.t('score.aucuneSuggestion')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+          <StackLayout *ngFor="let s of suggestions[o.id]" class="ligne-recu">
+            <GridLayout columns="*, auto">
+              <StackLayout col="0">
+                <Label [text]="s.nom + (s.titre ? ' · ' + s.titre : '')" textWrap="true" class="nom" style="font-size: 15"></Label>
+                <Label [text]="s.candidat_numero + ' · ' + (s.ville || '')" textWrap="true" class="formation-meta"></Label>
+                <Label [text]="raisons(s, true)" textWrap="true" class="texte-accent" style="margin-top: 4"></Label>
+                <Label *ngIf="raisons(s, false)" [text]="raisons(s, false)" textWrap="true" class="formation-meta"></Label>
+              </StackLayout>
+              <Label col="1" [text]="s.score + '/100'" class="badge badge-vert" verticalAlignment="top"></Label>
+            </GridLayout>
+          </StackLayout>
+        </ng-container>
+      </StackLayout>
+    </StackLayout>
+
+    <Label *ngIf="copiesRecues.length" [text]="l.t('copie.recues')" class="legende" style="margin-top: 24"></Label>
+    <GridLayout *ngFor="let k of copiesRecues" columns="*, auto" class="carte" [nsRouterLink]="['../copie', k.id]">
+      <StackLayout col="0">
+        <Label [text]="l.base === 'fr' ? k.examen_fr : k.examen_en" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="k.numero" class="formation-meta"></Label>
+      </StackLayout>
+      <Label col="1" [text]="k.pourcentage + ' %'" class="badge" [class.badge-vert]="k.reussi" verticalAlignment="top"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

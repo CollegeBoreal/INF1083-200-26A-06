@@ -2,7 +2,8 @@ import { Component } from '@angular/core'
 import { Page } from '@nativescript/core'
 import { LangueService } from '../shared/langue.service'
 import { FormationsService } from '../shared/formations.service'
-import { Formation, COULEURS } from '../shared/formations'
+import { CompteService } from '../shared/compte.service'
+import { Formation, COULEURS, symboleFormation } from '../shared/formations'
 import { CATEGORIES, categorieParCle } from '../shared/categories'
 import { apparaitre, pulser } from '../shared/animations'
 
@@ -13,10 +14,11 @@ import { apparaitre, pulser } from '../shared/animations'
 })
 export class FormationsComponent {
   apparaitre = apparaitre
+  symbole = symboleFormation
   categories = CATEGORIES
   domaine: string = null // null = toutes les formations
 
-  constructor(public l: LangueService, public fs: FormationsService, page: Page) {
+  constructor(public l: LangueService, public fs: FormationsService, public cs: CompteService, page: Page) {
     page.actionBarHidden = true
     fs.actualiser()
   }
@@ -51,7 +53,7 @@ export class FormationsComponent {
   meta(f: Formation): string {
     const categorie = categorieParCle(f.categorie)
     const nom = categorie ? this.l.tr(categorie.nom) : ''
-    return `${f.semaines} ${this.l.t('formations.semaines')} · ${this.l.t('niveau.' + f.niveau)} · ${nom}`
+    return `${f.code} · ${f.semaines} ${this.l.t('formations.semaines')} · ${this.l.t('niveau.' + f.niveau)} · ${nom}`
   }
 
   changerLangue(args: any): void {

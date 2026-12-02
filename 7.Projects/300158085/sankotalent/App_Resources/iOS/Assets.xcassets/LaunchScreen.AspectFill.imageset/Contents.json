@@ -1,23 +1,56 @@
 {
-  "images" : [
+  "images": [
     {
-      "idiom" : "universal",
-      "filename" : "LaunchScreen-AspectFill.png",
-      "scale" : "1x"
+      "idiom": "universal",
+      "filename": "Fond-clair.png",
+      "scale": "1x"
     },
     {
-      "idiom" : "universal",
-      "filename" : "LaunchScreen-AspectFill@2x.png",
-      "scale" : "2x"
+      "idiom": "universal",
+      "filename": "Fond-clair@2x.png",
+      "scale": "2x"
     },
     {
-      "idiom" : "universal",
-      "filename" : "LaunchScreen-AspectFill@3x.png",
-      "scale" : "3x"
+      "idiom": "universal",
+      "filename": "Fond-clair@3x.png",
+      "scale": "3x"
+    },
+    {
+      "idiom": "universal",
+      "filename": "Fond-sombre.png",
+      "scale": "1x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "idiom": "universal",
+      "filename": "Fond-sombre@2x.png",
+      "scale": "2x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "idiom": "universal",
+      "filename": "Fond-sombre@3x.png",
+      "scale": "3x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
-  "info" : {
-    "version" : 1,
-    "author" : "xcode"
+  "info": {
+    "version": 1,
+    "author": "xcode"
   }
 }

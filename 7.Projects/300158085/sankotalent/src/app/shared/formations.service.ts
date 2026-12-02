@@ -1,6 +1,7 @@
 import { Injectable, NgZone } from '@angular/core'
 import { ApplicationSettings, Http } from '@nativescript/core'
 import { Formation, FORMATIONS_INTEGREES } from './formations'
+import { DELAI_ECONOMIE_MS, EconomieService } from './economie.service'
 
 // Catalogue publié sur GitHub : ajouter une formation ne demande pas de nouvelle version
 const URL_FORMATIONS = 'https://raw.githubusercontent.com/kevinmayele/sankotalent-data/main/formations.json'
@@ -26,7 +27,7 @@ export class FormationsService {
   private liste: Formation[] = FORMATIONS_INTEGREES
   inscriptions: Inscription[] = []
 
-  constructor(private zone: NgZone) {
+  constructor(private zone: NgZone, private economie: EconomieService) {
     try {
       const cache = JSON.parse(ApplicationSettings.getString(CLE_CACHE, 'null'))
       if (this.estValide(cache)) this.liste = cache
@@ -49,7 +50,11 @@ export class FormationsService {
   }
 
   // Télécharge formations.json ; en cas d'échec ou de format invalide, rien ne change
+  private derniereLecture = 0
+
   async actualiser(): Promise<void> {
+    if (this.economie.actif && Date.now() - this.derniereLecture < DELAI_ECONOMIE_MS && this.liste?.length) return
+    this.derniereLecture = Date.now()
     try {
       const donnees: any = await Http.getJSON(`${URL_FORMATIONS}?t=${Date.now()}`)
       const formations = Array.isArray(donnees) ? donnees : donnees?.formations

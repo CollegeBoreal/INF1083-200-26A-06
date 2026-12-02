@@ -1,3 +1,7 @@
+<!-- Patrimoine congolais en silhouette, derrière le contenu (guide de conception, projet serveur) -->
+<GridLayout>
+  <Image src="~/assets/patrimoine/minerais-clair.png" class="silhouette silhouette-clair" stretch="aspectFit" accessible="false"></Image>
+  <Image src="~/assets/patrimoine/minerais-sombre.png" class="silhouette silhouette-sombre" stretch="aspectFit" accessible="false"></Image>
 <ScrollView>
   <StackLayout class="ecran">
     <GridLayout columns="*, auto">
@@ -19,7 +23,7 @@
           <Label [text]="l.t('formateur.titre')" class="formateur-titre"></Label>
           <Label [text]="l.t('formateur.texte')" textWrap="true" class="formateur-texte"></Label>
         </StackLayout>
-        <Label col="1" text="&#xf51c;" class="icone" style="font-size: 34; color: #FFFFFF; margin-left: 12"></Label>
+        <Label col="1" text="&#xf51c;" class="icone entete-icone" style="margin-left: 12"></Label>
       </GridLayout>
       <Button [text]="fs.candidatureFormateur ? l.t('formateur.envoyee') : l.t('formateur.bouton')" class="formateur-bouton"
         [nsRouterLink]="['../formateur']"></Button>
@@ -38,7 +42,7 @@
     </ScrollView>
 
     <!-- Mes inscriptions -->
-    <StackLayout *ngIf="mesFormations.length > 0">
+    <StackLayout *ngIf="!cs.disponible && mesFormations.length > 0">
       <Label [text]="l.t('formations.mes')" class="legende" style="margin-top: 24"></Label>
       <GridLayout *ngFor="let f of mesFormations" columns="auto, *, auto" class="carte" style="padding: 12 16"
         [nsRouterLink]="['../formation', f.id]">
@@ -53,13 +57,16 @@
     <Label *ngIf="formations.length === 0" [text]="l.t('formations.aucune')" textWrap="true" class="sous-titre" style="margin-top: 12"></Label>
     <GridLayout *ngFor="let f of formations; let i = index" columns="58, *, auto" class="carte"
       [nsRouterLink]="['../formation', f.id]" (loaded)="apparaitre($event, i + 1)">
-      <Label col="0" [text]="f.code" class="formation-code" [color]="couleur(f)" [backgroundColor]="fond(f)"></Label>
+      <GridLayout col="0" class="formation-symbole" [backgroundColor]="fond(f)">
+        <Image [src]="symbole(f)" stretch="aspectFit" class="formation-symbole-image"></Image>
+      </GridLayout>
       <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
         <Label [text]="l.tr(f.titre)" textWrap="true" class="nom"></Label>
         <Label [text]="meta(f)" textWrap="true" class="formation-meta"></Label>
-        <Label *ngIf="fs.estInscrit(f.id)" [text]="l.t('formations.inscrit')" class="inscrit"></Label>
+        <Label *ngIf="!cs.disponible && fs.estInscrit(f.id)" [text]="l.t('formations.demandeEnvoyee')" class="inscrit"></Label>
       </StackLayout>
       <Label col="2" text="&#xf054;" class="icone chevron"></Label>
     </GridLayout>
   </StackLayout>
 </ScrollView>
+</GridLayout>

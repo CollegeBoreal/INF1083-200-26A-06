@@ -1,0 +1,103 @@
+<ActionBar [title]="l.t('espace.documents')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
+      <Label col="0" text="&#xf023;" class="icone" style="font-size: 16"></Label>
+      <Label col="1" [text]="l.t('documents.prive')" textWrap="true" class="simulation-texte"></Label>
+    </GridLayout>
+
+    <ActivityIndicator *ngIf="chargement || preparation" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="preparation" [text]="l.t('documents.compression')" textWrap="true" class="formation-meta" horizontalAlignment="center"></Label>
+    <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- Aperçu avant l'envoi -->
+    <StackLayout *ngIf="brouillon" class="carte carte-recommandee" style="margin-top: 14">
+      <GridLayout columns="44, *">
+        <Label col="0" [text]="icone(brouillon)" class="icone pastille" verticalAlignment="top"></Label>
+        <StackLayout col="1" style="margin-left: 12">
+          <Label [text]="l.t('documents.type.' + brouillon.type)" class="nom"></Label>
+          <Label [text]="taille(brouillon.taille) + (brouillon.duree ? ' · ' + duree(brouillon.duree) : '')" class="formation-meta"></Label>
+        </StackLayout>
+      </GridLayout>
+      <Label [text]="l.t('documents.titre')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="120" [text]="brouillon.titre" (textChange)="brouillon.titre = $any($event).value"></TextField>
+
+      <ng-container *ngIf="(brouillon.type === 'diplome' || brouillon.type === 'releve_notes') && etudes.length">
+        <Label [text]="l.t('documents.rattacher')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let e of etudes" class="puce" [class.active]="brouillon.rattachement === 'e:' + e.id" (tap)="brouillon.rattachement = 'e:' + e.id">
+            <Label [text]="e.libelle" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+      </ng-container>
+      <ng-container *ngIf="brouillon.type === 'certification' && certifications.length">
+        <Label [text]="l.t('documents.rattacher')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let c of certifications" class="puce" [class.active]="brouillon.rattachement === 'c:' + c.id" (tap)="brouillon.rattachement = 'c:' + c.id">
+            <Label [text]="c.libelle" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+      </ng-container>
+
+      <GridLayout *ngIf="peutPartager(brouillon.type)" columns="*, auto" style="margin-top: 12">
+        <Label col="0" [text]="l.t('documents.partager')" textWrap="true" class="texte" verticalAlignment="center"></Label>
+        <Switch col="1" [checked]="brouillon.partage" (checkedChange)="brouillon.partage = $any($event).value"></Switch>
+      </GridLayout>
+
+      <GridLayout columns="*, 8, *" style="margin-top: 8">
+        <Button col="0" [text]="l.t('documents.voir')" class="bouton-secondaire" (tap)="voirBrouillon()"></Button>
+        <Button col="2" [text]="l.t('documents.recommencer')" class="bouton-secondaire" (tap)="recommencer()"></Button>
+      </GridLayout>
+      <Button [text]="envoi ? l.t('documents.envoi') : l.t('documents.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="envoyer()"></Button>
+      <ActivityIndicator *ngIf="envoi" busy="true" color="#22E39A"></ActivityIndicator>
+    </StackLayout>
+
+    <ng-container *ngIf="!chargement && !brouillon">
+      <!-- CV -->
+      <Label [text]="l.t('documents.type.cv')" class="legende" style="margin-top: 20"></Label>
+      <ng-container *ngTemplateOutlet="ligne; context: { $implicit: de('cv')[0] }"></ng-container>
+      <Button *ngIf="!de('cv').length" [text]="l.t('documents.ajouterCv')" class="bouton-secondaire" (tap)="ajouter('cv')"></Button>
+
+      <!-- Vidéo de présentation -->
+      <Label [text]="l.t('documents.type.video_presentation')" class="legende" style="margin-top: 20"></Label>
+      <ng-container *ngTemplateOutlet="ligne; context: { $implicit: de('video_presentation')[0] }"></ng-container>
+      <Label *ngIf="!de('video_presentation').length" [text]="l.t('documents.video.conseil')" textWrap="true" class="formation-meta"></Label>
+      <Button *ngIf="!de('video_presentation').length" [text]="l.t('documents.ajouterVideo')" class="bouton-secondaire" (tap)="ajouter('video_presentation')"></Button>
+
+      <!-- Diplômes, certifications, autres -->
+      <Label [text]="l.t('documents.autres')" class="legende" style="margin-top: 20"></Label>
+      <ng-container *ngFor="let d of autres">
+        <ng-container *ngTemplateOutlet="ligne; context: { $implicit: d }"></ng-container>
+      </ng-container>
+      <Label *ngIf="!autres.length" [text]="l.t('documents.autres.vide')" textWrap="true" class="formation-meta"></Label>
+      <Button [text]="l.t('documents.ajouter')" class="bouton" (tap)="ajouter()"></Button>
+      <Label [text]="l.t('documents.limites')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>
+
+<ng-template #ligne let-d>
+  <StackLayout *ngIf="d" class="carte">
+    <GridLayout columns="44, *, auto">
+      <Label col="0" [text]="icone(d)" class="icone pastille" verticalAlignment="top"></Label>
+      <StackLayout col="1" style="margin-left: 12" (tap)="ouvrir(d)">
+        <Label [text]="d.titre" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="d.numero + ' · ' + taille(d.taille) + (d.duree ? ' · ' + duree(d.duree) : '')" class="formation-meta"></Label>
+        <Label *ngIf="d.lien" [text]="d.lien" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+      <Label col="2" [text]="l.t('documents.statut.' + d.statut)" class="badge" verticalAlignment="top"
+             [class.badge-vert]="d.statut === 'verifie'" [class.badge-rouge]="d.statut === 'refuse'"></Label>
+    </GridLayout>
+    <Label *ngIf="d.statut === 'refuse' && d.motif" [text]="l.t('documents.motif') + ' ' + d.motif" textWrap="true" class="erreur"></Label>
+    <GridLayout *ngIf="peutPartager(d.type)" columns="*, auto" style="margin-top: 8">
+      <Label col="0" [text]="l.t('documents.partager')" textWrap="true" class="formation-meta" verticalAlignment="center"></Label>
+      <Switch col="1" [checked]="d.partage" (tap)="basculerPartage(d)"></Switch>
+    </GridLayout>
+    <GridLayout columns="*, 8, *" style="margin-top: 8">
+      <Button col="0" [text]="l.t('documents.ouvrir')" class="bouton-secondaire" style="margin: 0" (tap)="ouvrir(d)"></Button>
+      <Button col="2" [text]="d.type === 'cv' || d.type === 'video_presentation' ? l.t('documents.remplacer') : l.t('documents.supprimer')" class="bouton-secondaire" style="margin: 0"
+              (tap)="d.type === 'cv' || d.type === 'video_presentation' ? ajouter(d.type) : supprimer(d)"></Button>
+    </GridLayout>
+  </StackLayout>
+</ng-template>

@@ -1,0 +1,78 @@
+<ActionBar [title]="l.t(recu ? 'paiement.recu' : 'paiement.page')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <!-- Bandeau : rien de réel ne se passe -->
+    <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
+      <Label col="0" text="&#xf0c3;" class="icone texte-ambre" style="font-size: 18"></Label>
+      <Label col="1" [text]="l.t('paiement.simulation')" textWrap="true" class="simulation-texte"></Label>
+    </GridLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- Avant le paiement -->
+    <ng-container *ngIf="!chargement && !recu">
+      <StackLayout class="carte" (loaded)="apparaitre($event, 0)">
+        <Label [text]="titre" textWrap="true" class="nom"></Label>
+        <Label [text]="publicId" class="formation-meta"></Label>
+        <GridLayout columns="*, auto" style="margin-top: 14">
+          <Label col="0" [text]="l.t('paiement.total')" class="etiquette" style="margin-top: 0" verticalAlignment="center"></Label>
+          <Label col="1" [text]="prix" class="prix prix-xl"></Label>
+        </GridLayout>
+        <Label *ngIf="remisePct > 0" [text]="l.t('promo.remise').replace('{pct}', '' + remisePct).replace('{montant}', (prixInitial - montant).toFixed(2)) + ' (' + prixInitial + ' USD)'" textWrap="true" class="texte-accent"></Label>
+      </StackLayout>
+
+      <Label [text]="l.t('promo.code')" class="legende" style="margin-top: 22"></Label>
+      <GridLayout columns="*, auto" style="margin-top: 6">
+        <TextField col="0" class="champ" style="margin-top: 0" autocapitalizationType="allCharacters" autocorrect="false" [hint]="l.t('promo.code.ex')" [text]="code" (textChange)="code = $any($event).value"></TextField>
+        <Button col="1" [text]="l.t('promo.appliquer')" class="bouton-secondaire" style="margin: 0 0 0 8" (tap)="calculer()"></Button>
+      </GridLayout>
+
+      <!-- Devise : USD ou CDF au choix ; le montant en CDF est fixé par le serveur au taux du jour -->
+      <ng-container *ngIf="taux > 0">
+        <Label [text]="l.t('paiement.devise')" class="legende" style="margin-top: 22"></Label>
+        <GridLayout columns="*, *" style="margin-top: 6">
+          <Button col="0" text="USD" [class]="devise === 'USD' ? 'bouton' : 'bouton-secondaire'" style="margin: 0 4 0 0" (tap)="choisirDevise($event, 'USD')"></Button>
+          <Button col="1" text="CDF" [class]="devise === 'CDF' ? 'bouton' : 'bouton-secondaire'" style="margin: 0 0 0 4" (tap)="choisirDevise($event, 'CDF')"></Button>
+        </GridLayout>
+        <Label *ngIf="devise === 'CDF'" [text]="l.t('paiement.devise.taux').replace('{taux}', taux.toLocaleString('fr-FR'))" textWrap="true" class="formation-meta"></Label>
+      </ng-container>
+
+      <Label [text]="l.t('paiement.moyen')" class="legende" style="margin-top: 22"></Label>
+      <GridLayout *ngFor="let m of moyens; let i = index" columns="44, *, 28" class="option" [class.option-choisie]="moyen === m"
+        (tap)="choisir($event, m)" (loaded)="apparaitre($event, i + 1)">
+        <Label col="0" [text]="m === 'mobile_money' ? '&#xf3cd;' : m === 'carte' ? '&#xf09d;' : '&#xf19c;'" class="icone pastille cyan"></Label>
+        <StackLayout col="1" style="margin-left: 10" verticalAlignment="center">
+          <Label [text]="l.t('paiement.moyen.' + m)" class="nom" style="font-size: 15"></Label>
+          <Label [text]="l.t('paiement.moyen.' + m + '.texte')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="2" class="icone option-case" [class.cochee]="moyen === m" [text]="moyen === m ? '&#xf00c;' : ''" verticalAlignment="center"></Label>
+      </GridLayout>
+      <Label [text]="l.t('paiement.aucuneDonnee')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+
+      <Button [text]="traitement ? l.t('paiement.traitement') : l.t('paiement.payer') + ' ' + prix" class="bouton" [isEnabled]="!traitement"
+        (tap)="payer($event)"></Button>
+      <ActivityIndicator *ngIf="traitement" busy="true" color="#22E39A" style="margin-top: 12"></ActivityIndicator>
+    </ng-container>
+
+    <!-- Reçu -->
+    <ng-container *ngIf="recu">
+      <StackLayout class="resultat" (loaded)="zoomer($event)">
+        <Label text="&#xf058;" class="icone resultat-statut" style="font-size: 40" horizontalAlignment="left"></Label>
+        <Label [text]="l.t('paiement.confirmee')" class="resultat-statut" style="margin-top: 8"></Label>
+        <Label [text]="recu.montant + ' ' + recu.devise" class="resultat-chiffre" style="font-size: 44"></Label>
+        <Label [text]="titre" textWrap="true" class="resultat-detail"></Label>
+      </StackLayout>
+      <StackLayout class="carte">
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('paiement.numero')" class="formation-meta"></Label><Label col="1" [text]="recu.paiement" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('paiement.inscription')" class="formation-meta"></Label><Label col="1" [text]="publicId" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('paiement.reference')" class="formation-meta"></Label><Label col="1" [text]="recu.reference" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('paiement.date')" class="formation-meta"></Label><Label col="1" [text]="date()" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('paiement.statut')" class="formation-meta"></Label><Label col="1" [text]="l.t('paiement.confirme')" class="valeur-recu texte-accent"></Label></GridLayout>
+      </StackLayout>
+      <Label [text]="l.t('paiement.recu.texte')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+      <Button [text]="l.t('recus.voir')" class="bouton" (tap)="voirRecuNormalise($event)"></Button>
+      <Button [text]="l.t('paiement.portail')" class="bouton-secondaire" (tap)="voirPortail($event)"></Button>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

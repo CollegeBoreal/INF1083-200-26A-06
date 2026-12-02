@@ -1,0 +1,65 @@
+<ActionBar [title]="l.t('espace.mineur')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="statut && !chargement">
+      <!-- État -->
+      <StackLayout class="carte" [class.carte-recommandee]="etat === 'adulte' || etat === 'mineur_autorise'" style="margin-top: 8">
+        <Label [text]="libelleEtat" textWrap="true" class="nom"></Label>
+        <Label *ngIf="statut.age != null" [text]="l.t('age.ans').replace('{n}', '' + statut.age)" class="formation-meta"></Label>
+      </StackLayout>
+
+      <!-- Date de naissance inconnue -->
+      <StackLayout *ngIf="etat === 'inconnu'" class="carte">
+        <Label [text]="l.t('age.pourquoi')" textWrap="true" class="texte"></Label>
+        <Label [text]="l.t('age.dateNaissance')" class="etiquette" style="margin-top: 10"></Label>
+        <TextField class="champ" hint="JJ/MM/AAAA" keyboardType="datetime" [text]="dateNaissance" (textChange)="dateNaissance = $any($event).value"></TextField>
+        <Label [text]="l.t('age.uneFois')" textWrap="true" class="formation-meta"></Label>
+        <Button [text]="l.t('age.enregistrer')" class="bouton" [isEnabled]="!occupe" (tap)="enregistrerDate()"></Button>
+      </StackLayout>
+
+      <!-- Mineur : ce qui est permis -->
+      <ng-container *ngIf="mineur">
+        <Label [text]="l.t('age.permis')" class="legende" style="margin-top: 18"></Label>
+        <StackLayout class="carte">
+          <Label [text]="'✓ ' + l.t('age.permis.apprendre')" textWrap="true" class="texte texte-accent"></Label>
+          <Label [text]="(statut.visibilite ? '✓ ' : '✗ ') + l.t('age.permis.visibilite')" textWrap="true" class="texte" [class.texte-accent]="statut.visibilite" [class.texte-ambre]="!statut.visibilite"></Label>
+          <Label [text]="(statut.candidatures ? '✓ ' : '✗ ') + l.t('age.permis.candidatures')" textWrap="true" class="texte" [class.texte-accent]="statut.candidatures" [class.texte-ambre]="!statut.candidatures"></Label>
+          <Label [text]="(statut.paiements ? '✓ ' : '✗ ') + l.t('age.permis.paiements')" textWrap="true" class="texte" [class.texte-accent]="statut.paiements" [class.texte-ambre]="!statut.paiements"></Label>
+          <Label [text]="'✗ ' + l.t('age.permis.camera')" textWrap="true" class="texte texte-ambre"></Label>
+        </StackLayout>
+        <Label *ngIf="statut.tuteur?.autorise_paiements && !statut.tuteur?.verifie" [text]="l.t('age.verificationEquipe')" textWrap="true" class="formation-meta"></Label>
+
+        <!-- Parent ou tuteur -->
+        <Label [text]="l.t('age.tuteur')" class="legende" style="margin-top: 18"></Label>
+        <StackLayout class="carte">
+          <Label *ngIf="statut.tuteur" [text]="l.t('age.tuteur.statut.' + statut.tuteur.statut).replace('{nom}', statut.tuteur.nom)" textWrap="true" class="texte"></Label>
+          <Label [text]="l.t('age.tuteur.nom')" class="etiquette" style="margin-top: 8"></Label>
+          <TextField class="champ" [text]="tuteurNom" (textChange)="tuteurNom = $any($event).value"></TextField>
+          <Label [text]="l.t('age.relation')" class="etiquette"></Label>
+          <GridLayout columns="*, auto" class="champ" (tap)="choisirRelation()">
+            <Label col="0" [text]="l.t('age.relation.' + relation)" verticalAlignment="center"></Label>
+            <Label col="1" text="&#xf078;" class="icone" verticalAlignment="center"></Label>
+          </GridLayout>
+          <Label [text]="l.t('age.tuteur.telephone')" class="etiquette"></Label>
+          <TextField class="champ" hint="+243 …" keyboardType="phone" [text]="telephone" (textChange)="telephone = $any($event).value"></TextField>
+          <Label [text]="l.t('age.tuteur.courriel')" class="etiquette"></Label>
+          <TextField class="champ" keyboardType="email" autocapitalizationType="none" autocorrect="false" [text]="courriel" (textChange)="courriel = $any($event).value"></TextField>
+          <Button [text]="statut.tuteur ? l.t('age.nouveauLien') : l.t('age.creerLien')" class="bouton" [isEnabled]="!occupe" (tap)="creerLien()"></Button>
+        </StackLayout>
+
+        <StackLayout *ngIf="lien" class="carte carte-recommandee">
+          <Label [text]="l.t('age.transmettre')" textWrap="true" class="texte"></Label>
+          <TextView [text]="lien" editable="false" class="formation-meta mono" style="margin-top: 6"></TextView>
+          <Button [text]="l.t('age.whatsapp')" class="bouton" (tap)="partagerWhatsApp()"></Button>
+          <Button [text]="l.t('age.sms')" class="bouton-secondaire" (tap)="partagerSms()"></Button>
+          <Label [text]="l.t('age.lienExpire')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+      </ng-container>
+
+      <Label [text]="l.t('age.engagements')" textWrap="true" class="formation-meta" style="margin-top: 16"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

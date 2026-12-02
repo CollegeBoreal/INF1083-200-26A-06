@@ -1,3 +1,7 @@
+<!-- Patrimoine congolais en silhouette, derrière le contenu (guide de conception, projet serveur) -->
+<GridLayout>
+  <Image src="~/assets/patrimoine/okapi-fleuve-clair.png" class="silhouette silhouette-clair" stretch="aspectFit" accessible="false"></Image>
+  <Image src="~/assets/patrimoine/okapi-fleuve-sombre.png" class="silhouette silhouette-sombre" stretch="aspectFit" accessible="false"></Image>
 <ScrollView>
   <StackLayout class="ecran">
     <GridLayout columns="*, auto">
@@ -11,9 +15,151 @@
       </GridLayout>
     </GridLayout>
 
-    <StackLayout class="carte" style="padding: 24" (loaded)="apparaitre($event, 0)">
+    <!-- Compte SankoTalent (serveur Supabase) -->
+    <Label [text]="l.t('compte.titre')" class="legende" style="margin-top: 16"></Label>
+
+    <!-- Connecté -->
+    <StackLayout *ngIf="cs.connecte && cs.compte" class="carte" (loaded)="apparaitre($event, 0)">
+      <GridLayout columns="auto, *">
+        <Label col="0" text="&#xf2c2;" class="icone pastille cyan"></Label>
+        <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
+          <Label [text]="cs.compte.prenom + ' ' + cs.compte.nom" class="nom"></Label>
+          <Label [text]="cs.compte.publicId" class="invite" style="margin-top: 2"></Label>
+          <Label [text]="libelleProfil" class="badge" style="margin-top: 6"></Label>
+        </StackLayout>
+      </GridLayout>
+      <WrapLayout style="margin-top: 10">
+        <Label *ngFor="let r of cs.compte.roles" [text]="l.t('role.' + r)" class="badge" style="margin-right: 6"></Label>
+      </WrapLayout>
+      <Label [text]="l.t('compte.completion') + ' ' + cs.compte.completion + ' %'" class="etiquette"></Label>
+      <GridLayout class="jauge" [columns]="colonnesJauge"><GridLayout col="0" class="jauge-remplie"></GridLayout></GridLayout>
+      <Label [text]="cs.email" class="formation-meta" style="margin-top: 10"></Label>
+      <Button [text]="l.t('compte.deconnecter')" class="bouton-secondaire" (tap)="deconnecter($event)"></Button>
+    </StackLayout>
+
+    <!-- Mon espace : tout ce que le serveur garde pour moi -->
+    <ng-container *ngIf="cs.connecte && cs.compte">
+      <!-- Protection des mineurs : date de naissance ou accord parental attendu -->
+      <GridLayout *ngIf="bandeauMineur" columns="auto, *, auto" class="carte carte-recommandee" style="margin-top: 16" [nsRouterLink]="['../mineur']">
+        <Label col="0" text="&#xf4c4;" class="icone texte-accent" verticalAlignment="center" style="font-size: 20"></Label>
+        <Label col="1" [text]="l.t(bandeauMineur)" textWrap="true" class="texte" style="margin-left: 10" verticalAlignment="center"></Label>
+        <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+      <!-- Accords et contrats à accepter -->
+      <GridLayout *ngIf="accordsManquants" columns="auto, *, auto" class="carte carte-recommandee" style="margin-top: 16" [nsRouterLink]="['../accords']">
+        <Label col="0" text="&#xf56c;" class="icone texte-accent" verticalAlignment="center" style="font-size: 20"></Label>
+        <Label col="1" [text]="l.t('accord.bandeau').replace('{n}', '' + accordsManquants)" textWrap="true" class="texte" style="margin-left: 10" verticalAlignment="center"></Label>
+        <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+      <StackLayout *ngFor="let g of groupesEspace; let k = index">
+        <Label [text]="l.t(g.titre)" class="legende" style="margin-top: 24"></Label>
+        <StackLayout class="carte espace" (loaded)="apparaitre($event, k + 1)">
+          <GridLayout *ngFor="let e of g.entrees; let last = last" columns="40, *, auto, auto" class="espace-ligne" [class.derniere]="last"
+            [nsRouterLink]="['../' + e.route]">
+            <Label col="0" [text]="e.icone" class="icone espace-icone fond-accent-doux"></Label>
+            <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
+              <Label [text]="l.t(e.titre)" class="nom" style="font-size: 15"></Label>
+              <Label [text]="l.t(e.texte)" textWrap="true" class="formation-meta" style="margin-top: 1"></Label>
+            </StackLayout>
+            <Label *ngIf="e.route === 'notifications' && es.nonLues" col="2" [text]="'' + es.nonLues" class="compteur" verticalAlignment="center"></Label>
+            <Label col="3" text="&#xf054;" class="icone chevron" verticalAlignment="center" style="margin-left: 8"></Label>
+          </GridLayout>
+        </StackLayout>
+      </StackLayout>
+    </ng-container>
+
+    <!-- Non connecté -->
+    <StackLayout *ngIf="!cs.connecte" class="carte" (loaded)="apparaitre($event, 0)">
+      <Label [text]="l.t(modeInscription ? 'compte.creer' : 'compte.connexion')" class="nom"></Label>
+      <Label [text]="l.t('compte.pourquoi')" textWrap="true" class="sous-titre" style="margin-top: 4"></Label>
+
+      <ng-container *ngIf="modeInscription">
+      <Label [text]="l.t('inscription.type')" class="etiquette"></Label>
+      <GridLayout columns="*, 8, *, 8, *" style="margin-top: 8">
+        <StackLayout *ngFor="let t of typesCompte; let i = index" [col]="i * 2" class="raccourci" [class.raccourci-actif]="typeCompte === t.code" (tap)="typeCompte = t.code">
+          <Label [text]="t.icone" class="icone raccourci-icone"></Label>
+          <Label [text]="l.t(t.cle)" textWrap="true" class="raccourci-texte"></Label>
+        </StackLayout>
+      </GridLayout>
+      <Label [text]="l.t('inscription.type.' + typeCompte + '.texte')" textWrap="true" class="formation-meta"></Label>
+      </ng-container>
+
+      <!-- Entreprise : une personne morale. On saisit d'abord l'entreprise, puis la personne qui la représente -->
+      <ng-container *ngIf="modeInscription && typeCompte === 'entreprise'">
+        <Label [text]="l.t('entreprise.nom')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="150" autocapitalizationType="words" [hint]="l.t('entreprise.nom.ex')" [text]="entrepriseNom" (textChange)="entrepriseNom = $any($event).value"></TextField>
+        <GridLayout columns="*, 10, *">
+          <StackLayout col="0">
+            <Label [text]="l.t('entreprise.ville')" class="etiquette"></Label>
+            <TextField class="champ" maxLength="60" [text]="entrepriseVille" (textChange)="entrepriseVille = $any($event).value"></TextField>
+          </StackLayout>
+          <StackLayout col="2">
+            <Label [text]="l.t('entreprise.rccm')" class="etiquette"></Label>
+            <TextField class="champ" maxLength="60" autocapitalizationType="allCharacters" [hint]="l.t('entreprise.facultatif')" [text]="entrepriseRccm" (textChange)="entrepriseRccm = $any($event).value"></TextField>
+          </StackLayout>
+        </GridLayout>
+        <Label [text]="l.t('entreprise.representant')" class="legende" style="margin-top: 16"></Label>
+        <Label [text]="l.t('entreprise.representant.note')" textWrap="true" class="formation-meta"></Label>
+      </ng-container>
+
+      <GridLayout *ngIf="modeInscription" columns="*, 10, *">
+        <StackLayout col="0">
+          <Label [text]="l.t('compte.prenom')" class="etiquette"></Label>
+          <TextField class="champ" [text]="prenom" (textChange)="prenom = $any($event).value"></TextField>
+        </StackLayout>
+        <StackLayout col="2">
+          <Label [text]="l.t('compte.nom')" class="etiquette"></Label>
+          <TextField class="champ" [text]="nomFamille" (textChange)="nomFamille = $any($event).value"></TextField>
+        </StackLayout>
+      </GridLayout>
+
+      <ng-container *ngIf="modeInscription && typeCompte === 'entreprise'">
+        <Label [text]="l.t('entreprise.fonction')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="80" [hint]="l.t('entreprise.fonction.ex')" [text]="entrepriseFonction" (textChange)="entrepriseFonction = $any($event).value"></TextField>
+      </ng-container>
+
+      <ng-container *ngIf="modeInscription && typeCompte !== 'entreprise'">
+        <Label [text]="l.t('age.dateNaissance')" class="etiquette"></Label>
+        <TextField class="champ" hint="JJ/MM/AAAA" keyboardType="datetime" [text]="dateNaissance" (textChange)="dateNaissance = $any($event).value"></TextField>
+        <Label *ngIf="noteAge" [text]="l.t(noteAge)" textWrap="true" class="formation-meta texte-ambre"></Label>
+      </ng-container>
+
+      <Label [text]="l.t('inscription.courriel')" class="etiquette"></Label>
+      <TextField class="champ" [hint]="l.t('inscription.courriel.ex')" keyboardType="email" autocapitalizationType="none" autocorrect="false"
+        [text]="courriel" (textChange)="courriel = $any($event).value"></TextField>
+
+      <Label [text]="l.t('compte.motDePasse')" class="etiquette"></Label>
+      <TextField class="champ" secure="true" [hint]="modeInscription ? l.t('compte.motDePasse.regle') : ''" autocapitalizationType="none" autocorrect="false"
+        [text]="motDePasse" (textChange)="motDePasse = $any($event).value"></TextField>
+
+      <!-- Accord à l'inscription (migration 0038) : la case doit être cochée ; l'acceptation formelle, avec preuve, suit dans Mes accords -->
+      <GridLayout *ngIf="modeInscription" columns="auto, *" style="margin-top: 14" (tap)="accordInscription = !accordInscription">
+        <Label col="0" [text]="accordInscription ? '&#xf14a;' : '&#xf0c8;'" class="icone texte-accent" style="font-size: 24" verticalAlignment="top"></Label>
+        <Label col="1" [text]="l.t('accord.inscription')" textWrap="true" class="texte" style="margin-left: 10"></Label>
+      </GridLayout>
+
+      <!-- Vérification anti-robots : page du site dans une vue web, le plus souvent invisible -->
+      <StackLayout *ngIf="robotUrl" style="margin-top: 12">
+        <Label [text]="l.t('compte.robot')" textWrap="true" class="formation-meta"></Label>
+        <WebView [src]="robotUrl" height="120" (loadStarted)="surChargementRobot($event)" (loadFinished)="surChargementRobot($event)"></WebView>
+        <Label [text]="l.t('compte.robot.secours')" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+      <Label *ngIf="message" [text]="message" textWrap="true" [class]="messageOk ? 'etat-liste' : 'erreur'"></Label>
+
+      <Button [text]="l.t(modeInscription ? 'compte.creer' : 'compte.seConnecter')" [isEnabled]="!cs.enCours" class="bouton" (tap)="valider($event)"></Button>
+      <Button *ngIf="linkedinActif" [text]="l.t('compte.linkedin')" class="bouton-secondaire" (tap)="avecLinkedIn($event)"></Button>
+      <Button [text]="l.t(modeInscription ? 'compte.dejaInscrit' : 'compte.pasDeCompte')" class="bouton-secondaire" (tap)="basculerMode($event)"></Button>
+      <Label *ngIf="!modeInscription" [text]="l.t('compte.oublie')" class="etat-liste" horizontalAlignment="center" style="margin-top: 12" (tap)="oublie()"></Label>
+    </StackLayout>
+
+    <Label *ngIf="!cs.disponible" [text]="l.t('compte.erreur.indisponible')" textWrap="true" class="erreur"></Label>
+
+    <!-- Profil sur le téléphone : affiché une fois connecté (synchronisé avec le serveur),
+         ou quand l'application tourne sans serveur. Sans compte, la connexion est le seul chemin. -->
+    <ng-container *ngIf="cs.connecte || !cs.disponible">
+    <StackLayout class="carte" style="padding: 24" (loaded)="apparaitre($event, 1)">
       <Image *ngIf="photo" [src]="photo" width="110" height="110" stretch="aspectFill" horizontalAlignment="center" (loaded)="zoomer($event)"
-        style="border-radius: 55; clip-path: circle(50% at 50% 50%); border-width: 3; border-color: #22E39A"></Image>
+        style="border-radius: 55; clip-path: circle(50% at 50% 50%); border-width: 3; border-color: var(--accent)"></Image>
       <Label *ngIf="!photo" text="&#xf007;" class="avatar avatar-xl avatar-icone" horizontalAlignment="center"></Label>
       <GridLayout columns="*, 10, *">
         <Button col="0" [text]="l.t('profil.camera')" class="bouton-secondaire" (tap)="prendrePhoto($event)"></Button>
@@ -22,7 +168,7 @@
     </StackLayout>
 
     <Label [text]="l.t('profil.infos')" class="legende" style="margin-top: 24"></Label>
-    <StackLayout class="carte" (loaded)="apparaitre($event, 1)">
+    <StackLayout class="carte" (loaded)="apparaitre($event, 2)">
       <Label [text]="l.t('profil.nom')" class="etiquette" style="margin-top: 0"></Label>
       <TextField class="champ" [hint]="l.t('profil.nom.ex')" [text]="nom" (textChange)="nom = $any($event).value"></TextField>
 
@@ -43,6 +189,22 @@
       <Button *ngIf="latitude !== null" [text]="l.t('fiche.carte')" class="bouton-secondaire" (tap)="voirCarte($event)" style="margin-top: 8"></Button>
     </StackLayout>
 
-    <Button [text]="l.t('profil.enregistrer')" class="bouton" (tap)="enregistrer($event)"></Button>
+    <Button [text]="l.t(cs.connecte ? 'compte.enregistrerSync' : 'profil.enregistrer')" class="bouton" (tap)="enregistrer($event)"></Button>
+    </ng-container>
+
+    <!-- Économie de données : réglage visible avec ou sans compte -->
+    <GridLayout columns="30, *, auto" class="carte" style="margin-top: 24" (tap)="choisirEconomie($event)">
+      <Label col="0" text="&#xf1eb;" class="icone" verticalAlignment="center"></Label>
+      <StackLayout col="1">
+        <Label [text]="l.t('eco.titre')" class="nom" style="font-size: 15"></Label>
+        <Label [text]="l.t('eco.mode.' + eco.mode) + (eco.actif ? ' · ' + l.t('eco.actif') : '')" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+      <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <!-- Droit d'auteur -->
+    <Label [text]="l.t('copyright')" textWrap="true" class="copyright"></Label>
+    <Label [text]="l.t('copyright.droits')" textWrap="true" class="copyright copyright-petit"></Label>
   </StackLayout>
 </ScrollView>
+</GridLayout>

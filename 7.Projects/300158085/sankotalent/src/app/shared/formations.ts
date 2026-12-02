@@ -4,7 +4,7 @@ export interface Formation {
   id: number
   code: string // sigle court affiché dans la pastille (ex. CCNA)
   titre: Texte
-  categorie: string // clé d'une catégorie (reseau, securite, support, systemes, developpement, cloud)
+  categorie: string // clé d'une catégorie (reseau, securite, support, systemes, developpement, cloud, projets, videosurveillance, telephonie)
   niveau: 'debutant' | 'intermediaire' | 'avance'
   semaines: number
   format: Texte
@@ -20,6 +20,22 @@ export const COULEURS: Record<string, string> = {
   systemes: '#A78BFA',
   developpement: '#F472B6',
   cloud: '#60A5FA',
+  projets: '#FB923C',
+  videosurveillance: '#0E9F6E',
+  telephonie: '#0E9F6E',
+}
+
+// Symbole 3D de chaque formation (src/assets/formations/), à la place du sigle
+const SYMBOLES: Record<string, string> = {
+  CCNA: 'ccna', 'SEC+': 'secplus', LNX: 'linux', WIN: 'windows',
+  'A+': 'aplus', NS: 'nativescript', PY: 'python', AZ: 'azure',
+  VID: '../categories/videosurveillance', VOIP: '../categories/telephonie',
+}
+
+// Une formation ajoutée en ligne sans symbole prend l'illustration de son domaine
+export function symboleFormation(f: Formation): string {
+  const nom = SYMBOLES[(f.code || '').toUpperCase()]
+  return nom ? `~/assets/formations/${nom}.png` : `~/assets/categories/${f.categorie}.png`
 }
 
 // Catalogue intégré à l'application. Il est remplacé par formations.json
@@ -176,6 +192,46 @@ export const FORMATIONS_INTEGREES: Formation[] = [
       { fr: 'Stockage et sauvegardes', en: 'Storage and backups' },
       { fr: 'Machines virtuelles et réseaux virtuels', en: 'Virtual machines and virtual networks' },
       { fr: 'Surveillance et gestion des coûts', en: 'Monitoring and cost management' },
+    ],
+  },
+  {
+    id: 9,
+    code: 'VID',
+    titre: { fr: 'Caméras IP et réseaux de vidéosurveillance', en: 'IP cameras and video surveillance networks' },
+    categorie: 'videosurveillance',
+    niveau: 'intermediaire',
+    semaines: 5,
+    format: { fr: 'Hybride + travaux pratiques à Kinshasa', en: 'Hybrid + hands-on labs in Kinshasa' },
+    description: {
+      fr: 'Installer et sécuriser un système de caméras IP pour une entreprise : câblage, switches PoE, VLAN vidéo, enregistreur NVR et accès à distance par VPN.',
+      en: 'Install and secure an IP camera system for a business: cabling, PoE switches, video VLAN, NVR recorder and VPN remote access.',
+    },
+    modules: [
+      { fr: 'Caméras IP, objectifs et emplacements', en: 'IP cameras, lenses and placement' },
+      { fr: 'Switches PoE et budget de puissance', en: 'PoE switches and power budget' },
+      { fr: 'VLAN vidéo, bande passante et calcul du stockage', en: 'Video VLAN, bandwidth and storage sizing' },
+      { fr: 'Enregistreur NVR, ONVIF et accès par VPN', en: 'NVR recorder, ONVIF and VPN access' },
+      { fr: 'Sécurité des caméras et règles de confidentialité', en: 'Camera security and privacy rules' },
+    ],
+  },
+  {
+    id: 10,
+    code: 'VOIP',
+    titre: { fr: 'Téléphonie IP pour l’entreprise', en: 'IP telephony for business' },
+    categorie: 'telephonie',
+    niveau: 'intermediaire',
+    semaines: 5,
+    format: { fr: 'Hybride + labo sur machines virtuelles', en: 'Hybrid + virtual machine lab' },
+    description: {
+      fr: 'Mettre en place un standard téléphonique IP sous Linux, le relier aux opérateurs (trunks SIP, passerelles GSM) et le protéger contre la fraude.',
+      en: 'Set up a Linux IP-PBX, connect it to carriers (SIP trunks, GSM gateways) and protect it against fraud.',
+    },
+    modules: [
+      { fr: 'SIP, RTP et codecs', en: 'SIP, RTP and codecs' },
+      { fr: 'Installation d’un IP-PBX et des postes', en: 'Installing an IP-PBX and desk phones' },
+      { fr: 'Trunks SIP et passerelles GSM', en: 'SIP trunks and GSM gateways' },
+      { fr: 'VLAN voix, QoS et bande passante', en: 'Voice VLAN, QoS and bandwidth' },
+      { fr: 'SVI, files d’attente et protection contre la fraude', en: 'IVR, queues and fraud protection' },
     ],
   },
 ]

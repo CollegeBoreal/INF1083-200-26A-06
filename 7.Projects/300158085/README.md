@@ -9,9 +9,10 @@
 | **Cours** | INF1083 |
 | **Établissement** | Collège Boréal, campus de Toronto |
 | **Technologies** | NativeScript 9, Angular 22, TypeScript |
-| **Version** | 1.3 |
+| **Version** | 1.9 |
+| **Pour tester** | voir [GUIDE_PROFESSEUR.md](GUIDE_PROFESSEUR.md) |
 
-<img src="images/accueil-v13.png" alt="Écran d'accueil de SankoTalent" width="280"> &nbsp; <img src="images/formations.png" alt="Onglet Formations" width="280">
+<img src="images/ouverture-v17.png" alt="Écran d'ouverture : le S et l'okapi" width="250"> &nbsp; <img src="images/accueil-v17.png" alt="Écran d'accueil de SankoTalent" width="250"> &nbsp; <img src="images/talents-v17.png" alt="Liste des talents" width="250">
 
 ---
 
@@ -36,7 +37,7 @@
 15. [Fichiers non versionnés](#15-fichiers-non-versionnés)
 16. [Historique des versions](#16-historique-des-versions)
 17. [Limites connues et évolutions prévues](#17-limites-connues-et-évolutions-prévues)
-18. [Plateforme serveur (en cours)](#18-plateforme-serveur-en-cours)
+18. [Plateforme serveur](#18-plateforme-serveur)
 
 ---
 
@@ -120,7 +121,23 @@ Tous les styles sont centralisés dans `src/_app-common.scss` sous forme de clas
 
 L'application compte **sept pages** : quatre onglets, la fiche d'un talent, la fiche d'une formation et le formulaire formateur. La consigne en demande au moins trois.
 
-**Version 1.3 : thème sombre « terminal »**
+**Versions 1.7 à 1.9 : thème clair par défaut, écran d'ouverture, langues nationales**
+
+| Ouverture | Accueil | Talents | Comment ça marche |
+|---|---|---|---|
+| <img src="images/ouverture-v17.png" width="200"> | <img src="images/accueil-v17.png" width="200"> | <img src="images/talents-v17.png" width="200"> | <img src="images/comment-ca-marche-v17.png" width="200"> |
+
+| Inscription à une formation | Mon profil (connexion) | Interface en tshiluba | Icône (version 1.7) |
+|---|---|---|---|
+| <img src="images/inscription-formation-v17.png" width="200"> | <img src="images/profil-connexion-v17.png" width="200"> | <img src="images/langue-tshiluba-v17.png" width="200"> | <img src="images/icone-v17.png" width="200"> |
+
+| Talents en anglais | Formations en anglais | Ville d'un talent sur la carte |
+|---|---|---|
+| <img src="images/talents-anglais-v17.png" width="200"> | <img src="images/formations-anglais-v17.png" width="200"> | <img src="images/carte-v17.png" width="200"> |
+
+Les écrans de Mon espace (examens, progression, accords, offres des entreprises) demandent un compte : on les teste avec le serveur de test, voir [GUIDE_PROFESSEUR.md](GUIDE_PROFESSEUR.md). L'icône définitive (okapi en fond, S en relief) date de la version 1.9.
+
+**Version 1.3 : thème sombre « terminal »** (captures conservées pour montrer l'évolution du design)
 
 | Accueil | Talents | Fiche d'un talent | Mon profil |
 |---|---|---|---|
@@ -166,7 +183,13 @@ Le professionnel saisit son nom, sa spécialité et ses années d'expérience. I
 
 ### 5.8 Démonstration
 
-Parcours complet de la version 1.2 sur le simulateur iPhone 18 Pro (iOS 27.2) : accueil et catégories illustrées, filtre par catégorie, liste des talents actualisée en ligne, fiche d'un talent et page Mon profil.
+Parcours de la version 1.8 sur le simulateur iPhone 18 Pro, le 29 novembre 2026 : écran d'ouverture (le S et l'okapi, slogan « Les bons talents, au bon moment »), accueil, passage du français à l'anglais, talents, fiche d'un talent, ville sur la carte, formations et Mon profil.
+
+<img src="images/demo-v17.gif" alt="Démonstration de SankoTalent 1.8" width="280">
+
+Version vidéo complète (2 min) : [images/demo-v17.mp4](images/demo-v17.mp4)
+
+Parcours de la version 1.2 sur le simulateur iPhone 18 Pro (iOS 27.2) : accueil et catégories illustrées, filtre par catégorie, liste des talents actualisée en ligne, fiche d'un talent et page Mon profil.
 
 <img src="images/demo.gif" alt="Démonstration de SankoTalent" width="280">
 
@@ -434,6 +457,8 @@ npm install
 ns run ios        # ou : ns run android
 ```
 
+Sans autre réglage, l'application est compilée sans serveur (mode autonome). Pour la brancher sur le serveur de test, on définit d'abord `SANKOTALENT_URL` et `SANKOTALENT_PUBLIC_KEY` dans le même terminal : voir [GUIDE_PROFESSEUR.md](GUIDE_PROFESSEUR.md), section 5.
+
 Après l'ajout d'un plugin natif ou une modification d'`Info.plist`, il faut relancer `ns run` : le rechargement à chaud (HMR) ne recompile pas le code natif.
 
 Pour tester la géolocalisation sur le simulateur iOS, on lui attribue une position, ici le centre de Kinshasa :
@@ -484,12 +509,17 @@ Le dépôt ne contient donc que le code source, les ressources et la configurati
 | 1.1 | Couverture de toute la RD Congo (six provinces) ; application bilingue français / anglais ; animations d'apparition, de zoom et de pulsation ; cartes de l'Accueil interactives |
 | 1.2 | Catégories illustrées en 3D avec filtre ; liste des talents publiée en ligne et actualisable ; mention de la dernière mise à jour et mode hors connexion ; autorisations Android ; photos du métier en bandeau ; bouton « Voir sur la carte » |
 | 1.3 | Onglet Formations : catalogue de huit formations, filtre par domaine, fiche détaillée et inscription ; recrutement de formateurs ; choix de la ville par roue ; thème sombre « terminal » avec motif informatique ; polices Inter et JetBrains Mono ; une couleur par domaine |
+| 1.4 à 1.6 | Connexion au serveur : comptes, examens surveillés et corrigés, badges, paiements simulés avec reçus, assistance |
+| 1.7 | Thèmes clair et sombre, écran d'ouverture animé, Mon espace selon le profil, abonnements, offres, état du service, profil professionnel |
+| 1.8 | Opportunités, stages, simulation d'entretien, laboratoires, protection des mineurs, double authentification, quatre yeux pour les actions sensibles |
+| 1.9 | Score de correspondance, badges de vérification, tableaux de bord et graphiques, contrats de mission, liste de garde, bourses, copie d'examen partagée, observatoire des salaires, notifications en langues nationales, export CSV, accords et contrats électroniques signés, inscription des entreprises comme personnes morales, nouvelle icône et fonds du patrimoine congolais |
 
 ## 17. Limites connues et évolutions prévues
 
 **Limites connues**
 
-- Les inscriptions et candidatures arrivent par courriel ; il n'y a pas encore de base de données centrale.
+- Les fonctions en ligne demandent le serveur de test (mode B du guide) ; sans lui, l'application fonctionne en mode autonome.
+- Le paiement est simulé : aucun prestataire réel n'est encore branché.
 - Sur le simulateur, la caméra et l'envoi de courriel ne sont pas disponibles. L'application l'indique par un message clair ; ces deux fonctions s'utilisent normalement sur un iPhone réel.
 - Les profils de professionnels sont des données fictives de démonstration.
 - L'application a été testée sur iOS uniquement. Le code et les autorisations sont prêts pour Android, mais l'application n'a pas été vérifiée sur un émulateur Android.
@@ -501,18 +531,10 @@ Le dépôt ne contient donc que le code source, les ressources et la configurati
 - Écran « Nouveautés » présentant le contenu de chaque version.
 - Photo de chaque professionnel, publiée avec la liste en ligne.
 
-## 18. Plateforme serveur (en cours)
+## 18. Plateforme serveur
 
-L'application mobile est la première partie d'une plateforme plus large, SankoTalent par SANKOVEYA Technologies, qui doit identifier, évaluer, former et mettre en relation les talents informatiques de la RD Congo. La partie serveur se construit étape par étape dans le dossier [`plateforme/`](plateforme/README.md).
+L'application se connecte à un serveur Supabase (base PostgreSQL, comptes, fonctions). Le code du serveur et du site web est tenu dans un projet séparé et privé ; ce dépôt contient tout le code source de l'application mobile, ce qui suffit pour la compiler et la tester.
 
-| Élément | État |
-|---|---|
-| Exigences fonctionnelles de la plateforme (54 sections) | Rédigées : [plateforme/docs/FUNCTIONAL_REQUIREMENTS.md](plateforme/docs/FUNCTIONAL_REQUIREMENTS.md) |
-| Rapport d'audit de l'existant | Rédigé : [plateforme/docs/AUDIT_REPORT.md](plateforme/docs/AUDIT_REPORT.md) |
-| Base de données PostgreSQL (Supabase) : 9 rôles, profils avec identifiants automatiques, candidatures avec historique, entreprises, consentements, journal d'audit, sécurité par ligne | Écrite et vérifiée par **36 tests de sécurité automatisés** |
-| Mise en ligne sur Supabase | Prochaine étape |
-| Connexion de l'application mobile au serveur (version 1.4) | À venir |
+Pour tester : suivre [GUIDE_PROFESSEUR.md](GUIDE_PROFESSEUR.md). L'adresse du serveur de test, sa clé publique et les comptes de démonstration sont transmis par courriel, jamais dans le dépôt.
 
-Les tests simulent des attaques réelles et vérifient qu'elles sont bloquées : lire le dossier d'un autre candidat, se donner le rôle d'administrateur, se déclarer admis, approuver sa propre demande de rôle (principe des quatre yeux) ou effacer le journal d'audit. Le détail est dans [plateforme/docs/TESTING.md](plateforme/docs/TESTING.md).
-
-Ce dossier est public : il ne contient aucune clé secrète ni aucune donnée réelle. Les secrets de connexion restent dans un fichier `.env` local, exclu par `.gitignore`.
+Ce dossier est public : il ne contient aucune clé secrète ni aucune donnée réelle.

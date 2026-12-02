@@ -1,0 +1,69 @@
+<ActionBar [title]="termine ? l.t('resultat.page') : publicId || l.t('examen.page')"></ActionBar>
+
+<!-- Copie remise : résultat affiché sur place -->
+<ScrollView *ngIf="termine">
+  <StackLayout class="ecran">
+    <ResultatExamen [tentative]="id"></ResultatExamen>
+  </StackLayout>
+</ScrollView>
+
+<GridLayout *ngIf="!termine" rows="auto, *, auto">
+  <!-- Bandeau fixe : chronomètre, progression, sauvegarde -->
+  <StackLayout row="0" class="examen-bandeau">
+    <GridLayout columns="*, auto">
+      <Label col="0" [text]="compteur" class="nom" verticalAlignment="center"></Label>
+      <GridLayout col="1" columns="auto, auto" class="chrono" [class.chrono-urgent]="urgent">
+        <Label col="0" text="&#xf2f2;" class="icone chrono-icone"></Label>
+        <Label col="1" [text]="chrono" class="chrono-texte"></Label>
+      </GridLayout>
+    </GridLayout>
+    <GridLayout class="jauge" [columns]="colonnesProgression"><GridLayout col="0" class="jauge-remplie"></GridLayout></GridLayout>
+    <WrapLayout style="margin-top: 10">
+      <Label *ngFor="let q of questions; let i = index" [text]="'' + (i + 1)" class="pastille-question"
+        [class.repondue]="repondue(q)" [class.active]="i === index" (tap)="allerA(i)"></Label>
+    </WrapLayout>
+    <Label *ngIf="messageSauvegarde" [text]="messageSauvegarde" class="etat-liste" [class.hors-ligne]="sauvegarde === 'echec'"></Label>
+  </StackLayout>
+
+  <ScrollView row="1">
+    <StackLayout class="ecran">
+      <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+      <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+      <StackLayout *ngIf="question" class="carte">
+        <WrapLayout>
+          <Label [text]="question.theme" class="badge" style="margin-right: 6"></Label>
+          <Label [text]="l.t(multiple ? 'examen.plusieurs' : fermee ? 'examen.une' : 'examen.ouverte')" class="badge badge-gris"></Label>
+        </WrapLayout>
+        <Label [text]="l.tr(question.enonce)" textWrap="true" class="examen-enonce"></Label>
+
+        <!-- Questions fermées : une ligne par réponse -->
+        <ng-container *ngIf="fermee">
+          <GridLayout *ngFor="let o of question.options" columns="28, *" class="option" [class.option-choisie]="choisi(o.id)"
+            (tap)="toucherOption($event, o.id)">
+            <Label col="0" class="icone option-case" [class.option-carree]="multiple" [class.cochee]="choisi(o.id)"
+              [text]="choisi(o.id) ? '&#xf00c;' : ''" verticalAlignment="top"></Label>
+            <Label col="1" [text]="l.tr(o.libelle)" textWrap="true" class="option-texte"></Label>
+          </GridLayout>
+        </ng-container>
+
+        <!-- Questions ouvertes : corrigées par un évaluateur humain -->
+        <ng-container *ngIf="!fermee">
+          <TextView class="champ champ-long" [hint]="l.t('examen.reponse')" [text]="question.texte"
+            (textChange)="changerTexte($any($event).value)" (blur)="finTexte()"></TextView>
+        </ng-container>
+      </StackLayout>
+
+      <Label *ngIf="question" [text]="l.t('examen.avertissement')" textWrap="true" class="formation-meta" style="margin-top: 14"></Label>
+    </StackLayout>
+  </ScrollView>
+
+  <!-- Navigation entre les questions -->
+  <GridLayout row="2" columns="*, 12, *" class="examen-pied" *ngIf="questions.length">
+    <Button col="0" [text]="l.t('examen.precedente')" class="bouton-secondaire" style="margin-top: 0" [isEnabled]="index > 0" (tap)="aller($event, -1)"></Button>
+    <Button *ngIf="index < questions.length - 1" col="2" [text]="l.t('examen.suivante')" class="bouton" style="margin-top: 0; height: 46"
+      (tap)="aller($event, 1)"></Button>
+    <Button *ngIf="index === questions.length - 1" col="2" [text]="l.t('examen.remettre')" class="bouton" style="margin-top: 0; height: 46"
+      [isEnabled]="!remise" (tap)="confirmerRemise($event)"></Button>
+  </GridLayout>
+</GridLayout>

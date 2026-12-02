@@ -1,0 +1,77 @@
+<ActionBar [title]="recu?.publicId || l.t('espace.recus')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <ActivityIndicator *ngIf="!recu && !erreur" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+
+    <!-- Le reçu, sur fond clair comme un document papier -->
+    <StackLayout *ngIf="recu" class="recu-papier" (loaded)="zoomer($event)">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="recu.vendeur.raison_sociale" class="recu-vendeur"></Label>
+          <Label [text]="recu.vendeur.adresse" textWrap="true" class="recu-petit"></Label>
+          <Label [text]="recu.vendeur.courriel" class="recu-petit"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t(recu.statutFiscal === 'certifie_dgi' ? 'recus.titre.facture' : 'recus.titre.recu')" textWrap="true" class="recu-titre" textAlignment="right"></Label>
+      </GridLayout>
+
+      <GridLayout columns="*, *" class="recu-bloc">
+        <StackLayout col="0">
+          <Label [text]="'NIF : ' + valeur(recu.vendeur.nif)" class="recu-petit"></Label>
+          <Label [text]="'RCCM : ' + valeur(recu.vendeur.rccm)" class="recu-petit"></Label>
+          <Label [text]="'ID. NAT. : ' + valeur(recu.vendeur.id_nat)" class="recu-petit"></Label>
+        </StackLayout>
+        <StackLayout col="1">
+          <Label [text]="l.t('recus.numero') + ' ' + recu.publicId" textWrap="true" class="recu-petit recu-gras" textAlignment="right"></Label>
+          <Label [text]="date()" textWrap="true" class="recu-petit" textAlignment="right"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <StackLayout class="recu-bloc">
+        <Label [text]="l.t('recus.client')" class="recu-etiquette"></Label>
+        <Label [text]="recu.clientNom" class="recu-texte recu-gras"></Label>
+        <Label *ngIf="recu.clientCourriel" [text]="recu.clientCourriel" class="recu-petit"></Label>
+        <Label *ngIf="recu.clientVille" [text]="recu.clientVille" class="recu-petit"></Label>
+      </StackLayout>
+
+      <GridLayout columns="*, 40, auto" class="recu-entete-lignes">
+        <Label col="0" [text]="l.t('recus.designation')" class="recu-etiquette"></Label>
+        <Label col="1" [text]="l.t('recus.qte')" class="recu-etiquette" textAlignment="center"></Label>
+        <Label col="2" [text]="l.t('recus.montant')" class="recu-etiquette" textAlignment="right"></Label>
+      </GridLayout>
+      <GridLayout *ngFor="let x of recu.lignes" columns="*, 40, auto" class="recu-ligne">
+        <StackLayout col="0">
+          <Label [text]="x.designation" textWrap="true" class="recu-texte"></Label>
+          <Label *ngIf="x.reference" [text]="x.reference" class="recu-petit"></Label>
+        </StackLayout>
+        <Label col="1" [text]="'' + x.quantite" class="recu-texte" textAlignment="center"></Label>
+        <Label col="2" [text]="montant(x.prixUnitaire * x.quantite)" class="recu-texte" textAlignment="right"></Label>
+      </GridLayout>
+
+      <GridLayout columns="*, auto" class="recu-total"><Label col="0" [text]="l.t('recus.ht')" class="recu-texte"></Label><Label col="1" [text]="montant(recu.ht)" class="recu-texte"></Label></GridLayout>
+      <GridLayout columns="*, auto" class="recu-total"><Label col="0" [text]="l.t('recus.tva') + ' ' + recu.tauxTva + ' %'" class="recu-texte"></Label><Label col="1" [text]="montant(recu.tva)" class="recu-texte"></Label></GridLayout>
+      <GridLayout columns="*, auto" class="recu-total recu-ttc"><Label col="0" [text]="l.t('recus.ttc')" class="recu-texte recu-gras"></Label><Label col="1" [text]="montant(recu.ttc)" class="recu-texte recu-gras"></Label></GridLayout>
+
+      <StackLayout class="recu-bloc">
+        <Label [text]="l.t('recus.paiement') + ' ' + l.t('paiement.moyen.' + recu.moyen) + ' · ' + recu.referencePaiement" textWrap="true" class="recu-petit"></Label>
+        <Label *ngIf="recu.referencePrestataire" [text]="l.t('paiement.reference') + ' : ' + recu.referencePrestataire" class="recu-petit"></Label>
+      </StackLayout>
+
+      <!-- Éléments de sécurité -->
+      <GridLayout columns="auto, *" class="recu-bloc">
+        <Image col="0" *ngIf="qr" [src]="qr" width="120" height="120" stretch="aspectFit"></Image>
+        <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
+          <Label [text]="l.t('recus.code')" class="recu-etiquette"></Label>
+          <Label [text]="recu.code" class="recu-code"></Label>
+          <Label [text]="'DEF : ' + (recu.defIdentifiant || l.t('recus.defAttente'))" textWrap="true" class="recu-petit" style="margin-top: 6"></Label>
+          <Label *ngIf="recu.dgiCode" [text]="'Code DGI : ' + recu.dgiCode" textWrap="true" class="recu-petit"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <Label [text]="recu.mention" textWrap="true" class="recu-mention" [class.recu-mention-simulation]="recu.statutFiscal === 'simulation'"></Label>
+    </StackLayout>
+
+    <Button *ngIf="recu" [text]="l.t('recus.verifier')" class="bouton-secondaire" (tap)="verifier($event)"></Button>
+    <Label *ngIf="recu" [text]="l.t('recus.explication')" textWrap="true" class="formation-meta" style="margin-top: 10; margin-bottom: 24"></Label>
+  </StackLayout>
+</ScrollView>

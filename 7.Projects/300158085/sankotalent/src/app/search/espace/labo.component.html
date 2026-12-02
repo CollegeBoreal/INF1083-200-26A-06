@@ -1,0 +1,57 @@
+<ActionBar [title]="titre || l.t('espace.laboratoires')"></ActionBar>
+<GridLayout rows="auto, *, auto, auto">
+  <!-- Consigne et chronomètre -->
+  <StackLayout row="0" class="ecran" style="padding-bottom: 4">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <ng-container *ngIf="lab">
+      <GridLayout columns="*, auto" style="margin-top: 6">
+        <Label col="0" [text]="consigneVisible ? l.t('labo.masquerConsigne') : l.t('labo.voirConsigne')" class="formation-meta texte-accent" (tap)="consigneVisible = !consigneVisible"></Label>
+        <Label col="1" *ngIf="!resultat" [text]="restant" class="prix" [class.texte-ambre]="depasse"></Label>
+      </GridLayout>
+      <StackLayout *ngIf="consigneVisible && !resultat && !indicatif" class="carte">
+        <Label [text]="consigne" textWrap="true" class="texte"></Label>
+        <Label [text]="l.t('labo.aide')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      </StackLayout>
+    </ng-container>
+  </StackLayout>
+
+  <!-- Terminal -->
+  <ScrollView row="1" #defilement *ngIf="lab && !resultat && !indicatif" style="background-color: #0B1220; margin: 0 12; border-radius: 10">
+    <StackLayout style="padding: 10">
+      <Label *ngFor="let li of lignes" [text]="li.texte" textWrap="true" class="mono"
+             [style.color]="li.commande ? '#22E39A' : '#E2E8F0'" style="font-size: 12"></Label>
+    </StackLayout>
+  </ScrollView>
+
+  <!-- Résultat -->
+  <ScrollView row="1" *ngIf="resultat || indicatif">
+    <StackLayout class="ecran">
+      <StackLayout class="carte carte-recommandee">
+        <Label [text]="(resultat || indicatif).score + ' %'" class="prix" style="font-size: 30"
+               [class.texte-accent]="(resultat || indicatif).reussi" [class.texte-ambre]="!(resultat || indicatif).reussi"></Label>
+        <Label [text]="(resultat || indicatif).reussi ? l.t('labo.resultat.reussi') : l.t('labo.resultat.seuil').replace('{n}', '' + lab.seuil)" textWrap="true" class="texte"></Label>
+        <Label *ngIf="indicatif" [text]="l.t('labo.indicatif')" textWrap="true" class="formation-meta texte-ambre" style="margin-top: 6"></Label>
+        <Label *ngIf="resultat?.hors_temps" [text]="l.t('labo.horsTemps')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+        <Label [text]="lab.public_id" class="formation-meta" style="margin-top: 6"></Label>
+      </StackLayout>
+      <GridLayout *ngFor="let d of detailsAffiches" columns="auto, *" class="carte">
+        <Label col="0" [text]="d.ok ? '✓' : '✗'" class="prix" [class.texte-accent]="d.ok" [class.texte-ambre]="!d.ok"></Label>
+        <Label col="1" [text]="d.texte" textWrap="true" class="texte" style="margin-left: 10"></Label>
+      </GridLayout>
+      <Button *ngIf="indicatif" [text]="l.t('labo.renvoyer')" class="bouton" [isEnabled]="!envoi" (tap)="soumettre()"></Button>
+    </StackLayout>
+  </ScrollView>
+
+  <!-- Saisie -->
+  <GridLayout row="2" *ngIf="lab && !resultat && !indicatif" columns="auto, *, auto, auto" style="margin: 8 12 0 12">
+    <Label col="0" [text]="invite" class="mono texte-accent" verticalAlignment="center" style="font-size: 12; margin-right: 6"></Label>
+    <TextField #saisie col="1" class="champ mono" style="margin: 0; font-size: 14" [text]="ligne" (textChange)="ligne = $any($event).value"
+               autocapitalizationType="none" autocorrect="false" returnKeyType="send" (returnPress)="valider()"></TextField>
+    <Label col="2" text="&#xf062;" class="icone" style="margin-left: 8" (tap)="precedente()"></Label>
+    <Label col="3" text="&#xf063;" class="icone" style="margin-left: 8" (tap)="suivante()"></Label>
+  </GridLayout>
+  <StackLayout row="3" *ngIf="lab && !resultat && !indicatif" style="padding: 4 12 12 12">
+    <Button [text]="envoi ? l.t('labo.envoi') : l.t('labo.soumettre')" class="bouton" [isEnabled]="!envoi" (tap)="soumettre()"></Button>
+  </StackLayout>
+</GridLayout>

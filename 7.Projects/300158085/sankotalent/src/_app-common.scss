@@ -52,34 +52,65 @@ Label, Button, TextField, TextView, TabView, ActionBar {
 
 // =====================================================================
 // Système de design SankoTalent 1.3 : thème sombre « terminal »
-//   Fond      #060B16 + motif (binaire, lignes de commande, circuits, carte réseau RDC)
-//   Surfaces  #0F1A2E  bordure #1E2C47
-//   Texte     #E6EDF7  secondaire #8A9BB5
-//   Accents   vert terminal #22E39A · cyan #22D3EE · violet #A78BFA · ambre #FBBF24
+//   v1.7 : thème clair par défaut, sombre automatique (classes .ns-light / .ns-dark posées par NativeScript)
+//   Toutes les couleurs passent par les variables ci-dessous (guide de conception, projet serveur)
+//   Fond : motif « terminal » conservé (binaire, commandes, carte réseau RDC), en version claire et sombre
+//   Une seule couleur d'accent ; ambre et rouge réservés aux alertes et aux erreurs
 //   Polices   Inter (texte) · JetBrains Mono (touches « code »)
 // =====================================================================
 
+// ---- Variables de thème -----------------------------------------------------
+// Sombre par défaut (au cas où la classe de thème manque), puis clair
+.ns-root, .ns-dark {
+  --fond: #0F172A; --carte: #1E293B; --champ: #0F172A; --bordure: #334155;
+  --texte: #F1F5F9; --texte-2: #94A3B8; --texte-3: #64748B;
+  --accent: #34D399; --sur-accent: #052E1F; --accent-doux: rgba(52, 211, 153, 0.14);
+  --alerte: #FBBF24; --erreur: #F87171;
+}
+.ns-light {
+  --fond: #F5F7FA; --carte: #FFFFFF; --champ: #F1F5F9; --bordure: #E2E8F0;
+  --texte: #0F172A; --texte-2: #475569; --texte-3: #94A3B8;
+  --accent: #0E9F6E; --sur-accent: #FFFFFF; --accent-doux: rgba(14, 159, 110, 0.10);
+  --alerte: #B45309; --erreur: #DC2626;
+}
+// Fond du patrimoine congolais (fleuve et pirogue, village, minerais, silhouette de Lumumba), en filigrane léger :
+// le fond reste clair, les motifs se devinent. L'ancien motif « terminal » reste dans assets/fond/motif-*.jpg.
+.ns-light Page { background-image: url('~/assets/fond/congo-clair.png'); }
+// Cartes : frise discrète (village, fleuve, minerais) en bas de chaque carte claire
+.ns-light .carte { background-image: url('~/assets/fond/congo-bandeau-clair.png'); background-repeat: no-repeat; background-position: center bottom; background-size: 100% auto; }
+.ns-dark .carte { background-image: url('~/assets/fond/congo-bandeau-sombre.png'); background-repeat: no-repeat; background-position: center bottom; background-size: 100% auto; }
+
+// Silhouettes du patrimoine congolais, derrière le contenu de chaque onglet
+.silhouette { opacity: 0.07; horizontal-align: right; vertical-align: bottom; width: 78%; margin-bottom: 70; }
+.ns-light .silhouette { opacity: 0.06; }
+.ns-light .silhouette-sombre, .ns-dark .silhouette-clair { visibility: collapse; }
+.ns-root .silhouette-clair { visibility: collapse; }
+.ns-light .silhouette-clair { visibility: visible; }
+// Icône des en-têtes de section (examens, assistance, incidents)
+.entete-icone { color: var(--accent); font-size: 30; horizontal-align: left; }
+
 Page {
-  background-color: #060B16;
-  background-image: url('~/assets/fond/motif.jpg');
+  background-color: var(--fond);
+  background-image: url('~/assets/fond/congo-sombre.png');
   background-size: cover;
   background-position: center;
 }
-Label, Button, TextField, TextView { font-family: "Inter", "Inter-Regular"; font-weight: 400; color: #E6EDF7; }
-ActionBar { background-color: #060B16; color: #E6EDF7; }
-TabView { tab-background-color: #0B1424; selected-tab-text-color: #0E9F6E; tab-text-color: #7C8BA5; }
-TextField, TextView { placeholder-color: #5C6B85; }
+Label, Button, TextField, TextView { font-family: "Inter", "Inter-Regular"; font-weight: 400; color: var(--texte); }
+ActionBar { background-color: var(--fond); color: var(--texte); }
+// Barre d'onglets : couleurs communes ; le fond est réglé par plateforme (app.ios.scss, app.android.scss)
+TabView { selected-tab-text-color: var(--accent); tab-text-color: var(--texte-2); }
+TextField, TextView { placeholder-color: var(--texte-3); }
 
 .mono { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; }
 
 .ecran { padding: 12 20 120 20; }
-.invite { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 12; color: #22E39A; }
-.legende { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 12; color: #22D3EE; letter-spacing: 0.06; }
-.titre-xl { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 32; color: #FFFFFF; margin-bottom: 4; letter-spacing: -0.02; }
-.titre { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 22; color: #FFFFFF; letter-spacing: -0.01; }
-.sous-titre { font-size: 14; color: #8A9BB5; }
-.texte { font-size: 15; color: #C9D4E5; line-height: 4; }
-.nom { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 16; color: #FFFFFF; }
+.invite { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 12; color: var(--accent); }
+.legende { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 12; color: var(--accent); letter-spacing: 0.06; }
+.titre-xl { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 32; color: var(--texte); margin-bottom: 4; letter-spacing: -0.02; }
+.titre { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 22; color: var(--texte); letter-spacing: -0.01; }
+.sous-titre { font-size: 14; color: var(--texte-2); }
+.texte { font-size: 15; color: var(--texte); line-height: 4; }
+.nom { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 16; color: var(--texte); }
 
 .hero { background: linear-gradient(135deg, #0B2447, #0E4D64, #0B6E4F); border-radius: 24; padding: 22; margin-top: 16; border-width: 1; border-color: #1F6F6A; }
 .hero-invite { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 12; color: #7CF5C4; margin-bottom: 8; }
@@ -87,69 +118,218 @@ TextField, TextView { placeholder-color: #5C6B85; }
 .hero-texte { font-size: 14; color: #CFE3F2; margin-top: 6; }
 .hero-chiffre { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 44; color: #22E39A; }
 
-.carte { background-color: #0F1A2E; border-radius: 18; padding: 16; margin-top: 12; border-width: 1; border-color: #1E2C47; }
+.carte { background-color: var(--carte); border-radius: 18; padding: 16; margin-top: 12; border-width: 1; border-color: var(--bordure); }
 
-.avatar { width: 50; height: 50; border-radius: 25; background-color: #12324A; color: #22D3EE; font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 16; text-align: center; vertical-align: center; }
+.avatar { width: 50; height: 50; border-radius: 25; background-color: var(--accent-doux); color: var(--accent); font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 16; text-align: center; vertical-align: center; }
 .avatar-xl { width: 96; height: 96; border-radius: 48; font-size: 30; }
-.badge { background-color: rgba(34, 211, 238, 0.14); color: #22D3EE; font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 11; border-radius: 8; padding: 3 9; horizontal-align: left; margin-top: 4; }
+.badge { background-color: var(--accent-doux); color: var(--accent); font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 11; border-radius: 8; padding: 3 9; horizontal-align: left; margin-top: 4; }
 
-.icone { font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "fa-solid-900"; font-weight: 900; color: #22E39A; font-size: 16; vertical-align: center; }
-.pastille { width: 44; height: 44; border-radius: 12; background-color: rgba(34, 227, 154, 0.12); text-align: center; font-size: 17; }
-.pastille.cyan { background-color: rgba(34, 211, 238, 0.12); color: #22D3EE; }
-.pastille.violet { background-color: rgba(167, 139, 250, 0.14); color: #A78BFA; }
-.pastille.ambre { background-color: rgba(251, 191, 36, 0.14); color: #FBBF24; }
+.icone { font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "fa-solid-900"; font-weight: 900; color: var(--accent); font-size: 16; vertical-align: center; }
+.pastille { width: 44; height: 44; border-radius: 12; background-color: var(--accent-doux); text-align: center; font-size: 17; }
+.pastille.cyan { background-color: var(--accent-doux); color: var(--accent); }
+.pastille.violet { background-color: rgba(167, 139, 250, 0.14); color: var(--accent); }
+.pastille.ambre { background-color: rgba(251, 191, 36, 0.14); color: var(--alerte); }
 .avatar-icone { font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "fa-solid-900"; font-weight: 900; font-size: 36; }
-.chevron { color: #3D4C66; font-size: 14; }
+.chevron { color: var(--texte-3); font-size: 14; }
 
-.bouton { background-color: #22E39A; color: #04140D; font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 16; border-radius: 14; height: 54; margin-top: 24; }
-.bouton-secondaire { background-color: rgba(34, 211, 238, 0.12); color: #22D3EE; font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; border-radius: 14; height: 46; margin-top: 14; border-width: 1; border-color: rgba(34, 211, 238, 0.35); }
-.etiquette { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 12; color: #8A9BB5; margin-top: 14; }
-.champ { background-color: #0A1322; color: #E6EDF7; border-radius: 12; padding: 12 14; font-size: 15; margin: 6 0 0 0; border-width: 1; border-color: #22324F; placeholder-color: #5C6B85; }
+.bouton { background-color: var(--accent); color: var(--sur-accent); font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 16; border-radius: 14; height: 54; margin-top: 24; }
+.bouton-secondaire { background-color: var(--accent-doux); color: var(--accent); font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; border-radius: 14; height: 46; margin-top: 14; border-width: 1; border-color: var(--accent); }
+.etiquette { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 12; color: var(--texte-2); margin-top: 14; }
+.champ { background-color: var(--champ); color: var(--texte); border-radius: 12; padding: 12 14; font-size: 15; margin: 6 0 0 0; border-width: 1; border-color: var(--bordure); placeholder-color: var(--texte-3); }
 .champ-long { height: 110; }
 // Roue de choix de la ville (ListPicker)
-.roue { height: 140; margin-top: 6; color: #E6EDF7; background-color: #0A1322; border-radius: 12; border-width: 1; border-color: #22324F; font-family: "Inter", "Inter-Medium"; font-weight: 500; }
+.roue { height: 140; margin-top: 6; color: var(--texte); background-color: var(--champ); border-radius: 12; border-width: 1; border-color: var(--bordure); font-family: "Inter", "Inter-Medium"; font-weight: 500; }
 
 // Bouton de langue FR / EN
-.langue { background-color: #0F1A2E; border-radius: 18; padding: 8 14; vertical-align: center; border-width: 1; border-color: #1E2C47; }
+.langue { background-color: var(--carte); border-radius: 18; padding: 8 14; vertical-align: center; border-width: 1; border-color: var(--bordure); }
 .langue-icone { font-size: 13; margin-right: 6; }
-.langue-texte { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 13; color: #22E39A; }
+.langue-texte { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 13; color: var(--accent); }
 
 // Actualisation de la liste des talents
-.actualiser { width: 38; height: 38; border-radius: 19; background-color: #0F1A2E; text-align: center; font-size: 15; margin-right: 8; border-width: 1; border-color: #1E2C47; }
-.etat-liste { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 11; color: #5FD3A8; margin-top: 4; }
-.etat-liste.hors-ligne { color: #FBBF24; }
+.actualiser { width: 38; height: 38; border-radius: 19; background-color: var(--carte); text-align: center; font-size: 15; margin-right: 8; border-width: 1; border-color: var(--bordure); }
+.etat-liste { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 11; color: var(--accent); margin-top: 4; }
+.etat-liste.hors-ligne { color: var(--alerte); }
 
 // Catégories de l'Accueil
-.categorie { background-color: #0F1A2E; border-radius: 18; padding: 12 12 14 12; margin-top: 12; border-width: 1; border-color: #1E2C47; }
+.categorie { background-color: var(--carte); border-radius: 18; padding: 12 12 14 12; margin-top: 12; border-width: 1; border-color: var(--bordure); }
 .categorie-image { height: 96; margin-bottom: 6; }
-.categorie-nom { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; color: #FFFFFF; text-align: center; }
-.categorie-nombre { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 11; color: #8A9BB5; text-align: center; margin-top: 2; }
+.categorie-nom { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; color: var(--texte); text-align: center; }
+.categorie-nombre { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 11; color: var(--texte-2); text-align: center; margin-top: 2; }
 
 // Filtre actif sur la page Talents
-.filtre { background-color: #22E39A; border-radius: 16; padding: 7 14; margin-top: 10; horizontal-align: left; }
-.filtre-texte { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 13; color: #04140D; }
-.filtre-fermer { color: #04140D; font-size: 12; margin-left: 8; }
+.filtre { background-color: var(--accent); border-radius: 16; padding: 7 14; margin-top: 10; horizontal-align: left; }
+.filtre-texte { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 13; color: var(--sur-accent); }
+.filtre-fermer { color: var(--sur-accent); font-size: 12; margin-left: 8; }
 
 // Vraie photo du métier en bandeau (catégorie filtrée, fiche d'un talent)
-.bandeau-photo { height: 170; border-radius: 18; margin-top: 12; background: linear-gradient(135deg, #0B2447, #0E4D64); border-width: 1; border-color: #1E2C47; }
+.bandeau-photo { height: 170; border-radius: 18; margin-top: 12; background-color: var(--carte); border-width: 1; border-color: var(--bordure); border-width: 1; border-color: var(--bordure); }
 .bandeau-titre { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 13; color: #FFFFFF; background-color: rgba(6, 11, 22, 0.72); border-radius: 10; padding: 5 12; vertical-align: bottom; horizontal-align: left; margin: 12; }
 
 // ===== Formations =====
 .puces { margin-top: 14; }
-.puce { background-color: #0F1A2E; border-radius: 16; padding: 7 14; margin: 0 8 8 0; horizontal-align: left; border-width: 1; border-color: #1E2C47; }
-.puce-texte { font-family: "Inter", "Inter-Medium"; font-weight: 500; font-size: 13; color: #8A9BB5; }
-.puce.active { background-color: #22E39A; border-color: #22E39A; }
-.puce.active .puce-texte { color: #04140D; font-family: "Inter", "Inter-SemiBold"; font-weight: 600; }
+.puce { background-color: var(--carte); border-radius: 16; padding: 7 14; margin: 0 8 8 0; horizontal-align: left; border-width: 1; border-color: var(--bordure); }
+.puce-texte { font-family: "Inter", "Inter-Medium"; font-weight: 500; font-size: 13; color: var(--texte-2); }
+.puce.active { background-color: var(--accent); border-color: var(--accent); }
+.puce.active .puce-texte { color: var(--sur-accent); font-family: "Inter", "Inter-SemiBold"; font-weight: 600; }
 
 .formation-code { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 13; text-align: center; vertical-align: center; width: 58; height: 58; border-radius: 14; }
-.formation-meta { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 11; color: #8A9BB5; margin-top: 4; }
-.inscrit { background-color: rgba(34, 227, 154, 0.16); color: #22E39A; font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 11; border-radius: 8; padding: 3 9; horizontal-align: left; margin-top: 6; }
+// Symbole 3D d'une formation, posé sur une pastille teintée de la couleur du domaine
+.formation-symbole { width: 58; height: 58; border-radius: 16; padding: 7; vertical-align: center; }
+.formation-symbole-xl { width: 96; height: 96; border-radius: 24; padding: 12; }
+.formation-symbole-image { width: 100%; height: 100%; }
+.formation-meta { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 11; color: var(--texte-2); margin-top: 4; }
+.inscrit { background-color: var(--accent-doux); color: var(--accent); font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 11; border-radius: 8; padding: 3 9; horizontal-align: left; margin-top: 6; }
 
-.formateur { background: linear-gradient(135deg, #2A1B5C, #4C1D95, #6D28D9); border-radius: 22; padding: 20; margin-top: 16; border-width: 1; border-color: #6D4BD8; }
-.formateur-titre { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 19; color: #FFFFFF; }
-.formateur-texte { font-size: 13; color: #E4DBFF; margin-top: 4; }
-.formateur-bouton { background-color: #FFFFFF; color: #4C1D95; font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 14; border-radius: 12; height: 42; margin-top: 14; }
+.formateur { background-color: var(--carte); border-width: 1; border-color: var(--bordure); border-radius: 22; padding: 20; margin-top: 16;  }
+.formateur-titre { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 19; color: var(--texte); }
+.formateur-texte { font-size: 13; color: var(--texte); margin-top: 4; }
+.formateur-bouton { background-color: var(--accent); color: var(--sur-accent); font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 14; border-radius: 12; height: 42; margin-top: 14; }
 
-.ligne-module { font-size: 14; color: #C9D4E5; margin-top: 8; }
-.puce-module { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 12; color: #22E39A; margin-top: 8; }
-.erreur { font-size: 13; color: #F87171; margin-top: 10; }
+.ligne-module { font-size: 14; color: var(--texte); margin-top: 8; }
+.puce-module { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 12; color: var(--accent); margin-top: 8; }
+.erreur { font-size: 13; color: var(--erreur); margin-top: 10; }
+
+// Jauge de complétion du dossier
+.jauge { height: 8; border-radius: 4; background-color: var(--bordure); margin-top: 6; }
+.jauge-remplie { height: 8; border-radius: 4; background-color: var(--accent); }
+
+// ---- Examens de compétences ----------------------------------------------
+.examen-entete { background-color: var(--carte); border-width: 1; border-color: var(--bordure); border-radius: 22; padding: 20; }
+.examen-entete-titre { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 20; color: var(--texte); }
+.examen-entete-texte { font-size: 13; color: var(--texte-2); margin-top: 4; }
+.carte-recommandee { border-color: var(--accent); border-width: 1.5; }
+.badge-vert { background-color: var(--accent-doux); color: var(--accent); }
+.badge-rouge { background-color: rgba(248, 113, 113, 0.16); color: var(--erreur); }
+.badge-gris { background-color: rgba(138, 155, 181, 0.16); color: var(--texte-2); }
+
+.examen-bandeau { background-color: var(--champ); padding: 12 20 10 20; border-bottom-width: 1; border-color: var(--bordure); }
+.chrono { background-color: var(--accent-doux); border-radius: 12; padding: 6 12; }
+.chrono-icone { color: var(--accent); font-size: 13; margin-right: 6; }
+.chrono-texte { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 16; color: var(--accent); }
+.chrono-urgent { background-color: rgba(248, 113, 113, 0.16); }
+.chrono-urgent .chrono-icone, .chrono-urgent .chrono-texte { color: var(--erreur); }
+.pastille-question { width: 30; height: 30; border-radius: 15; margin: 0 6 6 0; text-align: center; font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 12; color: var(--texte-2); background-color: var(--carte); border-width: 1; border-color: var(--bordure); }
+.pastille-question.repondue { color: var(--accent); border-color: var(--accent); }
+.pastille-question.active { background-color: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
+
+.examen-enonce { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 17; color: var(--texte); margin-top: 12; line-height: 4; }
+.option { background-color: var(--champ); border-radius: 14; padding: 14; margin-top: 10; border-width: 1; border-color: var(--bordure); }
+.option-choisie { border-color: var(--accent); background-color: var(--accent-doux); }
+.option-case { width: 22; height: 22; border-radius: 11; border-width: 2; border-color: var(--texte-3); text-align: center; font-size: 11; color: var(--sur-accent); }
+.option-case.option-carree { border-radius: 6; }
+.option-case.cochee { background-color: var(--accent); border-color: var(--accent); }
+.option-texte { font-size: 15; color: var(--texte); margin-left: 6; }
+.examen-pied { background-color: var(--champ); padding: 10 20 14 20; border-top-width: 1; border-color: var(--bordure); }
+
+.resultat { background-color: var(--accent); border-radius: 24; padding: 24; margin-top: 8; }
+.resultat-echec { background-color: var(--alerte); }
+.resultat-invite { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 12; color: var(--sur-accent); }
+.resultat-chiffre { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 58; color: var(--sur-accent); margin-top: 6; }
+.resultat-statut { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 20; color: var(--sur-accent); }
+.resultat-detail { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-weight: 400; font-size: 12; color: var(--sur-accent); margin-top: 8; }
+.jauge-ambre { background-color: var(--alerte); }
+.texte-ambre { color: var(--alerte); }
+
+// ---- Droit d'auteur ---------------------------------------------------------
+.copyright { font-family: "JetBrains Mono", "JetBrainsMono-Regular"; font-size: 11; color: var(--texte-3); text-align: center; margin-top: 28; }
+.copyright-petit { font-size: 10; margin-top: 2; margin-bottom: 12; }
+
+// ---- Sanko, l'assistant -----------------------------------------------------
+.sanko-invite { background-color: var(--carte); border-width: 1; border-color: var(--bordure); border-radius: 18; padding: 14; margin-top: 16; border-width: 1; border-color: var(--accent-doux); }
+.sanko-avatar { width: 52; height: 52; border-radius: 26; background-color: var(--accent); }
+.sanko-avatar-petit { width: 46; height: 46; border-radius: 23; }
+.sanko-avatar-texte { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 22; color: var(--sur-accent); text-align: center; vertical-align: center; }
+.sanko-bulle-icone { color: var(--accent); font-size: 20; }
+.sanko-entete { margin: 8 0 12 0; }
+.bulle { font-size: 15; padding: 12 14; border-radius: 18; margin-top: 10; max-width: 300; }
+.bulle-sanko { background-color: var(--carte); color: var(--texte); border-width: 1; border-color: var(--bordure); border-bottom-left-radius: 4; }
+.bulle-moi { background-color: var(--accent); color: var(--sur-accent); border-bottom-right-radius: 4; }
+.bulle-support { background-color: rgba(244, 114, 182, 0.12); color: var(--texte); border-width: 1; border-color: rgba(244, 114, 182, 0.35); border-bottom-left-radius: 4; }
+.bulle-attente { color: var(--texte-2); font-style: italic; }
+.bulle-action { background-color: var(--accent-doux); color: var(--accent); font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 13; border-radius: 12; height: 36; padding: 0 14; margin-top: 6; }
+.sanko-saisie { background-color: var(--champ); padding: 10 16; border-top-width: 1; border-color: var(--bordure); }
+.sanko-envoyer { background-color: var(--accent); color: var(--sur-accent); border-radius: 22; width: 46; height: 46; font-size: 17; }
+.sanko-pied { background-color: var(--champ); padding: 0 16 10 16; text-align: center; margin-top: 0; }
+
+// ---- Mon espace -------------------------------------------------------------
+.espace { padding: 4 16; }
+.espace-ligne { padding: 12 0; border-bottom-width: 1; border-color: var(--bordure); }
+.espace-ligne.derniere { border-bottom-width: 0; }
+.espace-icone { width: 40; height: 40; border-radius: 12; text-align: center; font-size: 17; }
+.compteur { background-color: #F87171; color: #FFFFFF; font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 12; border-radius: 11; min-width: 22; height: 22; padding: 0 7; text-align: center; }
+.vide { padding: 28; }
+.vide-icone { font-size: 34; color: var(--texte-3); text-align: center; margin-bottom: 10; }
+.non-lue { border-color: var(--accent); }
+.badge-medaille { width: 64; height: 64; border-radius: 32; border-width: 2; }
+.etoile { font-size: 28; color: var(--alerte); text-align: center; }
+.mini-stat { background-color: var(--champ); border-radius: 12; padding: 10 12; }
+.mini-stat-chiffre { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 16; color: var(--texte); }
+.assistance-entete { background-color: var(--carte); border-width: 1; border-color: var(--bordure); }
+
+// ---- Paiement simulé et fiches de paie ---------------------------------------
+.simulation { background-color: rgba(251, 191, 36, 0.12); border-radius: 14; padding: 12; border-width: 1; border-color: rgba(251, 191, 36, 0.4); }
+.simulation-texte { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 11; color: var(--alerte); margin-left: 10; }
+.prix { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 17; color: var(--accent); }
+.prix-xl { font-size: 24; }
+.ligne-recu { padding: 9 0; border-bottom-width: 1; border-color: var(--bordure); }
+.valeur-recu { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 13; color: var(--texte); }
+.qr-cadre { background-color: #FFFFFF; border-radius: 16; padding: 10; margin-top: 16; margin-bottom: 8; }
+
+// ---- Reçu normalisé : document clair, lisible et imprimable ------------------
+.recu-papier { background-color: #F8FAFC; border-radius: 16; padding: 18; margin-top: 8; }
+.recu-vendeur { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 16; color: #0B1424; }
+.recu-titre { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 12; color: #0E9F6E; max-width: 130; }
+.recu-bloc { margin-top: 12; padding-top: 10; border-top-width: 1; border-color: #CBD5E1; }
+.recu-etiquette { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 10; color: #64748B; }
+.recu-texte { font-size: 13; color: #0F172A; }
+.recu-petit { font-size: 11; color: #334155; }
+.recu-gras { font-weight: 700; }
+.recu-entete-lignes { margin-top: 12; padding: 6 0; border-top-width: 1; border-bottom-width: 1; border-color: #0F172A; }
+.recu-ligne { padding: 8 0; border-bottom-width: 1; border-color: #E2E8F0; }
+.recu-total { padding: 4 0; }
+.recu-ttc { border-top-width: 1; border-color: #0F172A; margin-top: 4; padding-top: 8; }
+.recu-code { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 15; color: #0F172A; letter-spacing: 0.05; }
+.recu-mention { font-size: 11; color: #0E9F6E; margin-top: 12; text-align: center; }
+.recu-mention-simulation { color: #B45309; font-weight: 700; }
+
+// ---- Incidents ----------------------------------------------------------------
+.incident-entete { background-color: var(--carte); border-width: 1; border-color: var(--bordure); }
+.frise-point { width: 22; height: 22; border-radius: 11; border-width: 2; border-color: var(--texte-3); text-align: center; font-size: 10; color: var(--sur-accent); }
+.frise-point.frise-atteinte { background-color: var(--accent); border-color: var(--accent); }
+.frise-trait { width: 2; height: 16; background-color: var(--bordure); }
+.frise-trait.frise-atteinte { background-color: var(--accent); }
+.texte-accent { color: var(--accent); }
+.fond-accent-doux { background-color: var(--accent-doux); }
+
+// ---- Écran d'ouverture et maintenance ------------------------------------------
+.ouverture { background-color: var(--fond); }
+.ouverture-slogan { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 22; color: var(--texte); text-align: center; margin: 22 40 0 40; }
+.ouverture-societe { font-family: "JetBrains Mono", "JetBrainsMono-Medium"; font-weight: 500; font-size: 11; color: var(--texte-2); text-align: center; margin-top: 8; letter-spacing: 0.12; }
+.maintenance { background-color: var(--fond); padding: 0 32; }
+.maintenance-titre { font-family: "Inter", "Inter-Bold"; font-weight: 700; font-size: 30; color: var(--texte); text-align: center; margin-top: 28; }
+.maintenance-texte { font-size: 17; color: var(--texte); text-align: center; margin-top: 10; }
+.maintenance-retour { font-size: 13; color: var(--texte-2); text-align: center; margin-top: 14; }
+.maintenance-lien { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; color: var(--accent); text-align: center; margin-top: 22; }
+.maintenance-copyright { font-size: 12; color: var(--texte-3); text-align: center; margin-bottom: 28; }
+
+// ---- v1.7 : recherche unique, raccourcis, offres, état du service (voir DESIGN.md) ----
+.recherche-champ { background-color: var(--carte); border-radius: 14; border-width: 1; border-color: var(--bordure); padding: 12 14; margin-top: 16; }
+.recherche-icone { color: var(--texte-3); font-size: 15; margin-right: 10; }
+.recherche-indice { font-family: "Inter", "Inter-Regular"; font-size: 15; color: var(--texte-3); vertical-align: center; }
+.recherche-saisie { font-family: "Inter", "Inter-Regular"; font-size: 16; color: var(--texte); placeholder-color: var(--texte-3); background-color: transparent; border-width: 0; padding: 0; }
+.raccourci { background-color: var(--carte); border-radius: 14; border-width: 1; border-color: var(--bordure); padding: 12 8; }
+.raccourci-icone { font-size: 20; text-align: center; horizontal-align: center; }
+.raccourci-texte { font-family: "Inter", "Inter-Medium"; font-weight: 500; font-size: 12; color: var(--texte); text-align: center; margin-top: 6; }
+
+.offre-bandeau { background-color: var(--accent-doux); border-radius: 16; border-width: 1; border-color: var(--accent); padding: 12 14; margin-top: 14; }
+.offre-icone { font-size: 20; }
+.offre-titre { font-family: "JetBrains Mono", "JetBrainsMono-Bold"; font-weight: 700; font-size: 12; color: var(--accent); }
+.offre-texte { font-family: "Inter", "Inter-Medium"; font-weight: 500; font-size: 14; color: var(--texte); margin-top: 2; }
+
+.barre { margin-right: 1; border-radius: 1; }
+.barre-ok { background-color: var(--accent); }
+.barre-moyen { background-color: var(--alerte); }
+.barre-ko { background-color: var(--erreur); }
+.barre-vide { background-color: var(--bordure); }
+.talent-chrome { height: 46; horizontal-align: left; margin-top: 4; }
+.raccourci-actif { border-color: var(--accent); border-width: 2; background-color: var(--accent-doux); }

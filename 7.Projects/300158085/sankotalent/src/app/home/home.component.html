@@ -1,3 +1,7 @@
+<!-- Patrimoine congolais en silhouette, derrière le contenu (guide de conception, projet serveur) -->
+<GridLayout>
+  <Image src="~/assets/patrimoine/echangeur-clair.png" class="silhouette silhouette-clair" stretch="aspectFit" accessible="false"></Image>
+  <Image src="~/assets/patrimoine/echangeur-sombre.png" class="silhouette silhouette-sombre" stretch="aspectFit" accessible="false"></Image>
 <ScrollView>
   <StackLayout class="ecran">
     <GridLayout columns="*, auto, auto">
@@ -14,8 +18,8 @@
     <Label [text]="items.length + ' ' + (items.length > 1 ? l.t('talents.dispo') : l.t('talents.dispo1'))" class="sous-titre"></Label>
     <Label [text]="etat" class="etat-liste" [class.hors-ligne]="data.horsLigne"></Label>
 
-    <GridLayout *ngIf="categorieActive" class="bandeau-photo">
-      <Image [src]="categorieActive.photo" stretch="aspectFill" loadMode="async"></Image>
+    <GridLayout *ngIf="categorieActive && !eco.actif" class="bandeau-photo">
+      <Image *ngIf="categorieActive.photo" [src]="categorieActive.photo" stretch="aspectFill" loadMode="async"></Image>
       <Label [text]="nomFiltre" class="bandeau-titre"></Label>
     </GridLayout>
     <GridLayout *ngIf="nav.filtre" columns="auto, auto" class="filtre" (tap)="retirerFiltre($event)">
@@ -36,3 +40,4 @@
     </GridLayout>
   </StackLayout>
 </ScrollView>
+</GridLayout>

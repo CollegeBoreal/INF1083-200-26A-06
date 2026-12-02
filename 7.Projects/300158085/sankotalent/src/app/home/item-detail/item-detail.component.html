@@ -3,7 +3,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <GridLayout *ngIf="categorie" class="bandeau-photo" (loaded)="apparaitre($event, 0)">
-      <Image [src]="categorie.photo" stretch="aspectFill" loadMode="async"></Image>
+      <Image *ngIf="categorie.photo && !eco.actif" [src]="categorie.photo" stretch="aspectFill" loadMode="async"></Image>
       <Label [text]="l.tr(categorie.nom)" class="bandeau-titre"></Label>
     </GridLayout>
     <StackLayout class="carte" style="padding: 24">

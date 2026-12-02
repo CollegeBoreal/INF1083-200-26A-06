@@ -62,7 +62,7 @@ export class FormateurComponent {
     })
 
     const corps =
-      this.l.langue === 'fr'
+      this.l.base === 'fr'
         ? `Bonjour,\n\nJe souhaite devenir formateur avec SANKOVEYA.\n\nNom : ${this.nom}\nCourriel : ${this.courriel}\nTéléphone : ${this.telephone}\nVille : ${this.ville}\nDomaine : ${domaine}\nAnnées d'expérience : ${this.experience}\nCertifications : ${this.certifications}\nDisponibilité : ${dispo}\n\n${this.message}\n\nCordialement,`
         : `Hello,\n\nI would like to become an instructor with SANKOVEYA.\n\nName: ${this.nom}\nEmail: ${this.courriel}\nPhone: ${this.telephone}\nCity: ${this.ville}\nField: ${domaine}\nYears of experience: ${this.experience}\nCertifications: ${this.certifications}\nAvailability: ${dispo}\n\n${this.message}\n\nBest regards,`
     await envoyerCourriel(

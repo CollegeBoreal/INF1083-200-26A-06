@@ -1,0 +1,68 @@
+<ActionBar [title]="l.t('espace.incidents')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <StackLayout class="examen-entete incident-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+      <Label text="&#xf071;" class="icone entete-icone"></Label>
+      <Label [text]="l.t('incident.titre')" class="formateur-titre" style="margin-top: 10"></Label>
+      <Label [text]="l.t('incident.texte')" textWrap="true" class="formateur-texte"></Label>
+    </StackLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Button *ngIf="!nouveau && !chargement" [text]="l.t('incident.declarer')" class="bouton" (tap)="nouveau = true"></Button>
+
+    <!-- Déclaration -->
+    <StackLayout *ngIf="nouveau" class="carte" style="margin-top: 16">
+      <Label [text]="l.t('incident.declarer')" class="nom"></Label>
+
+      <Label [text]="l.t('incident.type')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let t of types" class="puce" [class.active]="type === t" (tap)="choisirType($event, t)">
+          <Label [text]="l.t('incident.type.' + t)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+
+      <Label [text]="l.t('incident.gravite')" class="etiquette"></Label>
+      <Label *ngIf="graviteForcee" [text]="l.t('incident.critiqueAuto')" textWrap="true" class="etat-liste hors-ligne"></Label>
+      <WrapLayout *ngIf="!graviteForcee" style="margin-top: 8">
+        <GridLayout *ngFor="let g of gravites" class="puce" [class.active]="gravite === g" (tap)="choisirGravite($event, g)">
+          <Label [text]="l.t('ticket.gravite.' + g)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+
+      <Label [text]="l.t('incident.quand')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let q of [0, 1, 2, 3]" class="puce" [class.active]="quand === q" (tap)="choisirQuand($event, q)">
+          <Label [text]="l.t('incident.quand.' + q)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+
+      <Label [text]="l.t('incident.resume')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="200" [hint]="l.t('incident.resume.ex')" [text]="titre" (textChange)="titre = $any($event).value"></TextField>
+
+      <Label [text]="l.t('incident.description')" class="etiquette"></Label>
+      <TextView class="champ champ-long" [hint]="l.t('incident.description.ex')" [text]="description" (textChange)="description = $any($event).value"></TextView>
+
+      <Label [text]="l.t('incident.reference')" class="etiquette"></Label>
+      <TextField class="champ" autocapitalizationType="allCharacters" [hint]="l.t('incident.reference.ex')" [text]="reference" (textChange)="reference = $any($event).value"></TextField>
+
+      <Label [text]="l.t('ticket.prudence')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+      <Button [text]="l.t('incident.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="declarer($event)"></Button>
+    </StackLayout>
+
+    <!-- Mes incidents -->
+    <Label *ngIf="liste.length" [text]="l.t('incident.mes')" class="legende" style="margin-top: 24"></Label>
+    <GridLayout *ngFor="let i of liste; let k = index" columns="*, auto" class="carte" [nsRouterLink]="['../incident', i.id]" (loaded)="apparaitre($event, k + 1)">
+      <StackLayout col="0">
+        <Label [text]="i.titre" textWrap="true" class="nom"></Label>
+        <Label [text]="i.publicId + ' · ' + l.t('incident.type.' + i.type)" class="formation-meta"></Label>
+        <WrapLayout style="margin-top: 6">
+          <Label [text]="l.t('incident.statut.' + i.statut)" class="badge" style="margin-right: 6"
+            [class.badge-vert]="i.statut === 'resolu' || i.statut === 'ferme'"></Label>
+          <Label *ngIf="i.statut !== 'resolu' && i.statut !== 'ferme'" [text]="delai(i)" class="badge badge-gris" [class.badge-rouge]="i.gravite === 'critique'"></Label>
+        </WrapLayout>
+      </StackLayout>
+      <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

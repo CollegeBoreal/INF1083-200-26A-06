@@ -1,0 +1,36 @@
+<ActionBar [title]="l.t('offres.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('offres.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+
+    <StackLayout *ngIf="!chargement && !os.nombre" class="carte vide">
+      <Label text="&#xf02b;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('offres.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+
+    <!-- Codes personnels -->
+    <Label *ngIf="os.codes.length" [text]="l.t('offres.mesCodes')" class="legende" style="margin-top: 18"></Label>
+    <GridLayout *ngFor="let c of os.codes; let i = index" columns="*, auto" class="carte carte-recommandee" (tap)="ouvrir($event, c)" (loaded)="apparaitre($event, i)">
+      <StackLayout col="0">
+        <Label [text]="c.code" class="nom mono" style="font-size: 18"></Label>
+        <Label [text]="l.t('offres.cible.' + c.cible) + ' · ' + l.t('offres.finDans').replace('{t}', restant(c.fin))" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="l.t('offres.saisir')" textWrap="true" class="formation-meta" style="margin-top: 4"></Label>
+      </StackLayout>
+      <Label col="1" [text]="'−' + c.remise + ' %'" class="prix-xl texte-accent" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <!-- Promotions en cours -->
+    <Label *ngIf="os.offres.length" [text]="l.t('offres.enCours')" class="legende" style="margin-top: 18"></Label>
+    <GridLayout *ngFor="let o of os.offres; let i = index" columns="*, auto" class="carte" (tap)="ouvrir($event, o)" (loaded)="apparaitre($event, i + os.codes.length)">
+      <StackLayout col="0">
+        <Label [text]="l.base === 'fr' ? o.titreFr : o.titreEn" textWrap="true" class="nom"></Label>
+        <Label *ngIf="o.prix !== null && o.prixPromo !== null" [text]="o.prixPromo + ' USD  (' + o.prix + ' USD)'" class="prix"></Label>
+        <Label [text]="l.t('offres.finDans').replace('{t}', restant(o.fin))" class="formation-meta"></Label>
+      </StackLayout>
+      <Label col="1" [text]="'−' + o.remise + ' %'" class="prix-xl texte-accent" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Label [text]="l.t('offres.mentions')" textWrap="true" class="formation-meta" style="margin-top: 14"></Label>
+  </StackLayout>
+</ScrollView>
