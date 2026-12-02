@@ -1,0 +1,45 @@
+<ScrollView class="welcome">
+  <StackLayout class="welcome-content">
+    <Label text="🎬" class="welcome-logo"></Label>
+    <Label text="LingoScroll" class="welcome-title"></Label>
+    <Label text="Scroll. Laugh. Learn a language." class="welcome-subtitle" textWrap="true"></Label>
+
+    <Label text="I speak" class="section-title"></Label>
+    <FlexboxLayout class="choices" flexWrap="wrap">
+      @for (lang of languages; track lang.code) {
+        <Label
+          [text]="lang.flag + '  ' + lang.name"
+          class="choice"
+          [class.choice-selected]="nativeLang() === lang.code"
+          (tap)="chooseNative(lang.code)"
+        ></Label>
+      }
+    </FlexboxLayout>
+
+    <Label text="I want to learn" class="section-title"></Label>
+    <FlexboxLayout class="choices" flexWrap="wrap">
+      @for (lang of targetChoices(); track lang.code) {
+        <Label
+          [text]="lang.flag + '  ' + lang.name"
+          class="choice"
+          [class.choice-selected]="targetLang() === lang.code"
+          (tap)="chooseTarget(lang.code)"
+        ></Label>
+      }
+    </FlexboxLayout>
+
+    <Label text="My level" class="section-title"></Label>
+    <FlexboxLayout class="choices" flexWrap="wrap">
+      @for (lvl of levels; track lvl.code) {
+        <Label
+          [text]="lvl.emoji + '  ' + lvl.label"
+          class="choice"
+          [class.choice-selected]="level() === lvl.code"
+          (tap)="chooseLevel(lvl.code)"
+        ></Label>
+      }
+    </FlexboxLayout>
+
+    <Button text="Start scrolling 🚀" class="primary-btn" (tap)="start()"></Button>
+  </StackLayout>
+</ScrollView>

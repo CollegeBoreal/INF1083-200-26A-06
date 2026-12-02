@@ -2,227 +2,281 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ================================================================
-   Waypoint — design
-   Encre #141414 · Accent #C8361E · Fond #F4F4F2 · Blanc #FFFFFF
-   Polices : Inter (src/fonts/Inter-*.ttf) et Material Icons
-   (src/fonts/MaterialIcons-Regular.ttf). Voir README.
-   ================================================================ */
-
-Page, .r { font-family: "Inter", "Inter-Regular"; color: #141414; }
-.sb { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; }
-.b  { font-family: "Inter", "Inter-Bold"; font-weight: bold; }
-.xb { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; }
-
-.ico { font-family: "Material Icons", "MaterialIcons-Regular"; font-size: 22; }
-
-/* ---------- Animations d'entrée ---------- */
-/* Glissement seulement : le contenu reste toujours visible, même si l'animation ne se lance pas. */
-@keyframes entree {
-  from { transform: translate(0, 14); }
-  to   { transform: translate(0, 0); }
+/* ---------- Welcome ---------- */
+.welcome {
+  background: linear-gradient(to bottom, #1e1b4b, #4c1d95);
 }
-.entree   { animation-name: entree; animation-duration: 380; animation-timing-function: ease-out; }
-.entree-2 { animation-name: entree; animation-duration: 380; animation-delay: 60;  animation-timing-function: ease-out; }
-.entree-3 { animation-name: entree; animation-duration: 380; animation-delay: 120; animation-timing-function: ease-out; }
-
-/* ---------- Mise en page ---------- */
-.fond { background-color: #F4F4F2; }
-.fond-blanc { background-color: #FFFFFF; }
-.page { padding: 16 20 28 20; }
-.pied { padding: 12 20 24 20; background-color: #F4F4F2; }
-.pied-blanc { padding: 12 20 24 20; background-color: #FFFFFF; }
-
-/* ---------- Texte ---------- */
-.titre { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 32; color: #141414; letter-spacing: -0.02; line-height: 2; }
-.titre-moyen { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 28; color: #141414; letter-spacing: -0.02; }
-.sur-titre { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; color: #5F6368; margin-bottom: 2; }
-.texte { font-size: 16; color: #5F6368; line-height: 4; }
-.petit { font-size: 13; color: #5F6368; }
-.etiquette { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 12; color: #5F6368; letter-spacing: 0.06; margin: 24 0 10 4; }
-.oeil { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 12; color: #C8361E; letter-spacing: 0.08; margin-bottom: 6; }
-.oeil-clair { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 12; color: #FFB4A6; letter-spacing: 0.08; }
-.accent-texte { color: #C8361E; }
-.blanc { color: #FFFFFF; }
-.gris-clair { color: #BDBDB8; }
-.centre { text-align: center; }
-
-/* ---------- Logo ---------- */
-.logo-tuile { width: 48; height: 48; border-radius: 13; background-color: #141414; }
-.logo-tuile-clair { background-color: #FFFFFF; }
-.marche { width: 7; border-radius: 2; background-color: #FFFFFF; margin: 0 1.5; }
-.marche-sombre { background-color: #141414; }
-.marche-1 { height: 9; }
-.marche-2 { height: 16; }
-.marche-3 { height: 21; }
-.point { width: 6; height: 6; border-radius: 3; background-color: #C8361E; margin-bottom: 2; }
-.logo-nom { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 26; color: #FFFFFF; margin-left: 10; letter-spacing: -0.03; }
-.logo-nom-clair { color: #141414; }
-
-/* ---------- Boutons (zone tactile ≥ 48) ---------- */
-.btn { height: 56; border-radius: 16; padding: 0 18; }
-.btn-accent { background-color: #C8361E; }
-.btn-noir { background-color: #141414; }
-.btn-gris { background-color: #EAEAE6; }
-.btn-blanc { background-color: #FFFFFF; border-width: 1; border-color: #DADAD6; }
-.btn-txt { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 16; color: #FFFFFF; }
-.btn-txt-noir { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 16; color: #141414; }
-.btn-ico { font-size: 20; color: #FFFFFF; margin-right: 8; }
-.btn-ico-noir { font-size: 20; color: #141414; margin-right: 8; }
-
-.rond-btn { width: 44; height: 44; border-radius: 22; background-color: #FFFFFF; }
-.rond-btn-gris { width: 44; height: 44; border-radius: 22; background-color: #F4F4F2; }
-.rond-btn-noir { width: 48; height: 48; border-radius: 24; background-color: #141414; }
-.rond-ico { font-size: 24; color: #141414; text-align: center; vertical-align: center; }
-.rond-ico-blanc { font-size: 26; color: #FFFFFF; text-align: center; vertical-align: center; }
-
-/* ---------- Champs & pastilles ---------- */
-.question { background-color: #FFFFFF; border-radius: 20; padding: 18; margin-bottom: 12; }
-.q-num { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 12; color: #C8361E; letter-spacing: 0.06; }
-.q-titre { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 18; color: #141414; margin: 4 0 12 0; }
-.champ {
-  height: 52; padding: 0 16; font-size: 17; color: #141414;
-  background-color: #F4F4F2; border-radius: 14; border-width: 0; placeholder-color: #8C8C87;
+.welcome-content {
+  padding: 32 24;
 }
-.champ-espace { margin-top: 8; }
-.pastille { height: 44; border-radius: 22; padding: 0 16; background-color: #F4F4F2; margin: 0 8 8 0; }
-.pastille-active { background-color: #141414; }
-.pastille-txt { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; color: #141414; vertical-align: center; }
-.pastille-txt-actif { color: #FFFFFF; }
+.welcome-logo {
+  font-size: 64;
+  text-align: center;
+  margin-top: 24;
+}
+.welcome-title {
+  font-size: 40;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+.welcome-subtitle {
+  font-size: 17;
+  color: #c4b5fd;
+  text-align: center;
+  margin-bottom: 16;
+}
+.section-title {
+  font-size: 18;
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 20;
+  margin-bottom: 8;
+}
+.choices {
+  flex-direction: row;
+}
+.choice {
+  font-size: 16;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 22;
+  border-width: 2;
+  border-color: rgba(255, 255, 255, 0.25);
+  padding: 10 18;
+  margin: 4;
+}
+.choice-selected {
+  background-color: #facc15;
+  border-color: #facc15;
+  color: #1e1b4b;
+  font-weight: bold;
+}
+.primary-btn {
+  margin-top: 36;
+  font-size: 18;
+  font-weight: bold;
+  color: #1e1b4b;
+  background-color: #facc15;
+  border-radius: 28;
+  height: 56;
+  text-transform: none;
+}
 
-/* ---------- Progression en segments ---------- */
-.segments { margin: 14 0 4 0; }
-.seg { height: 6; border-radius: 3; background-color: #DADAD6; margin-right: 4; }
-.seg-plein { background-color: #C8361E; }
-.seg-sombre { background-color: #3A3A3A; }
+/* ---------- Feed ---------- */
+.feed {
+  background-color: #000000;
+}
+.card {
+  padding: 16 20 24 20;
+}
+.theme-0 { background: linear-gradient(to bottom, #ff512f, #dd2476); }
+.theme-1 { background: linear-gradient(to bottom, #4776e6, #8e54e9); }
+.theme-2 { background: linear-gradient(to bottom, #11998e, #38ef7d); }
+.theme-3 { background: linear-gradient(to bottom, #f7971e, #ffd200); }
+.theme-4 { background: linear-gradient(to bottom, #fc466b, #3f5efb); }
+.theme-5 { background: linear-gradient(to bottom, #0f2027, #2c5364); }
 
-/* ---------- Cartes ---------- */
-.carte { background-color: #FFFFFF; border-radius: 20; padding: 18; box-shadow: 0 2 12 rgba(20, 20, 20, 0.06); }
-.carte-noire { background-color: #141414; border-radius: 24; padding: 22; margin-top: 18; box-shadow: 0 8 24 rgba(20, 20, 20, 0.18); }
-.carte-gris { background-color: #F4F4F2; border-radius: 18; padding: 16; }
-.carte-alerte { background-color: #FFFFFF; border-radius: 20; padding: 16; margin-top: 16; border-width: 2; border-color: #C8361E; }
-.carte-titre { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 23; color: #FFFFFF; margin: 8 0 10 0; letter-spacing: -0.02; }
-.meta { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 14; color: #D6D6D2; vertical-align: center; }
-.meta-ico { font-size: 17; color: #D6D6D2; margin-right: 5; vertical-align: center; }
+.top-bar {
+  margin-top: 8;
+}
+.pill {
+  font-size: 14;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 16;
+  padding: 6 14;
+}
+.top-icon {
+  font-size: 26;
+  padding: 4 8;
+}
+.card-body {
+  padding-right: 56;
+}
+.emoji {
+  font-size: 110;
+  text-align: center;
+  margin-bottom: 8;
+}
+.tag {
+  font-size: 13;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 12;
+  padding: 4 12;
+  horizontal-align: center;
+  margin-bottom: 12;
+}
+.word {
+  font-size: 44;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+.phrase {
+  font-size: 30;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+.translation {
+  font-size: 20;
+  color: #fff7d6;
+  text-align: center;
+  margin-top: 6;
+}
+.example {
+  font-size: 20;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 24;
+  font-style: italic;
+}
+.example-native {
+  font-size: 15;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  margin-top: 4;
+}
+.key-chip {
+  font-size: 16;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 14;
+  padding: 8 14;
+  horizontal-align: center;
+  margin-top: 20;
+}
+.question {
+  font-size: 18;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin-bottom: 4;
+}
+.option {
+  font-size: 18;
+  font-weight: bold;
+  color: #1f2937;
+  background-color: #ffffff;
+  border-radius: 16;
+  padding: 14;
+  margin-top: 10;
+  text-align: center;
+}
+.option-correct {
+  background-color: #22c55e;
+  color: #ffffff;
+}
+.option-wrong {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+.option-faded {
+  opacity: 0.5;
+}
+.feedback {
+  font-size: 17;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 14;
+}
+.speak-btn {
+  font-size: 18;
+  font-weight: bold;
+  color: #1f2937;
+  background-color: #ffffff;
+  border-radius: 26;
+  padding: 14 28;
+  horizontal-align: center;
+  margin-top: 24;
+}
+.speak-btn-done {
+  background-color: #22c55e;
+  color: #ffffff;
+}
+.hint {
+  font-size: 14;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+.side-actions {
+  margin: 0 10 90 0;
+}
+.side-btn {
+  font-size: 32;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 28;
+  width: 56;
+  height: 56;
+}
+.side-label {
+  font-size: 12;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 16;
+}
 
-.puce { height: 32; border-radius: 16; padding: 0 12; background-color: #F4F4F2; margin-right: 8; }
-.puce-ico { font-size: 16; color: #141414; margin-right: 5; vertical-align: center; }
-.puce-txt { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 13; color: #141414; vertical-align: center; }
-
-/* ---------- Listes ---------- */
-.liste { background-color: #FFFFFF; border-radius: 20; padding: 2 16; box-shadow: 0 2 12 rgba(20, 20, 20, 0.05); }
-.liste-bordee { border-width: 1; border-color: #E8E8E4; border-radius: 20; padding: 2 16; }
-.ligne { min-height: 60; padding: 12 0; border-bottom-width: 1; border-bottom-color: #F0F0EC; }
-.ligne-derniere { border-bottom-width: 0; }
-.ligne-txt { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 16; color: #141414; vertical-align: center; }
-.ligne-txt-fait { color: #8C8C87; text-decoration: line-through; }
-.chevron { font-size: 22; color: #BDBDB8; vertical-align: center; }
-
-.coche { width: 28; height: 28; border-radius: 14; border-width: 2; border-color: #CFCFCA; margin-right: 14; vertical-align: center; }
-.coche-faite { background-color: #141414; border-color: #141414; }
-.coche-ico { font-size: 17; color: #FFFFFF; text-align: center; vertical-align: center; }
-
-.tuile-ico { width: 44; height: 44; border-radius: 13; background-color: #F4F4F2; margin-right: 14; vertical-align: center; }
-.tuile-ico-noire { background-color: #141414; }
-.tuile-ico-rouge { background-color: #FBE3DE; }
-.tuile-ico-txt { font-size: 22; color: #141414; text-align: center; vertical-align: center; }
-
-.badge { height: 26; border-radius: 13; padding: 0 10; background-color: #EDEDEA; vertical-align: center; }
-.badge-manquant { background-color: #FBE3DE; }
-.badge-txt { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 12; color: #141414; vertical-align: center; }
-.badge-txt-manquant { color: #8F2414; }
-
-.numero { width: 28; height: 28; border-radius: 14; background-color: #141414; margin-right: 14; vertical-align: top; }
-.numero-txt { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 13; color: #FFFFFF; text-align: center; vertical-align: center; }
-.etape-txt { font-size: 16; color: #141414; line-height: 4; }
-.etape-ligne { margin-bottom: 14; }
-
-/* ---------- Coffre ---------- */
-.doc { width: 48%; background-color: #FFFFFF; border-radius: 20; padding: 16; margin-bottom: 12; box-shadow: 0 2 12 rgba(20, 20, 20, 0.05); }
-.doc-image { width: 44; height: 44; border-radius: 12; }
-.doc-nom { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 15; color: #141414; margin-top: 22; }
-.doc-meta { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 12; color: #5F6368; margin-top: 2; }
-.doc-meta-rouge { color: #8F2414; }
-.vide-ico { font-size: 56; color: #BDBDB8; text-align: center; margin-top: 40; }
-
-/* ---------- Vidéos ---------- */
-.video { width: 48%; margin-bottom: 14; }
-.video-cadre { height: 230; border-radius: 18; background-color: #2A2A2A; }
-.video-play { width: 52; height: 52; border-radius: 26; background-color: rgba(255, 255, 255, 0.92); }
-.video-titre { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 14; color: #141414; margin-top: 8; }
-
-/* ---------- Partage ---------- */
-.carte-partage { width: 270; height: 480; background-color: #141414; border-radius: 28; padding: 28 24; box-shadow: 0 16 40 rgba(20, 20, 20, 0.25); }
-.gros-chiffre { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 76; color: #FFFFFF; letter-spacing: -0.04; }
-.partage-txt { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 20; color: #FFFFFF; }
-
-/* ---------- Barre de navigation ---------- */
-.nav { background-color: #FFFFFF; border-top-width: 1; border-top-color: #EAEAE6; padding: 8 0 18 0; }
-.nav-item { padding-top: 2; }
-.nav-ico { font-size: 25; color: #8C8C87; text-align: center; }
-.nav-txt { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 11; color: #8C8C87; text-align: center; margin-top: 2; }
-.nav-actif { color: #C8361E; }
-.video-cadre-yt { height: 120; background-color: #3A2A2A; }
-
-/* ---------- Vidéo de l'accueil ---------- */
-.carte-video { background-color: #FFFFFF; border-radius: 22; margin-top: 18; box-shadow: 0 4 16 rgba(20, 20, 20, 0.08); }
-.video-vignette { height: 190; background-color: #141414; border-top-left-radius: 22; border-top-right-radius: 22; }
-.video-img { border-top-left-radius: 22; border-top-right-radius: 22; }
-.video-duree { background-color: rgba(0, 0, 0, 0.72); color: #FFFFFF; font-size: 12; font-weight: bold; padding: 3 8; border-radius: 8; margin: 10; }
-.video-infos { padding: 14 16 16 16; }
-
-/* ---------- Vidéo de présentation (en tête de Mon parcours) ---------- */
-.hero { border-radius: 22; background-color: #141414; box-shadow: 0 10 28 rgba(20, 20, 20, 0.22); }
-.hero-web { background-color: transparent; }
-.hero-pastille { margin: 12; padding: 6 12; border-radius: 14; background-color: rgba(20, 20, 20, 0.6); }
-.hero-point { width: 8; height: 8; border-radius: 4; background-color: #FF6B4F; margin-right: 7; }
-.hero-pastille-txt { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 11; color: #FFFFFF; letter-spacing: 0.08; }
-
-/* ---------- Assistant IA ---------- */
-.carte-ia { background-color: #FFFFFF; border-radius: 20; padding: 14 16; margin-top: 18; box-shadow: 0 2 12 rgba(20, 20, 20, 0.06); }
-.carte-ia-tuile { width: 44; height: 44; border-radius: 13; background-color: #FBE3DE; margin-right: 14; vertical-align: center; }
-.carte-ia-ico { font-size: 22; color: #C8361E; text-align: center; vertical-align: center; }
-
-.chat-entete { padding: 14 20 12 20; background-color: #F4F4F2; border-bottom-width: 1; border-bottom-color: #EAEAE6; }
-.chat-avatar { width: 44; height: 44; border-radius: 22; background-color: #141414; margin-right: 12; }
-.chat-avatar-ico { font-size: 22; color: #FFFFFF; text-align: center; vertical-align: center; }
-.chat-nom { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 18; color: #141414; }
-.chat-point { width: 7; height: 7; border-radius: 4; background-color: #2E9E5B; margin-right: 6; }
-.chat-fil { padding: 18 20 24 20; }
-.chat-suggestion { background-color: #FFFFFF; border-radius: 16; padding: 14 16; margin-bottom: 8; box-shadow: 0 2 10 rgba(20, 20, 20, 0.05); }
-
-.bulle { border-radius: 20; padding: 12 16; margin-bottom: 10; max-width: 300; }
-.bulle-moi { background-color: #141414; border-bottom-right-radius: 6; margin-left: 48; }
-.bulle-ia { background-color: #FFFFFF; border-bottom-left-radius: 6; margin-right: 32; box-shadow: 0 2 10 rgba(20, 20, 20, 0.05); }
-.bulle-txt { font-size: 16; color: #141414; line-height: 4; }
-.bulle-txt-moi { color: #FFFFFF; }
-.bulle-attente { color: #8C8C87; font-style: italic; }
-
-.chat-saisie { padding: 10 16 10 16; background-color: #FFFFFF; border-top-width: 1; border-top-color: #EAEAE6; }
-.chat-champ { height: 48; padding: 0 16; font-size: 16; color: #141414; background-color: #F4F4F2; border-radius: 24; border-width: 0; placeholder-color: #8C8C87; margin-right: 10; }
-.chat-envoyer { width: 48; height: 48; border-radius: 24; background-color: #C8361E; }
-.chat-envoyer-off { background-color: #DADAD6; }
-
-/* ---------- Choix de la langue & voix de l'assistant ---------- */
-.langue { width: 48.5%; height: 76; background-color: #FFFFFF; border-radius: 18; padding: 14 16; margin-bottom: 10; box-shadow: 0 2 10 rgba(20, 20, 20, 0.05); }
-.langue-active { background-color: #141414; }
-.langue-nom { font-family: "Inter", "Inter-ExtraBold"; font-weight: 800; font-size: 19; color: #141414; }
-.langue-sous { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 12; color: #8C8C87; margin-top: 2; }
-
-.carte-voix { background-color: #141414; border-radius: 22; padding: 16; margin-top: 18; box-shadow: 0 8 24 rgba(20, 20, 20, 0.18); }
-.carte-voix .chat-avatar { background-color: #C8361E; }
-.voix-txt { font-family: "Inter", "Inter-SemiBold"; font-weight: 600; font-size: 15; color: #FFFFFF; line-height: 4; margin-top: 8; }
-.voix-rejouer { font-size: 20; color: #BDBDB8; text-align: center; vertical-align: center; }
-.voix-fermer { width: 32; height: 32; }
-.ondes { height: 34; }
-.onde { width: 4; border-radius: 2; background-color: #FF6B4F; margin-right: 4; opacity: 0.5; }
-.onde-active { opacity: 1; }
-
-.bulle-ecouter { margin-top: 8; }
-.bulle-ecouter-ico { font-size: 16; color: #C8361E; vertical-align: center; margin-right: 4; }
-.bulle-ecouter-txt { font-family: "Inter", "Inter-Bold"; font-weight: bold; font-size: 13; color: #C8361E; vertical-align: center; }
-.interrupteur { color: #C8361E; background-color: #C8361E; }
-
-/* Langue choisie : nom en blanc sur la tuile noire */
-.langue-active .langue-nom { color: #FFFFFF; }
-.langue-active .langue-sous { color: #BDBDB8; }
+/* ---------- Profile ---------- */
+.profile-content {
+  padding: 20;
+}
+.profile-learning {
+  font-size: 17;
+  font-weight: bold;
+  color: #4c1d95;
+  margin-bottom: 12;
+}
+.stat {
+  background-color: #f3f0ff;
+  border-radius: 16;
+  padding: 16;
+  margin: 6;
+}
+.stat-value {
+  font-size: 26;
+  font-weight: bold;
+  color: #1e1b4b;
+}
+.stat-label {
+  font-size: 13;
+  color: #6b7280;
+}
+.section-title-dark {
+  font-size: 18;
+  font-weight: bold;
+  color: #1e1b4b;
+  margin-top: 20;
+  margin-bottom: 8;
+}
+.empty {
+  font-size: 15;
+  color: #6b7280;
+}
+.fav-row {
+  font-size: 17;
+  color: #1f2937;
+  padding: 12 4;
+  border-bottom-width: 1;
+  border-bottom-color: #e5e7eb;
+}
+.secondary-btn {
+  margin-top: 28;
+  font-size: 16;
+  color: #ffffff;
+  background-color: #4c1d95;
+  border-radius: 24;
+  height: 50;
+  text-transform: none;
+}
+.danger-btn {
+  margin-top: 10;
+  font-size: 15;
+  color: #dc2626;
+  background-color: transparent;
+  text-transform: none;
+}
