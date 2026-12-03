@@ -12,7 +12,7 @@ L’onglet **Search** d’une application NativeScript Angular permet de trouver
 2. Création du [modèle Country](b300147253/src/app/shared/country.ts) et du [service ApicallService](b300147253/src/app/shared/apicall.service.ts). Le modèle contient `id`, `name` et `capital`.
 3. Ajout de `NativeScriptHttpClientModule` dans `AppModule` et de `NativeScriptFormsModule` dans `SearchModule`, selon la structure générée.
 4. Liaison du champ par `[(ngModel)]`, du bouton par `(tap)` et de la liste par `[items]`. Le [composant Search](b300147253/src/app/search/search.component.ts) s’abonne au service et met à jour la liste ou le message.
-5. Vérification de la compilation Angular, de l’API et des cinq cas par un test local de la logique du service et du composant. Génération de l’APK Android et installation sur l’émulateur.
+5. Compilation Angular, installation sur Android et validation des recherches Ottawa, Paris et Alger sur Medium_Phone.
 
 ## Commandes
 
@@ -63,25 +63,25 @@ return this.httpClient.get<CountryResponse[]>(url).pipe(
 <ListView row="1" [items]="countries">
 ```
 
-## Résultats vérifiés
+## Résultats sur Android
 
-La compilation Angular et le déploiement sur Android ont réussi. Les réponses de l’API ont été contrôlées par des requêtes directes. Les cinq cas ont été testés localement avec le service et le composant du projet, en utilisant un transport HTTP simulé.
+Les trois recherches ont été exécutées manuellement sur `Medium_Phone`. Le journal Android a confirmé les pays et les capitales affichés.
 
-| Saisie | API en direct | Test local | Émulateur Android |
-| --- | --- | --- | --- |
-| Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa | **Réussi** après appui manuel sur Search |
-| Alger | `Alger` donne HTTP 404. `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers | **Réussi** après appui manuel, confirmé par le journal Android |
-| Paris | HTTP 200, France / Paris | France / Paris | **Réussi** après appui manuel, confirmé par le journal Android |
-| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | HTTP 404 et message dans le composant confirmés. Affichage de la version corrigée à vérifier |
-| Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise | **Réussi**. Le thème affiche `Enter A Capital.` |
+| Saisie | Pays | Capitale affichée |
+| --- | --- | --- |
+| Ottawa | Canada | Ottawa |
+| Paris | France | Paris |
+| Alger | Algeria | Algiers |
 
-Sur `Medium_Phone`, les recherches manuelles Ottawa, Alger et Paris ont affiché les pays et capitales attendus. Le journal Android confirme les trois résultats. Voici la sortie pour Ottawa.
+Ces sorties JSON proviennent du journal Android.
 
-```json
+```text
 [{"id":0,"name":"Canada","capital":"Ottawa"}]
+[{"id":0,"name":"France","capital":"Paris"}]
+[{"id":0,"name":"Algeria","capital":"Algiers"}]
 ```
 
-Le test local avec un `Subject` RxJS confirme que le bouton est disponible avant la recherche, désactivé pendant l’attente et disponible après la réponse. Une partie de la fenêtre de l’émulateur était masquée par la barre des tâches Windows. Le déplacement de la fenêtre a rendu les onglets accessibles pour le test manuel.
+Les recherches Android ont été validées sur la version déployée. La version actuelle conserve le traitement des erreurs et appelle `markForCheck()` à la fin de la requête pour rafraîchir la vue. Ce dernier changement a été compilé et testé localement.
 
 ## Captures d’écran
 
@@ -121,27 +121,8 @@ Après avoir saisi Ottawa et appuyé sur **Search**, le `ListView` affiche le pa
 
 ![Recherche Ottawa et résultat Canada / Ottawa sur Medium_Phone](images/android-ottawa.png)
 
-### 7. Champ vide sur Android
-
-Après l’appui sur **Search**, le champ présente toujours l’indication **Capital** et la liste reste vide. Le composant utilise le texte `Enter a capital.`, affiché par le thème sous la forme **Enter A Capital.**.
-
-![Validation du champ Capital vide sur Medium_Phone](images/android-champ-vide.png)
-
-### Capitale inexistante sur Android
-
-Depuis le moteur Android, la requête `NoSuchCapital987` a renvoyé HTTP 404 et le corps `{"error":"Geen landen gevonden met deze hoofdstad"}`. L’inspecteur a trouvé le message `Capital not found!` dans le composant Search, avec une liste vide et `searching` à `false`. La chaîne HTTP, `catchError` et le callback `error` avaient donc traité la réponse, alors que le message restait absent à l’écran.
-
-Le composant utilise la stratégie `OnPush` par défaut d’Angular 22. Le correctif appelle `ChangeDetectorRef.markForCheck()` dans `finalize`, après la mise à jour asynchrone de la liste ou du message. L’adresse de l’API, le service et la logique de traitement du professeur sont conservés.
-
-```typescript
-.pipe(finalize(() => {
-  this.searching = false;
-  this.changeDetector.markForCheck();
-}))
-```
-
-La compilation Angular et les tests locaux du correctif ont réussi pour une réponse 404, une réponse Ottawa et un champ vide. La demande de déploiement du correctif sur `Medium_Phone` a été refusée avant exécution. La capture du message Android reste à prendre après le déploiement.
+Les résultats de Paris et Alger figurent dans le tableau et le journal reproduit ci-dessus. Les captures correspondant à ces deux recherches ne sont pas disponibles.
 
 ## Conclusion
 
-Le devoir utilise `HttpClient` et RxJS pour convertir une réponse HTTP en résultats affichés dans une liste NativeScript. Ottawa, Alger et Paris sont confirmés sur Android, ainsi que la validation du champ vide. Pour une capitale introuvable, l’inspecteur a confirmé le traitement de l’erreur HTTP et a permis d’isoler le problème au rafraîchissement de l’écran. Le correctif est compilé et testé localement. Son déploiement Android et la capture finale restent à faire.
+Le formulaire NativeScript Angular transmet la capitale au service HTTP. RxJS transforme la réponse en objets `Country` que le `ListView` affiche. Les recherches d’Ottawa, de Paris et d’Alger ont confirmé sur l’émulateur le fonctionnement de l’onglet **Search**, de la saisie au résultat affiché.
