@@ -1,0 +1,48 @@
+<ActionBar class="action-bar">
+    <NavigationButton visibility="hidden"></NavigationButton>
+
+    <GridLayout columns="50, *">
+        <Label
+            class="action-bar-title"
+            text="Browse"
+            colSpan="2">
+        </Label>
+
+        <Label
+            class="fas"
+            text="&#xf0c9;"
+            (tap)="onDrawerButtonTap()">
+        </Label>
+    </GridLayout>
+</ActionBar>
+
+<GridLayout class="page__content">
+
+    <StackLayout>
+
+        <AbsoluteLayout
+            width="300"
+            height="300"
+            class="bg-primary m-15"
+            borderRadius="20">
+
+            <Image
+                #cible
+                src="~/assets/cible.png"
+                width="80"
+                height="80"
+                stretch="aspectFit"
+                class="img-rounded">
+            </Image>
+
+        </AbsoluteLayout>
+
+        <Button
+            text="Animate"
+            (tap)="animate($any(cible))"
+            class="btn btn-primary btn-active">
+        </Button>
+
+    </StackLayout>
+
+</GridLayout>
