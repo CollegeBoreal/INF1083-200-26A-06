@@ -6,12 +6,12 @@ Carnet de campus organise les révisions par cours. L’étudiant peut ajouter u
 
 ## Les trois écrans
 
-Ces captures montrent l’aperçu web des trois onglets. Il reprend le service de révisions du projet et utilise le stockage local du navigateur. Les exemples affichés sont des données de démonstration.
+Les images PNG proviennent de l’émulateur Android. Les images JPEG montrent l’aperçu web.
 
 | Cours | Ajouter | Révisions |
 | --- | --- | --- |
 | Liste des cours et nombre de révisions restantes | Choix du cours et saisie de la tâche | Tâches à faire et terminées, avec possibilité de rouvrir une tâche |
-| [![Liste des cours et compteur](images/apercu-01-cours.jpg)](images/apercu-01-cours.jpg) | [![Formulaire de nouvelle révision](images/apercu-02-ajouter.jpg)](images/apercu-02-ajouter.jpg) | [![Liste des révisions et leur état](images/apercu-03-revisions.jpg)](images/apercu-03-revisions.jpg) |
+| [![Liste des cours et compteur](images/01-cours.png)](images/01-cours.png) | [![Formulaire de nouvelle révision](images/02-ajouter.png)](images/02-ajouter.png) | [![Liste des révisions et leur état](images/apercu-03-revisions.jpg)](images/apercu-03-revisions.jpg) |
 
 ## Patron et dépendances
 

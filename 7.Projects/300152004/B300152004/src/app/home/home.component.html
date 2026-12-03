@@ -1,0 +1,104 @@
+<ActionBar title="💰 BudgetMalin" class="bm-actionbar"></ActionBar>
+
+<GridLayout rows="*, auto" class="bm-page">
+
+  <!-- ACCUEIL -->
+  <ScrollView row="0" *ngIf="onglet === 0">
+    <StackLayout>
+      <StackLayout class="bm-hero">
+        <Label text="Solde actuel" class="bm-hero-label"></Label>
+        <Label [text]="svc.solde.toFixed(2) + ' $'" class="bm-hero-amount"></Label>
+        <GridLayout columns="*, *">
+          <StackLayout col="0" class="bm-chip">
+            <Label text="▲ Revenus" class="bm-chip-label"></Label>
+            <Label [text]="svc.revenus.toFixed(2) + ' $'" class="bm-chip-value"></Label>
+          </StackLayout>
+          <StackLayout col="1" class="bm-chip">
+            <Label text="▼ Dépenses" class="bm-chip-label"></Label>
+            <Label [text]="svc.depenses.toFixed(2) + ' $'" class="bm-chip-value"></Label>
+          </StackLayout>
+        </GridLayout>
+      </StackLayout>
+
+      <Label text="Mes budgets" class="bm-title"></Label>
+      <StackLayout *ngFor="let c of svc.categories" class="bm-card">
+        <GridLayout columns="auto, *, auto">
+          <Label col="0" [text]="icones[c]" class="bm-icon"></Label>
+          <Label col="1" [text]="c" class="bm-cat"></Label>
+          <Label col="2" [text]="svc.depenseCat(c).toFixed(0) + ' / ' + (svc.budgets[c] || 0) + ' $'"
+                 class="bm-amt" [class.bm-over-text]="svc.depasse(c)"></Label>
+        </GridLayout>
+        <Progress [value]="svc.pourcentage(c)" maxValue="100" class="bm-progress"
+                  [class.bm-over]="svc.depasse(c)"></Progress>
+        <Label *ngIf="svc.depasse(c)" text="⚠️ Budget dépassé !" class="bm-warn"></Label>
+      </StackLayout>
+      <StackLayout height="16"></StackLayout>
+    </StackLayout>
+  </ScrollView>
+
+  <!-- OPÉRATIONS -->
+  <GridLayout row="0" rows="auto, *" *ngIf="onglet === 1">
+    <StackLayout row="0" class="bm-card">
+      <TextField [(ngModel)]="titre" hint="Titre (ex. Épicerie)" class="bm-input"></TextField>
+      <TextField [(ngModel)]="montant" hint="Montant en $" keyboardType="number" class="bm-input"></TextField>
+
+      <GridLayout columns="*, *">
+        <Label col="0" text="Dépense" (tap)="type = 'depense'" class="bm-seg" [class.exp-on]="type === 'depense'"></Label>
+        <Label col="1" text="Revenu" (tap)="type = 'revenu'" class="bm-seg" [class.inc-on]="type === 'revenu'"></Label>
+      </GridLayout>
+
+      <WrapLayout class="m-t-2">
+        <Label *ngFor="let c of svc.categories" [text]="icones[c] + ' ' + c" (tap)="categorie = c"
+               class="bm-pill" [class.on]="categorie === c"></Label>
+      </WrapLayout>
+
+      <Label text="Ajouter" (tap)="ajouter()" class="bm-cta"></Label>
+    </StackLayout>
+
+    <Label row="1" *ngIf="svc.transactions.length === 0" text="Aucune opération pour l'instant 🌱" class="bm-empty"></Label>
+    <ListView row="1" [items]="svc.transactions">
+      <ng-template let-t="item">
+        <GridLayout columns="auto, *, auto" class="bm-row" (tap)="supprimer(t)">
+          <Label col="0" [text]="icones[t.categorie]" class="bm-icon" verticalAlignment="center"></Label>
+          <StackLayout col="1" verticalAlignment="center">
+            <Label [text]="t.titre" class="bm-row-title"></Label>
+            <Label [text]="t.categorie + ' • ' + t.date + ' • appuyer pour supprimer'" class="bm-row-sub"></Label>
+          </StackLayout>
+          <Label col="2" [text]="(t.type === 'revenu' ? '+' : '-') + t.montant.toFixed(2) + ' $'"
+                 [class.bm-plus]="t.type === 'revenu'" [class.bm-minus]="t.type !== 'revenu'"></Label>
+        </GridLayout>
+      </ng-template>
+    </ListView>
+  </GridLayout>
+
+  <!-- BUDGETS -->
+  <ScrollView row="0" *ngIf="onglet === 2">
+    <StackLayout>
+      <Label text="Limite mensuelle par catégorie" class="bm-title"></Label>
+      <GridLayout *ngFor="let c of svc.categories" columns="auto, *, 120" class="bm-card">
+        <Label col="0" [text]="icones[c]" class="bm-icon" verticalAlignment="center"></Label>
+        <Label col="1" [text]="c" class="bm-cat"></Label>
+        <TextField col="2" [text]="svc.budgets[c] || ''" hint="0 $" keyboardType="number"
+                   class="bm-input" (textChange)="onBudget(c, $event)"></TextField>
+      </GridLayout>
+      <Label text="Les limites sont sauvegardées automatiquement." class="bm-hint"></Label>
+    </StackLayout>
+  </ScrollView>
+
+  <!-- BARRE D'ONGLETS -->
+  <GridLayout row="1" columns="*, *, *" class="bm-tabbar">
+    <StackLayout col="0" (tap)="onglet = 0" class="bm-tab" [class.on]="onglet === 0">
+      <Label text="🏠" class="bm-tab-icon"></Label>
+      <Label text="Accueil" class="bm-tab-text" [class.on]="onglet === 0"></Label>
+    </StackLayout>
+    <StackLayout col="1" (tap)="onglet = 1" class="bm-tab" [class.on]="onglet === 1">
+      <Label text="🧾" class="bm-tab-icon"></Label>
+      <Label text="Opérations" class="bm-tab-text" [class.on]="onglet === 1"></Label>
+    </StackLayout>
+    <StackLayout col="2" (tap)="onglet = 2" class="bm-tab" [class.on]="onglet === 2">
+      <Label text="🎯" class="bm-tab-icon"></Label>
+      <Label text="Budgets" class="bm-tab-text" [class.on]="onglet === 2"></Label>
+    </StackLayout>
+  </GridLayout>
+
+</GridLayout>
