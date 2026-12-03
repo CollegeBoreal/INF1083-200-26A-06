@@ -38,9 +38,7 @@ $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android/Sdk'
 $env:JAVA_HOME = 'C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot'
 $env:Path = "$env:ANDROID_HOME/platform-tools;$env:JAVA_HOME/bin;$env:Path"
 ns.cmd doctor android
-ns.cmd build android
-& "$env:ANDROID_HOME/platform-tools/adb.exe" -s emulator-5554 install -r platforms/android/app/build/outputs/apk/debug/app-debug.apk
-& "$env:ANDROID_HOME/platform-tools/adb.exe" -s emulator-5554 shell am start -W -n org.nativescript.b300147253/com.tns.NativeScriptActivity
+ns.cmd run android --device emulator-5554 --justlaunch
 ```
 
 ## Fonctionnement de RxJS et de l’API
@@ -67,19 +65,23 @@ return this.httpClient.get<CountryResponse[]>(url).pipe(
 
 ## Résultats vérifiés
 
-La compilation Angular a réussi. Les réponses de l’API ont été contrôlées par des requêtes directes. Les cinq cas ont aussi été testés avec le service et le composant du projet en utilisant un transport HTTP simulé localement.
+La compilation Angular et le déploiement sur Android ont réussi. Les réponses de l’API ont été contrôlées par des requêtes directes. Les cinq cas ont été testés localement avec le service et le composant du projet, en utilisant un transport HTTP simulé.
 
-| Saisie | Résultat de l’API en direct | Résultat du test local |
-| --- | --- | --- |
-| Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa |
-| Alger | `Alger` donne HTTP 404. L’alias `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers |
-| Paris | HTTP 200, France / Paris | France / Paris |
-| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide |
-| Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise |
+| Saisie | API en direct | Test local | Émulateur Android |
+| --- | --- | --- | --- |
+| Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa | **Réussi** après appui manuel sur Search |
+| Alger | `Alger` donne HTTP 404. `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers | À vérifier |
+| Paris | HTTP 200, France / Paris | France / Paris | À vérifier |
+| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | À vérifier |
+| Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise | À vérifier |
 
-Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. Sur `Medium_Phone`, la session ADB a atteint Search, observé `Ottawa` dans le champ et trouvé le bouton activé. Après l’appui automatisé et cinq contrôles, aucun pays ni message d’erreur ne figurait dans les éléments visibles. Le journal JavaScript contenait le message de démarrage Angular et aucune ligne de résultat. La demande de diagnostic suivante a été refusée avant exécution. Le tableau ci-dessus présente les requêtes directes à l’API et les tests locaux, sans attribuer ces résultats à l’émulateur.
+Sur `Medium_Phone`, la liste a affiché **Canada** et **Ottawa** après la saisie et l’appui manuel. Le journal Android a confirmé le résultat du service.
 
-Un test local a maintenu la réponse Ottawa en attente avec un `Subject` RxJS. Le bouton est disponible avant la recherche, indisponible pendant l’attente et à nouveau disponible après la réponse. Le tableau lié au `ListView` contient alors Canada et Ottawa. Ce test couvre la logique du composant. La vérification du rendu et du bouton natif reste à faire sur Android.
+```json
+[{"id":0,"name":"Canada","capital":"Ottawa"}]
+```
+
+Le test local avec un `Subject` RxJS confirme que le bouton est disponible avant la recherche, désactivé pendant l’attente et disponible après la réponse. Une partie de la fenêtre de l’émulateur était masquée par la barre des tâches Windows. Le déplacement de la fenêtre a rendu les onglets accessibles pour le test manuel.
 
 ## Captures d’écran
 
@@ -113,43 +115,16 @@ L’écran initial de l’émulateur montre le champ **Capital**, le bouton **Se
 
 ![Onglet Search sur Android avant la recherche](images/android-avant-recherche.png)
 
-### Vérification manuelle des résultats Android
+### 6. Résultat Ottawa sur Android
 
-Le contrôle ADB a identifié l’émulateur `Medium_Phone` sous `emulator-5554`, avec Android démarré et l’activité du devoir au premier plan. Dans le bac à sable, ADB échoue à l’initialisation avec `Cannot mkdir '\.android': Permission denied`. Hors du bac à sable, la connexion a été confirmée. L’accès à la commande de diagnostic de l’appui sur **Search** a ensuite été refusé. La cause du résultat manquant après l’appui automatisé reste à déterminer.
+Après avoir saisi Ottawa et appuyé sur **Search**, le `ListView` affiche le pays **Canada** et sa capitale **Ottawa**.
 
-Une nouvelle requête HTTPS directe depuis Windows a renvoyé HTTP 200 avec le type `application/json; charset=utf-8` et un seul résultat, Canada / Ottawa. Après un appui court et un appui tactile de durée contrôlée sur Android, le bouton était toujours activé et la liste ne contenait aucun résultat. Le journal JavaScript ne présentait ni résultat ni erreur de requête. La hiérarchie Android confirme que le bouton est cliquable et que la liste commence sous le bouton. Ces observations ne permettent pas de savoir si le gestionnaire Angular a reçu l’événement ou si une requête a quitté l’émulateur.
+![Recherche Ottawa et résultat Canada / Ottawa sur Medium_Phone](images/android-ottawa.png)
 
-Une mesure supplémentaire de la distribution des entrées a montré `DispatchEnabled: true` et `DispatchFrozen: false`. Après l’injection de `DOWN`, `dumpsys input` indiquait encore `TouchStates: <no displays touched>`. Après `UP`, le bouton était activé, Ottawa restait saisi et le journal ne montrait que le démarrage Angular. Ce constat concerne l’appui injecté. Pour comparer avec un clic réel, ouvrir l’AVD dans une fenêtre via Android Studio, puis refaire le test manuellement. Si le clic visible échoue aussi, utiliser les points d’arrêt indiqués ci-dessous.
+### Vérifications Android restantes
 
-La vérification groupée a confirmé `emulator-5554` à l’état `device`, l’AVD `Medium_Phone` et `HTTP 200: Canada / Ottawa` depuis Windows. Les appuis ADB ont ouvert **Browse**, puis **Search**. Après l’appui sur le bouton **Search**, le champ affichait toujours Ottawa et le bouton était activé. Aucun pays ne figurait dans la liste ni dans le journal. Le contrôle s’est arrêté avec `Screen does not show: Canada`. La navigation prouve que les appuis ADB peuvent atteindre l’application. Le test ne permet pas de dire si l’appui sur ce bouton atteint `searchCapital()` ou si la recherche s’interrompt ensuite.
-
-Depuis une session PowerShell Windows habituelle, ouvrir l’émulateur et vérifier sa connexion.
-
-```powershell
-$adb = Join-Path $env:LOCALAPPDATA 'Android/Sdk/platform-tools/adb.exe'
-& $adb devices -l
-& $adb -s emulator-5554 emu avd name
-& $adb -s emulator-5554 shell am start -W -n org.nativescript.b300147253/com.tns.NativeScriptActivity
-```
-
-Dans **Search**, saisir Ottawa et appuyer sur le bouton. Vérifier que la liste affiche Canada et Ottawa. Si le résultat manque, relever l’état du bouton et consulter le journal de l’application.
-
-```powershell
-$appPid = (& $adb -s emulator-5554 shell pidof org.nativescript.b300147253).Trim()
-& $adb -s emulator-5554 logcat -d --pid=$appPid -s JS AndroidRuntime
-```
-
-Le paquet Android compilé contient l’écouteur `tap` qui appelle `searchCapital()` et la liaison `items` sur `countries`. Le test comparatif des onglets et du bouton n’a pas démarré, car la demande d’exécution a été refusée. Dans une session interactive, essayer d’abord **Browse**, revenir à **Search**, puis appuyer sur le bouton avec Ottawa saisi. Si les onglets réagissent, placer un point d’arrêt à l’entrée de `searchCapital()`, puis dans les callbacks `next` et `error` après avoir lancé `ns.cmd debug android`.
-
-Si le résultat est visible, prendre la capture de l’écran courant depuis ADB. Dans cet exemple, PowerShell est placé à la racine de la copie Git dédiée.
-
-```powershell
-& $adb -s emulator-5554 shell screencap -p /sdcard/rxjs-ottawa.png
-& $adb -s emulator-5554 pull /sdcard/rxjs-ottawa.png 5.RxJS/300147253/images/android-ottawa.png
-```
-
-Répéter pour `Alger`, `Paris`, `NoSuchCapital987` et un champ vide, en donnant un nom distinct à chaque capture. Vérifier le résultat ou le message réellement affiché avant de le reporter dans le tableau.
+Reprendre les essais dans **Search** avec `Alger`, `Paris`, `NoSuchCapital987` et un champ vide. Consigner les résultats réellement affichés et ajouter les captures correspondantes au dossier `images`.
 
 ## Conclusion
 
-Le service transforme la réponse HTTP en une liste de pays exploitable par le composant. Les tests locaux confirment la mise à jour des résultats, le traitement d’une capitale introuvable et la validation d’une saisie vide. La vérification sur Android permettra de confirmer le rendu et les interactions natives.
+Le devoir met en pratique `HttpClient` et RxJS pour transformer une réponse HTTP en résultats affichés dans une liste NativeScript. Sur Android, la recherche Ottawa a confirmé le fonctionnement du formulaire, du bouton et de l’affichage du pays et de sa capitale. Les tests locaux couvrent aussi la recherche d’autres capitales, le message d’erreur et la validation du champ vide.
