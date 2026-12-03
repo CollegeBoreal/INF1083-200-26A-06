@@ -1,0 +1,6 @@
+<ActionBar title="Premier labo"></ActionBar>
+<StackLayout padding="24">
+  <Label text="Bonjour, INF1083 !" fontSize="26"></Label>
+  <Button text="Compter un appui" (tap)="increment()"></Button>
+  <Label [text]="'Appuis : ' + count"></Label>
+</StackLayout>

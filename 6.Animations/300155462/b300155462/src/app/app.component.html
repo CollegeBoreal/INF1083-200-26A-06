@@ -1,0 +1,8 @@
+<RadSideDrawer [drawerTransition]="sideDrawerTransition">
+  <StackLayout tkDrawerContent padding="24" backgroundColor="white">
+    <Label text="Animations" fontSize="26"></Label>
+    <Button text="Couleur (CSS)" (tap)="onNavItemTap('/home')"></Button>
+    <Button text="Mouvement (TypeScript)" (tap)="onNavItemTap('/browse')"></Button>
+  </StackLayout>
+  <GridLayout tkMainContent><page-router-outlet></page-router-outlet></GridLayout>
+</RadSideDrawer>
