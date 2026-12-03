@@ -1,0 +1,40 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo">
+
+    <ActionBar title="Destinations touristiques" />
+
+    <GridLayout rows="auto, auto, auto, *" class="p-20">
+
+        <Label row="0"
+               text="Ouahiba Bouzidi"
+               class="h1 text-center" />
+
+        <Label row="1"
+               text="Matricule : 300157606"
+               class="text-center" />
+
+        <Label row="2"
+               text="TP2 - NativeScript"
+               class="h2 text-center" />
+
+        <ListView row="3"
+                  items="{{ items }}"
+                  itemTap="onItemTap">
+
+            <ListView.itemTemplate>
+                <StackLayout class="p-15">
+
+                    <Label text="{{ name }}"
+                           fontSize="22"
+                           fontWeight="bold" />
+
+                    <Label text="{{ description }}"
+                           textWrap="true" />
+
+                </StackLayout>
+            </ListView.itemTemplate>
+
+        </ListView>
+
+    </GridLayout>
+</Page>
