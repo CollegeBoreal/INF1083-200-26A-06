@@ -135,6 +135,8 @@ $appPid = (& $adb -s emulator-5554 shell pidof org.nativescript.b300147253).Trim
 & $adb -s emulator-5554 logcat -d --pid=$appPid -s JS AndroidRuntime
 ```
 
+Le paquet Android compilé contient l’écouteur `tap` qui appelle `searchCapital()` et la liaison `items` sur `countries`. Le test comparatif des onglets et du bouton n’a pas démarré, car la demande d’exécution a été refusée. Dans une session interactive, essayer d’abord **Browse**, revenir à **Search**, puis appuyer sur le bouton avec Ottawa saisi. Si les onglets réagissent, placer un point d’arrêt à l’entrée de `searchCapital()`, puis dans les callbacks `next` et `error` après avoir lancé `ns.cmd debug android`.
+
 Si le résultat est visible, prendre la capture de l’écran courant depuis ADB. Dans cet exemple, PowerShell est placé à la racine de la copie Git dédiée.
 
 ```powershell
