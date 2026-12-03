@@ -12,7 +12,7 @@ L’onglet **Search** d’une application NativeScript Angular permet de trouver
 2. Création du [modèle Country](b300147253/src/app/shared/country.ts) et du [service ApicallService](b300147253/src/app/shared/apicall.service.ts). Le modèle contient `id`, `name` et `capital`.
 3. Ajout de `NativeScriptHttpClientModule` dans `AppModule` et de `NativeScriptFormsModule` dans `SearchModule`, selon la structure générée.
 4. Liaison du champ par `[(ngModel)]`, du bouton par `(tap)` et de la liste par `[items]`. Le [composant Search](b300147253/src/app/search/search.component.ts) s’abonne au service et met à jour la liste ou le message.
-5. Vérification de la compilation Angular, de l’API et des cinq cas par un test local de la logique du service et du composant.
+5. Vérification de la compilation Angular, de l’API et des cinq cas par un test local de la logique du service et du composant. Génération de l’APK Android et installation sur l’émulateur.
 
 ## Commandes
 
@@ -30,7 +30,7 @@ Vérification Angular effectuée depuis le projet.
 node node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js --noEmit
 ```
 
-Commandes pour reproduire la vérification Android sur Windows, depuis le projet. Utiliser le chemin du SDK et celui du JDK 17 installés sur la machine.
+Commandes utilisées pour préparer, compiler et installer l’application Android sous Windows, depuis le projet. Utiliser le chemin du SDK et celui du JDK 17 installés sur la machine.
 
 ```powershell
 npm.cmd ci
@@ -39,7 +39,8 @@ $env:JAVA_HOME = 'C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot'
 $env:Path = "$env:ANDROID_HOME/platform-tools;$env:JAVA_HOME/bin;$env:Path"
 ns.cmd doctor android
 ns.cmd build android
-ns.cmd run android
+& "$env:ANDROID_HOME/platform-tools/adb.exe" -s emulator-5554 install -r platforms/android/app/build/outputs/apk/debug/app-debug.apk
+& "$env:ANDROID_HOME/platform-tools/adb.exe" -s emulator-5554 shell am start -W -n org.nativescript.b300147253/com.tns.NativeScriptActivity
 ```
 
 ## Fonctionnement de RxJS et de l’API
@@ -76,7 +77,7 @@ La compilation Angular a réussi. Les réponses de l’API ont été contrôlée
 | NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide |
 | Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise |
 
-La vérification sur émulateur reste à faire. Le bac à sable a refusé l’accès au fichier de paramètres NativeScript sous `AppData` pendant la compilation et l’autorisation nécessaire pour exécuter la compilation hors du bac à sable a été refusée.
+Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. L’installation sur l’émulateur `Medium_Phone` a réussi. Au premier essai de lancement, l’onglet Search n’a pas pu être atteint. La relance nécessaire pour poursuivre les tests a été refusée par le système d’autorisations. Les cinq cas du tableau restent à vérifier sur l’émulateur.
 
 ## Captures d’écran
 
@@ -104,7 +105,7 @@ L’extrait présente la validation du champ et l’abonnement à l’observable
 
 ![Composant Search dans Visual Studio Code](images/search-component-ts.png)
 
-### Captures Android à réaliser après compilation
+### Captures Android à réaliser après ouverture de Search
 
 Dans l’émulateur, ouvrir **Search**. Utiliser le bouton de capture de l’émulateur ou **Win + Maj + S** si sa fenêtre est visible. Enregistrer une capture de l’écran initial, puis une après chacune des recherches `Ottawa`, `Alger` et `NoSuchCapital987`. Tester également `Paris` et le champ vide avant d’actualiser le tableau des résultats.
 
