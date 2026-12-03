@@ -77,7 +77,7 @@ La compilation Angular a réussi. Les réponses de l’API ont été contrôlée
 | NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide |
 | Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise |
 
-Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. Sur l’émulateur `Medium_Phone`, l’application installée a affiché l’onglet Search. La saisie `Ottawa` est apparue dans le champ, mais `Canada` n’était pas visible au moment du contrôle. La vérification supplémentaire sur l’émulateur a été bloquée par un refus d’autorisation. Les résultats du tableau correspondent aux requêtes directes et aux tests locaux.
+Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. Sur `Medium_Phone`, la session ADB a atteint Search, observé `Ottawa` dans le champ et trouvé le bouton activé. Après l’appui automatisé et cinq contrôles, aucun pays ni message d’erreur ne figurait dans les éléments visibles. Le journal JavaScript contenait le message de démarrage Angular et aucune ligne de résultat. La demande de diagnostic suivante a été refusée avant exécution. Le tableau ci-dessus présente les requêtes directes à l’API et les tests locaux, sans attribuer ces résultats à l’émulateur.
 
 Un test local a maintenu la réponse Ottawa en attente avec un `Subject` RxJS. Le bouton est disponible avant la recherche, indisponible pendant l’attente et à nouveau disponible après la réponse. Le tableau lié au `ListView` contient alors Canada et Ottawa. Ce test couvre la logique du composant. La vérification du rendu et du bouton natif reste à faire sur Android.
 
