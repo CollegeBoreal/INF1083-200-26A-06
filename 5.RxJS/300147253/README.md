@@ -72,8 +72,8 @@ La compilation Angular et le déploiement sur Android ont réussi. Les réponses
 | Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa | **Réussi** après appui manuel sur Search |
 | Alger | `Alger` donne HTTP 404. `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers | **Réussi** après appui manuel, confirmé par le journal Android |
 | Paris | HTTP 200, France / Paris | France / Paris | **Réussi** après appui manuel, confirmé par le journal Android |
-| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | Liste vide signalée pendant le test manuel. Message à confirmer |
-| Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise | À vérifier |
+| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | Liste vide observée. Message absent après les essais ADB |
+| Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise | **Réussi**. Le thème affiche `Enter A Capital.` |
 
 Sur `Medium_Phone`, les recherches manuelles Ottawa, Alger et Paris ont affiché les pays et capitales attendus. Le journal Android confirme les trois résultats. Voici la sortie pour Ottawa.
 
@@ -121,10 +121,18 @@ Après avoir saisi Ottawa et appuyé sur **Search**, le `ListView` affiche le pa
 
 ![Recherche Ottawa et résultat Canada / Ottawa sur Medium_Phone](images/android-ottawa.png)
 
-### Vérifications Android restantes
+### 7. Champ vide sur Android
 
-Confirmer le message affiché pour `NoSuchCapital987` et tester un champ vide. Prendre les captures après avoir vérifié que la saisie et le résultat affiché correspondent au même essai. Les recherches Alger et Paris sont déjà confirmées par le journal Android.
+Après l’appui sur **Search**, le champ présente toujours l’indication **Capital** et la liste reste vide. Le composant utilise le texte `Enter a capital.`, affiché par le thème sous la forme **Enter A Capital.**.
+
+![Validation du champ Capital vide sur Medium_Phone](images/android-champ-vide.png)
+
+### Vérification Android restante
+
+Après la saisie de `NoSuchCapital987`, la liste était vide et le bouton était activé. Le message `Capital not found!` n’est apparu ni après un appui tactile ADB ni après un appui ADB de type souris. Aucun message d’erreur lié à cette tentative n’était visible dans le journal JavaScript. L’API renvoie HTTP 404 en accès direct et le test local affiche le message attendu. La cause de l’absence du message sur Android reste à établir.
+
+Pour isoler ce cas, effectuer un appui manuel avec `NoSuchCapital987`. Si le message reste absent, utiliser `ns.cmd debug android` et relever si `searchCapital()` et le callback `error` sont atteints. Ajouter une capture du message seulement après l’avoir observé. Les résultats Alger et Paris sont confirmés par le journal Android.
 
 ## Conclusion
 
-Le devoir utilise `HttpClient` et RxJS pour transformer une réponse HTTP en résultats affichés dans une liste NativeScript. Sur Android, les recherches Ottawa, Alger et Paris ont confirmé le fonctionnement du formulaire, du bouton et de la liste. Les tests locaux couvrent aussi le message de capitale introuvable et la validation du champ vide. Ces deux messages restent à confirmer sur l’émulateur.
+Le devoir utilise `HttpClient` et RxJS pour convertir une réponse HTTP en résultats affichés dans une liste NativeScript. Ottawa, Alger et Paris sont confirmés sur Android, ainsi que la validation du champ vide. Le test local couvre aussi le message associé à une capitale introuvable, dont l’affichage Android reste à confirmer.
