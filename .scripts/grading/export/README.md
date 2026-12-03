@@ -7,14 +7,14 @@
 
 
 ```bash
-echo "OrgDefinedID, Labos Points Grade, End-of-Line Indicator" > ../../../D2L_import.csv 
-awk -F, 'NR>1 {print $3 "," $7 ",#"}' ~/Downloads/INF1083-200-26A-06\ Notes-2026*.csv >> ../../../D2L_import.csv 
+echo "OrgDefinedID, Labos Points Grade, End-of-Line Indicator" > D2L_import.csv 
+awk -F, 'NR>1 {print $3 "," $7 ",#"}' ~/Downloads/INF1083-200-26A-06\ Notes-2026*.csv >> D2L_import.csv 
 ```
 
 - [ ] Check
 
 ```
-cat ../../../D2L_import.csv
+cat D2L_import.csv
 ```
 
 
@@ -41,7 +41,7 @@ rm ~/Downloads/INF1083-200-26A-06\ Notes-2026
 ```
 
 ```
-rm ../../../D2L_import.csv
+rm D2L_import.csv
 ```
 
 
