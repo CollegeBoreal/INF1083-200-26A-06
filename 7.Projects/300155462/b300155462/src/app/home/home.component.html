@@ -1,0 +1,6 @@
+<ActionBar title="Carnet de campus"></ActionBar>
+<StackLayout padding="20">
+  <Label text="Mes cours" fontSize="26"></Label>
+  <Label *ngFor="let course of carnet.courses" [text]="course" marginTop="12"></Label>
+  <Label [text]="'Révisions à faire : ' + carnet.remaining()" marginTop="24"></Label>
+</StackLayout>

@@ -1,0 +1,9 @@
+<ActionBar title="Mes révisions"></ActionBar>
+<ScrollView><StackLayout padding="20">
+  <Label *ngIf="!carnet.revisions().length" text="Ajoute ta première révision dans l’onglet Ajouter." textWrap="true"></Label>
+  <StackLayout *ngFor="let item of carnet.revisions(); let i = index" marginBottom="16">
+    <Label [text]="item.course"></Label>
+    <Label [text]="item.title" fontSize="20" textWrap="true"></Label>
+    <Button [text]="item.done ? 'Terminée · rouvrir' : 'Marquer comme terminée'" (tap)="carnet.toggle(i)"></Button>
+  </StackLayout>
+</StackLayout></ScrollView>
