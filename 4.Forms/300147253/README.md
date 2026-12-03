@@ -1,4 +1,4 @@
-# Laboratoire 8 — Formulaires Angular
+# Laboratoire 4 — Formulaires Angular
 
 **Ameur Azzeddine (300147253)** · Collège Boréal · INF1083 – Développement d’applications
 
