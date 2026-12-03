@@ -1,0 +1,113 @@
+# Devoir 5 — Recherche de pays par capitale avec RxJS
+
+**Ameur Azzeddine (300147253)** · Collège Boréal · INF1083 – Développement d’applications
+
+## Introduction et objectifs
+
+L’onglet **Search** d’une application NativeScript Angular permet de trouver un pays à partir de sa capitale. Le devoir met en pratique un formulaire piloté par le gabarit, une requête HTTP asynchrone et la transformation de la réponse avec RxJS.
+
+## Réalisation
+
+1. Création de `b300147253` avec le modèle de navigation par onglets du professeur.
+2. Création du [modèle Country](b300147253/src/app/shared/country.ts) et du [service ApicallService](b300147253/src/app/shared/apicall.service.ts). Le modèle contient `id`, `name` et `capital`.
+3. Ajout de `NativeScriptHttpClientModule` dans `AppModule` et de `NativeScriptFormsModule` dans `SearchModule`, selon la structure générée.
+4. Liaison du champ par `[(ngModel)]`, du bouton par `(tap)` et de la liste par `[items]`. Le [composant Search](b300147253/src/app/search/search.component.ts) s’abonne au service et met à jour la liste ou le message.
+5. Vérification de la compilation Angular, de l’API et des cinq cas par un test local de la logique du service et du composant.
+
+## Commandes
+
+Création du projet, depuis `5.RxJS/300147253` dans PowerShell.
+
+```powershell
+ns.cmd create b300147253 --template @nativescript/template-tab-navigation-ng
+Set-Location b300147253
+code .
+```
+
+Vérification Angular effectuée depuis le projet.
+
+```powershell
+node node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js --noEmit
+```
+
+Commandes pour reproduire la vérification Android sur Windows, depuis le projet. Utiliser le chemin du SDK et celui du JDK 17 installés sur la machine.
+
+```powershell
+npm.cmd ci
+$env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android/Sdk'
+$env:JAVA_HOME = 'C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot'
+$env:Path = "$env:ANDROID_HOME/platform-tools;$env:JAVA_HOME/bin;$env:Path"
+ns.cmd doctor android
+ns.cmd build android
+ns.cmd run android
+```
+
+## Fonctionnement de RxJS et de l’API
+
+`HttpClient.get` fournit un observable. Quand le composant s’y abonne, la requête part vers `https://countries.nexperts.nl/capital/{capitale}`. L’opérateur `map` adapte la réponse au modèle `Country`. `catchError` transmet un message d’erreur au composant. `finalize` réactive le bouton à la fin de la requête.
+
+L’API du professeur répond sans clé. Elle reconnaît `Algiers` et renvoie les libellés `Algeria` et `Algiers`. La saisie française `Alger` est convertie en `Algiers` avant l’appel.
+
+```typescript
+return this.httpClient.get<CountryResponse[]>(url).pipe(
+  map(data => data.map((country, id) => ({
+    id,
+    name: country.name.common,
+    capital: country.capital?.[0] ?? '',
+  }))),
+  catchError(() => throwError(() => 'Capital not found!')),
+);
+```
+
+```html
+<TextField class="input" hint="Capital" [(ngModel)]="name"></TextField>
+<ListView row="1" [items]="countries">
+```
+
+## Résultats vérifiés
+
+La compilation Angular a réussi. Les réponses de l’API ont été contrôlées par des requêtes directes. Les cinq cas ont aussi été testés avec le service et le composant du projet en utilisant un transport HTTP simulé localement.
+
+| Saisie | Résultat de l’API en direct | Résultat du test local |
+| --- | --- | --- |
+| Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa |
+| Alger | `Alger` donne HTTP 404. L’alias `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers |
+| Paris | HTTP 200, France / Paris | France / Paris |
+| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide |
+| Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise |
+
+La vérification sur émulateur reste à faire. Le bac à sable a refusé l’accès au fichier de paramètres NativeScript sous `AppData` pendant la compilation et l’autorisation nécessaire pour exécuter la compilation hors du bac à sable a été refusée.
+
+## Captures d’écran
+
+### 1. Structure du projet dans Visual Studio Code
+
+L’Explorateur présente les trois onglets du modèle et les dossiers `search` et `shared`.
+
+![Structure du projet b300147253 dans Visual Studio Code](images/structure-vscode.png)
+
+### 2. Modèle Country
+
+Le modèle définit les trois propriétés utilisées dans les résultats.
+
+![Fichier country.ts dans Visual Studio Code](images/country-ts.png)
+
+### 3. Service HTTP et RxJS
+
+Le service construit l’URL, interroge l’API et transforme les données par `map`.
+
+![Service apicall.service.ts dans Visual Studio Code](images/apicall-service-ts.png)
+
+### 4. Code de l’onglet Search
+
+L’extrait présente la validation du champ et l’abonnement à l’observable de recherche.
+
+![Composant Search dans Visual Studio Code](images/search-component-ts.png)
+
+### Captures Android à réaliser après compilation
+
+Dans l’émulateur, ouvrir **Search**. Utiliser le bouton de capture de l’émulateur ou **Win + Maj + S** si sa fenêtre est visible. Enregistrer une capture de l’écran initial, puis une après chacune des recherches `Ottawa`, `Alger` et `NoSuchCapital987`. Tester également `Paris` et le champ vide avant d’actualiser le tableau des résultats.
+
+## Conclusion
+
+Le service transforme la réponse HTTP en une liste de pays exploitable par le composant. Les tests locaux confirment la mise à jour des résultats, le traitement d’une capitale introuvable et la validation d’une saisie vide. La vérification sur Android permettra de confirmer le rendu et les interactions natives.

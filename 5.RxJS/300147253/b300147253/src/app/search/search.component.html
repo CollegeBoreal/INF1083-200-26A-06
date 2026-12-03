@@ -1,0 +1,25 @@
+<ActionBar>
+  <Label text="Search"></Label>
+</ActionBar>
+
+<GridLayout rows="auto, *">
+  <StackLayout row="0" class="form">
+    <TextField class="input" hint="Capital" [(ngModel)]="name"></TextField>
+    <Button
+      text="Search"
+      class="btn btn-primary"
+      [isEnabled]="!searching"
+      (tap)="searchCapital()">
+    </Button>
+    <Label [text]="message" [visibility]="message ? 'visible' : 'collapse'"></Label>
+  </StackLayout>
+
+  <ListView row="1" [items]="countries">
+    <ng-template let-item="item">
+      <StackLayout class="list-group-item">
+        <Label [text]="item.name"></Label>
+        <Label [text]="item.capital"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>
