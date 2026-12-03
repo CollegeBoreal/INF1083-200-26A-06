@@ -115,19 +115,35 @@ La page **Home** affiche les éléments d’exemple du modèle à onglets. Les t
 
 ![Page Home et barre de navigation du devoir RxJS sur Medium_Phone](images/android-home.png)
 
-### 6. Page Search avant la recherche
+### 6. Page Browse sur Android
+
+L’onglet **Browse** affiche l’écran d’exemple du modèle NativeScript à onglets.
+
+![Page Browse sur Medium_Phone](images/android-browse.png)
+
+### 7. Page Search avant la recherche
 
 L’écran initial de l’émulateur montre le champ **Capital**, le bouton **Search** et les trois onglets.
 
 ![Onglet Search sur Android avant la recherche](images/android-avant-recherche.png)
 
-### 7. Résultat Ottawa sur Android
+### 8. Résultat Ottawa sur Android
 
 Après avoir saisi Ottawa et appuyé sur **Search**, le `ListView` affiche le pays **Canada** et sa capitale **Ottawa**.
 
 ![Recherche Ottawa et résultat Canada / Ottawa sur Medium_Phone](images/android-ottawa.png)
 
-Les captures de **Browse**, du résultat **Alger** et du résultat **Paris** restent à ajouter. Les résultats d’Alger et de Paris sont confirmés par le journal reproduit ci-dessus.
+### 9. Résultat Alger sur Android
+
+Après la saisie de **Alger**, la liste affiche **Algeria** et **Algiers**, les libellés renvoyés par l’API.
+
+![Recherche Alger et résultat Algeria / Algiers sur Medium_Phone](images/android-alger.png)
+
+### 10. Résultat Paris sur Android
+
+Après la saisie de **Paris**, la liste affiche le pays **France** et sa capitale **Paris**.
+
+![Recherche Paris et résultat France / Paris sur Medium_Phone](images/android-paris.png)
 
 ## Conclusion
 
