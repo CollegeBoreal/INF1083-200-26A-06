@@ -109,19 +109,25 @@ Le champ **Capital** synchronise la saisie avec `name` via `[(ngModel)]`. Le bou
 
 ![Extrait du gabarit Search dans Visual Studio Code](images/search-gabarit.png)
 
-### 5. Onglet Search avant la recherche
+### 5. Page Home sur Android
+
+La page **Home** affiche les éléments d’exemple du modèle à onglets. Les trois onglets **Home**, **Browse** et **Search** sont visibles au bas de l’écran.
+
+![Page Home et barre de navigation du devoir RxJS sur Medium_Phone](images/android-home.png)
+
+### 6. Page Search avant la recherche
 
 L’écran initial de l’émulateur montre le champ **Capital**, le bouton **Search** et les trois onglets.
 
 ![Onglet Search sur Android avant la recherche](images/android-avant-recherche.png)
 
-### 6. Résultat Ottawa sur Android
+### 7. Résultat Ottawa sur Android
 
 Après avoir saisi Ottawa et appuyé sur **Search**, le `ListView` affiche le pays **Canada** et sa capitale **Ottawa**.
 
 ![Recherche Ottawa et résultat Canada / Ottawa sur Medium_Phone](images/android-ottawa.png)
 
-Les résultats de Paris et Alger figurent dans le tableau et le journal reproduit ci-dessus. Les captures correspondant à ces deux recherches ne sont pas disponibles.
+Les captures de **Browse**, du résultat **Alger** et du résultat **Paris** restent à ajouter. Les résultats d’Alger et de Paris sont confirmés par le journal reproduit ci-dessus.
 
 ## Conclusion
 
