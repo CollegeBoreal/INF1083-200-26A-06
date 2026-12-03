@@ -77,7 +77,7 @@ La compilation Angular a réussi. Les réponses de l’API ont été contrôlée
 | NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide |
 | Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise |
 
-Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. L’installation sur l’émulateur `Medium_Phone` a réussi. Au premier essai de lancement, l’onglet Search n’a pas pu être atteint. La relance nécessaire pour poursuivre les tests a été refusée par le système d’autorisations. Les cinq cas du tableau restent à vérifier sur l’émulateur.
+Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. Sur l’émulateur `Medium_Phone`, l’application installée a affiché l’onglet Search. La saisie `Ottawa` est apparue dans le champ, mais `Canada` n’était pas visible au moment du contrôle. La vérification supplémentaire sur l’émulateur a été bloquée par un refus d’autorisation. Les résultats du tableau correspondent aux requêtes directes et aux tests locaux.
 
 ## Captures d’écran
 
@@ -99,15 +99,21 @@ Le service construit l’URL, interroge l’API et transforme les données par `
 
 ![Service apicall.service.ts dans Visual Studio Code](images/apicall-service-ts.png)
 
-### 4. Code de l’onglet Search
+### 4. Gabarit de l’onglet Search
 
-L’extrait présente la validation du champ et l’abonnement à l’observable de recherche.
+Le champ **Capital** synchronise la saisie avec `name` via `[(ngModel)]`. Le bouton appelle `searchCapital()` au toucher, puis le `ListView` affiche les propriétés `name` et `capital` de chaque résultat.
 
-![Composant Search dans Visual Studio Code](images/search-component-ts.png)
+![Extrait du gabarit Search dans Visual Studio Code](images/search-gabarit.png)
 
-### Captures Android à réaliser après ouverture de Search
+### 5. Onglet Search avant la recherche
 
-Dans l’émulateur, ouvrir **Search**. Utiliser le bouton de capture de l’émulateur ou **Win + Maj + S** si sa fenêtre est visible. Enregistrer une capture de l’écran initial, puis une après chacune des recherches `Ottawa`, `Alger` et `NoSuchCapital987`. Tester également `Paris` et le champ vide avant d’actualiser le tableau des résultats.
+L’écran initial de l’émulateur montre le champ **Capital**, le bouton **Search** et les trois onglets.
+
+![Onglet Search sur Android avant la recherche](images/android-avant-recherche.png)
+
+### Captures Android restantes
+
+Dans l’émulateur, ouvrir **Search**. Utiliser le bouton de capture de l’émulateur ou **Win + Maj + S** si sa fenêtre est visible. Enregistrer une capture après chacune des recherches `Ottawa`, `Alger` et `NoSuchCapital987`. Tester également `Paris` et le champ vide avant d’actualiser le tableau des résultats.
 
 ## Conclusion
 
