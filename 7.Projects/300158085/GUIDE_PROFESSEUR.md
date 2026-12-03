@@ -38,7 +38,7 @@ ns run ios
 
 Le terminal affiche « Application compilée pour le projet lihqvmvruoraimahhzhi (PAS la production) ». La clé ci-dessus est une clé publique, faite pour être dans une application.
 
-**Comptes de démonstration** (le mot de passe est envoyé par courriel par Kevin) :
+**Comptes de démonstration**, tous fictifs, mot de passe commun : `Demo-SankoTalent-2026!`
 
 | Profil | Courriel |
 |---|---|
