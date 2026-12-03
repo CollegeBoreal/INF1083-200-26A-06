@@ -1,0 +1,64 @@
+<ActionBar [title]="l.t('espace.etat')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="etat && !chargement">
+      <!-- État global -->
+      <StackLayout class="resultat" [class.resultat-echec]="global !== 'operationnel'" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+        <Label [text]="global === 'operationnel' ? '&#xf058;' : '&#xf071;'" class="icone resultat-statut" style="font-size: 36" horizontalAlignment="left"></Label>
+        <Label [text]="l.t('etat.global.' + global)" textWrap="true" class="resultat-statut" style="margin-top: 8; font-size: 20"></Label>
+        <Label [text]="l.t('etat.miseAJour')" textWrap="true" class="resultat-detail"></Label>
+      </StackLayout>
+
+      <!-- Composants -->
+      <Label [text]="l.t('etat.composants')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <GridLayout *ngFor="let c of etat.composants; let last = last" columns="*, auto" class="ligne-recu" [style.border-bottom-width]="last ? 0 : 1">
+          <Label col="0" [text]="l.base === 'fr' ? c.nomFr : c.nomEn" class="texte"></Label>
+          <Label col="1" [text]="l.t('etat.composant.' + c.etat)" class="badge" [class.badge-vert]="c.etat === 'operationnel'" [class.badge-rouge]="c.etat === 'panne'"></Label>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Disponibilité 90 jours -->
+      <Label [text]="l.t('etat.dispo90')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <Label [text]="etat.disponibilite90 === null ? l.t('etat.dispo.aucune') : etat.disponibilite90.toFixed(2) + ' %'" class="prix-xl"></Label>
+        <FlexboxLayout flexDirection="row" style="margin-top: 10; height: 28">
+          <StackLayout *ngFor="let b of barres" flexGrow="1" [class]="b.classe"></StackLayout>
+        </FlexboxLayout>
+        <GridLayout columns="*, *">
+          <Label col="0" [text]="l.t('etat.il90')" class="legende"></Label>
+          <Label col="1" [text]="l.t('etat.aujourdhui')" class="legende" horizontalAlignment="right"></Label>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Support et satisfaction -->
+      <GridLayout columns="*, *" style="margin-top: 12">
+        <StackLayout col="0" class="carte mini-stat" style="margin-right: 6">
+          <Label [text]="etat.reponseSupportMin === null ? '—' : etat.reponseSupportMin + ' min'" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('etat.support')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="1" class="carte mini-stat" style="margin-left: 6">
+          <Label [text]="etat.satisfaction === null ? '—' : etat.satisfaction.toFixed(1) + ' / 5'" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('etat.satisfaction').replace('{n}', '' + etat.avis)" textWrap="true" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <!-- Incidents des 30 derniers jours -->
+      <Label [text]="l.t('etat.incidents')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout *ngIf="!etat.incidents.length" class="carte">
+        <Label [text]="l.t('etat.incidents.aucun')" textWrap="true" class="texte"></Label>
+      </StackLayout>
+      <StackLayout *ngFor="let i of etat.incidents; let k = index" class="carte" (loaded)="apparaitre($event, k + 1)">
+        <Label [text]="l.base === 'fr' ? i.titreFr : i.titreEn" textWrap="true" class="nom"></Label>
+        <Label [text]="date(i.debut) + (i.fin ? ' → ' + date(i.fin) : ' · ' + l.t('etat.enCours'))" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="i.resolutionFr || i.resolutionEn" [text]="l.base === 'fr' ? i.resolutionFr : i.resolutionEn" textWrap="true" class="texte" style="margin-top: 6"></Label>
+      </StackLayout>
+
+      <Label [text]="l.t('etat.confidentialite')" textWrap="true" class="formation-meta" style="margin-top: 14"></Label>
+      <Button [text]="l.t('etat.actualiser')" class="bouton-secondaire" (tap)="charger()"></Button>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

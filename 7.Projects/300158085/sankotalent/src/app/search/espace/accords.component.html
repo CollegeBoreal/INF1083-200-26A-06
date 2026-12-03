@@ -1,0 +1,48 @@
+<ActionBar [title]="l.t('espace.accords')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('accord.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+    <Label *ngIf="!chargement && !aAccepter.length" [text]="l.t('accord.aJour')" textWrap="true" class="etat-liste"></Label>
+
+    <!-- Documents à accepter -->
+    <StackLayout *ngFor="let d of aAccepter" class="carte" [class.carte-recommandee]="ouvert === d.id">
+      <GridLayout columns="*, auto" (tap)="ouvert = ouvert === d.id ? null : d.id">
+        <StackLayout col="0">
+          <Label [text]="d.titre" textWrap="true" class="nom"></Label>
+          <Label [text]="l.t('accord.version').replace('{v}', '' + d.version) + (d.signature_requise ? ' · ' + l.t('accord.signature') : '')" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="ouvert === d.id ? '&#xf077;' : '&#xf078;'" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+      <StackLayout *ngIf="ouvert === d.id">
+        <ScrollView height="320" class="champ" style="margin-top: 10; padding: 10">
+          <Label [text]="d.texte" textWrap="true" class="texte" style="font-size: 13"></Label>
+        </ScrollView>
+        <GridLayout columns="auto, *" style="margin-top: 12" (tap)="basculer(d)">
+          <Label col="0" [text]="coche[d.id] ? '&#xf14a;' : '&#xf0c8;'" class="icone texte-accent" style="font-size: 24" verticalAlignment="top"></Label>
+          <Label col="1" [text]="l.t('accord.case')" textWrap="true" class="texte" style="margin-left: 10"></Label>
+        </GridLayout>
+        <ng-container *ngIf="d.signature_requise">
+          <Label [text]="l.t('accord.nom')" class="etiquette"></Label>
+          <TextField class="champ" maxLength="120" autocapitalizationType="words" [hint]="l.t('accord.nom.ex')" [text]="nom[d.id] || ''" (textChange)="nom[d.id] = $any($event).value"></TextField>
+          <Label [text]="l.t('accord.nom.note')" textWrap="true" class="formation-meta"></Label>
+        </ng-container>
+        <Button [text]="l.t(d.signature_requise ? 'accord.signer' : 'accord.accepter')" class="bouton" [isEnabled]="peutAccepter(d)" (tap)="accepter(d)"></Button>
+        <Label [text]="l.t('accord.preuve').replace('{e}', court(d.empreinte))" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+    </StackLayout>
+
+    <!-- Documents déjà acceptés : preuve et relecture -->
+    <Label *ngIf="acceptes.length" [text]="l.t('accord.acceptes')" class="legende" style="margin-top: 24"></Label>
+    <StackLayout *ngFor="let a of acceptes" class="carte">
+      <Label [text]="a.titre" textWrap="true" class="nom" style="font-size: 15"></Label>
+      <Label [text]="a.numero + ' · ' + l.t('accord.version').replace('{v}', '' + a.version) + ' · ' + date(a.accepte_le)" textWrap="true" class="formation-meta"></Label>
+      <Label *ngIf="a.nom_signature" [text]="l.t('accord.signePar').replace('{n}', a.nom_signature)" textWrap="true" class="formation-meta"></Label>
+      <Label [text]="l.t('accord.empreinte') + ' ' + court(a.empreinte) + '…'" class="formation-meta" style="font-family: monospace"></Label>
+      <Label [text]="relu === a.numero ? l.t('accord.masquer') : l.t('accord.relire')" class="texte-accent" (tap)="relu = relu === a.numero ? null : a.numero"></Label>
+      <Label *ngIf="relu === a.numero" [text]="a.texte" textWrap="true" class="texte" style="font-size: 13; margin-top: 6"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

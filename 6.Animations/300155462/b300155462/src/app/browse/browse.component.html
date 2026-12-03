@@ -1,0 +1,9 @@
+<ActionBar title="Animations">
+  <ActionItem text="Menu" (tap)="onDrawerButtonTap()" android.position="actionBar"></ActionItem>
+</ActionBar>
+<StackLayout padding="20">
+  <AbsoluteLayout width="250" height="250" backgroundColor="#e1edf3">
+    <Label #cible text="Z" left="24" top="24" width="42" height="42" textAlignment="center" fontSize="28" backgroundColor="#73beb0"></Label>
+  </AbsoluteLayout>
+  <Button text="Animer" [isEnabled]="!busy" (tap)="animate(cible)"></Button>
+</StackLayout>

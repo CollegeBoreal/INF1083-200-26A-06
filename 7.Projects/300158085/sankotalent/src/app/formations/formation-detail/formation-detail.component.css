@@ -1,0 +1,20 @@
+/* Formulaire de la fiche Formation, plus lisible (correctif de lisibilité, adapté au thème clair et sombre) */
+.ecran .carte .etiquette { color: var(--texte-2); font-size: 14; }
+
+.ecran .carte TextField.champ, .ecran .carte ListPicker.roue {
+  color: var(--texte);
+  background-color: var(--champ);
+  border-color: var(--bordure);
+  border-width: 1;
+}
+.ecran .carte TextField.champ { placeholder-color: var(--texte-3); font-size: 16; }
+.ecran .carte TextField.champ:focus { border-color: var(--accent); }
+
+.ecran .carte .puce { background-color: var(--champ); border-color: var(--bordure); }
+.ecran .carte .puce .puce-texte { color: var(--texte-2); }
+.ecran .carte .puce.active { background-color: var(--accent); border-color: var(--accent); border-width: 1; }
+.ecran .carte .puce.active .puce-texte { color: var(--sur-accent); font-weight: 600; }
+
+.ecran Button.bouton { background-color: var(--accent); color: var(--sur-accent); font-weight: 600; }
+.ecran Button.bouton:highlighted { opacity: 0.85; }
+.ecran Button.bouton:disabled { background-color: var(--bordure); color: var(--texte-3); }

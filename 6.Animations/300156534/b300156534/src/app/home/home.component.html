@@ -1,0 +1,19 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Travel Explorer" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout class="page__content">
+  <Label text="Travel Explorer" class="titre"></Label>
+
+  <Label text="Explorez le monde" class="description"></Label>
+
+  <Label class="page__content-icon fas" text="&#xf0ac;"></Label>
+
+  <Button text="Découvrir les destinations" class="background"></Button>
+
+  <Label text="Animation déclarative CSS" class="description"></Label>
+</StackLayout>

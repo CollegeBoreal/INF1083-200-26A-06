@@ -1,0 +1,135 @@
+<ActionBar [title]="l.t('inscription.titre')"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="ecran" *ngIf="f">
+    <!-- En-tête de la formation -->
+    <StackLayout class="carte" style="padding: 22">
+      <GridLayout class="formation-symbole formation-symbole-xl" [backgroundColor]="fond" horizontalAlignment="left" (loaded)="zoomer($event, 50)">
+        <Image [src]="symbole(f)" stretch="aspectFit" class="formation-symbole-image"></Image>
+      </GridLayout>
+      <Label [text]="l.tr(f.titre)" textWrap="true" class="titre" style="margin-top: 14" (loaded)="apparaitre($event, 1)"></Label>
+      <WrapLayout style="margin-top: 8">
+        <Label [text]="f.code" class="badge" [color]="couleur" [backgroundColor]="fond" style="margin-right: 6"></Label>
+        <Label [text]="nomCategorie" class="badge" [color]="couleur" [backgroundColor]="fond"></Label>
+      </WrapLayout>
+      <!-- Demande envoyée par courriel (gardée sur le téléphone) : ce n'est PAS une inscription validée par le serveur -->
+      <Label *ngIf="fs.estInscrit(f.id) && !enLigne" [text]="l.t('formations.demandeEnvoyee')" class="inscrit"></Label>
+    </StackLayout>
+
+    <StackLayout class="carte" (loaded)="apparaitre($event, 2)">
+      <GridLayout columns="30, auto, *">
+        <Label col="0" text="&#xf017;" class="icone"></Label>
+        <Label col="1" [text]="l.t('inscription.duree')" class="etiquette" style="margin-top: 0"></Label>
+        <Label col="2" [text]="f.semaines + ' ' + l.t('formations.semaines')" class="texte" textAlignment="right"></Label>
+      </GridLayout>
+      <GridLayout columns="30, auto, *" style="margin-top: 12">
+        <Label col="0" text="&#xf201;" class="icone"></Label>
+        <Label col="1" [text]="l.t('inscription.niveau')" class="etiquette" style="margin-top: 0"></Label>
+        <Label col="2" [text]="l.t('niveau.' + f.niveau)" class="texte" textAlignment="right"></Label>
+      </GridLayout>
+      <GridLayout columns="30, auto, *" style="margin-top: 12">
+        <Label col="0" text="&#xf3c5;" class="icone"></Label>
+        <Label col="1" [text]="l.t('inscription.format')" class="etiquette" style="margin-top: 0"></Label>
+        <Label col="2" [text]="l.tr(f.format)" textWrap="true" class="texte" textAlignment="right" style="margin-left: 10"></Label>
+      </GridLayout>
+    </StackLayout>
+
+    <StackLayout class="carte" (loaded)="apparaitre($event, 3)">
+      <Label [text]="l.tr(f.description)" textWrap="true" class="texte"></Label>
+    </StackLayout>
+
+    <!-- Programme -->
+    <Label [text]="l.t('inscription.programme')" class="legende" style="margin-top: 24"></Label>
+    <StackLayout class="carte" (loaded)="apparaitre($event, 4)">
+      <GridLayout *ngFor="let m of f.modules; let i = index" columns="36, *">
+        <Label col="0" [text]="numero(i)" class="puce-module"></Label>
+        <Label col="1" [text]="l.tr(m)" textWrap="true" class="ligne-module"></Label>
+      </GridLayout>
+    </StackLayout>
+
+    <!-- Inscription en ligne : compte connecté, sessions et prix du serveur -->
+    <ng-container *ngIf="enLigne">
+      <Label [text]="l.t('inscription.formulaire')" class="legende" style="margin-top: 24"></Label>
+
+      <!-- Déjà inscrit -->
+      <StackLayout *ngIf="inscription" class="carte" (loaded)="apparaitre($event, 5)">
+        <Label [text]="inscription.publicId" class="invite"></Label>
+        <Label [text]="l.t('portail.statut.' + inscription.statut)" class="badge" style="margin-top: 8"
+          [class.badge-vert]="inscription.statut === 'confirmee'"></Label>
+        <Button *ngIf="inscription.statut === 'en_attente_paiement' && offre.prix" [text]="l.t('paiement.payerMaintenant') + ' · ' + prix" class="bouton" (tap)="allerPaiement()"></Button>
+        <Button *ngIf="inscription.statut === 'confirmee' && offre.prix" [text]="l.t('paiement.voirRecu')" class="bouton-secondaire" (tap)="allerPaiement()"></Button>
+      </StackLayout>
+
+      <!-- Nouvelle inscription -->
+      <StackLayout *ngIf="!inscription" class="carte" (loaded)="apparaitre($event, 5)">
+        <Label [text]="l.t('paiement.session')" class="etiquette" style="margin-top: 0"></Label>
+        <GridLayout *ngFor="let s of offre.sessions; let i = index" columns="28, *" class="option" [class.option-choisie]="sessionChoisie === i"
+          (tap)="choisirSession($event, i)">
+          <Label col="0" class="icone option-case" [class.cochee]="sessionChoisie === i" [text]="sessionChoisie === i ? '&#xf00c;' : ''" verticalAlignment="top"></Label>
+          <StackLayout col="1">
+            <Label [text]="dateSession(i)" class="option-texte"></Label>
+            <Label [text]="lieuSession(i)" class="formation-meta" style="margin-left: 6"></Label>
+          </StackLayout>
+        </GridLayout>
+
+        <GridLayout columns="*, auto" style="margin-top: 14">
+          <Label col="0" [text]="l.t('paiement.prix')" class="etiquette" style="margin-top: 0" verticalAlignment="center"></Label>
+          <Label col="1" [text]="prix" class="prix"></Label>
+        </GridLayout>
+
+        <Label [text]="l.t('inscription.telephone')" class="etiquette"></Label>
+        <TextField class="champ" [hint]="l.t('inscription.telephone.ex')" keyboardType="phone" [text]="telephone" (textChange)="telephone = $any($event).value"></TextField>
+
+        <Label [text]="l.t('inscription.ville')" class="etiquette"></Label>
+        <ListPicker class="roue" [items]="villes" [selectedIndex]="indexVille" (selectedIndexChange)="indexVille = $any($event).value"></ListPicker>
+
+        <Label [text]="l.t('inscription.monNiveau')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let n of niveaux" class="puce" [class.active]="niveau === n" (tap)="choisirNiveau($event, n)">
+            <Label [text]="l.t('niveau.' + n)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+      </StackLayout>
+      <Button *ngIf="!inscription" [text]="l.t(offre.prix ? 'paiement.inscrirePayer' : 'paiement.inscrireGratuit')" class="bouton" [isEnabled]="!enCours"
+        (tap)="inscrireEnLigne($event)"></Button>
+    </ng-container>
+
+    <!-- Serveur disponible mais pas de compte : un seul chemin, la connexion -->
+    <ng-container *ngIf="!enLigne && cs.disponible && !cs.connecte">
+      <Label [text]="l.t('paiement.connexion')" textWrap="true" class="etat-liste" style="margin-top: 24"></Label>
+      <Button [text]="l.t('compte.seConnecter')" class="bouton" (tap)="allerConnexion($event)"></Button>
+    </ng-container>
+
+    <!-- Sans serveur, ou inscription en ligne indisponible : demande par courriel -->
+    <ng-container *ngIf="!enLigne && (!cs.disponible || cs.connecte)">
+    <Label *ngIf="cs.connecte && etatEnLigne" [text]="l.t('paiement.indisponible.' + etatEnLigne)" textWrap="true" class="etat-liste hors-ligne" style="margin-top: 24"></Label>
+    <Label [text]="l.t('inscription.formulaire')" class="legende" style="margin-top: 24"></Label>
+    <StackLayout class="carte" (loaded)="apparaitre($event, 5)">
+      <Label [text]="l.t('profil.nom')" class="etiquette" style="margin-top: 0"></Label>
+      <TextField class="champ" [hint]="l.t('profil.nom.ex')" [text]="nom" (textChange)="nom = $any($event).value"></TextField>
+
+      <Label [text]="l.t('inscription.courriel')" class="etiquette"></Label>
+      <TextField class="champ" [hint]="l.t('inscription.courriel.ex')" keyboardType="email" autocapitalizationType="none" autocorrect="false"
+        [text]="courriel" (textChange)="courriel = $any($event).value"></TextField>
+
+      <Label [text]="l.t('inscription.telephone')" class="etiquette"></Label>
+      <TextField class="champ" [hint]="l.t('inscription.telephone.ex')" keyboardType="phone" [text]="telephone" (textChange)="telephone = $any($event).value"></TextField>
+
+      <Label [text]="l.t('inscription.ville')" class="etiquette"></Label>
+      <ListPicker class="roue" [items]="villes" [selectedIndex]="indexVille" (selectedIndexChange)="indexVille = $any($event).value"></ListPicker>
+
+      <Label [text]="l.t('inscription.monNiveau')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let n of niveaux" class="puce" [class.active]="niveau === n" (tap)="choisirNiveau($event, n)">
+          <Label [text]="l.t('niveau.' + n)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+
+      <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    </StackLayout>
+
+    <Button [text]="fs.estInscrit(f.id) ? l.t('inscription.deja') : l.t('inscription.bouton')" class="bouton" (tap)="inscrire($event)"></Button>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,70 @@
+<ActionBar [title]="l.t('espace.bourses')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('bourse.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+
+    <!-- Entreprise : publier une bourse et choisir les lauréats -->
+    <ng-container *ngIf="entreprise && !chargement">
+      <Label *ngIf="!entrepriseVerifiee" [text]="l.t('offre.nonVerifiee')" textWrap="true" class="etat-liste hors-ligne" style="margin-top: 10"></Label>
+      <Button *ngIf="entrepriseVerifiee && !formulaire" [text]="l.t('bourse.nouvelle')" class="bouton" (tap)="formulaire = true"></Button>
+      <StackLayout *ngIf="formulaire" class="carte" style="margin-top: 12">
+        <Label [text]="l.t('bourse.formation')" class="etiquette" style="margin-top: 0"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let t of formations" class="puce" [class.active]="f.training_id === t.id" (tap)="f.training_id = t.id">
+            <Label [text]="t.code" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('bourse.titre')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="150" [hint]="l.t('bourse.titre.ex')" [text]="f.titre" (textChange)="f.titre = $any($event).value"></TextField>
+        <Label [text]="l.t('bourse.criteres')" class="etiquette"></Label>
+        <TextView class="champ" style="height: 90" maxLength="2000" [hint]="l.t('bourse.criteres.ex')" [text]="f.criteres" (textChange)="f.criteres = $any($event).value"></TextView>
+        <GridLayout columns="*, 8, *">
+          <StackLayout col="0"><Label [text]="l.t('bourse.places')" class="etiquette"></Label>
+            <TextField class="champ" keyboardType="number" maxLength="2" [text]="f.places" (textChange)="f.places = $any($event).value"></TextField></StackLayout>
+          <StackLayout col="2"><Label [text]="l.t('bourse.jours')" class="etiquette"></Label>
+            <TextField class="champ" keyboardType="number" maxLength="2" [text]="f.jours" (textChange)="f.jours = $any($event).value"></TextField></StackLayout>
+        </GridLayout>
+        <Label [text]="l.t('bourse.engagement').replace('{m}', '' + montant)" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+        <Button [text]="l.t('bourse.publier')" class="bouton" (tap)="publier()"></Button>
+        <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="formulaire = false"></Button>
+      </StackLayout>
+
+      <Label *ngIf="miennes.length" [text]="l.t('bourse.miennes')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout *ngFor="let b of miennes" class="carte">
+        <GridLayout columns="*, auto">
+          <StackLayout col="0">
+            <Label [text]="b.titre" textWrap="true" class="nom"></Label>
+            <Label [text]="b.numero + ' · ' + (l.base === 'fr' ? b.formation_fr : b.formation_en) + ' · ' + b.places + ' ' + l.t('bourse.placesCourt')" textWrap="true" class="formation-meta"></Label>
+          </StackLayout>
+          <Label col="1" [text]="l.t('bourse.statut.' + b.statut)" class="badge" [class.badge-vert]="b.statut === 'attribuee'" verticalAlignment="top"></Label>
+        </GridLayout>
+        <Label *ngIf="!b.candidatures.length" [text]="l.t('bourse.aucuneCandidature')" class="formation-meta" style="margin-top: 6"></Label>
+        <StackLayout *ngFor="let c of b.candidatures" class="ligne-recu">
+          <Label [text]="c.nom + ' · ' + c.candidat_numero + (c.ville ? ' · ' + c.ville : '') + ' · ' + c.badges + ' ' + l.t('espace.badges').toLowerCase()" textWrap="true" class="nom" style="font-size: 14"></Label>
+          <Label [text]="c.motivation" textWrap="true" class="texte"></Label>
+          <Label *ngIf="c.statut !== 'soumise'" [text]="l.t('bourse.cand.' + c.statut)" class="formation-meta" [class.texte-accent]="c.statut === 'laureat'"></Label>
+          <WrapLayout *ngIf="c.statut === 'soumise' && b.statut === 'ouverte'" style="margin-top: 4">
+            <Label [text]="l.t('bourse.laureat')" class="texte-accent" style="margin-right: 16" (tap)="decider($event, c, true)"></Label>
+            <Label [text]="l.t('bourse.refuser')" class="texte-accent" (tap)="decider($event, c, false)"></Label>
+          </WrapLayout>
+        </StackLayout>
+        <Label *ngIf="b.statut === 'ouverte'" [text]="l.t('bourse.fermer')" class="texte-accent" style="margin-top: 8" (tap)="fermer($event, b)"></Label>
+      </StackLayout>
+    </ng-container>
+
+    <!-- Candidats : bourses ouvertes -->
+    <Label *ngIf="!chargement" [text]="l.t('bourse.ouvertes')" class="legende" style="margin-top: 22"></Label>
+    <Label *ngIf="!chargement && !ouvertes.length" [text]="l.t('bourse.aucune')" textWrap="true" class="formation-meta"></Label>
+    <StackLayout *ngFor="let b of ouvertes; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+      <Label [text]="b.titre" textWrap="true" class="nom"></Label>
+      <Label [text]="b.entreprise + ' · ' + (l.base === 'fr' ? b.formation_fr : b.formation_en)" textWrap="true" class="texte-accent"></Label>
+      <Label [text]="b.criteres" textWrap="true" class="texte" style="margin-top: 4"></Label>
+      <Label [text]="l.t('bourse.restantes').replace('{n}', '' + b.places_restantes).replace('{date}', date(b.date_limite))" textWrap="true" class="formation-meta" style="margin-top: 4"></Label>
+      <Label *ngIf="b.ma_candidature" [text]="l.t('bourse.cand.' + b.ma_candidature)" class="badge" [class.badge-vert]="b.ma_candidature === 'laureat'" horizontalAlignment="left" style="margin-top: 6"></Label>
+      <Button *ngIf="!b.ma_candidature && !entreprise && b.places_restantes > 0" [text]="l.t('bourse.postuler')" class="bouton" (tap)="postuler($event, b)"></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

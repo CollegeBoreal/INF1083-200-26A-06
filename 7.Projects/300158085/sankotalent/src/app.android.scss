@@ -1,0 +1,7 @@
+// Import common styles
+@import 'app-common';
+
+// Place any CSS rules you want to apply only on Android here
+
+// Barre d'onglets Android : fond sombre de l'application
+TabView { tab-background-color: #0B1424; }

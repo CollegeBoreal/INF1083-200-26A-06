@@ -1,0 +1,39 @@
+<ActionBar title="My progress">
+  <NavigationButton text="Back" android.systemIcon="ic_menu_back" (tap)="goBack()"></NavigationButton>
+</ActionBar>
+
+<ScrollView class="profile">
+  <StackLayout class="profile-content">
+    <Label [text]="learning()" class="profile-learning" textWrap="true"></Label>
+
+    <GridLayout columns="*, *" rows="auto, auto" class="stats">
+      <StackLayout row="0" col="0" class="stat">
+        <Label [text]="'🔥 ' + progress.streak()" class="stat-value"></Label>
+        <Label text="Day streak" class="stat-label"></Label>
+      </StackLayout>
+      <StackLayout row="0" col="1" class="stat">
+        <Label [text]="'📚 ' + progress.wordsLearned()" class="stat-value"></Label>
+        <Label text="Words seen" class="stat-label"></Label>
+      </StackLayout>
+      <StackLayout row="1" col="0" class="stat">
+        <Label [text]="'🎯 ' + progress.accuracy() + '%'" class="stat-value"></Label>
+        <Label text="Quiz accuracy" class="stat-label"></Label>
+      </StackLayout>
+      <StackLayout row="1" col="1" class="stat">
+        <Label [text]="'🎤 ' + progress.state().spoken" class="stat-value"></Label>
+        <Label text="Sentences spoken" class="stat-label"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Label text="❤️ Saved words" class="section-title-dark"></Label>
+    @if (favorites().length === 0) {
+      <Label text="Tap 🤍 on a card to save a word here." class="empty" textWrap="true"></Label>
+    }
+    @for (fav of favorites(); track fav) {
+      <Label [text]="fav" class="fav-row"></Label>
+    }
+
+    <Button text="🌍 Change languages" class="secondary-btn" (tap)="changeLanguages()"></Button>
+    <Button text="Reset progress" class="danger-btn" (tap)="resetProgress()"></Button>
+  </StackLayout>
+</ScrollView>

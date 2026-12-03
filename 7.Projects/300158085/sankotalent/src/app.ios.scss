@@ -1,0 +1,7 @@
+// Import common styles
+@import 'app-common';
+
+// Place any CSS rules you want to apply only on iOS here
+
+// Barre d'onglets iOS : pas de fond imposé, pour garder le matériau translucide natif d'Apple
+// (effet de verre flouté, « Liquid Glass » sur iOS 26). Le mode sombre est forcé dans Info.plist.

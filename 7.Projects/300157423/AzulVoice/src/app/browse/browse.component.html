@@ -1,0 +1,47 @@
+<ActionBar title="Traduction"></ActionBar>
+
+<ScrollView>
+    <StackLayout class="page">
+
+        <Label text="🌍 Traducteur" class="title"></Label>
+
+        <Label text="Français / Anglais → Kabyle"
+               class="subtitle"></Label>
+
+        <TextField
+            hint="Exemple : Bonjour"
+            [text]="texte"
+            (textChange)="texte = $any($event).object.text"
+            class="input">
+        </TextField>
+
+        <Button text="TRADUIRE"
+                (tap)="traduire()"
+                class="button">
+        </Button>
+
+        <StackLayout class="card">
+            <Label text="Kabyle - Latin" class="heading"></Label>
+            <Label [text]="resultat"
+                   class="result"
+                   textWrap="true"></Label>
+        </StackLayout>
+
+        <StackLayout class="card">
+            <Label text="Kabyle - Tifinagh" class="heading"></Label>
+            <Label [text]="tifinagh"
+                   class="result"
+                   textWrap="true"></Label>
+        </StackLayout>
+
+        <Label [text]="message"
+               class="message"
+               textWrap="true"></Label>
+
+        <Button text="EFFACER"
+                (tap)="effacer()"
+                class="clear">
+        </Button>
+
+    </StackLayout>
+</ScrollView>

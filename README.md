@@ -14,7 +14,7 @@ INF 1083-200 Développement d'applications
 | :four:  | 22-oct | [4.Forms](4.Forms)                               | [🎉](4.Forms/.scripts/Participation.md)                        | 1️⃣0️⃣
 | :five:  | 05-nov | [5.RxJS](5.RxJS)                                 | [🎉](5.RxJS/.scripts/Participation.md)                         | 2️⃣0️⃣
 | :six:   | 12-nov | [6.Animations](6.Animations)                     | [🎉](6.Animations/.scripts/Participation.md)                   | 2️⃣0️⃣
-| :six:   | 01-dec | [7.Projects](7.Projects)                         | [🎉](7.Projects/.scripts/Participation.md)                     | 3️⃣0️⃣
+| :seven: | 01-dec | [7.Projects](7.Projects)                         | [🎉](7.Projects/.scripts/Participation.md)                     | 3️⃣0️⃣
 
 ## 🎯 Ce que les étudiants apprendront
 
@@ -44,3 +44,10 @@ INF 1083-200 Développement d'applications
 ```
 =[[1]]*,02+[[2]]*,08+[[3]]*,1+[[4]]*,1+[[5]]*,2+[[6]]*,2+[[7]]*,3
 ```
+
+## NativeScript Summary (B300153416)
+- *Environment & Build:* Configured JAVA_HOME and PATH for JDK 17 so javac works for Android builds (ns run android --emulator).
+- *UI & Layout Fix:* Wrapped <ActionBar title="Music Legends"></ActionBar> and <ListView> inside <Frame><Page>...</Page></Frame> in src/app/app.component.ts to resolve the missing Page error.
+- *Result:* Verified live on the Android emulator (emulator-5554 / Pixel_7) displaying Michael Jackson, Freddie Mercury, Whitney Houston, and Bob Marley with HMR enabled.
+
+![Music Legends on Android Emulator](./2.NativeScript/B300153416/music-legends-emulator.png)

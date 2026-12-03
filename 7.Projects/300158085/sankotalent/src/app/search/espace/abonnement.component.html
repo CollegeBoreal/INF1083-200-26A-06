@@ -1,0 +1,103 @@
+<ActionBar [title]="l.t('espace.abonnement')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <StackLayout class="examen-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+      <Label text="&#xf005;" class="icone entete-icone"></Label>
+      <Label [text]="l.t('abonnement.titre')" class="formateur-titre" style="margin-top: 10"></Label>
+      <Label [text]="l.t('abonnement.texte')" textWrap="true" class="formateur-texte"></Label>
+    </StackLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- Mon abonnement actuel -->
+    <StackLayout *ngIf="abo && !chargement" class="carte carte-recommandee" style="margin-top: 16">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="nomFormule(abo.plan) + ' · ' + l.t('abonnement.cycle.' + abo.cycle)" class="nom"></Label>
+          <Label [text]="abo.numero" class="formation-meta mono"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('abonnement.statut.' + abo.statut)" class="badge" verticalAlignment="top"
+               [class.badge-vert]="abo.statut === 'actif' || abo.statut === 'essai'" [class.badge-rouge]="abo.statut === 'suspendu' || abo.statut === 'en_retard'"></Label>
+      </GridLayout>
+      <Label *ngIf="abo.statut === 'essai'" [text]="l.t('abonnement.essaiFin').replace('{date}', date(abo.essaiFin))" textWrap="true" class="texte" style="margin-top: 8"></Label>
+      <Label *ngIf="abo.periodeFin && abo.statut !== 'essai'" [text]="(abo.resiliation ? l.t('abonnement.finLe') : l.t('abonnement.renouvelleLe')).replace('{date}', date(abo.periodeFin))" textWrap="true" class="texte" style="margin-top: 8"></Label>
+      <Label *ngIf="abo.planSuivant" [text]="l.t('abonnement.planSuivant').replace('{plan}', nomFormule(abo.planSuivant))" textWrap="true" class="formation-meta"></Label>
+      <Label *ngIf="abo.credits > 0" [text]="l.t('abonnement.credits').replace('{montant}', abo.credits.toFixed(2))" textWrap="true" class="texte-accent" style="margin-top: 6"></Label>
+      <GridLayout *ngIf="abo.usage" columns="*, *" style="margin-top: 10">
+        <StackLayout col="0" class="mini-stat">
+          <Label [text]="'' + abo.usage.interventions" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('abonnement.usage.interventions')" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="1" class="mini-stat">
+          <Label [text]="'' + abo.usage.visites" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('abonnement.usage.visites')" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+    </StackLayout>
+
+    <!-- Période à payer -->
+    <StackLayout *ngIf="abo?.aPayer && !chargement" class="carte" style="margin-top: 12">
+      <Label [text]="l.t('abonnement.periodeAPayer')" class="nom"></Label>
+      <GridLayout columns="*, auto" style="margin-top: 8">
+        <Label col="0" [text]="l.t('abonnement.montant')" class="texte"></Label>
+        <Label col="1" [text]="(apercu?.final ?? abo.aPayer.montant).toFixed(2) + ' USD'" class="prix"></Label>
+      </GridLayout>
+      <Label *ngIf="apercu && apercu.remise > 0" [text]="l.t('promo.remise').replace('{pct}', '' + apercu.remise_pct).replace('{montant}', apercu.remise.toFixed(2)) + ' (' + apercu.prix.toFixed(2) + ' USD)'" textWrap="true" class="texte-accent"></Label>
+
+      <Label [text]="l.t('promo.code')" class="etiquette"></Label>
+      <GridLayout columns="*, auto">
+        <TextField col="0" class="champ" autocapitalizationType="allCharacters" autocorrect="false" [hint]="l.t('promo.code.ex')" [text]="code" (textChange)="code = $any($event).value"></TextField>
+        <Button col="1" [text]="l.t('promo.appliquer')" class="bouton-secondaire" style="margin-left: 8" (tap)="calculer()"></Button>
+      </GridLayout>
+
+      <Label [text]="l.t('paiement.moyen')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let m of moyens" class="puce" [class.active]="moyen === m" (tap)="moyen = m">
+          <Label [text]="l.t('paiement.moyen.' + m)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <Label [text]="l.t('abonnement.simulation')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <Button [text]="l.t('abonnement.payer')" class="bouton" [isEnabled]="!envoi" (tap)="payer()"></Button>
+    </StackLayout>
+
+    <!-- Comparateur des formules -->
+    <Label [text]="l.t('abonnement.formules')" class="legende" style="margin-top: 24"></Label>
+    <GridLayout columns="*, *" class="filtre" style="margin-top: 8">
+      <GridLayout col="0" class="puce" [class.active]="cycle === 'mensuel'" (tap)="cycle = 'mensuel'">
+        <Label [text]="l.t('abonnement.cycle.mensuel')" class="puce-texte" horizontalAlignment="center"></Label>
+      </GridLayout>
+      <GridLayout col="1" class="puce" [class.active]="cycle === 'annuel'" (tap)="cycle = 'annuel'">
+        <Label [text]="l.t('abonnement.cycle.annuel') + ' · ' + l.t('abonnement.deuxMois')" class="puce-texte" horizontalAlignment="center"></Label>
+      </GridLayout>
+    </GridLayout>
+
+    <StackLayout *ngFor="let f of formules; let i = index" class="carte" [class.carte-recommandee]="f.code === 'pro'" (loaded)="apparaitre($event, i + 1)">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="l.base === 'fr' ? f.nomFr : f.nomEn" class="titre" style="font-size: 22"></Label>
+          <Label *ngIf="f.code === 'pro'" [text]="l.t('abonnement.recommande')" class="badge badge-vert" horizontalAlignment="left" style="margin-top: 4"></Label>
+        </StackLayout>
+        <StackLayout col="1" horizontalAlignment="right">
+          <Label [text]="prix(f) + ' USD'" class="prix-xl"></Label>
+          <Label [text]="l.t('abonnement.par.' + cycle)" class="legende" horizontalAlignment="right"></Label>
+        </StackLayout>
+      </GridLayout>
+      <StackLayout class="puces" style="margin-top: 10">
+        <Label [text]="'✓ ' + (f.equipements ? l.t('abonnement.f.equipements').replace('{n}', '' + f.equipements) : l.t('abonnement.f.equipementsIllimites'))" textWrap="true" class="texte"></Label>
+        <Label [text]="'✓ ' + l.t('abonnement.f.delai').replace('{h}', '' + f.delaiH)" textWrap="true" class="texte"></Label>
+        <Label [text]="'✓ ' + l.t('abonnement.f.visites.' + f.code)" textWrap="true" class="texte"></Label>
+        <Label [text]="'✓ ' + (f.interventions === null ? l.t('abonnement.f.interventionsIllimitees') : f.interventions ? l.t('abonnement.f.interventions').replace('{n}', '' + f.interventions) : l.t('abonnement.f.interventionsRemise'))" textWrap="true" class="texte"></Label>
+        <Label *ngIf="f.supervision !== 'aucune'" [text]="'✓ ' + l.t('abonnement.f.supervision.' + f.supervision)" textWrap="true" class="texte"></Label>
+        <Label [text]="'✓ ' + l.t('abonnement.f.formations').replace('{pct}', '' + f.remiseFormations)" textWrap="true" class="texte"></Label>
+      </StackLayout>
+      <Button *ngIf="!estActuelle(f)" [text]="abo ? l.t('abonnement.passer').replace('{plan}', l.base === 'fr' ? f.nomFr : f.nomEn) : (f.code === 'pro' ? l.t('abonnement.essai') : l.t('abonnement.choisir'))"
+              [class.bouton]="f.code === 'pro' || !!abo" [class.bouton-secondaire]="f.code !== 'pro' && !abo" [isEnabled]="!envoi" (tap)="choisir(f)"></Button>
+      <Label *ngIf="estActuelle(f)" [text]="l.t('abonnement.actuelle')" class="texte-accent" horizontalAlignment="center" style="margin-top: 10"></Label>
+    </StackLayout>
+
+    <Label [text]="l.t('abonnement.mentions')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+    <Button *ngIf="abo && !abo.resiliation && abo.statut !== 'resilie'" [text]="l.t('abonnement.resilier')" class="bouton-secondaire" style="margin-top: 16" (tap)="resilier()"></Button>
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,27 @@
+
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo">
+
+    <ActionBar title="Details" />
+
+    <StackLayout class="p-20">
+
+        <Label text="{{ name }}"
+               class="h1 text-center"
+               textWrap="true" />
+
+        <Image src="{{ image }}"
+               height="200"
+               stretch="aspectFit" />
+
+        <Label text="{{ description }}"
+               class="h2"
+               textWrap="true" />
+
+        <Button text="Retour"
+                tap="onBackTap"
+                class="-primary" />
+
+    </StackLayout>
+
+</Page>

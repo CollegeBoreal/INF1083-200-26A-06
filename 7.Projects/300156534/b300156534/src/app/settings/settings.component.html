@@ -1,0 +1,73 @@
+
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title"
+           text="Ma localisation"
+           colSpan="2">
+    </Label>
+
+    <Label class="fas"
+           text="&#xf0c9;"
+           (tap)="onDrawerButtonTap()">
+    </Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout padding="20">
+
+  <Label text="Ma localisation"
+         fontSize="26"
+         fontWeight="bold"
+         color="#00796B"
+         textAlignment="center"
+         marginTop="20">
+  </Label>
+
+  <Label class="fas"
+         text="&#xf3c5;"
+         fontSize="80"
+         color="#00796B"
+         textAlignment="center"
+         margin="30">
+  </Label>
+
+  <Label [text]="message"
+         textAlignment="center"
+         textWrap="true"
+         margin="15">
+  </Label>
+
+  <StackLayout backgroundColor="#E0F2F1"
+               borderRadius="15"
+               padding="20"
+               margin="10">
+
+    <Label text="Latitude"
+           fontWeight="bold">
+    </Label>
+
+    <Label [text]="latitude"
+           fontSize="22"
+           marginBottom="20">
+    </Label>
+
+    <Label text="Longitude"
+           fontWeight="bold">
+    </Label>
+
+    <Label [text]="longitude"
+           fontSize="22">
+    </Label>
+
+  </StackLayout>
+
+  <Button text="Obtenir ma position"
+          (tap)="obtenirPosition()"
+          backgroundColor="#00796B"
+          color="white"
+          borderRadius="12"
+          marginTop="20">
+  </Button>
+
+</StackLayout>

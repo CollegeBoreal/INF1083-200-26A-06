@@ -1,272 +1,149 @@
-<div align="center">
+# ⚠️ Attention : la clé API Supabase se trouve dans config.ts.
 
-# 📍 Waypoint
+# 🎬 LingoScroll
 
-### Ta nouvelle vie, une étape à la fois.
+> **Scroll. Laugh. Learn a language.**
+> Une application mobile qui transforme l'habitude de scroller (comme sur TikTok) en moments d'apprentissage d'une langue.
 
-**L'application mobile qui guide les nouveaux arrivants au Canada pendant leurs premières semaines,<br>dans leur langue, avec un assistant IA qui leur parle.**
-
-![Plateformes](https://img.shields.io/badge/plateformes-Android%20%7C%20iOS-141414?style=for-the-badge)
-![NativeScript](https://img.shields.io/badge/NativeScript-9.1-65ADF1?style=for-the-badge&logo=nativescript&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-backend-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
-![Gemini](https://img.shields.io/badge/IA-Google%20Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
-![Langues](https://img.shields.io/badge/langues-10-C8361E?style=for-the-badge)
-
-[Le problème](#-le-problème) · [La solution](#-la-solution) · [Fonctionnalités](#-fonctionnalités) · [Architecture](#-architecture) · [Installation](#-installation) · [Feuille de route](#-feuille-de-route)
-
-</div>
-
-<br>
-
-<div align="center">
-
-| Choisis ta langue | Trois questions | Ton parcours | L'assistant IA |
-|:---:|:---:|:---:|:---:|
-| <img src="images/ecran-langue.png" width="200" alt="Choix de la langue : 10 langues, l'assistant se présente à voix haute"> | <img src="images/ecran-bienvenue.png" width="200" alt="Bienvenue : pays d'origine, province et ville, statut"> | <img src="images/ecran-parcours.png" width="200" alt="Mon parcours : salut vocal, vidéo de présentation, prochaine étape"> | <img src="images/ecran-assistant.png" width="200" alt="Assistant Waypoint : questions suggérées selon le parcours"> |
-| 10 langues, accueil à voix haute | Un profil en 30 secondes | Les étapes dans le bon ordre | Des réponses adaptées à ton parcours |
-
-</div>
+**Cours :** INF1083 – Développement d'applications (Automne 2026)
+**Étudiant :** 300159437
+**Technologies :** NativeScript 9 · Angular 22 · TypeScript · Tailwind CSS
 
 ---
 
 ## 🎯 Le problème
 
-Chaque année, **des centaines de milliers de personnes** s'installent au Canada : résidents permanents, étudiants, travailleurs, réfugiés. Dès les premiers jours, ils doivent :
+Les gens passent des heures sur leur téléphone à faire défiler des vidéos courtes, mais trouvent rarement le temps d'apprendre une langue.
 
-- obtenir un **numéro d'assurance sociale (NAS)** ;
-- ouvrir un **compte bancaire** ;
-- demander leur **carte d'assurance maladie** ;
-- trouver un **logement** sans historique de crédit ;
-- s'inscrire à des **cours de langue**, échanger leur **permis de conduire**, faire leurs **impôts**…
+- Les cours et les applications classiques demandent de **s'asseoir** et de **se concentrer** longtemps.
+- Beaucoup de personnes apprennent du vocabulaire, mais n'osent pas **parler**.
+- Scroller sur les réseaux sociaux ne laisse **rien** à la fin de la journée.
 
-L'information existe, mais elle est **dispersée** sur des dizaines de sites, souvent **dans une langue qu'ils ne maîtrisent pas encore**, et **rien n'indique dans quel ordre** faire les choses. Résultat : du stress, des allers-retours inutiles et des semaines perdues.
+**Question :** comment profiter de ce temps passé à scroller pour apprendre vraiment ?
 
 ## 💡 La solution
 
-**Waypoint transforme l'arrivée au Canada en un parcours clair, personnel et rassurant.**
+**LingoScroll** reprend le format que tout le monde connaît : un **fil vertical infini** qu'on fait défiler avec le pouce. Mais chaque carte enseigne quelque chose :
 
-> Trois questions (d'où tu viens, où tu t'installes, ton statut), et Waypoint construit **ton** parcours : les bonnes étapes, dans le bon ordre, avec les documents à apporter et les adresses près de chez toi.
+1. L'utilisateur choisit **la langue qu'il parle**, **la langue qu'il veut apprendre** et **son niveau**.
+2. L'application **génère un fil sans fin** de cartes animées et colorées.
+3. Pour qu'il ne scrolle pas « dans le vide », l'app ajoute régulièrement des **mini-quiz** et des **défis pour parler à voix haute**.
+4. L'app **s'adapte** : elle montre d'abord les nouveaux mots, puis revient sur ceux que l'utilisateur maîtrise le moins.
 
-| | |
-|---|---|
-| 🗺️ **Un parcours sur mesure** | Les étapes changent selon la province (Québec, Ontario…) et le statut (résident permanent, étudiant, travailleur, réfugié). |
-| 🤖 **Un assistant IA qui parle** | Il répond aux questions, connaît ta progression et te salue à voix haute à chaque ouverture. |
-| 🌍 **Dans ta langue** | 10 langues : toute l'app (écrans, étapes, messages) est traduite par l'IA. |
-| 🗂️ **Un coffre à documents** | Photo des documents importants, avec une alerte avant leur expiration. |
+## ✨ Fonctionnalités (version 1)
 
----
+| Fonctionnalité | Description |
+| --- | --- |
+| 🌍 Choix des langues | Anglais, français et espagnol, dans tous les sens (ex. : français → anglais) |
+| 🌱 Niveau | Débutant, intermédiaire ou avancé (change la proportion de mots et de phrases) |
+| 📱 Fil vertical façon TikTok | Glisser vers le haut pour la carte suivante, vers le bas pour revenir |
+| 🎬 Cartes animées | L'émoji arrive avec une animation (pop, rebond, rotation, balancement) et le texte glisse à l'écran |
+| ✨ Carte « Nouveau mot » | Le mot, sa traduction et une phrase d'exemple |
+| 💬 Carte « Phrase utile » | Une phrase de tous les jours et sa traduction |
+| 🧠 Carte « Quiz » | Toutes les 5 cartes : choisir la bonne traduction parmi 3 réponses |
+| 🎤 Carte « Parle ! » | Toutes les 7 cartes : dire une phrase à voix haute |
+| ❤️ Mots sauvegardés | Bouton pour garder un mot dans sa liste |
+| 🔥 Série de jours | Nombre de jours d'affilée où l'utilisateur est revenu |
+| 📊 Profil | Série, mots vus, précision au quiz, phrases dites, mots sauvegardés |
+| 💾 Sauvegarde locale | Les choix et les progrès sont gardés sur le téléphone (`ApplicationSettings`) |
 
-## ✨ Fonctionnalités
+## 🖼️ Captures d'écran
 
-### 🌐 Accueil multilingue
-- **Choix de la langue** au premier lancement : français, anglais, espagnol, arabe, chinois, portugais, ukrainien, tagalog, hindi et persan.
-- L'assistant **se présente à voix haute** (voix d'IA naturelle) dans la langue choisie.
-- **Toute l'application est traduite** par l'IA la première fois, puis gardée sur le téléphone.
+> Ajouter les captures dans le dossier [`images`](images/) (à côté de ce README) puis les afficher ici.
 
-### 🗺️ Mon parcours
-- **Vidéo de présentation** animée et commentée, en tête de l'écran (format 16:9).
-- **Progression** en temps réel et **prochaine étape** mise en avant.
-- Chaque étape explique **pourquoi** elle compte, **quels documents** apporter et **comment** faire, avec le lien vers la **source officielle**.
+| Accueil | Fil | Quiz | Profil |
+| --- | --- | --- | --- |
+| <img src="images/welcome.png" width="180"> | <img src="images/feed.png" width="180"> | <img src="images/quiz.png" width="180"> | <img src="images/profile.png" width="180"> |
 
-### 🤖 Assistant IA
-- Chat qui répond en tenant compte du **profil** et des **étapes restantes**.
-- Bouton **« Écouter »** : chaque réponse peut être lue à voix haute.
-- Garde-fous intégrés : information générale (pas d'avis juridique), renvoi vers IRCC pour l'immigration, numéros d'urgence (**911**, **988**), refus de demander un NAS ou un numéro de passeport.
-
-### 🗂️ Mon coffre
-- Photo du passeport, du permis, de la carte de résident…
-- **Alerte 6 mois avant l'expiration**.
-- 🔒 Les photos **ne quittent jamais le téléphone**.
-
-### 📍 Près de moi
-- Ouvre la carte sur les bons lieux : Service Canada, banques, cliniques, organismes d'aide aux nouveaux arrivants.
-- Bouton d'appel direct au **211** (services sociaux et communautaires).
-
-### 🎬 Vidéos et partage
-- Vidéos **TikTok** et **YouTube** sélectionnées pour chaque étape.
-- **Image de progression** à partager sur les réseaux sociaux.
-
-### ☁️ Compte et synchronisation
-- Création de compte par courriel ; le profil et la progression sont **sauvegardés en ligne**.
-- On retrouve son parcours sur n'importe quel téléphone.
-
----
-
-## 🏗️ Architecture
+## 🧭 Parcours de l'utilisateur
 
 ```mermaid
 flowchart LR
-    subgraph Téléphone["📱 App Waypoint (NativeScript + Angular)"]
-        UI[Écrans] --> S[Services]
-        S --> L[(Stockage local<br/>coffre, traductions, voix)]
-    end
-
-    subgraph Supabase["☁️ Supabase"]
-        A[Auth<br/>comptes]
-        DB[(PostgreSQL<br/>table progression + RLS)]
-        F[Edge Function<br/>« assistant »]
-    end
-
-    G[🤖 Google Gemini<br/>chat · voix · traduction]
-
-    S -- connexion --> A
-    S -- profil et progression --> DB
-    S -- chat · voix · traduction --> F
-    F -- clé API cachée côté serveur --> G
+    A[Ouverture de l'app] --> B{Langues déjà choisies ?}
+    B -- Non --> C[Écran Welcome<br/>langue parlée, langue à apprendre, niveau]
+    B -- Oui --> D[Fil LingoScroll]
+    C --> D
+    D -- glisser vers le haut --> D
+    D -- 👤 --> E[Profil<br/>statistiques et mots sauvegardés]
+    E -- Changer de langues --> C
 ```
 
-**Principe de sécurité :** l'app ne contient **aucune clé secrète**. La clé de l'IA est gardée dans les secrets de Supabase, et la fonction serveur est la seule à appeler Gemini.
+## 🏗️ Architecture
 
-### Stack technique
+```
+LingoScroll/src/
+├── app.css                         # Styles : dégradés des cartes, boutons, profil
+├── main.ts                         # Démarrage de l'application Angular
+└── app/
+    ├── app.component.*             # Conteneur principal (page-router-outlet)
+    ├── app.routes.ts               # Routes + garde « langues choisies ? »
+    ├── models/
+    │   └── lesson.model.ts         # Types : Concept, FeedCard, UserSettings, ProgressState…
+    ├── data/
+    │   ├── concepts.ts             # Bibliothèque de contenu (36 mots et phrases en EN / FR / ES)
+    │   └── languages.ts            # Langues et niveaux disponibles
+    ├── services/
+    │   ├── settings.service.ts     # Langues et niveau choisis (sauvegardés)
+    │   ├── progress.service.ts     # Progrès, quiz, série de jours, favoris
+    │   └── content-generator.service.ts  # Génère le fil infini de cartes
+    ├── welcome/                    # Écran de choix des langues
+    ├── feed/                       # Fil vertical animé (écran principal)
+    └── profile/                    # Statistiques et paramètres
+```
 
-| Couche | Technologie | Rôle |
-|---|---|---|
-| Mobile | **NativeScript 9.1** | Interface 100 % native sur Android et iOS |
-| Framework | **Angular 22** | Composants standalone, détection de changements sans zone (*zoneless*) |
-| Authentification | **Supabase Auth** | Inscription et connexion par courriel |
-| Base de données | **Supabase PostgreSQL** | Profil et progression, protégés par *Row Level Security* |
-| Serveur | **Supabase Edge Functions** (Deno) | Fonction `assistant` : chat, voix, traduction |
-| IA | **Google Gemini** | Réponses (`gemini-3.5-flash`) et voix (`gemini-3.1-flash-tts-preview`) |
-| Natif | `@nativescript/camera`, `social-share` | Photo des documents, partage |
+### Comment le contenu est généré
 
----
+Le service `ContentGeneratorService` crée chaque nouvelle carte au moment où l'utilisateur scrolle :
 
-## 🔐 Sécurité et vie privée
+- **Choix du mot :** d'abord les mots jamais vus, puis ceux avec le plus faible score de maîtrise.
+- **Type de carte :** selon le niveau (un débutant voit plus de mots, un avancé plus de phrases).
+- **Quiz (toutes les 5 cartes) :** sur un mot vu récemment, avec 2 mauvaises réponses tirées au hasard.
+- **Défi oral (toutes les 7 cartes) :** une phrase vue récemment à dire à voix haute.
+- **Style :** un dégradé de couleurs et une animation différents à chaque carte.
 
-| Donnée | Où elle est gardée |
-|---|---|
-| Photos des documents (coffre) | 📱 Uniquement sur le téléphone |
-| Profil et progression | ☁️ Supabase, chaque utilisateur ne voit **que ses propres données** (RLS) |
-| Conversation avec l'assistant | 📱 Sur le téléphone ; les questions passent par Gemini pour obtenir une réponse |
-| Clé de l'IA | ☁️ Secrets Supabase, **jamais dans l'app** |
+Chaque mot est traduit dans les 3 langues, donc **toutes les combinaisons de langues fonctionnent** avec les mêmes données. Pour ajouter du contenu, il suffit d'ajouter un objet dans `data/concepts.ts`.
 
-> ⚠️ Avec l'offre **gratuite** de Gemini, Google peut utiliser les questions pour améliorer ses produits. L'app affiche donc un avertissement : *ne jamais écrire son NAS, son numéro de passeport ou ses informations bancaires*. Il faudra le préciser dans la politique de confidentialité avant la publication.
+### Concepts du cours utilisés
 
----
+- **Composants Angular autonomes** (`standalone`) avec `ChangeDetectionStrategy.OnPush`
+- **Signals** (`signal`, `computed`) pour l'état de l'interface
+- **Services injectables** (`inject`) pour séparer la logique de l'affichage
+- **Routage** avec une garde (`CanActivateFn`)
+- **Gestes** (`swipe`) et **animations** NativeScript (`View.animate`)
+- **Nouvelle syntaxe de templates** Angular (`@if`, `@for`, `@switch`)
+- **Stockage local** avec `ApplicationSettings`
 
-## 🚀 Installation
+## ▶️ Lancer le projet
 
-### Prérequis
-
-- [Node.js](https://nodejs.org) 20 ou plus
-- [NativeScript CLI](https://docs.nativescript.org/setup/) : `npm install -g nativescript`
-- **Android Studio**, avec un émulateur ou un téléphone Android branché (débogage USB)
-- Pour iOS : un Mac avec Xcode
-- Un projet gratuit sur [supabase.com](https://supabase.com) et une clé [Google AI Studio](https://aistudio.google.com/apikey)
-
-### 1. Installer les dépendances
+Prérequis : NativeScript CLI installé (`npm install -g nativescript`) et un émulateur Android ou un téléphone branché.
 
 ```bash
-cd Waypoint
+cd 7.Projects/300159437/LingoScroll
 npm install
+ns run android
 ```
 
-### 2. Configurer Supabase
+Pour repartir de zéro (ex. : revoir l'écran d'accueil), désinstaller l'application de l'émulateur ou utiliser **Profil → Change languages**.
 
-1. **SQL Editor** → coller `supabase/schema.sql` → **Run** (crée la table `progression` et ses règles de sécurité).
-2. **Project Settings → API** → copier l'URL du projet et la clé `anon` dans `src/app/config.ts`.
-3. Mettre la fonction IA en ligne :
+## 🚀 Vision à long terme
 
-```bash
-npx supabase@latest login
-npx supabase@latest functions deploy assistant --project-ref <ID_DU_PROJET> --use-api
-npx supabase@latest secrets set GEMINI_API_KEY=<TA_CLE_GEMINI> --project-ref <ID_DU_PROJET>
-```
+LingoScroll commence comme un projet de cours, mais l'idée peut devenir un vrai produit :
 
-### 3. Polices
+| Étape | Objectif |
+| --- | --- |
+| **1. Version de cours** (maintenant) | Fil animé, quiz, défis oraux, progrès sauvegardés |
+| **2. Vraies vidéos** | Remplacer les cartes par de courtes vidéos animées générées par IA, préparées à l'avance dans une bibliothèque |
+| **3. Comptes et base de données** | Connexion, progrès synchronisés en ligne (ex. : Supabase) |
+| **4. Voix** | Prononciation des mots (text-to-speech) et correction de la prononciation de l'utilisateur |
+| **5. Communauté** | Les utilisateurs publient leurs réponses audio, réagissent et s'encouragent |
+| **6. Créateurs** | Des profs et créateurs publient leurs propres vidéos éducatives dans le fil |
+| **7. Premium** | Contenu illimité, coach IA, parcours spécialisés (entrevue d'embauche, nouveaux arrivants…) |
 
-Le dossier `src/fonts` doit contenir `MaterialIcons-Regular.ttf` (les icônes). Sur Windows, double-cliquer sur **`installer-police.bat`** suffit.
-La police Inter est facultative : sans elle, celle du téléphone est utilisée.
+**Ce qui le rend différent :** les applications classiques ressemblent à des **cours**. LingoScroll ressemble à un **réseau social**, là où les gens passent déjà leur temps.
 
-### 4. Lancer l'app
+## 📚 Références
 
-```bash
-ns run android    # Android
-ns run ios        # iOS (Mac seulement)
-```
-
-> 💡 Après avoir ajouté une police ou changé une ressource native : `ns clean`, puis relancer.
-
----
-
-## 📁 Structure du projet
-
-```
-Waypoint/
-├── src/
-│   ├── app.css                      Design (couleurs, cartes, boutons, animations)
-│   ├── fonts/                       Material Icons (+ Inter, facultatif)
-│   ├── assets/                      Vidéo d'introduction (intro.mp4 + intro.html)
-│   └── app/
-│       ├── config.ts                URL et clé publique Supabase
-│       ├── models.ts                Types : profil, étape, document, vidéo
-│       ├── app.routes.ts            Navigation entre les écrans
-│       ├── data/                    Parcours Canada, langues, vidéo d'accueil
-│       ├── i18n/                    Traduction : tr() et liste des textes
-│       ├── services/                Auth, profil, parcours, coffre, synchro, assistant, langue, traduction
-│       ├── pages/                   Un fichier par écran
-│       └── shared/                  Logo, barre de navigation, voix, onde sonore, réseau
-├── supabase/
-│   ├── schema.sql                   Table « progression » + règles RLS
-│   └── functions/assistant/         Fonction serveur : chat, voix, traduction (Gemini)
-├── App_Resources/                   Nom, icônes, permissions Android / iOS
-├── videos/                          Vidéos de présentation 16:9 et verticale
-└── ASSISTANT-IA.md                  Guide détaillé de l'assistant, de la voix et de la traduction
-```
-
----
-
-## 🌍 Langues
-
-| | | | | |
-|---|---|---|---|---|
-| 🇫🇷 Français | 🇬🇧 English | 🇪🇸 Español | 🇸🇦 العربية | 🇨🇳 中文 |
-| 🇧🇷 Português | 🇺🇦 Українська | 🇵🇭 Tagalog | 🇮🇳 हिन्दी | 🇮🇷 فارسی |
-
-Pour ajouter une langue, il suffit d'un bloc dans `src/app/data/langues.ts` : l'IA traduit le reste automatiquement.
-
----
-
-## 🛣️ Feuille de route
-
-- [x] Parcours personnalisé (province + statut)
-- [x] Coffre à documents avec alertes d'expiration
-- [x] Comptes et synchronisation en ligne
-- [x] Assistant IA conversationnel
-- [x] Voix d'IA et traduction complète en 10 langues
-- [ ] Interface de droite à gauche pour l'arabe et le persan
-- [ ] Connexion avec Google
-- [ ] Chiffrement du coffre
-- [ ] Notifications avant l'expiration des documents
-- [ ] **Nouveaux pays** : France, Belgique, États-Unis…
-- [ ] Publication sur **Google Play** et l'**App Store**
-
----
-
-## 📦 Publication
-
-| Store | Commande | À prévoir |
-|---|---|---|
-| **Google Play** | `ns build android --release --aab --key-store-path waypoint.jks …` | Compte Play Console ; garder le fichier `.jks` en lieu sûr |
-| **App Store** | `ns build ios --release --for-device` | Mac, Xcode, compte Apple Developer |
-
-Avant de publier :
-- remplacer l'identifiant `org.nativescript.etape` par un identifiant définitif (ex. `com.waypoint.app`) dans `nativescript.config.ts` ;
-- réactiver **« Confirm email »** dans Supabase ;
-- mettre en ligne une **politique de confidentialité** ;
-- faire relire chaque étape et vérifier ses sources officielles.
-
----
-
-## 👤 Auteur
-
-Projet réalisé par **300159437** dans le cadre du cours **INF1083** (développement mobile avec NativeScript + Angular).
-
-<div align="center">
-
----
-
-**Waypoint** · *Parce que personne ne devrait arriver dans un nouveau pays sans savoir par où commencer.*
-
-</div>
+- [NativeScript](https://nativescript.org)
+- [NativeScript – Animations](https://docs.nativescript.org/guide/animations)
+- [NativeScript – Gestures](https://docs.nativescript.org/guide/gestures)
+- [Angular – Signals](https://angular.dev/guide/signals)

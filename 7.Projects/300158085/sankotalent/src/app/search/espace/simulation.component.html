@@ -1,0 +1,131 @@
+<ActionBar [title]="l.t('espace.simulation')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- 1. Choix -->
+    <ng-container *ngIf="etape === 'choix'">
+      <Label [text]="l.t('sim.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+      <Label [text]="l.t('sim.nonOfficiel')" textWrap="true" class="badge" style="margin-top: 10" horizontalAlignment="left"></Label>
+
+      <StackLayout class="carte" style="margin-top: 16">
+        <Label [text]="l.t('sim.specialite')" class="etiquette"></Label>
+        <GridLayout columns="*, auto" (tap)="choisirSpecialite()" style="margin-top: 6">
+          <Label col="0" [text]="l.t('prog2.specialite.' + specialite)" class="nom"></Label>
+          <Label col="1" text="&#xf078;" class="icone"></Label>
+        </GridLayout>
+
+        <Label [text]="l.t('sim.niveau')" class="etiquette" style="margin-top: 14"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let n of niveaux" class="puce" [class.active]="niveau === n" (tap)="niveau = n">
+            <Label [text]="l.t('sim.niveau.' + n)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+
+        <Label [text]="l.t('sim.langue')" class="etiquette" style="margin-top: 14"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout class="puce" [class.active]="langue === 'fr'" (tap)="langue = 'fr'"><Label text="Français" class="puce-texte"></Label></GridLayout>
+          <GridLayout class="puce" [class.active]="langue === 'en'" (tap)="langue = 'en'"><Label text="English" class="puce-texte"></Label></GridLayout>
+        </WrapLayout>
+
+        <Button [text]="l.t('sim.commencer')" class="bouton" [isEnabled]="!occupe" (tap)="demarrer()"></Button>
+        <Button *ngIf="progres?.a_revoir?.length" [text]="l.t('sim.refaire').replace('{n}', '' + progres.a_revoir.length)" class="bouton-secondaire" [isEnabled]="!occupe" (tap)="demarrer(true)"></Button>
+      </StackLayout>
+
+      <!-- Progression -->
+      <ng-container *ngIf="progres?.seances">
+        <Label [text]="l.t('sim.progression')" class="legende" style="margin-top: 22"></Label>
+        <GridLayout columns="*, *, *" class="carte">
+          <StackLayout col="0"><Label [text]="'' + progres.seances" class="prix"></Label><Label [text]="l.t('sim.seances')" class="formation-meta"></Label></StackLayout>
+          <StackLayout col="1"><Label [text]="(progres.technique ?? '–') + ' / 10'" class="prix"></Label><Label [text]="l.t('sim.technique')" class="formation-meta"></Label></StackLayout>
+          <StackLayout col="2"><Label [text]="(progres.comportementale ?? '–') + ' / 10'" class="prix"></Label><Label [text]="l.t('sim.comportementale')" class="formation-meta"></Label></StackLayout>
+        </GridLayout>
+        <StackLayout *ngFor="let s of progres.dernieres; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+          <GridLayout columns="*, auto">
+            <StackLayout col="0">
+              <Label [text]="l.t('prog2.specialite.' + s.specialite) + ' · ' + l.t('sim.niveau.' + s.niveau)" class="nom" style="font-size: 15"></Label>
+              <Label [text]="s.public_id" class="formation-meta"></Label>
+            </StackLayout>
+            <Label col="1" [text]="s.moyenne != null ? s.moyenne + ' / 10' : '–'" class="prix" verticalAlignment="center"></Label>
+          </GridLayout>
+        </StackLayout>
+        <ng-container *ngIf="progres.a_revoir.length">
+          <Label [text]="l.t('sim.pointsFaibles')" class="legende" style="margin-top: 18"></Label>
+          <StackLayout *ngFor="let f of progres.a_revoir" class="carte">
+            <Label [text]="f.question" textWrap="true" class="texte"></Label>
+            <Label [text]="l.t('prog2.specialite.' + f.specialite) + ' · ' + f.score + ' / 10'" class="formation-meta texte-ambre"></Label>
+          </StackLayout>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <!-- 2. Question -->
+    <ng-container *ngIf="etape === 'question' && question">
+      <GridLayout columns="*, auto" style="margin-top: 8">
+        <Label col="0" [text]="l.t('sim.question').replace('{i}', '' + (index + 1)).replace('{n}', '' + seance.questions.length) + ' · ' + l.t('sim.' + question.genre)" class="legende"></Label>
+        <Label col="1" [text]="restant" class="prix" [class.texte-ambre]="horsTemps"></Label>
+      </GridLayout>
+      <StackLayout class="carte carte-recommandee">
+        <Label [text]="question.texte" textWrap="true" class="nom"></Label>
+        <Label *ngIf="relance" [text]="'↳ ' + relance" textWrap="true" class="texte texte-accent" style="margin-top: 10"></Label>
+      </StackLayout>
+      <Label *ngIf="horsTemps" [text]="l.t('sim.horsTemps')" textWrap="true" class="formation-meta texte-ambre"></Label>
+      <TextView class="champ champ-long" [hint]="l.t('sim.votreReponse')" [text]="reponse" (textChange)="reponse = $any($event).value" maxLength="4000"></TextView>
+      <Button [text]="l.t('sim.envoyer')" class="bouton" [isEnabled]="!occupe && !!reponse.trim()" (tap)="envoyer()"></Button>
+      <ActivityIndicator *ngIf="occupe" busy="true" color="#22E39A"></ActivityIndicator>
+      <Label [text]="l.t('sim.terminer')" class="formation-meta texte-accent" horizontalAlignment="center" style="margin-top: 12" (tap)="abandonner()"></Label>
+    </ng-container>
+
+    <!-- 3. Correction -->
+    <ng-container *ngIf="etape === 'correction'">
+      <Label [text]="l.t('sim.correction')" class="legende" style="margin-top: 8"></Label>
+
+      <!-- Auto-évaluation guidée -->
+      <StackLayout *ngIf="modeAuto && contexte" class="carte">
+        <Label [text]="l.t('sim.auto.intro')" textWrap="true" class="texte"></Label>
+        <GridLayout *ngFor="let p of contexte.points_cles; let i = index" columns="auto, *" style="margin-top: 10" (tap)="coches[i] = !coches[i]">
+          <Label col="0" [text]="coches[i] ? '&#xf14a;' : '&#xf0c8;'" class="icone" [class.texte-accent]="coches[i]"></Label>
+          <Label col="1" [text]="p" textWrap="true" class="texte" style="margin-left: 10"></Label>
+        </GridLayout>
+        <Label [text]="l.t('sim.note').replace('{n}', '' + noteAuto)" class="prix" style="margin-top: 12"></Label>
+        <Button [text]="l.t('sim.valider')" class="bouton" [isEnabled]="!occupe" (tap)="validerAuto()"></Button>
+      </StackLayout>
+
+      <!-- Résultat -->
+      <ng-container *ngIf="correction">
+        <GridLayout columns="*, auto" class="carte">
+          <Label col="0" [text]="correction.auto ? l.t('sim.autoEvaluation') : l.t('sim.parAssistant')" class="formation-meta" verticalAlignment="center"></Label>
+          <Label col="1" [text]="correction.score + ' / 10'" class="prix" [class.texte-ambre]="correction.score < 6" [class.texte-accent]="correction.score >= 6"></Label>
+        </GridLayout>
+        <StackLayout *ngIf="correction.points_forts?.length" class="carte">
+          <Label [text]="l.t('sim.pointsForts')" class="etiquette"></Label>
+          <Label *ngFor="let p of correction.points_forts" [text]="'✓ ' + p" textWrap="true" class="texte"></Label>
+        </StackLayout>
+        <StackLayout *ngIf="correction.a_ameliorer?.length" class="carte">
+          <Label [text]="l.t('sim.aAmeliorer')" class="etiquette"></Label>
+          <Label *ngFor="let p of correction.a_ameliorer" [text]="'• ' + p" textWrap="true" class="texte"></Label>
+        </StackLayout>
+        <StackLayout *ngIf="correction.conseil" class="carte">
+          <Label [text]="l.t('sim.conseil')" class="etiquette"></Label>
+          <Label [text]="correction.conseil" textWrap="true" class="texte"></Label>
+        </StackLayout>
+        <Button *ngIf="correction.relance && !parentId" [text]="l.t('sim.repondreRelance')" class="bouton-secondaire" (tap)="repondreRelance()"></Button>
+        <Label *ngIf="correction.relance && !parentId" [text]="'↳ ' + correction.relance" textWrap="true" class="formation-meta"></Label>
+        <Button [text]="index + 1 < seance.questions.length ? l.t('sim.suivante') : l.t('sim.voirBilan')" class="bouton" [isEnabled]="!occupe" (tap)="suivante()"></Button>
+      </ng-container>
+    </ng-container>
+
+    <!-- 4. Bilan -->
+    <ng-container *ngIf="etape === 'bilan' && bilan">
+      <Label [text]="l.t('sim.bilan')" class="legende" style="margin-top: 8"></Label>
+      <StackLayout class="carte carte-recommandee">
+        <Label [text]="(bilan.moyenne ?? '–') + ' / 10'" class="prix" style="font-size: 28"></Label>
+        <Label [text]="l.t('sim.bilan.detail').replace('{t}', '' + (bilan.technique ?? '–')).replace('{c}', '' + (bilan.comportementale ?? '–'))" textWrap="true" class="texte"></Label>
+        <Label *ngIf="bilan.a_revoir" [text]="l.t('sim.bilan.aRevoir').replace('{n}', '' + bilan.a_revoir)" textWrap="true" class="texte texte-ambre" style="margin-top: 6"></Label>
+        <Label *ngIf="bilan.hors_temps" [text]="l.t('sim.bilan.horsTemps').replace('{n}', '' + bilan.hors_temps)" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+        <Label [text]="bilan.public_id + ' · ' + l.t('sim.nonOfficiel')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+      </StackLayout>
+      <Button [text]="l.t('sim.nouvelle')" class="bouton" (tap)="recommencer()"></Button>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

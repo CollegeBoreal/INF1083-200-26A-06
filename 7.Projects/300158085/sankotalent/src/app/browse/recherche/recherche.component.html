@@ -1,0 +1,46 @@
+<ActionBar [title]="l.t('recherche.page')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <GridLayout columns="auto, *" class="recherche-champ" style="margin-top: 8">
+      <Label col="0" text="&#xf002;" class="icone recherche-icone"></Label>
+      <TextField col="1" [hint]="l.t('recherche.indice')" [text]="texte" (textChange)="chercher($any($event).value)"
+        returnKeyType="search" autocorrect="false" class="recherche-saisie" (loaded)="$any($event).object.focus()"></TextField>
+    </GridLayout>
+
+    <!-- Numéro ST-… : on va droit à l'écran concerné -->
+    <GridLayout *ngIf="numero" columns="44, *, auto" class="carte" (tap)="ouvrirNumero($event)">
+      <Label col="0" text="&#xf292;" class="icone pastille"></Label>
+      <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
+        <Label [text]="texte.toUpperCase()" class="nom"></Label>
+        <Label [text]="l.t('recherche.numero.' + numero)" class="sous-titre"></Label>
+      </StackLayout>
+      <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Label *ngIf="services.length" [text]="l.t('recherche.services')" class="legende" style="margin-top: 20"></Label>
+    <GridLayout *ngFor="let c of services; let i = index" columns="44, *, auto" class="carte" (tap)="ouvrirService($event, c)" (loaded)="apparaitre($event, i)">
+      <Image col="0" [src]="c.image" width="40" height="40" stretch="aspectFit"></Image>
+      <Label col="1" [text]="l.tr(c.nom)" class="nom" style="margin-left: 12" verticalAlignment="center"></Label>
+      <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Label *ngIf="talents.length" [text]="l.t('recherche.talents')" class="legende" style="margin-top: 20"></Label>
+    <GridLayout *ngFor="let t of talents; let i = index" columns="*, auto" class="carte" (tap)="ouvrirTalent($event, t)" (loaded)="apparaitre($event, i)">
+      <StackLayout col="0">
+        <Label [text]="t.name" class="nom"></Label>
+        <Label [text]="l.tr(t.specialite) + ' · ' + t.ville" class="sous-titre"></Label>
+      </StackLayout>
+      <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Label *ngIf="formations.length" [text]="l.t('recherche.formations')" class="legende" style="margin-top: 20"></Label>
+    <GridLayout *ngFor="let f of formations; let i = index" columns="44, *, auto" class="carte" (tap)="ouvrirFormation($event, f)" (loaded)="apparaitre($event, i)">
+      <Image col="0" [src]="symbole(f)" width="40" height="40" stretch="aspectFit"></Image>
+      <Label col="1" [text]="l.tr(f.titre)" textWrap="true" class="nom" style="margin-left: 12" verticalAlignment="center"></Label>
+      <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Label *ngIf="rien" [text]="l.t('recherche.rien')" textWrap="true" class="sous-titre" style="margin-top: 24; text-align: center"></Label>
+    <Label *ngIf="!texte" [text]="l.t('recherche.exemples')" textWrap="true" class="formation-meta" style="margin-top: 16"></Label>
+  </StackLayout>
+</ScrollView>

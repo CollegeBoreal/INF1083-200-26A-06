@@ -1,0 +1,24 @@
+<ActionBar [title]="l.t('espace.badges')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('badges.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xf559;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('badges.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+      <Button [text]="l.t('examen.bouton')" class="bouton-secondaire" [nsRouterLink]="['../examens']"></Button>
+    </StackLayout>
+    <GridLayout *ngFor="let b of liste; let i = index" columns="64, *" class="carte" (loaded)="apparaitre($event, i)">
+      <GridLayout col="0" class="badge-medaille" [backgroundColor]="couleur(b) + '22'" [borderColor]="couleur(b)" (loaded)="zoomer($event, i * 80)">
+        <Label text="&#xf559;" class="icone" [color]="couleur(b)" style="font-size: 26; text-align: center"></Label>
+      </GridLayout>
+      <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
+        <Label [text]="l.tr(b.nom)" textWrap="true" class="nom"></Label>
+        <Label [text]="l.t('badges.obtenu') + ' ' + date(b)" class="formation-meta"></Label>
+        <Label [text]="l.t('badges.code') + ' ' + code(b)" class="formation-meta"></Label>
+        <Label [text]="l.t('badges.verifier')" class="etat-liste" style="margin-top: 8" (tap)="verifier($event, b)"></Label>
+      </StackLayout>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

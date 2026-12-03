@@ -1,0 +1,19 @@
+<TabView androidTabsPosition="bottom"
+         tabBackgroundColor="#10251F"
+         tabTextColor="#FFFFFF"
+         selectedTabTextColor="#F4C542"
+         androidSelectedTabHighlightColor="#F4C542">
+
+    <GridLayout *tabItem="{ title: 'Accueil' }">
+        <page-router-outlet name="homeTab"></page-router-outlet>
+    </GridLayout>
+
+    <GridLayout *tabItem="{ title: 'Traduction' }">
+        <page-router-outlet name="browseTab"></page-router-outlet>
+    </GridLayout>
+
+    <GridLayout *tabItem="{ title: 'Dictionnaire' }">
+        <page-router-outlet name="searchTab"></page-router-outlet>
+    </GridLayout>
+
+</TabView>

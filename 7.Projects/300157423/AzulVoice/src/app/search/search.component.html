@@ -1,0 +1,37 @@
+<ActionBar title="Dictionnaire"></ActionBar>
+
+<GridLayout rows="auto, auto, *" class="page">
+
+    <Label row="0"
+           text="📚 Dictionnaire kabyle"
+           class="title">
+    </Label>
+
+    <TextField row="1"
+               hint="Rechercher un mot..."
+               (textChange)="rechercher($any($event).object.text)"
+               class="input">
+    </TextField>
+
+    <ListView row="2" [items]="resultats">
+
+        <ng-template let-mot="item">
+
+            <StackLayout class="card">
+
+                <Label [text]="mot.francais"
+                       class="francais"></Label>
+
+                <Label [text]="mot.kabyle"
+                       class="kabyle"></Label>
+
+                <Label [text]="mot.tifinagh"
+                       class="tifinagh"></Label>
+
+            </StackLayout>
+
+        </ng-template>
+
+    </ListView>
+
+</GridLayout>

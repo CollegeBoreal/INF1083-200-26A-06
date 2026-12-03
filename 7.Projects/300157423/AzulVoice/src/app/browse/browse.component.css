@@ -1,0 +1,66 @@
+.page {
+    background-color: #10251F;
+    padding: 20;
+    color: white;
+}
+
+.title {
+    font-size: 30;
+    font-weight: bold;
+    color: #F4C542;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 16;
+    text-align: center;
+    margin: 15;
+}
+
+.input {
+    background-color: white;
+    color: black;
+    border-radius: 12;
+    padding: 15;
+    font-size: 20;
+    margin-bottom: 15;
+}
+
+.button {
+    background-color: #F4C542;
+    color: #10251F;
+    font-weight: bold;
+    border-radius: 12;
+    height: 55;
+}
+
+.card {
+    background-color: #21483B;
+    border-radius: 15;
+    padding: 20;
+    margin-top: 20;
+}
+
+.heading {
+    font-size: 16;
+    color: #F4C542;
+}
+
+.result {
+    font-size: 32;
+    color: white;
+    text-align: center;
+    margin: 15;
+}
+
+.message {
+    color: #F4C542;
+    text-align: center;
+    margin: 15;
+}
+
+.clear {
+    background-color: #52665E;
+    color: white;
+    border-radius: 12;
+}

@@ -1,0 +1,20 @@
+<ActionBar [title]="l.t('copie.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <ng-container *ngIf="c">
+      <Label [text]="l.base === 'fr' ? c.examen_fr : c.examen_en" textWrap="true" class="nom" style="margin-top: 8"></Label>
+      <Label [text]="c.numero + ' · ' + c.pourcentage + ' % · ' + l.t(c.reussi ? 'copie.reussi' : 'copie.echoue').replace('{s}', '' + c.seuil)" textWrap="true" class="texte-accent"></Label>
+      <Label [text]="l.t('copie.note')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+      <StackLayout *ngFor="let q of c.questions; let i = index" class="carte">
+        <Label [text]="(i + 1) + '. ' + q.theme + ' · ' + q.points + ' / ' + q.points_max" class="legende" style="margin-top: 0"></Label>
+        <Label [text]="l.base === 'fr' ? q.enonce_fr : q.enonce_en" textWrap="true" class="texte"></Label>
+        <Label [text]="l.t('copie.reponse')" class="etiquette"></Label>
+        <Label *ngIf="q.reponse_texte" [text]="q.reponse_texte" textWrap="true" class="texte" style="font-family: monospace; font-size: 13"></Label>
+        <Label *ngIf="!q.reponse_texte && choix(q)" [text]="choix(q)" textWrap="true" class="texte"></Label>
+        <Label *ngIf="!q.reponse_texte && !choix(q)" [text]="l.t('copie.sansReponse')" class="formation-meta"></Label>
+      </StackLayout>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

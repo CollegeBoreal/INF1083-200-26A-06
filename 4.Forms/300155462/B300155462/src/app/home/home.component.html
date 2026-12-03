@@ -1,0 +1,9 @@
+<ActionBar title="Inscription"></ActionBar>
+<StackLayout padding="24" [formGroup]="signUpForm">
+  <Label text="Courriel"></Label>
+  <TextField formControlName="email" keyboardType="email" autocapitalizationType="none"></TextField>
+  <Label text="Nom d’utilisateur"></Label>
+  <TextField formControlName="username"></TextField>
+  <Button text="S’inscrire" (tap)="onButtonTap()"></Button>
+  <Label [text]="message" textWrap="true"></Label>
+</StackLayout>

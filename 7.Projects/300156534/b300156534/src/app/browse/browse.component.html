@@ -1,0 +1,44 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Destinations" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout class="page__content">
+
+    <Label text="Explorez vos destinations"
+           fontSize="24"
+           fontWeight="bold"
+           color="#0F766E"
+           textAlignment="center"
+           margin="20">
+    </Label>
+
+    <AbsoluteLayout width="300" height="300"
+                    class="bg-primary m-15"
+                    borderRadius="20">
+
+        <Label #cible
+               class="fas"
+               text="&#xf072;"
+               fontSize="65"
+               color="white"
+               left="110"
+               top="110">
+        </Label>
+
+    </AbsoluteLayout>
+
+    <Button text="Lancer l'animation"
+            (tap)="animate($any(cible))"
+            class="btn btn-primary btn-active">
+    </Button>
+
+    <Label text="Animation impérative TypeScript"
+           textAlignment="center"
+           margin="15">
+    </Label>
+
+</StackLayout>

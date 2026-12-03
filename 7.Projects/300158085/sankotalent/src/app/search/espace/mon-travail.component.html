@@ -1,0 +1,138 @@
+<ActionBar [title]="l.t('espace.monTravail')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="t && !chargement">
+      <StackLayout class="carte carte-recommandee" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+        <Label [text]="t.nom || l.t('profilPro.sansNom')" class="titre" style="font-size: 22"></Label>
+        <Label [text]="t.numero" class="formation-meta mono"></Label>
+        <Label *ngIf="t.entretiens_a_venir > 0" [text]="l.t('travail.entretiens').replace('{n}', '' + t.entretiens_a_venir)" class="badge badge-vert" style="margin-top: 8"></Label>
+      </StackLayout>
+
+      <!-- Urgences proposées par la liste de garde (migration 0032) : réponse avant l'heure indiquée -->
+      <StackLayout *ngFor="let p of garde?.propositions" class="carte carte-recommandee" style="margin-top: 12">
+        <Label [text]="'⚡ ' + l.t('garde.proposition')" class="texte-ambre nom" style="font-size: 15"></Label>
+        <Label [text]="p.titre" textWrap="true" class="nom"></Label>
+        <Label [text]="p.numero + ' · ' + p.ville + (p.montant_usd ? ' · ' + usd(p.montant_usd) : '')" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="p.description" textWrap="true" class="texte" style="margin-top: 4"></Label>
+        <Label [text]="l.t('garde.avant').replace('{h}', heure(p.expire))" class="formation-meta texte-ambre" style="margin-top: 4"></Label>
+        <GridLayout columns="*, 8, *" style="margin-top: 8">
+          <Button col="0" [text]="l.t('garde.accepter')" class="bouton" style="margin: 0" (tap)="repondre($event, p, true)"></Button>
+          <Button col="2" [text]="l.t('garde.refuser')" class="bouton-secondaire" style="margin: 0" (tap)="repondre($event, p, false)"></Button>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Missions -->
+      <Label [text]="l.t('travail.missions')" class="legende" style="margin-top: 22"></Label>
+      <GridLayout columns="*, 8, *, 8, *">
+        <StackLayout col="0" class="carte mini-stat">
+          <Label [text]="'' + t.missions.en_cours" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('travail.enCours')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="2" class="carte mini-stat">
+          <Label [text]="'' + t.missions.livrees" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('travail.livrees')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="4" class="carte mini-stat">
+          <Label [text]="'' + t.missions.validees" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('travail.validees')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+      <Label *ngIf="t.missions.litiges > 0" [text]="l.t('travail.litiges').replace('{n}', '' + t.missions.litiges)" textWrap="true" class="erreur"></Label>
+      <Label *ngIf="!t.dernieres_missions.length" [text]="l.t('travail.aucuneMission')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <GridLayout *ngFor="let m of t.dernieres_missions; let i = index" columns="*, auto" class="carte" (loaded)="apparaitre($event, i + 1)">
+        <StackLayout col="0">
+          <Label [text]="m.titre" textWrap="true" class="nom" style="font-size: 15"></Label>
+          <Label [text]="m.numero + ' · ' + (m.ville || '') + ' · ' + date(m.date)" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('travail.statut.' + m.statut)" class="badge" verticalAlignment="top"
+               [class.badge-vert]="m.statut === 'validee'" [class.badge-rouge]="m.statut === 'litige'"></Label>
+      </GridLayout>
+
+      <!-- Contrats des missions en cours : à accepter avant de livrer -->
+      <GridLayout *ngFor="let m of missions" columns="*, auto" class="carte" [class.carte-recommandee]="!m.signe" [nsRouterLink]="['../contrat', m.id]">
+        <StackLayout col="0">
+          <Label [text]="l.t(m.signe ? 'contrat.signeCourt' : 'contrat.aAccepter')" class="nom" style="font-size: 15"></Label>
+          <Label [text]="m.public_id + ' · ' + m.title" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+
+      <!-- Évaluer l'entreprise après une mission validée -->
+      <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
+      <GridLayout *ngFor="let m of aEvaluer" columns="*, auto" class="carte carte-recommandee" (tap)="evaluer($event, m)">
+        <StackLayout col="0">
+          <Label [text]="l.t('avis.bouton.entreprise')" class="nom" style="font-size: 15"></Label>
+          <Label [text]="m.public_id + ' · ' + m.title" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xf005;" class="icone" verticalAlignment="center"></Label>
+      </GridLayout>
+
+      <!-- Liste de garde : techniciens vérifiés, par ville et par spécialité -->
+      <ng-container *ngIf="garde">
+        <Label [text]="l.t('garde.titre')" class="legende" style="margin-top: 22"></Label>
+        <Label [text]="l.t('garde.texte')" textWrap="true" class="formation-meta"></Label>
+        <GridLayout *ngFor="let g of garde.gardes" columns="*, auto" class="carte">
+          <StackLayout col="0">
+            <Label [text]="l.t('prog2.specialite.' + g.specialite) + ' · ' + g.ville" class="nom" style="font-size: 15"></Label>
+            <Label [text]="g.debut + '–' + g.fin + ' · ' + g.jours.map(l.jourCourt).join(' ')" textWrap="true" class="formation-meta"></Label>
+            <Label *ngIf="g.actif && g.maintenant" [text]="'● ' + l.t('garde.maintenant')" class="texte-accent"></Label>
+          </StackLayout>
+          <Label col="1" [text]="l.t(g.actif ? 'garde.suspendre' : 'garde.reprendre')" class="texte-accent" verticalAlignment="center" (tap)="activerGarde($event, g)"></Label>
+        </GridLayout>
+        <Label *ngIf="!garde.specialites_validees.length" [text]="l.t('garde.nonValide')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+        <Button *ngIf="garde.specialites_validees.length && !nouvelleGarde" [text]="l.t('garde.ajouter')" class="bouton-secondaire" (tap)="ouvrirGarde()"></Button>
+        <StackLayout *ngIf="nouvelleGarde" class="carte">
+          <Label [text]="l.t('dem.specialite')" class="etiquette" style="margin-top: 0"></Label>
+          <WrapLayout style="margin-top: 6">
+            <GridLayout *ngFor="let s of garde.specialites_validees" class="puce" [class.active]="nouvelleGarde.specialization === s" (tap)="nouvelleGarde.specialization = s">
+              <Label [text]="l.t('prog2.specialite.' + s)" class="puce-texte"></Label>
+            </GridLayout>
+          </WrapLayout>
+          <Label [text]="l.t('inscription.ville')" class="etiquette"></Label>
+          <ListPicker class="roue" [items]="villes" [selectedIndex]="villes.indexOf(nouvelleGarde.city)" (selectedIndexChange)="nouvelleGarde.city = villes[$any($event).value]"></ListPicker>
+          <Label [text]="l.t('garde.jours')" class="etiquette"></Label>
+          <WrapLayout style="margin-top: 6">
+            <GridLayout *ngFor="let j of joursSemaine" class="puce" [class.active]="nouvelleGarde.jours.includes(j)" (tap)="basculerJour(j)">
+              <Label [text]="l.jourCourt(j)" class="puce-texte"></Label>
+            </GridLayout>
+          </WrapLayout>
+          <GridLayout columns="*, 8, *">
+            <StackLayout col="0"><Label [text]="l.t('garde.debut')" class="etiquette"></Label>
+              <TextField class="champ mono" hint="08:00" maxLength="5" [text]="nouvelleGarde.debut" (textChange)="nouvelleGarde.debut = $any($event).value"></TextField></StackLayout>
+            <StackLayout col="2"><Label [text]="l.t('garde.fin')" class="etiquette"></Label>
+              <TextField class="champ mono" hint="18:00" maxLength="5" [text]="nouvelleGarde.fin" (textChange)="nouvelleGarde.fin = $any($event).value"></TextField></StackLayout>
+          </GridLayout>
+          <Label [text]="l.t('garde.heureKinshasa')" textWrap="true" class="formation-meta"></Label>
+          <Button [text]="l.t('garde.enregistrer')" class="bouton" (tap)="enregistrerGarde()"></Button>
+          <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="nouvelleGarde = null"></Button>
+        </StackLayout>
+      </ng-container>
+
+      <!-- Gains -->
+      <Label [text]="l.t('travail.gains')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.ceMois')" class="texte"></Label><Label col="1" [text]="usd(t.gains.mois)" class="prix"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.cetteAnnee')" class="texte"></Label><Label col="1" [text]="usd(t.gains.annee)" class="prix"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.total')" class="texte"></Label><Label col="1" [text]="usd(t.gains.total)" class="prix"></Label></GridLayout>
+        <Label *ngIf="t.versements_en_attente > 0" [text]="l.t('travail.versementsAttente').replace('{n}', '' + t.versements_en_attente)" textWrap="true" class="texte-accent" style="margin-top: 8"></Label>
+        <Label [text]="l.t('travail.gains.note')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      </StackLayout>
+
+      <!-- Compétences -->
+      <Label [text]="l.t('travail.competences')" class="legende" style="margin-top: 22"></Label>
+      <GridLayout columns="*, 8, *">
+        <StackLayout col="0" class="carte mini-stat" [nsRouterLink]="['../examens']">
+          <Label [text]="t.examens.reussis + ' / ' + t.examens.passes" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('travail.examensReussis')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="2" class="carte mini-stat" [nsRouterLink]="['../badges']">
+          <Label [text]="'' + t.badges" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('espace.badges')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

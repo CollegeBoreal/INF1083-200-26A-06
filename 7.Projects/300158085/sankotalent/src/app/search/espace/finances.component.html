@@ -1,0 +1,141 @@
+<ActionBar [title]="l.t('espace.finances')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
+      <Label col="0" text="&#xf023;" class="icone texte-ambre" style="font-size: 16"></Label>
+      <Label col="1" [text]="l.t('finances.prive')" textWrap="true" class="simulation-texte"></Label>
+    </GridLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="f && !chargement">
+      <Label *ngIf="f.mode_simulation" [text]="l.t('finances.simulation')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+
+      <!-- Période -->
+      <WrapLayout style="margin-top: 12">
+        <GridLayout *ngFor="let p of periodes" class="puce" [class.active]="periode === p" (tap)="choisirPeriode(p)">
+          <Label [text]="l.t('finances.mois').replace('{n}', '' + p)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+
+      <!-- Résumé -->
+      <GridLayout columns="*, 8, *" style="margin-top: 4">
+        <StackLayout col="0" class="carte mini-stat">
+          <Label [text]="usd(f.total.entrees)" class="mini-stat-chiffre texte-accent" style="font-size: 18"></Label>
+          <Label [text]="l.t('finances.entrees')" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="2" class="carte mini-stat">
+          <Label [text]="usd(f.total.sorties)" class="mini-stat-chiffre texte-ambre" style="font-size: 18"></Label>
+          <Label [text]="l.t('finances.sorties')" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+      <StackLayout class="carte carte-recommandee">
+        <GridLayout columns="*, auto">
+          <Label col="0" [text]="l.t('finances.solde')" class="nom" verticalAlignment="center"></Label>
+          <Label col="1" [text]="usd(f.total.solde)" class="prix-xl" [class.erreur]="f.total.solde < 0"></Label>
+        </GridLayout>
+        <Label *ngIf="evolution !== null" [text]="l.t('finances.evolution').replace('{pct}', (evolution > 0 ? '+' : '') + evolution)" class="formation-meta"></Label>
+      </StackLayout>
+
+      <!-- Graphique : entrées (vert) et sorties (ambre) par mois -->
+      <Label [text]="l.t('finances.parMois')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <GridLayout [columns]="colonnes" height="150">
+          <GridLayout *ngFor="let m of mois; let i = index" [col]="i" rows="*, auto" columns="*, *">
+            <StackLayout row="0" col="0" class="barre barre-ok" verticalAlignment="bottom" [height]="hauteur(m.entrees)" style="margin: 0 1"></StackLayout>
+            <StackLayout row="0" col="1" class="barre barre-moyen" verticalAlignment="bottom" [height]="hauteur(m.sorties)" style="margin: 0 1"></StackLayout>
+            <Label row="1" colSpan="2" [text]="nomMois(m.mois)" class="legende" horizontalAlignment="center" style="font-size: 9"></Label>
+          </GridLayout>
+        </GridLayout>
+        <GridLayout columns="auto, auto, auto, auto" style="margin-top: 8">
+          <StackLayout col="0" class="barre barre-ok" width="10" height="10" verticalAlignment="center"></StackLayout>
+          <Label col="1" [text]="l.t('finances.entrees')" class="legende" style="margin: 0 12 0 6"></Label>
+          <StackLayout col="2" class="barre barre-moyen" width="10" height="10" verticalAlignment="center"></StackLayout>
+          <Label col="3" [text]="l.t('finances.sorties')" class="legende" style="margin-left: 6"></Label>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Détail du mois en cours -->
+      <ng-container *ngIf="moisCourant as m">
+        <Label [text]="l.t('finances.ceMois')" class="legende" style="margin-top: 22"></Label>
+        <StackLayout class="carte">
+          <Label [text]="l.t('finances.argentEntre')" class="nom" style="font-size: 15"></Label>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.formations')" class="texte"></Label><Label col="1" [text]="usd(m.formations)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.missions')" class="texte"></Label><Label col="1" [text]="usd(m.missions)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.abonnements')" class="texte"></Label><Label col="1" [text]="usd(m.abonnements)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.remises')" class="formation-meta"></Label><Label col="1" [text]="'−' + usd(m.remises)" class="formation-meta"></Label></GridLayout>
+          <Label [text]="l.t('finances.argentSort')" class="nom" style="font-size: 15; margin-top: 12"></Label>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.versements')" class="texte"></Label><Label col="1" [text]="usd(m.versements)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.depenses')" class="texte"></Label><Label col="1" [text]="usd(m.depenses)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.commissions')" class="formation-meta"></Label><Label col="1" [text]="usd(m.commissions)" class="formation-meta"></Label></GridLayout>
+        </StackLayout>
+      </ng-container>
+
+      <!-- Dépenses par catégorie -->
+      <Label [text]="l.t('finances.depensesCategorie')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <Label *ngIf="!f.depenses_par_categorie.length" [text]="l.t('finances.aucuneDepense')" textWrap="true" class="formation-meta"></Label>
+        <GridLayout *ngFor="let c of f.depenses_par_categorie" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="l.t('finances.cat.' + c.categorie)" class="texte"></Label>
+          <Label col="1" [text]="usd(c.montant)" class="valeur-recu"></Label>
+        </GridLayout>
+        <Button *ngIf="!ajout" [text]="l.t('finances.ajouterDepense')" class="bouton-secondaire" (tap)="ajout = true"></Button>
+      </StackLayout>
+
+      <!-- Saisie d'une dépense -->
+      <StackLayout *ngIf="ajout" class="carte carte-recommandee">
+        <Label [text]="l.t('finances.nouvelleDepense')" class="nom"></Label>
+        <Label [text]="l.t('finances.categorie')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let c of categories" class="puce" [class.active]="d.categorie === c" (tap)="d.categorie = c">
+            <Label [text]="l.t('finances.cat.' + c)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <TextField class="champ" maxLength="300" [hint]="l.t('finances.f.description')" [text]="d.description" (textChange)="d.description = $any($event).value"></TextField>
+        <GridLayout columns="*, auto">
+          <TextField col="0" class="champ" keyboardType="number" [hint]="l.t('finances.f.montant')" [text]="d.montant" (textChange)="d.montant = $any($event).value"></TextField>
+          <WrapLayout col="1" style="margin: 10 0 0 8" verticalAlignment="center">
+            <GridLayout *ngFor="let v of devises" class="puce" [class.active]="d.devise === v" (tap)="d.devise = v">
+              <Label [text]="v" class="puce-texte"></Label>
+            </GridLayout>
+          </WrapLayout>
+        </GridLayout>
+        <TextField class="champ" [hint]="l.t('finances.f.fournisseur')" [text]="d.fournisseur" (textChange)="d.fournisseur = $any($event).value"></TextField>
+        <TextField class="champ" [hint]="l.t('finances.f.reference')" [text]="d.reference" (textChange)="d.reference = $any($event).value"></TextField>
+        <TextField class="champ" keyboardType="datetime" [hint]="l.t('finances.f.date')" [text]="d.date" (textChange)="d.date = $any($event).value"></TextField>
+        <GridLayout columns="*, *">
+          <Button col="0" [text]="l.t('examen.annuler')" class="bouton-secondaire" style="margin-right: 4" (tap)="ajout = false"></Button>
+          <Button col="1" [text]="l.t('profilPro.enregistrer')" class="bouton" style="margin-left: 4" [isEnabled]="!envoi" (tap)="enregistrerDepense()"></Button>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Dernières dépenses -->
+      <Label *ngIf="depenses.length" [text]="l.t('finances.dernieresDepenses')" class="legende" style="margin-top: 22"></Label>
+      <GridLayout *ngFor="let e of depenses" columns="*, auto" class="carte">
+        <StackLayout col="0">
+          <Label [text]="e.description" textWrap="true" class="nom" style="font-size: 15"></Label>
+          <Label [text]="e.public_id + ' · ' + e.depense_le + ' · ' + l.t('finances.cat.' + e.categorie)" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="e.montant + ' ' + e.devise" class="prix" verticalAlignment="center"></Label>
+      </GridLayout>
+
+      <!-- Meilleures formations et à surveiller -->
+      <Label *ngIf="f.meilleures_formations.length" [text]="l.t('finances.meilleures')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout *ngIf="f.meilleures_formations.length" class="carte">
+        <GridLayout *ngFor="let b of f.meilleures_formations" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="b.code + ' · ' + b.ventes + ' ' + l.t('finances.ventes')" class="texte"></Label>
+          <Label col="1" [text]="usd(b.revenu)" class="valeur-recu"></Label>
+        </GridLayout>
+      </StackLayout>
+      <Label [text]="l.t('finances.aSurveiller')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.paiementsAttente')" class="texte"></Label><Label col="1" [text]="'' + f.en_attente.paiements" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.versementsApprouver')" class="texte"></Label><Label col="1" [text]="'' + f.en_attente.versements_a_approuver" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.abonnementsRetard')" class="texte"></Label><Label col="1" [text]="'' + f.en_attente.abonnements_en_retard" class="valeur-recu"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('finances.abonnesActifs')" class="texte"></Label><Label col="1" [text]="'' + f.clients.abonnes_actifs" class="valeur-recu"></Label></GridLayout>
+      </StackLayout>
+      <Label [text]="l.t('finances.note')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

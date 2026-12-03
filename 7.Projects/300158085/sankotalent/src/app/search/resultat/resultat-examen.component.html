@@ -1,0 +1,70 @@
+<StackLayout>
+  <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+  <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+  <Button *ngIf="erreur && !chargement" class="bouton-secondaire" [text]="l.t('maintenance.reessayer')" (tap)="charger()"></Button>
+
+  <!-- Correction humaine en attente (questions ouvertes) -->
+  <StackLayout *ngIf="enCorrection" class="carte" style="padding: 24" (loaded)="apparaitre($event, 0)">
+    <Label text="&#xf252;" class="icone texte-ambre" style="font-size: 34" horizontalAlignment="center"></Label>
+    <Label [text]="l.t('resultat.enCorrection')" class="nom" horizontalAlignment="center" style="margin-top: 12"></Label>
+    <Button *ngIf="!erreur" class="bouton-secondaire" [isEnabled]="!chargement" [text]="l.t('etat.actualiser')" (tap)="charger()"></Button>
+    <Label [text]="l.t('resultat.enCorrection.texte')" textWrap="true" class="sous-titre" style="text-align: center; margin-top: 6"></Label>
+  </StackLayout>
+
+  <ng-container *ngIf="corrige">
+    <StackLayout class="resultat" [class.resultat-echec]="!resultat.reussi" (loaded)="zoomer($event)">
+      <Label [text]="l.t(resultat.reussi ? 'resultat.bravo' : 'resultat.presque')" class="resultat-invite"></Label>
+      <Label [text]="resultat.pourcentage + ' %'" class="resultat-chiffre"></Label>
+      <Label [text]="l.t(resultat.reussi ? 'examen.reussi' : 'examen.nonReussi')" class="resultat-statut"></Label>
+      <Label [text]="score + ' · ' + seuil" class="resultat-detail"></Label>
+      <Label [text]="resultat.publicId" class="resultat-detail" style="margin-top: 2"></Label>
+    </StackLayout>
+
+    <Label [text]="l.t('resultat.themes')" class="legende" style="margin-top: 24"></Label>
+    <StackLayout class="carte">
+      <StackLayout *ngFor="let t of resultat.themes; let i = index" style="margin-bottom: 12" (loaded)="apparaitre($event, i + 1)">
+        <GridLayout columns="*, auto">
+          <Label col="0" [text]="t.theme" class="option-texte"></Label>
+          <Label col="1" [text]="pourcent(t) + ' %'" class="formation-meta" [class.texte-ambre]="aRevoir(t)"></Label>
+        </GridLayout>
+        <GridLayout class="jauge" [columns]="colonnes(t)">
+          <GridLayout col="0" class="jauge-remplie" [class.jauge-ambre]="aRevoir(t)"></GridLayout>
+        </GridLayout>
+      </StackLayout>
+    </StackLayout>
+
+    <StackLayout *ngIf="themesARevoir" class="carte">
+      <Label [text]="l.t('resultat.reviser')" class="nom"></Label>
+      <Label [text]="themesARevoir" textWrap="true" class="sous-titre" style="margin-top: 4"></Label>
+      <Label [text]="l.t('resultat.reviser.texte')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+    </StackLayout>
+
+    <!-- Formation conseillée et ressources reconnues pour les thèmes à revoir (migration 0030) -->
+    <ng-container *ngIf="themesARevoir && (formationConseillee || resultat.conseils?.length)">
+      <Label [text]="l.t('resultat.conseils')" class="legende" style="margin-top: 20"></Label>
+      <GridLayout *ngIf="formationConseillee" columns="*, auto" class="carte carte-recommandee" (tap)="ouvrirFormation($event, formationConseillee)">
+        <StackLayout col="0">
+          <Label [text]="l.t('resultat.formationSankoTalent')" class="formation-meta"></Label>
+          <Label [text]="l.tr(formationConseillee.titre)" textWrap="true" class="nom"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+      <GridLayout *ngFor="let c of resultat.conseils" columns="*, auto" class="carte" (tap)="ouvrirLien(c.url)">
+        <StackLayout col="0">
+          <Label [text]="c.fournisseur + (c.gratuit ? ' · ' + l.t('resultat.gratuit') : '')" class="formation-meta"></Label>
+          <Label [text]="l.base === 'fr' ? c.titre_fr : c.titre_en" textWrap="true" class="nom" style="font-size: 15"></Label>
+          <Label [text]="l.t('resultat.couvre') + ' ' + c.themes.join(', ')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xf35d;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+    </ng-container>
+
+    <Label *ngIf="resultat.reussi" [text]="l.t('resultat.badge')" textWrap="true" class="etat-liste" style="margin-top: 14"></Label>
+  </ng-container>
+
+  <!-- Score masqué par l'organisateur -->
+  <Label *ngIf="resultat && !corrige && !enCorrection" [text]="l.t('resultat.masque')" textWrap="true" class="sous-titre" style="margin-top: 16"></Label>
+
+  <Label [text]="l.t('resultat.confidentialite')" textWrap="true" class="formation-meta" style="margin-top: 18; margin-bottom: 24"></Label>
+</StackLayout>

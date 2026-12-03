@@ -1,0 +1,186 @@
+<ActionBar [title]="l.t('espace.profilPro')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="p && !chargement">
+      <!-- En-tête -->
+      <StackLayout class="carte" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+        <GridLayout columns="72, *">
+          <GridLayout col="0" class="avatar avatar-xl fond-accent-doux" width="64" height="64" verticalAlignment="top">
+            <Label [text]="initiales" class="texte-accent" style="font-size: 22; font-weight: bold" horizontalAlignment="center" verticalAlignment="center"></Label>
+          </GridLayout>
+          <StackLayout col="1" style="margin-left: 10">
+            <Label [text]="nomComplet" textWrap="true" class="titre" style="font-size: 22"></Label>
+            <Label *ngIf="p.titre" [text]="p.titre" textWrap="true" class="texte"></Label>
+            <Label [text]="(p.ville ? p.ville + ' · ' : '') + p.connexions + ' ' + l.t('profilPro.connexions')" class="formation-meta"></Label>
+            <Label [text]="l.t('profilPro.dispo.' + p.disponibilite)" class="badge" horizontalAlignment="left" style="margin-top: 6"
+                   [class.badge-vert]="p.disponibilite === 'disponible' || p.disponibilite === 'ouvert'"></Label>
+          </StackLayout>
+        </GridLayout>
+        <Label *ngIf="p.aPropos" [text]="p.aPropos" textWrap="true" class="texte" style="margin-top: 12"></Label>
+        <WrapLayout *ngIf="p.competences.length" style="margin-top: 10">
+          <GridLayout *ngFor="let c of p.competences" class="puce"><Label [text]="c" class="puce-texte"></Label></GridLayout>
+        </WrapLayout>
+        <GridLayout *ngIf="p.moi" columns="*, *" style="margin-top: 12">
+          <Button col="0" [text]="l.t('profilPro.modifier')" class="bouton-secondaire" style="margin: 0 4 0 0" (tap)="modifier()"></Button>
+          <Button col="1" [text]="l.t('profilPro.cv')" class="bouton" style="margin: 0 0 0 4" (tap)="partagerCv()"></Button>
+        </GridLayout>
+        <Button *ngIf="!p.moi" [text]="l.t('profilPro.seConnecter')" class="bouton" (tap)="connecter()"></Button>
+        <Label *ngIf="p.moi" [text]="l.t('profilPro.visibilite.' + p.visibilite)" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      </StackLayout>
+
+      <!-- Badges de vérification (migration 0028) : chacun avec sa date et la personne qui l'a validé -->
+      <ng-container *ngIf="p.verifications?.length">
+        <Label [text]="l.t('verif.titre')" class="legende" style="margin-top: 22"></Label>
+        <GridLayout *ngFor="let v of p.verifications" columns="44, *" class="carte">
+          <Label col="0" text="&#xf058;" class="icone pastille cyan" verticalAlignment="top"></Label>
+          <StackLayout col="1" style="margin-left: 10">
+            <Label [text]="titreVerification(v)" textWrap="true" class="nom" style="font-size: 16"></Label>
+            <Label [text]="detailVerification(v)" textWrap="true" class="formation-meta"></Label>
+          </StackLayout>
+        </GridLayout>
+      </ng-container>
+
+      <!-- Modifier la présentation -->
+      <StackLayout *ngIf="edition" class="carte" style="margin-top: 12">
+        <Label [text]="l.t('profilPro.titrePro')" class="etiquette"></Label>
+        <TextField class="champ" maxLength="120" [hint]="l.t('profilPro.titrePro.ex')" [text]="titre" (textChange)="titre = $any($event).value"></TextField>
+        <Label [text]="l.t('profilPro.aPropos')" class="etiquette"></Label>
+        <TextView class="champ champ-long" maxLength="2000" [hint]="l.t('profilPro.aPropos.ex')" [text]="aPropos" (textChange)="aPropos = $any($event).value"></TextView>
+        <Label [text]="l.t('profilPro.competences')" class="etiquette"></Label>
+        <TextField class="champ" [hint]="l.t('profilPro.competences.ex')" [text]="competences" (textChange)="competences = $any($event).value"></TextField>
+        <Label [text]="l.t('profilPro.disponibilite')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let d of disponibilites" class="puce" [class.active]="disponibilite === d" (tap)="disponibilite = d">
+            <Label [text]="l.t('profilPro.dispo.' + d)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('profilPro.quiVoit')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let v of visibilites" class="puce" [class.active]="visibilite === v" (tap)="visibilite = v">
+            <Label [text]="l.t('profilPro.vis.' + v)" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Button [text]="l.t('profilPro.enregistrer')" class="bouton" [isEnabled]="!envoi" (tap)="enregistrer()"></Button>
+      </StackLayout>
+
+      <!-- Expériences -->
+      <GridLayout columns="*, auto" style="margin-top: 22">
+        <Label col="0" [text]="l.t('profilPro.experiences')" class="legende"></Label>
+        <Label col="1" *ngIf="p.moi" [text]="'+ ' + l.t('profilPro.ajouter')" class="texte-accent" (tap)="ouvrirAjout('experience')"></Label>
+      </GridLayout>
+      <Label *ngIf="!p.experiences.length" [text]="l.t('profilPro.experiences.vide')" textWrap="true" class="formation-meta"></Label>
+      <GridLayout *ngFor="let e of p.experiences; let i = index" columns="*, auto" class="carte" (loaded)="apparaitre($event, i + 1)">
+        <StackLayout col="0">
+          <Label [text]="e.poste" textWrap="true" class="nom" style="font-size: 16"></Label>
+          <Label [text]="e.organisation + (e.ville ? ' · ' + e.ville : '')" textWrap="true" class="texte"></Label>
+          <Label [text]="periode(e.debut, e.fin)" class="formation-meta"></Label>
+          <Label *ngIf="e.verifiee" [text]="'✓ ' + l.t('profilPro.verifiee')" class="badge badge-vert" horizontalAlignment="left" style="margin-top: 6"></Label>
+          <Label *ngIf="e.description" [text]="e.description" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+        </StackLayout>
+        <Label col="1" *ngIf="p.moi && !e.verifiee" text="&#xf2ed;" class="icone" verticalAlignment="top" (tap)="retirer('experiences', e.id)"></Label>
+      </GridLayout>
+
+      <!-- Études -->
+      <GridLayout columns="*, auto" style="margin-top: 22">
+        <Label col="0" [text]="l.t('profilPro.etudes')" class="legende"></Label>
+        <Label col="1" *ngIf="p.moi" [text]="'+ ' + l.t('profilPro.ajouter')" class="texte-accent" (tap)="ouvrirAjout('etude')"></Label>
+      </GridLayout>
+      <Label *ngIf="!p.etudes.length" [text]="l.t('profilPro.etudes.vide')" textWrap="true" class="formation-meta"></Label>
+      <GridLayout *ngFor="let e of p.etudes" columns="*, auto" class="carte">
+        <StackLayout col="0">
+          <Label [text]="e.diplome + (e.domaine ? ', ' + e.domaine : '')" textWrap="true" class="nom" style="font-size: 16"></Label>
+          <Label [text]="e.etablissement" textWrap="true" class="texte"></Label>
+          <Label *ngIf="e.debut || e.fin" [text]="(e.debut || '') + (e.fin ? ' – ' + e.fin : '')" class="formation-meta"></Label>
+          <Label *ngIf="e.verifiee" [text]="'✓ ' + l.t('profilPro.verifieeDoc')" class="badge badge-vert" horizontalAlignment="left" style="margin-top: 6"></Label>
+        </StackLayout>
+        <Label col="1" *ngIf="p.moi" text="&#xf2ed;" class="icone" verticalAlignment="top" (tap)="retirer('educations', e.id)"></Label>
+      </GridLayout>
+
+      <!-- Certifications et badges -->
+      <GridLayout columns="*, auto" style="margin-top: 22">
+        <Label col="0" [text]="l.t('profilPro.certifications')" class="legende"></Label>
+        <Label col="1" *ngIf="p.moi" [text]="'+ ' + l.t('profilPro.ajouter')" class="texte-accent" (tap)="ouvrirAjout('certification')"></Label>
+      </GridLayout>
+      <GridLayout *ngFor="let b of p.badges" columns="44, *" class="carte">
+        <Label col="0" text="&#xf559;" class="icone pastille cyan" verticalAlignment="top"></Label>
+        <StackLayout col="1" style="margin-left: 10">
+          <Label [text]="l.base === 'fr' ? b.nom_fr : b.nom_en" textWrap="true" class="nom" style="font-size: 16"></Label>
+          <Label [text]="'SankoTalent · ' + b.code" class="formation-meta mono"></Label>
+          <Label *ngIf="p.moi" [text]="l.t('profilPro.linkedin')" class="texte-accent" style="margin-top: 6" (tap)="ajouterLinkedIn(b)"></Label>
+        </StackLayout>
+      </GridLayout>
+      <GridLayout *ngFor="let c of p.certifications" columns="44, *, auto" class="carte">
+        <Label col="0" text="&#xf0a3;" class="icone pastille" verticalAlignment="top"></Label>
+        <StackLayout col="1" style="margin-left: 10">
+          <Label [text]="c.nom" textWrap="true" class="nom" style="font-size: 16"></Label>
+          <Label [text]="c.organisme + (c.obtenue_le ? ' · ' + c.obtenue_le.slice(0, 7) : '')" class="formation-meta"></Label>
+          <Label *ngIf="c.numero" [text]="c.numero" class="formation-meta mono"></Label>
+        </StackLayout>
+        <Label col="2" *ngIf="p.moi" text="&#xf2ed;" class="icone" verticalAlignment="top" (tap)="retirer('certifications', c.id)"></Label>
+      </GridLayout>
+      <Label *ngIf="!p.certifications.length && !p.badges.length" [text]="l.t('profilPro.certifications.vide')" textWrap="true" class="formation-meta"></Label>
+
+      <!-- Laboratoires pratiques réussis (vérifiés par SankoTalent) -->
+      <ng-container *ngIf="p.laboratoires?.length">
+        <Label [text]="l.t('profilPro.laboratoires')" class="legende" style="margin-top: 22"></Label>
+        <GridLayout *ngFor="let lab of p.laboratoires" columns="44, *, auto" class="carte">
+          <Label col="0" text="&#xf120;" class="icone pastille cyan" verticalAlignment="top"></Label>
+          <StackLayout col="1" style="margin-left: 10">
+            <Label [text]="l.base === 'fr' ? lab.titre_fr : lab.titre_en" textWrap="true" class="nom" style="font-size: 16"></Label>
+            <Label [text]="l.t('prog2.specialite.' + lab.specialite) + ' · ' + l.t('sim.niveau.' + lab.niveau)" class="formation-meta"></Label>
+            <Label [text]="'SankoTalent · ' + lab.numero" class="formation-meta mono"></Label>
+          </StackLayout>
+          <Label col="2" [text]="lab.score + ' %'" class="prix texte-accent" verticalAlignment="top"></Label>
+        </GridLayout>
+      </ng-container>
+
+      <!-- Ajouter un élément -->
+      <StackLayout *ngIf="ajout" class="carte carte-recommandee" style="margin-top: 16">
+        <Label [text]="l.t('profilPro.ajout.' + ajout)" class="nom"></Label>
+        <ng-container *ngIf="ajout === 'experience'">
+          <TextField class="champ" [hint]="l.t('profilPro.f.poste')" (textChange)="f.poste = $any($event).value"></TextField>
+          <TextField class="champ" [hint]="l.t('profilPro.f.organisation')" (textChange)="f.organisation = $any($event).value"></TextField>
+          <TextField class="champ" [hint]="l.t('profilPro.f.ville')" (textChange)="f.ville = $any($event).value"></TextField>
+          <GridLayout columns="*, *">
+            <TextField col="0" class="champ" style="margin-right: 4" keyboardType="datetime" [hint]="l.t('profilPro.f.debut')" (textChange)="f.debut = $any($event).value"></TextField>
+            <TextField col="1" class="champ" style="margin-left: 4" keyboardType="datetime" [hint]="l.t('profilPro.f.fin')" (textChange)="f.fin = $any($event).value"></TextField>
+          </GridLayout>
+          <TextView class="champ champ-long" [hint]="l.t('profilPro.f.description')" (textChange)="f.description = $any($event).value"></TextView>
+        </ng-container>
+        <ng-container *ngIf="ajout === 'etude'">
+          <TextField class="champ" [hint]="l.t('profilPro.f.diplome')" (textChange)="f.diplome = $any($event).value"></TextField>
+          <TextField class="champ" [hint]="l.t('profilPro.f.domaine')" (textChange)="f.domaine = $any($event).value"></TextField>
+          <TextField class="champ" [hint]="l.t('profilPro.f.etablissement')" (textChange)="f.etablissement = $any($event).value"></TextField>
+          <GridLayout columns="*, *">
+            <TextField col="0" class="champ" style="margin-right: 4" keyboardType="number" maxLength="4" [hint]="l.t('profilPro.f.anneeDebut')" (textChange)="f.debut = $any($event).value"></TextField>
+            <TextField col="1" class="champ" style="margin-left: 4" keyboardType="number" maxLength="4" [hint]="l.t('profilPro.f.anneeFin')" (textChange)="f.fin = $any($event).value"></TextField>
+          </GridLayout>
+        </ng-container>
+        <ng-container *ngIf="ajout === 'certification'">
+          <TextField class="champ" [hint]="l.t('profilPro.f.certNom')" (textChange)="f.nom = $any($event).value"></TextField>
+          <TextField class="champ" [hint]="l.t('profilPro.f.organisme')" (textChange)="f.organisme = $any($event).value"></TextField>
+          <TextField class="champ" [hint]="l.t('profilPro.f.numero')" autocorrect="false" (textChange)="f.numero = $any($event).value"></TextField>
+          <TextField class="champ" keyboardType="datetime" [hint]="l.t('profilPro.f.obtenue')" (textChange)="f.obtenue = $any($event).value"></TextField>
+          <TextField class="champ" keyboardType="url" autocapitalizationType="none" autocorrect="false" [hint]="l.t('profilPro.f.url')" (textChange)="f.url = $any($event).value"></TextField>
+        </ng-container>
+        <Label [text]="l.t('profilPro.prudence')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+        <GridLayout columns="*, *">
+          <Button col="0" [text]="l.t('examen.annuler')" class="bouton-secondaire" style="margin-right: 4" (tap)="ajout = null"></Button>
+          <Button col="1" [text]="l.t('profilPro.ajouter')" class="bouton" style="margin-left: 4" [isEnabled]="!envoi" (tap)="ajouter()"></Button>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Recommandations -->
+      <Label [text]="l.t('profilPro.recommandations')" class="legende" style="margin-top: 22"></Label>
+      <Label *ngIf="!p.recommandations.length" [text]="l.t('profilPro.recommandations.vide')" textWrap="true" class="formation-meta"></Label>
+      <StackLayout *ngFor="let r of p.recommandations" class="carte">
+        <Label [text]="'« ' + r.texte + ' »'" textWrap="true" class="texte"></Label>
+        <Label [text]="r.auteur + ' · ' + l.t('profilPro.relation.' + r.relation)" class="formation-meta" style="margin-top: 6"></Label>
+      </StackLayout>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

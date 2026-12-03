@@ -1,32 +1,20 @@
-import { Routes } from '@angular/router';
-import { DemarrageComponent } from './pages/demarrage.component';
-import { BienvenueComponent } from './pages/bienvenue.component';
-import { ParcoursComponent } from './pages/parcours.component';
-import { EtapeComponent } from './pages/etape.component';
-import { CoffreComponent } from './pages/coffre.component';
-import { PresDeMoiComponent } from './pages/pres-de-moi.component';
-import { VideosComponent } from './pages/videos.component';
-import { PartageComponent } from './pages/partage.component';
-import { ConnexionComponent } from './pages/connexion.component';
-import { CompteComponent } from './pages/compte.component';
-import { IntroComponent } from './pages/intro.component';
-import { AssistantComponent } from './pages/assistant.component';
-import { LangueComponent } from './pages/langue.component';
-import { HorsLigneComponent } from './pages/hors-ligne.component';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
+import { FeedComponent } from './feed/feed.component';
+import { ProfileComponent } from './profile/profile.component';
+import { SettingsService } from './services/settings.service';
+import { WelcomeComponent } from './welcome/welcome.component';
+
+/** Sends the user to the welcome screen until they have chosen their languages. */
+const onboardedGuard: CanActivateFn = () => {
+  const settings = inject(SettingsService);
+  const router = inject(Router);
+  return settings.isOnboarded() ? true : router.createUrlTree(['/welcome']);
+};
 
 export const routes: Routes = [
-  { path: '', component: DemarrageComponent },
-  { path: 'langue', component: LangueComponent },
-  { path: 'hors-ligne', component: HorsLigneComponent },
-  { path: 'intro', component: IntroComponent },
-  { path: 'connexion', component: ConnexionComponent },
-  { path: 'compte', component: CompteComponent },
-  { path: 'bienvenue', component: BienvenueComponent },
-  { path: 'parcours', component: ParcoursComponent },
-  { path: 'etape/:id', component: EtapeComponent },
-  { path: 'coffre', component: CoffreComponent },
-  { path: 'pres', component: PresDeMoiComponent },
-  { path: 'videos/:id', component: VideosComponent },
-  { path: 'partage', component: PartageComponent },
-  { path: 'assistant', component: AssistantComponent },
+  { path: '', redirectTo: '/feed', pathMatch: 'full' },
+  { path: 'welcome', component: WelcomeComponent },
+  { path: 'feed', component: FeedComponent, canActivate: [onboardedGuard] },
+  { path: 'profile', component: ProfileComponent, canActivate: [onboardedGuard] },
 ];

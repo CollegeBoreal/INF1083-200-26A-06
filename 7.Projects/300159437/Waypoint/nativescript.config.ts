@@ -1,7 +1,7 @@
 import { NativeScriptConfig } from '@nativescript/core';
 
 export default {
-  id: 'org.nativescript.etape',
+  id: 'org.nativescript.lingoscroll',
   appPath: 'src',
   appResourcesPath: 'App_Resources',
   android: {

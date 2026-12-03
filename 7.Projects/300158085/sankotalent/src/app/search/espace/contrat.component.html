@@ -1,0 +1,25 @@
+<ActionBar [title]="l.t('contrat.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="k && !chargement">
+      <!-- État des acceptations -->
+      <StackLayout class="carte" [class.carte-recommandee]="!k.signe">
+        <Label [text]="k.numero" class="formation-meta mono"></Label>
+        <Label [text]="(k.entreprise_le ? '✓ ' : '○ ') + l.t('contrat.entreprise') + (k.entreprise_le ? ' · ' + date(k.entreprise_le) : '')" textWrap="true" [class]="k.entreprise_le ? 'texte-accent' : 'formation-meta'" style="margin-top: 6"></Label>
+        <Label [text]="(k.professionnel_le ? '✓ ' : '○ ') + l.t('contrat.professionnel') + (k.professionnel_le ? ' · ' + date(k.professionnel_le) : '')" textWrap="true" [class]="k.professionnel_le ? 'texte-accent' : 'formation-meta'"></Label>
+        <Label [text]="l.t(k.signe ? 'contrat.signe' : 'contrat.attente')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+      </StackLayout>
+
+      <!-- Texte du contrat -->
+      <StackLayout class="carte">
+        <Label [text]="k.texte" textWrap="true" class="texte" style="font-size: 13; line-height: 4"></Label>
+        <Label [text]="l.t('contrat.empreinte') + ' ' + k.empreinte" textWrap="true" class="formation-meta mono" style="margin-top: 10; font-size: 10"></Label>
+      </StackLayout>
+
+      <Button *ngIf="!dejaAccepte" [text]="l.t('contrat.accepter')" class="bouton" [isEnabled]="!envoi" (tap)="accepter()"></Button>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

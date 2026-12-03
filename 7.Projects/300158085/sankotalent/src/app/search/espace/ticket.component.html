@@ -1,0 +1,37 @@
+<ActionBar [title]="ticket?.publicId || l.t('espace.assistance')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="ticket" class="carte" (loaded)="apparaitre($event, 0)">
+      <Label [text]="ticket.sujet" textWrap="true" class="nom"></Label>
+      <WrapLayout style="margin-top: 8">
+        <Label [text]="l.t('ticket.statut.' + ticket.statut)" class="badge" style="margin-right: 6"
+          [class.badge-vert]="ticket.statut === 'resolu' || ticket.statut === 'ferme'"></Label>
+        <Label [text]="l.t('ticket.gravite.' + ticket.gravite)" class="badge badge-gris" [class.badge-rouge]="ticket.gravite === 'critique'"></Label>
+      </WrapLayout>
+      <Label *ngIf="ticket.statut === 'ouvert'" [text]="l.t('ticket.reponseAvant') + ' ' + echeance()" textWrap="true" class="formation-meta"></Label>
+    </StackLayout>
+
+    <Label [text]="l.t('ticket.echanges')" class="legende" style="margin-top: 20"></Label>
+    <StackLayout *ngFor="let m of messages">
+      <Label [text]="m.texte" textWrap="true" [class]="m.moi ? 'bulle bulle-moi' : 'bulle bulle-support'" [horizontalAlignment]="m.moi ? 'right' : 'left'"></Label>
+      <Label [text]="(m.moi ? l.t('ticket.moi') : l.t('ticket.support')) + ' · ' + quand(m)" class="formation-meta"
+        [horizontalAlignment]="m.moi ? 'right' : 'left'"></Label>
+    </StackLayout>
+
+    <!-- Répondre -->
+    <StackLayout *ngIf="ouvert" class="carte">
+      <TextView class="champ champ-long" [hint]="l.t('ticket.repondre')" [text]="reponse" (textChange)="reponse = $any($event).value"></TextView>
+      <Button [text]="l.t('ticket.envoyerReponse')" class="bouton-secondaire" [isEnabled]="!envoi" (tap)="envoyer($event)"></Button>
+    </StackLayout>
+
+    <!-- Fermeture et satisfaction -->
+    <StackLayout *ngIf="ticket?.statut === 'resolu'" class="carte">
+      <Label [text]="l.t('ticket.noter')" textWrap="true" class="nom"></Label>
+      <GridLayout columns="*, *, *, *, *" style="margin-top: 10">
+        <Label *ngFor="let e of etoiles; let i = index" [col]="i" text="&#xf005;" class="icone etoile" (tap)="noter($event, e)"></Label>
+      </GridLayout>
+    </StackLayout>
+    <Label *ngIf="ticket?.statut === 'ferme'" [text]="l.t('ticket.merci') + ' ' + (ticket.satisfaction || '') + ' / 5'" class="etat-liste" style="margin-top: 12"></Label>
+  </StackLayout>
+</ScrollView>

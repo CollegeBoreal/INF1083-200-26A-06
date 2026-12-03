@@ -1,0 +1,21 @@
+<ActionBar [title]="l.t('espace.recus')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('recus.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xf543;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('recus.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+    <GridLayout *ngFor="let r of liste; let i = index" columns="44, *, auto" class="carte" [nsRouterLink]="['../recu', r.id]" (loaded)="apparaitre($event, i)">
+      <Label col="0" text="&#xf543;" class="icone pastille cyan" verticalAlignment="center"></Label>
+      <StackLayout col="1" style="margin-left: 12">
+        <Label [text]="r.lignes[0]?.designation" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="r.publicId + ' · ' + date(r)" class="formation-meta"></Label>
+        <Label [text]="l.t('recus.statut.' + r.statutFiscal)" class="badge" style="margin-top: 6" [class.badge-vert]="r.statutFiscal === 'certifie_dgi'"></Label>
+      </StackLayout>
+      <Label col="2" [text]="r.ttc.toFixed(2) + ' ' + r.devise" class="prix" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

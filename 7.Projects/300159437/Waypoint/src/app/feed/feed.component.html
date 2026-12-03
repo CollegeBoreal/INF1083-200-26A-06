@@ -1,0 +1,65 @@
+<GridLayout class="feed" (swipe)="onSwipe($event)">
+  <!-- The card that slides up and down -->
+  <GridLayout #card rows="auto, *, auto" class="card" [ngClass]="current()?.theme">
+    <!-- Top bar: language, streak, words learned -->
+    <GridLayout row="0" columns="*, auto" class="top-bar">
+      <Label col="0" [text]="topLabel()" class="pill" horizontalAlignment="left"></Label>
+      <Label col="1" text="👤" class="top-icon" (tap)="openProfile()"></Label>
+    </GridLayout>
+
+    <!-- Center: animated emoji + lesson -->
+    <StackLayout row="1" verticalAlignment="center" class="card-body">
+      <Label #emoji [text]="current()?.concept.emoji" class="emoji"></Label>
+
+      <StackLayout #content>
+        @switch (current()?.type) {
+          @case ('word') {
+            <Label text="NEW WORD ✨" class="tag"></Label>
+            <Label [text]="text()?.word" class="word" textWrap="true"></Label>
+            <Label [text]="'= ' + text()?.wordNative" class="translation" textWrap="true"></Label>
+            <Label [text]="text()?.example" class="example" textWrap="true"></Label>
+            <Label [text]="text()?.exampleNative" class="example-native" textWrap="true"></Label>
+          }
+          @case ('phrase') {
+            <Label text="USEFUL PHRASE 💬" class="tag"></Label>
+            <Label [text]="text()?.example" class="phrase" textWrap="true"></Label>
+            <Label [text]="text()?.exampleNative" class="translation" textWrap="true"></Label>
+            <Label [text]="'🔑 ' + text()?.word + ' = ' + text()?.wordNative" class="key-chip"></Label>
+          }
+          @case ('quiz') {
+            <Label text="QUICK QUIZ 🧠" class="tag"></Label>
+            <Label text="What does this mean?" class="question"></Label>
+            <Label [text]="text()?.word" class="word" textWrap="true"></Label>
+            @for (option of current()?.options; track option; let i = $index) {
+              <Label [text]="option" [className]="optionClass(i)" (tap)="answer(i)"></Label>
+            }
+            <Label [text]="quizFeedback()" class="feedback" textWrap="true"></Label>
+          }
+          @case ('speak') {
+            <Label text="SPEAK IT 🎤" class="tag"></Label>
+            <Label text="Say this out loud:" class="question"></Label>
+            <Label [text]="text()?.example" class="phrase" textWrap="true"></Label>
+            <Label [text]="text()?.exampleNative" class="translation" textWrap="true"></Label>
+            <Label
+              [text]="spokenDone() ? 'Nice job! 💪' : 'I said it! ✅'"
+              class="speak-btn"
+              [class.speak-btn-done]="spokenDone()"
+              (tap)="markSpoken()"
+            ></Label>
+          }
+        }
+      </StackLayout>
+    </StackLayout>
+
+    <!-- Bottom hint -->
+    <Label row="2" [text]="position() < 3 ? 'Swipe up for the next one ↑' : current()?.concept.category" class="hint"></Label>
+  </GridLayout>
+
+  <!-- Right side buttons, like TikTok -->
+  <StackLayout class="side-actions" horizontalAlignment="right" verticalAlignment="bottom">
+    <Label [text]="isFavorite() ? '❤️' : '🤍'" class="side-btn" (tap)="toggleFavorite()"></Label>
+    <Label text="Save" class="side-label"></Label>
+    <Label text="🔁" class="side-btn" (tap)="replay()"></Label>
+    <Label text="Replay" class="side-label"></Label>
+  </StackLayout>
+</GridLayout>

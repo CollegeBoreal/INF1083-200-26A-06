@@ -1,0 +1,51 @@
+.page {
+    background-color: #10251F;
+    padding: 20;
+    color: white;
+}
+
+.logo {
+    font-size: 85;
+    color: #F4C542;
+    text-align: center;
+}
+
+.title {
+    font-size: 32;
+    font-weight: bold;
+    text-align: center;
+    color: #F4C542;
+}
+
+.subtitle {
+    font-size: 22;
+    text-align: center;
+    margin: 10;
+}
+
+.description {
+    font-size: 17;
+    text-align: center;
+    margin-bottom: 20;
+}
+
+.card {
+    background-color: #21483B;
+    border-radius: 15;
+    padding: 20;
+    margin-bottom: 15;
+    color: white;
+}
+
+.heading {
+    font-size: 20;
+    font-weight: bold;
+    color: #F4C542;
+    margin-bottom: 10;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20;
+    font-size: 13;
+}

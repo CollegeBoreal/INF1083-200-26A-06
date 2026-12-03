@@ -1,0 +1,43 @@
+.page {
+    background-color: #10251F;
+    padding: 15;
+}
+
+.title {
+    font-size: 25;
+    color: #F4C542;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15;
+}
+
+.input {
+    background-color: white;
+    color: black;
+    padding: 15;
+    border-radius: 10;
+    margin-bottom: 15;
+}
+
+.card {
+    background-color: #21483B;
+    padding: 15;
+    margin: 5;
+    border-radius: 12;
+}
+
+.francais {
+    font-size: 16;
+    color: white;
+}
+
+.kabyle {
+    font-size: 23;
+    font-weight: bold;
+    color: #F4C542;
+}
+
+.tifinagh {
+    font-size: 23;
+    color: white;
+}
