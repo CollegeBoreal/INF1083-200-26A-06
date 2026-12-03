@@ -79,6 +79,8 @@ La compilation Angular a réussi. Les réponses de l’API ont été contrôlée
 
 Le diagnostic a reconnu le SDK, adb et le JDK 17. NativeScript a installé le runtime Android 9.1.3 et généré l’APK de débogage. Sur l’émulateur `Medium_Phone`, l’application installée a affiché l’onglet Search. La saisie `Ottawa` est apparue dans le champ, mais `Canada` n’était pas visible au moment du contrôle. La vérification supplémentaire sur l’émulateur a été bloquée par un refus d’autorisation. Les résultats du tableau correspondent aux requêtes directes et aux tests locaux.
 
+Un test local a maintenu la réponse Ottawa en attente avec un `Subject` RxJS. Le bouton est disponible avant la recherche, indisponible pendant l’attente et à nouveau disponible après la réponse. Le tableau lié au `ListView` contient alors Canada et Ottawa. Ce test couvre la logique du composant. La vérification du rendu et du bouton natif reste à faire sur Android.
+
 ## Captures d’écran
 
 ### 1. Structure du projet dans Visual Studio Code
