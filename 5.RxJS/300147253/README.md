@@ -117,6 +117,8 @@ L’écran initial de l’émulateur montre le champ **Capital**, le bouton **Se
 
 Le contrôle ADB a identifié l’émulateur `Medium_Phone` sous `emulator-5554`, avec Android démarré et l’activité du devoir au premier plan. Dans le bac à sable, ADB échoue à l’initialisation avec `Cannot mkdir '\.android': Permission denied`. Hors du bac à sable, la connexion a été confirmée. L’accès à la commande de diagnostic de l’appui sur **Search** a ensuite été refusé. La cause du résultat manquant après l’appui automatisé reste à déterminer.
 
+Une nouvelle requête HTTPS directe depuis Windows a renvoyé HTTP 200 avec le type `application/json; charset=utf-8` et un seul résultat, Canada / Ottawa. Après un appui court et un appui tactile de durée contrôlée sur Android, le bouton était toujours activé et la liste ne contenait aucun résultat. Le journal JavaScript ne présentait ni résultat ni erreur de requête. La hiérarchie Android confirme que le bouton est cliquable et que la liste commence sous le bouton. Ces observations ne permettent pas de savoir si le gestionnaire Angular a reçu l’événement ou si une requête a quitté l’émulateur.
+
 Depuis une session PowerShell Windows habituelle, ouvrir l’émulateur et vérifier sa connexion.
 
 ```powershell
