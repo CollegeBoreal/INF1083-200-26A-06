@@ -113,9 +113,34 @@ L’écran initial de l’émulateur montre le champ **Capital**, le bouton **Se
 
 ![Onglet Search sur Android avant la recherche](images/android-avant-recherche.png)
 
-### Captures Android restantes
+### Vérification manuelle des résultats Android
 
-Dans l’émulateur, ouvrir **Search**. Utiliser le bouton de capture de l’émulateur ou **Win + Maj + S** si sa fenêtre est visible. Enregistrer une capture après chacune des recherches `Ottawa`, `Alger` et `NoSuchCapital987`. Tester également `Paris` et le champ vide avant d’actualiser le tableau des résultats.
+Le contrôle ADB a identifié l’émulateur `Medium_Phone` sous `emulator-5554`, avec Android démarré et l’activité du devoir au premier plan. Dans le bac à sable, ADB échoue à l’initialisation avec `Cannot mkdir '\.android': Permission denied`. Hors du bac à sable, la connexion a été confirmée. L’accès à la commande de diagnostic de l’appui sur **Search** a ensuite été refusé. La cause du résultat manquant après l’appui automatisé reste à déterminer.
+
+Depuis une session PowerShell Windows habituelle, ouvrir l’émulateur et vérifier sa connexion.
+
+```powershell
+$adb = Join-Path $env:LOCALAPPDATA 'Android/Sdk/platform-tools/adb.exe'
+& $adb devices -l
+& $adb -s emulator-5554 emu avd name
+& $adb -s emulator-5554 shell am start -W -n org.nativescript.b300147253/com.tns.NativeScriptActivity
+```
+
+Dans **Search**, saisir Ottawa et appuyer sur le bouton. Vérifier que la liste affiche Canada et Ottawa. Si le résultat manque, relever l’état du bouton et consulter le journal de l’application.
+
+```powershell
+$appPid = (& $adb -s emulator-5554 shell pidof org.nativescript.b300147253).Trim()
+& $adb -s emulator-5554 logcat -d --pid=$appPid -s JS AndroidRuntime
+```
+
+Si le résultat est visible, prendre la capture de l’écran courant depuis ADB. Dans cet exemple, PowerShell est placé à la racine de la copie Git dédiée.
+
+```powershell
+& $adb -s emulator-5554 shell screencap -p /sdcard/rxjs-ottawa.png
+& $adb -s emulator-5554 pull /sdcard/rxjs-ottawa.png 5.RxJS/300147253/images/android-ottawa.png
+```
+
+Répéter pour `Alger`, `Paris`, `NoSuchCapital987` et un champ vide, en donnant un nom distinct à chaque capture. Vérifier le résultat ou le message réellement affiché avant de le reporter dans le tableau.
 
 ## Conclusion
 
