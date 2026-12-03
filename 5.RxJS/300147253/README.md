@@ -121,6 +121,8 @@ Une nouvelle requête HTTPS directe depuis Windows a renvoyé HTTP 200 avec le t
 
 Une mesure supplémentaire de la distribution des entrées a montré `DispatchEnabled: true` et `DispatchFrozen: false`. Après l’injection de `DOWN`, `dumpsys input` indiquait encore `TouchStates: <no displays touched>`. Après `UP`, le bouton était activé, Ottawa restait saisi et le journal ne montrait que le démarrage Angular. Ce constat concerne l’appui injecté. Pour comparer avec un clic réel, ouvrir l’AVD dans une fenêtre via Android Studio, puis refaire le test manuellement. Si le clic visible échoue aussi, utiliser les points d’arrêt indiqués ci-dessous.
 
+La vérification groupée a confirmé `emulator-5554` à l’état `device`, l’AVD `Medium_Phone` et `HTTP 200: Canada / Ottawa` depuis Windows. Les appuis ADB ont ouvert **Browse**, puis **Search**. Après l’appui sur le bouton **Search**, le champ affichait toujours Ottawa et le bouton était activé. Aucun pays ne figurait dans la liste ni dans le journal. Le contrôle s’est arrêté avec `Screen does not show: Canada`. La navigation prouve que les appuis ADB peuvent atteindre l’application. Le test ne permet pas de dire si l’appui sur ce bouton atteint `searchCapital()` ou si la recherche s’interrompt ensuite.
+
 Depuis une session PowerShell Windows habituelle, ouvrir l’émulateur et vérifier sa connexion.
 
 ```powershell
