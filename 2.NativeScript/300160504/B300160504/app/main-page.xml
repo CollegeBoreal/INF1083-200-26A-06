@@ -1,0 +1,38 @@
+<Page
+    xmlns="http://schemas.nativescript.org/tns.xsd"
+    navigatingTo="navigatingTo">
+
+    <ActionBar title="B300160504" />
+
+    <StackLayout>
+
+        <Label
+            text="Répertoire des pilotes F1"
+            class="h1 text-center"
+            textWrap="true" />
+
+        <ListView items="{{ drivers }}" height="100%">
+
+            <ListView.itemTemplate>
+
+                <StackLayout class="p-10">
+
+                    <Label
+                        text="{{ name }}"
+                        class="h2"
+                        textWrap="true" />
+
+                    <Label
+                        text="{{ team }}"
+                        class="body"
+                        textWrap="true" />
+
+                </StackLayout>
+
+            </ListView.itemTemplate>
+
+        </ListView>
+
+    </StackLayout>
+
+</Page>
