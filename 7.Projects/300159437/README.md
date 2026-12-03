@@ -1,4 +1,4 @@
-# ⚠️ Attention : la clé API Supabase se trouve dans src/app/config.ts.
+# ⚠️ Attention : la clé API Supabase se trouve dans config.ts.
 
 # 🎬 LingoScroll
 
