@@ -22,3 +22,11 @@
 
 ## 4. Publication sur GitHub
 - Synchronisation de la branche `main`, ajout du dossier `6.Animations/300153416` avec `git add`, puis validation (`git commit`) et envoi (`git push origin main`).
+<img width="2040" height="1536" alt="e" src="https://github.com/user-attachments/assets/76f7df05-0375-4f31-bd6e-04fc1872f5ea" />
+<img width="2040" height="1536" alt="ee" src="https://github.com/user-attachments/assets/310cf0b8-5d37-4072-9951-d10928cfac90" />
+<img width="2040" height="1536" alt="eee" src="https://github.com/user-attachments/assets/aa03d0aa-f0e2-4f00-be50-4fa2740ceca8" />
+<img width="2040" height="1536" alt="eeee" src="https://github.com/user-attachments/assets/177c984b-5031-415d-9dc4-44663a1686c8" />
+<img width="2040" height="1536" alt="eeeee" src="https://github.com/user-attachments/assets/f3d4624f-2dd3-4edd-bb99-2b8959bf7ea9" />
+<img width="2040" height="1536" alt="eeeeee" src="https://github.com/user-attachments/assets/de17adbb-38c2-479c-86a9-c58b208eb372" />
+
+
