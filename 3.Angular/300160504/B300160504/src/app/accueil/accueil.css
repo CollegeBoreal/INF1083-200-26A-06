@@ -1,0 +1,21 @@
+h1 {
+  color: blue;
+}
+.carte {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 16px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+button {
+  background: #dd0031;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #b0002a; }
+.ok { color: green; font-weight: bold; }
+.non { color: #c00; font-weight: bold; }

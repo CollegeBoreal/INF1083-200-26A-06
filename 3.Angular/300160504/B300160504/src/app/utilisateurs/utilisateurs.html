@@ -1,0 +1,26 @@
+<h1>👥 Utilisateurs (API REST)</h1>
+<p>Données chargées depuis <code>https://jsonplaceholder.typicode.com/users</code></p>
+
+@if (chargement()) {
+  <p>Chargement...</p>
+} @else if (erreur()) {
+  <p class="erreur">{{ erreur() }}</p>
+} @else {
+  <table>
+    <thead>
+      <tr><th>#</th><th>Nom</th><th>Courriel</th><th>Ville</th><th>Téléphone</th></tr>
+    </thead>
+    <tbody>
+      @for (u of utilisateurs(); track u.id) {
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.address.city }}</td>
+          <td>{{ u.phone }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p>Total : <strong>{{ utilisateurs().length }}</strong> utilisateurs</p>
+}

@@ -1,0 +1,6 @@
+h1 { color: blue; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th { background: #dd0031; color: white; text-align: left; padding: 8px; }
+td { padding: 8px; border-bottom: 1px solid #ddd; }
+tr:nth-child(even) td { background: #f7f7f7; }
+.erreur { color: #c00; font-weight: bold; }
