@@ -70,12 +70,12 @@ La compilation Angular et le déploiement sur Android ont réussi. Les réponses
 | Saisie | API en direct | Test local | Émulateur Android |
 | --- | --- | --- | --- |
 | Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa | **Réussi** après appui manuel sur Search |
-| Alger | `Alger` donne HTTP 404. `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers | À vérifier |
-| Paris | HTTP 200, France / Paris | France / Paris | À vérifier |
-| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | À vérifier |
+| Alger | `Alger` donne HTTP 404. `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers | **Réussi** après appui manuel, confirmé par le journal Android |
+| Paris | HTTP 200, France / Paris | France / Paris | **Réussi** après appui manuel, confirmé par le journal Android |
+| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | Liste vide signalée pendant le test manuel. Message à confirmer |
 | Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise | À vérifier |
 
-Sur `Medium_Phone`, la liste a affiché **Canada** et **Ottawa** après la saisie et l’appui manuel. Le journal Android a confirmé le résultat du service.
+Sur `Medium_Phone`, les recherches manuelles Ottawa, Alger et Paris ont affiché les pays et capitales attendus. Le journal Android confirme les trois résultats. Voici la sortie pour Ottawa.
 
 ```json
 [{"id":0,"name":"Canada","capital":"Ottawa"}]
@@ -123,8 +123,8 @@ Après avoir saisi Ottawa et appuyé sur **Search**, le `ListView` affiche le pa
 
 ### Vérifications Android restantes
 
-Reprendre les essais dans **Search** avec `Alger`, `Paris`, `NoSuchCapital987` et un champ vide. Consigner les résultats réellement affichés et ajouter les captures correspondantes au dossier `images`.
+Confirmer le message affiché pour `NoSuchCapital987` et tester un champ vide. Prendre les captures après avoir vérifié que la saisie et le résultat affiché correspondent au même essai. Les recherches Alger et Paris sont déjà confirmées par le journal Android.
 
 ## Conclusion
 
-Le devoir met en pratique `HttpClient` et RxJS pour transformer une réponse HTTP en résultats affichés dans une liste NativeScript. Sur Android, la recherche Ottawa a confirmé le fonctionnement du formulaire, du bouton et de l’affichage du pays et de sa capitale. Les tests locaux couvrent aussi la recherche d’autres capitales, le message d’erreur et la validation du champ vide.
+Le devoir utilise `HttpClient` et RxJS pour transformer une réponse HTTP en résultats affichés dans une liste NativeScript. Sur Android, les recherches Ottawa, Alger et Paris ont confirmé le fonctionnement du formulaire, du bouton et de la liste. Les tests locaux couvrent aussi le message de capitale introuvable et la validation du champ vide. Ces deux messages restent à confirmer sur l’émulateur.
