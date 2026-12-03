@@ -1,0 +1,35 @@
+<h1>{{ titre }}</h1>
+
+<p>Étudiante : {{ nom }}</p>
+
+<p>Matricule : {{ matricule }}</p>
+
+<button (click)="saluer()">
+    Cliquez-moi
+</button>
+
+<h2>État de connexion</h2>
+
+@if (connecte) {
+    <p>Utilisateur connecté</p>
+} @else {
+    <p>Utilisateur déconnecté</p>
+}
+
+<h2>Liste des étudiants</h2>
+
+<ul>
+    @for (nom of noms; track nom) {
+        <li>{{ nom }}</li>
+    }
+</ul>
+
+<h2>Utilisateurs de l'API REST</h2>
+
+<p>Nombre d'utilisateurs : {{ utilisateurs().length }}</p>
+
+<ul>
+    @for (user of utilisateurs(); track user.id) {
+        <li>{{ user.name }} - {{ user.email }}</li>
+    }
+</ul>

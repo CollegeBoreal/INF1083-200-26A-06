@@ -1,87 +1,43 @@
-import { Component, OnInit } from '@angular/core'
-import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
-
-interface NearbySpot {
-  name: string
-  type: string
-  distanceKm: number
-  walkTime: string
-}
-
-interface CityLocation {
-  short: string
-  name: string
-  coords: string
-  spots: NearbySpot[]
-}
+import { Component, OnInit } from '@angular/core';
+import { RadSideDrawer } from 'nativescript-ui-sidedrawer';
+import { Application } from '@nativescript/core';
 
 @Component({
-  standalone: false,
-  selector: 'Featured',
-  templateUrl: './featured.component.html',
-  styleUrls: ['./featured.component.scss']
+    standalone: false,
+    selector: 'Featured',
+    templateUrl: './featured.component.html'
 })
 export class FeaturedComponent implements OnInit {
-  cities: CityLocation[] = [
-    {
-      short: 'Toronto',
-      name: 'Toronto, Ontario',
-      coords: '43.6532° N, 79.3832° W',
-      spots: [
-        { name: 'Distillery District', type: 'Quartier historique', distanceKm: 1.4, walkTime: '17 min à pied' },
-        { name: 'Tour CN & Harbourfront', type: 'Panorama', distanceKm: 2.8, walkTime: '12 min tramway' },
-        { name: 'High Park', type: 'Parc & Nature', distanceKm: 8.5, walkTime: '25 min métro' }
-      ]
-    },
-    {
-      short: 'Montréal',
-      name: 'Montréal, Québec',
-      coords: '45.5017° N, 73.5673° W',
-      spots: [
-        { name: 'Vieux-Port', type: 'Promenade', distanceKm: 1.2, walkTime: '15 min à pied' },
-        { name: 'Belvédère Kondiaronk', type: 'Vue panoramique', distanceKm: 3.6, walkTime: '20 min bus' },
-        { name: 'Jardin botanique', type: 'Nature', distanceKm: 7.4, walkTime: '22 min métro' }
-      ]
-    },
-    {
-      short: 'Québec',
-      name: 'Ville de Québec, QC',
-      coords: '46.8139° N, 71.2080° W',
-      spots: [
-        { name: 'Château Frontenac', type: 'Monument', distanceKm: 0.9, walkTime: '11 min à pied' },
-        { name: 'Plaines d’Abraham', type: 'Parc historique', distanceKm: 1.8, walkTime: '22 min à pied' },
-        { name: 'Chute Montmorency', type: 'Nature', distanceKm: 12.2, walkTime: '18 min auto' }
-      ]
+
+    destinations = [
+        { name: 'France', city: 'Paris', flag: 'https://flagcdn.com/w320/fr.png' },
+        { name: 'Italie', city: 'Rome', flag: 'https://flagcdn.com/w320/it.png' },
+        { name: 'Japon', city: 'Tokyo', flag: 'https://flagcdn.com/w320/jp.png' },
+        { name: 'Algérie', city: 'Djanet', flag: 'https://flagcdn.com/w320/dz.png' },
+        { name: 'Turquie', city: 'Istanbul', flag: 'https://flagcdn.com/w320/tr.png' },
+        { name: 'Suisse', city: 'Zermatt', flag: 'https://flagcdn.com/w320/ch.png' }
+    ];
+
+    favoris: any[] = [];
+
+    constructor() {}
+
+    ngOnInit(): void {}
+
+    onDrawerButtonTap(): void {
+        const sideDrawer = <RadSideDrawer>Application.getRootView();
+        sideDrawer.showDrawer();
     }
-  ]
 
-  selectedCity: CityLocation = this.cities[0]
-  maxRadius = 5
-  nearbyPlaces: NearbySpot[] = []
+    ajouterFavori(destination: any) {
+        if (!this.favoris.includes(destination)) {
+            this.favoris = [...this.favoris, destination];
+        }
+    }
 
-  constructor() {}
-
-  ngOnInit(): void {
-    this.filterPlaces()
-  }
-
-  onDrawerButtonTap(): void {
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
-    sideDrawer.showDrawer()
-  }
-
-  onSelectCity(city: CityLocation): void {
-    this.selectedCity = city
-    this.filterPlaces()
-  }
-
-  onSelectRadius(radius: number): void {
-    this.maxRadius = radius
-    this.filterPlaces()
-  }
-
-  private filterPlaces(): void {
-    this.nearbyPlaces = this.selectedCity.spots.filter((s) => s.distanceKm <= this.maxRadius)
-  }
+    supprimerFavori(destination: any) {
+        this.favoris = this.favoris.filter(
+            item => item !== destination
+        );
+    }
 }
