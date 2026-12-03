@@ -262,7 +262,11 @@ Cette démonstration présente les différentes transformations de l'image réal
 - Agrandissement et réduction.
 - Rotation de 180° et retour à l'orientation initiale.
 
-![Démonstration de l'animation impérative Browse](images/browse.gif)
+<p align="center">
+  <img src="images/browse.gif"
+       alt="Animation impérative Browse"
+       width="240">
+</p>
 
 ---
 
