@@ -72,7 +72,7 @@ La compilation Angular et le déploiement sur Android ont réussi. Les réponses
 | Ottawa | HTTP 200, Canada / Ottawa | Canada / Ottawa | **Réussi** après appui manuel sur Search |
 | Alger | `Alger` donne HTTP 404. `Algiers` donne HTTP 200, Algeria / Algiers | Algeria / Algiers | **Réussi** après appui manuel, confirmé par le journal Android |
 | Paris | HTTP 200, France / Paris | France / Paris | **Réussi** après appui manuel, confirmé par le journal Android |
-| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | Liste vide observée. Message absent après les essais ADB |
+| NoSuchCapital987 | HTTP 404 | `Capital not found!`, liste vide | HTTP 404 et message dans le composant confirmés. Affichage de la version corrigée à vérifier |
 | Champ vide | Aucun appel nécessaire | `Enter a capital.`, aucune requête émise | **Réussi**. Le thème affiche `Enter A Capital.` |
 
 Sur `Medium_Phone`, les recherches manuelles Ottawa, Alger et Paris ont affiché les pays et capitales attendus. Le journal Android confirme les trois résultats. Voici la sortie pour Ottawa.
@@ -127,12 +127,21 @@ Après l’appui sur **Search**, le champ présente toujours l’indication **Ca
 
 ![Validation du champ Capital vide sur Medium_Phone](images/android-champ-vide.png)
 
-### Vérification Android restante
+### Capitale inexistante sur Android
 
-Après la saisie de `NoSuchCapital987`, la liste était vide et le bouton était activé. Le message `Capital not found!` n’est apparu ni après un appui tactile ADB ni après un appui ADB de type souris. Aucun message d’erreur lié à cette tentative n’était visible dans le journal JavaScript. L’API renvoie HTTP 404 en accès direct et le test local affiche le message attendu. La cause de l’absence du message sur Android reste à établir.
+Depuis le moteur Android, la requête `NoSuchCapital987` a renvoyé HTTP 404 et le corps `{"error":"Geen landen gevonden met deze hoofdstad"}`. L’inspecteur a trouvé le message `Capital not found!` dans le composant Search, avec une liste vide et `searching` à `false`. La chaîne HTTP, `catchError` et le callback `error` avaient donc traité la réponse, alors que le message restait absent à l’écran.
 
-Pour isoler ce cas, effectuer un appui manuel avec `NoSuchCapital987`. Si le message reste absent, utiliser `ns.cmd debug android` et relever si `searchCapital()` et le callback `error` sont atteints. Ajouter une capture du message seulement après l’avoir observé. Les résultats Alger et Paris sont confirmés par le journal Android.
+Le composant utilise la stratégie `OnPush` par défaut d’Angular 22. Le correctif appelle `ChangeDetectorRef.markForCheck()` dans `finalize`, après la mise à jour asynchrone de la liste ou du message. L’adresse de l’API, le service et la logique de traitement du professeur sont conservés.
+
+```typescript
+.pipe(finalize(() => {
+  this.searching = false;
+  this.changeDetector.markForCheck();
+}))
+```
+
+La compilation Angular et les tests locaux du correctif ont réussi pour une réponse 404, une réponse Ottawa et un champ vide. La demande de déploiement du correctif sur `Medium_Phone` a été refusée avant exécution. La capture du message Android reste à prendre après le déploiement.
 
 ## Conclusion
 
-Le devoir utilise `HttpClient` et RxJS pour convertir une réponse HTTP en résultats affichés dans une liste NativeScript. Ottawa, Alger et Paris sont confirmés sur Android, ainsi que la validation du champ vide. Le test local couvre aussi le message associé à une capitale introuvable, dont l’affichage Android reste à confirmer.
+Le devoir utilise `HttpClient` et RxJS pour convertir une réponse HTTP en résultats affichés dans une liste NativeScript. Ottawa, Alger et Paris sont confirmés sur Android, ainsi que la validation du champ vide. Pour une capitale introuvable, l’inspecteur a confirmé le traitement de l’erreur HTTP et a permis d’isoler le problème au rafraîchissement de l’écran. Le correctif est compilé et testé localement. Son déploiement Android et la capture finale restent à faire.

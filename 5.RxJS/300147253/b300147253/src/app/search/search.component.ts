@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { finalize } from 'rxjs/operators';
 import { ApicallService } from '../shared/apicall.service';
 import { Country } from '../shared/country';
@@ -14,7 +14,10 @@ export class SearchComponent {
   message = '';
   searching = false;
 
-  constructor(private apiService: ApicallService) {}
+  constructor(
+    private apiService: ApicallService,
+    private changeDetector: ChangeDetectorRef,
+  ) {}
 
   searchCapital(): void {
     const capital = this.name.trim();
@@ -28,7 +31,10 @@ export class SearchComponent {
     this.message = '';
     this.searching = true;
     this.apiService.searchCountryByName(capital)
-      .pipe(finalize(() => this.searching = false))
+      .pipe(finalize(() => {
+        this.searching = false;
+        this.changeDetector.markForCheck();
+      }))
       .subscribe({
         next: countries => {
           console.log(JSON.stringify(countries));
