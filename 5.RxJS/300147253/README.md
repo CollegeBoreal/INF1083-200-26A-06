@@ -119,6 +119,8 @@ Le contrôle ADB a identifié l’émulateur `Medium_Phone` sous `emulator-5554`
 
 Une nouvelle requête HTTPS directe depuis Windows a renvoyé HTTP 200 avec le type `application/json; charset=utf-8` et un seul résultat, Canada / Ottawa. Après un appui court et un appui tactile de durée contrôlée sur Android, le bouton était toujours activé et la liste ne contenait aucun résultat. Le journal JavaScript ne présentait ni résultat ni erreur de requête. La hiérarchie Android confirme que le bouton est cliquable et que la liste commence sous le bouton. Ces observations ne permettent pas de savoir si le gestionnaire Angular a reçu l’événement ou si une requête a quitté l’émulateur.
 
+Une mesure supplémentaire de la distribution des entrées a montré `DispatchEnabled: true` et `DispatchFrozen: false`. Après l’injection de `DOWN`, `dumpsys input` indiquait encore `TouchStates: <no displays touched>`. Après `UP`, le bouton était activé, Ottawa restait saisi et le journal ne montrait que le démarrage Angular. Ce constat concerne l’appui injecté. Pour comparer avec un clic réel, ouvrir l’AVD dans une fenêtre via Android Studio, puis refaire le test manuellement. Si le clic visible échoue aussi, utiliser les points d’arrêt indiqués ci-dessous.
+
 Depuis une session PowerShell Windows habituelle, ouvrir l’émulateur et vérifier sa connexion.
 
 ```powershell
