@@ -3,7 +3,7 @@
 **Cours :** INF1083 – Développement d’applications mobiles  
 **Étudiant :** Oualid Salhi  
 **Matricule :** 300156534  
-**Date :** 1 décembre 2026
+**Date :** 2 décembre 2026
 
 ## 1. Présentation du projet
 
