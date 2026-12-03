@@ -1,0 +1,33 @@
+<!-- Data binding (interpolation) -->
+<h1>{{ titre }}</h1>
+<p>Étudiant : <strong>{{ nom }}</strong></p>
+
+<!-- Évènement (click) -->
+<section class="carte">
+  <h2>🖱️ Évènements</h2>
+  <button (click)="saluer()">Cliquez-moi</button>
+  <p>Bonjour ! Vous avez cliqué <strong>{{ compteur() }}</strong> fois.</p>
+</section>
+
+<!-- Condition avec @if -->
+<section class="carte">
+  <h2>🔐 Condition (&#64;if)</h2>
+  <button (click)="basculerConnexion()">
+    {{ connecte() ? 'Se déconnecter' : 'Se connecter' }}
+  </button>
+  @if (connecte()) {
+    <p class="ok">✅ Connecté</p>
+  } @else {
+    <p class="non">❌ Non connecté</p>
+  }
+</section>
+
+<!-- Liste avec @for -->
+<section class="carte">
+  <h2>📋 Liste (&#64;for)</h2>
+  <ul>
+    @for (techno of technologies; track techno) {
+      <li>{{ techno }}</li>
+    }
+  </ul>
+</section>

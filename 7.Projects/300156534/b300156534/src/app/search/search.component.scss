@@ -1,0 +1,186 @@
+.page__content {
+  padding: 18;
+  background-color: #f1f5f9;
+}
+
+.titre {
+  font-size: 24;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.description {
+  font-size: 13;
+  color: #64748b;
+  margin-bottom: 14;
+}
+
+.search-box {
+  background-color: #ffffff;
+  border-radius: 14;
+  border-width: 1;
+  border-color: #cbd5e1;
+  padding: 4 12;
+  margin-bottom: 14;
+  vertical-align: middle;
+}
+
+.search-input {
+  font-size: 14;
+  color: #0f172a;
+  padding: 10 4;
+}
+
+.clear-btn {
+  font-size: 16;
+  font-weight: bold;
+  color: #64748b;
+  padding: 8 10;
+  vertical-align: middle;
+}
+
+.section-label {
+  font-size: 12;
+  font-weight: bold;
+  color: #475569;
+  margin-bottom: 8;
+}
+
+.chips-scroll {
+  height: 38;
+  margin-bottom: 14;
+}
+
+.chip {
+  background-color: #ffffff;
+  color: #334155;
+  border-width: 1;
+  border-color: #cbd5e1;
+  border-radius: 18;
+  padding: 6 14;
+  margin-right: 8;
+  font-size: 12;
+  font-weight: bold;
+}
+
+.chip-active {
+  background-color: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
+.status-bar {
+  margin-bottom: 10;
+  vertical-align: middle;
+}
+
+.result-count {
+  font-size: 12;
+  font-weight: bold;
+  color: #475569;
+}
+
+.reset-link {
+  font-size: 12;
+  font-weight: bold;
+  color: #0f766e;
+}
+
+.result-card {
+  background-color: #ffffff;
+  border-radius: 16;
+  border-width: 1;
+  border-color: #e2e8f0;
+  padding: 15;
+  margin-bottom: 10;
+}
+
+.card-header {
+  margin-bottom: 8;
+  vertical-align: middle;
+}
+
+.result-title {
+  font-size: 18;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.result-sub {
+  font-size: 12;
+  color: #64748b;
+}
+
+.rating-pill {
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 12;
+  font-weight: bold;
+  border-radius: 8;
+  padding: 4 8;
+}
+
+.result-desc {
+  font-size: 13;
+  color: #334155;
+  margin-bottom: 10;
+}
+
+.card-footer {
+  border-top-width: 1;
+  border-top-color: #f1f5f9;
+  padding-top: 8;
+  vertical-align: middle;
+}
+
+.season-text {
+  font-size: 12;
+  color: #475569;
+}
+
+.budget-pill {
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-size: 12;
+  font-weight: bold;
+  border-radius: 8;
+  padding: 3 8;
+}
+
+.empty-box {
+  background-color: #ffffff;
+  border-radius: 16;
+  padding: 24;
+  margin-top: 10;
+  horizontal-align: center;
+}
+
+.empty-icon {
+  font-size: 32;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 8;
+}
+
+.empty-title {
+  font-size: 17;
+  font-weight: bold;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 4;
+}
+
+.empty-sub {
+  font-size: 13;
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 14;
+}
+
+.btn-reset {
+  background-color: #0f766e;
+  color: #ffffff;
+  font-weight: bold;
+  border-radius: 10;
+  padding: 10 16;
+}

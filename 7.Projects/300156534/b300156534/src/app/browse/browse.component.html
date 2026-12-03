@@ -6,39 +6,54 @@
   </GridLayout>
 </ActionBar>
 
-<StackLayout class="page__content">
+<ScrollView>
+  <StackLayout class="page__content">
+    <Label text="Toutes les destinations" class="titre"></Label>
+    <Label text="Explorez par continent et budget" class="description"></Label>
 
-    <Label text="Explorez vos destinations"
-           fontSize="24"
-           fontWeight="bold"
-           color="#0F766E"
-           textAlignment="center"
-           margin="20">
-    </Label>
+    <Label text="Continents" class="section-label"></Label>
+    <ScrollView orientation="horizontal" class="chips-scroll">
+      <StackLayout orientation="horizontal">
+        <Label
+          *ngFor="let region of regions"
+          [text]="region"
+          class="chip"
+          [class.chip-active]="selectedRegion === region"
+          (tap)="onSelectRegion(region)"
+        ></Label>
+      </StackLayout>
+    </ScrollView>
 
-    <AbsoluteLayout width="300" height="300"
-                    class="bg-primary m-15"
-                    borderRadius="20">
+    <StackLayout *ngFor="let item of visibleDestinations" class="dest-card">
+      <GridLayout columns="*, auto" class="dest-top">
+        <StackLayout col="0">
+          <Label [text]="item.name + ', ' + item.country" class="dest-title"></Label>
+          <Label [text]="item.region + ' • ' + item.category" class="dest-sub"></Label>
+        </StackLayout>
+        <Label col="1" [text]="item.budget" class="budget-badge"></Label>
+      </GridLayout>
 
-        <Label #cible
-               class="fas"
-               text="&#xf072;"
-               fontSize="65"
-               color="white"
-               left="110"
-               top="110">
-        </Label>
+      <GridLayout columns="*, *" class="location-box">
+        <Label col="0" [text]="'📍 ' + item.coords" class="loc-text"></Label>
+        <Label col="1" [text]="'🕒 ' + item.timezone" class="loc-text loc-right"></Label>
+      </GridLayout>
 
-    </AbsoluteLayout>
+      <Label [text]="item.summary" class="dest-desc" textWrap="true"></Label>
 
-    <Button text="Lancer l'animation"
-            (tap)="animate($any(cible))"
-            class="btn btn-primary btn-active">
-    </Button>
+      <GridLayout columns="*, auto" class="card-footer">
+        <Label col="0" [text]="'Durée idéale : ' + item.duration" class="duration-text"></Label>
+        <Button
+          col="1"
+          [text]="expandedId === item.id ? 'Masquer détails' : 'Voir détails'"
+          class="btn-mini"
+          (tap)="onToggleDetails(item.id)"
+        ></Button>
+      </GridLayout>
 
-    <Label text="Animation impérative TypeScript"
-           textAlignment="center"
-           margin="15">
-    </Label>
-
-</StackLayout>
+      <StackLayout *ngIf="expandedId === item.id" class="extra-box">
+        <Label text="Point fort :" class="extra-label"></Label>
+        <Label [text]="item.tip" class="extra-value" textWrap="true"></Label>
+      </StackLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

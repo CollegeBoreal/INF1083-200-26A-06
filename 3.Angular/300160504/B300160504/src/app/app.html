@@ -1,0 +1,13 @@
+<header class="barre">
+  <span class="logo">🅰️ {{ title() }}</span>
+  <nav>
+    <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>INF1083 – Développement d'applications – 300160504</footer>
