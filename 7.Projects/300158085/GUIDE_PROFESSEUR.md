@@ -1,4 +1,4 @@
-# SankoTalent — guide pour tester le projet
+# SankoTalent - guide pour tester le projet
 
 **Kevin Mayele · 300158085 · INF1083 · Collège Boréal (Toronto)**
 
@@ -15,7 +15,7 @@ Ce guide permet d'installer et de tester l'application en une quinzaine de minut
 | Node.js | 24 | `node -v` |
 | NativeScript CLI | 9.1 | `ns --version` (sinon `npm install -g nativescript`) |
 
-## 2. Mode A — sans serveur
+## 2. Mode A - sans serveur
 
 ```bash
 cd 7.Projects/300158085/sankotalent
@@ -25,7 +25,7 @@ ns run ios
 
 Un avertissement jaune indique que l'application est compilée sans serveur : c'est normal. Le simulateur s'ouvre sur l'écran d'ouverture.
 
-## 3. Mode B — avec le serveur de test
+## 3. Mode B - avec le serveur de test
 
 Dans le même terminal :
 
