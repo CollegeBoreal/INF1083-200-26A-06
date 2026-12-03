@@ -57,13 +57,13 @@
       ></Label>
     </GridLayout>
 
-    <StackLayout *ngFor="let item of results" class="result-card">
+    <StackLayout *ngFor="let item of shownResults" class="result-card">
       <GridLayout columns="*, auto" class="card-header">
         <StackLayout col="0">
           <Label [text]="item.name + ', ' + item.country" class="result-title"></Label>
           <Label [text]="item.continent + ' • ' + item.theme" class="result-sub"></Label>
         </StackLayout>
-        <Label col="1" [text]="'★ ' + item.rating" class="rating-pill"></Label>
+        <Label col="1" [text]="saved.has(item.name) ? '♥' : '♡'" class="rating-pill" (tap)="saved.toggle(item.name)"></Label>
       </GridLayout>
 
       <Label [text]="item.description" class="result-desc" textWrap="true"></Label>
@@ -74,6 +74,7 @@
       </GridLayout>
     </StackLayout>
 
+    <Button *ngIf="results.length > limit" text="Afficher 10 destinations de plus" (tap)="more()"></Button>
     <StackLayout *ngIf="results.length === 0" class="empty-box">
       <Label class="fas empty-icon" text="&#xf002;"></Label>
       <Label text="Aucun résultat trouvé" class="empty-title"></Label>

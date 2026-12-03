@@ -6,7 +6,7 @@ export interface CatalogDestination {
   id: number
   name: string
   country: string
-  region: 'Amérique du Nord' | 'Europe' | 'Asie' | 'Afrique'
+  region: 'Amérique du Nord' | 'Europe' | 'Asie' | 'Afrique' | 'Océanie' | 'Amérique du Sud'
   category: string
   duration: string
   budget: string
@@ -23,7 +23,7 @@ export interface CatalogDestination {
   styleUrls: ['./browse.component.scss']
 })
 export class BrowseComponent implements OnInit {
-  regions = ['Tout', 'Amérique du Nord', 'Europe', 'Asie', 'Afrique']
+  regions = ['Tout', 'Amérique du Nord', 'Europe', 'Asie', 'Afrique', 'Océanie', 'Amérique du Sud']
   selectedRegion = 'Tout'
   expandedId: number | null = null
 
@@ -79,11 +79,18 @@ export class BrowseComponent implements OnInit {
       timezone: 'CET (UTC+1)',
       summary: 'Médina vibrante, architecture traditionnelle, souks et jardins.',
       tip: 'Explorer les ruelles de la médina à pied en fin d’après-midi.'
-    }
+    },
+{"id": 5, "name": "Paris", "country": "France", "region": "Europe", "category": "Culture", "duration": "4–5 jours", "budget": "$$–$$$", "coords": "48.8566 N, 2.3522 E", "timezone": "Europe/Paris", "summary": "Musées, architecture et promenades sur la Seine.", "tip": "Réserver les musées à l’avance."},
+{"id": 6, "name": "Alger", "country": "Algérie", "region": "Afrique", "category": "Histoire", "duration": "4–5 jours", "budget": "$$–$$$", "coords": "36.7538 N, 3.0588 E", "timezone": "Africa/Algiers", "summary": "Casbah et baie méditerranéenne.", "tip": "Découvrir la Casbah avec un guide."},
+{"id": 7, "name": "Tokyo", "country": "Japon", "region": "Asie", "category": "Ville", "duration": "4–5 jours", "budget": "$$–$$$", "coords": "35.6762 N, 139.6503 E", "timezone": "Asia/Tokyo", "summary": "Quartiers modernes et sanctuaires.", "tip": "Utiliser les transports publics."},
+{"id": 8, "name": "Montréal", "country": "Canada", "region": "Amérique du Nord", "category": "Culture", "duration": "4–5 jours", "budget": "$$–$$$", "coords": "45.5017 N, 73.5673 W", "timezone": "America/Toronto", "summary": "Vieux-Port, festivals et mont Royal.", "tip": "Explorer les quartiers à pied."},
+{"id": 9, "name": "Sydney", "country": "Australie", "region": "Océanie", "category": "Nature", "duration": "4–5 jours", "budget": "$$–$$$", "coords": "33.8688 S, 151.2093 E", "timezone": "Australia/Sydney", "summary": "Port, plages et jardins.", "tip": "Découvrir la promenade de Bondi."},
+{"id": 10, "name": "Cusco", "country": "Pérou", "region": "Amérique du Sud", "category": "Histoire", "duration": "4–5 jours", "budget": "$$–$$$", "coords": "13.532 S, 71.967 W", "timezone": "America/Lima", "summary": "Patrimoine andin et architecture historique.", "tip": "Prévoir une acclimatation à l’altitude."}
   ]
 
   visibleDestinations: CatalogDestination[] = []
 
+  flag(country: string): string { const codes: Record<string,string> = {'Canada':'ca','Japon':'jp','Islande':'is','Maroc':'ma','France':'fr','Algérie':'dz','Australie':'au','Pérou':'pe'}; return 'https://flagcdn.com/w160/'+codes[country]+'.png' }
   constructor() {}
 
   ngOnInit(): void {

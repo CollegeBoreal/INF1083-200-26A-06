@@ -1,7 +1,7 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Localisation" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Guide local" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
@@ -11,14 +11,14 @@
     <StackLayout class="gps-banner">
       <GridLayout columns="*, auto">
         <StackLayout col="0">
-          <Label text="POSITION GPS ACTIVE" class="gps-badge"></Label>
+          <Label text="GUIDE LOCAL • DISTANCES INDICATIVES" class="gps-badge"></Label>
           <Label [text]="selectedCity.name" class="gps-city"></Label>
           <Label [text]="selectedCity.coords" class="gps-coords"></Label>
         </StackLayout>
         <Label col="1" class="fas gps-icon" text="&#xf3c5;"></Label>
       </GridLayout>
 
-      <GridLayout columns="*, *, *" class="city-switcher">
+      <StackLayout orientation="horizontal" class="city-switcher">
         <Button
           *ngFor="let city of cities"
           [text]="city.short"
@@ -26,7 +26,7 @@
           [class.city-btn-active]="selectedCity.name === city.name"
           (tap)="onSelectCity(city)"
         ></Button>
-      </GridLayout>
+      </StackLayout>
     </StackLayout>
 
     <Label text="Rayon d'exploration" class="section-label"></Label>

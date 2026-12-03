@@ -1,3 +1,4 @@
+import { FavoritesService } from '../shared/favorites.service'
 import { Component, OnInit } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application, TextField } from '@nativescript/core'
@@ -628,7 +629,11 @@ export class SearchComponent implements OnInit {
 
   results: SearchDestination[] = []
 
-  constructor() {}
+  constructor(public saved: FavoritesService) {}
+  limit = 10
+  get shownResults(): SearchDestination[] { return this.results.slice(0, this.limit) }
+  more(): void { this.limit += 10 }
+  private normalize(value: string): string { return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() }
 
   ngOnInit(): void {
     this.results = [...this.allDestinations]
@@ -652,11 +657,13 @@ export class SearchComponent implements OnInit {
 
   onClearSearch(): void {
     this.searchQuery = ''
+    this.limit = 10
     this.results = [...this.allDestinations]
   }
 
   private filterResults(): void {
-    const q = this.searchQuery.trim().toLowerCase()
+    this.limit = 10
+    const q = this.normalize(this.searchQuery.trim())
     if (!q) {
       this.results = [...this.allDestinations]
       return
@@ -664,11 +671,11 @@ export class SearchComponent implements OnInit {
 
     this.results = this.allDestinations.filter(
       (d) =>
-        d.name.toLowerCase().includes(q) ||
-        d.country.toLowerCase().includes(q) ||
-        d.continent.toLowerCase().includes(q) ||
-        d.theme.toLowerCase().includes(q) ||
-        d.description.toLowerCase().includes(q)
+        this.normalize(d.name).includes(q) ||
+        this.normalize(d.country).includes(q) ||
+        this.normalize(d.continent).includes(q) ||
+        this.normalize(d.theme).includes(q) ||
+        this.normalize(d.description).includes(q)
     )
   }
 }

@@ -51,6 +51,7 @@
       </GridLayout>
 
       <StackLayout *ngIf="expandedId === item.id" class="extra-box">
+        <Image [src]="flag(item.country)" height="60" stretch="aspectFit" loadMode="async"></Image>
         <Label text="Point fort :" class="extra-label"></Label>
         <Label [text]="item.tip" class="extra-value" textWrap="true"></Label>
       </StackLayout>

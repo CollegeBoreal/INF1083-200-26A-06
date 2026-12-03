@@ -1,3 +1,4 @@
+import { FavoritesService } from '../shared/favorites.service'
 import { Component, OnInit } from '@angular/core'
 import { RouterExtensions } from '@nativescript/angular'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
@@ -52,19 +53,19 @@ export class HomeComponent implements OnInit {
   private readonly budgets = ['$$', '$$$', '$$$$']
   private readonly durations = ['3 jours', '4 jours', '5 jours', '6 jours', '7 jours']
 
-  allDestinations: Destination[] = this.buildDestinations(60)
+  allDestinations: Destination[] = this.buildDestinations(20)
 
   categories: string[] = ['Tout', 'Culture', 'Nature', 'Ville', 'Histoire']
   selectedCategory = 'Tout'
   showOnlyFavorites = false
-  favorites: string[] = ['Kyoto #1']
+  get favorites(): string[] { return this.saved.names }
 
   filteredDestinations: Destination[] = []
   currentIndex = 0
   selectedDestination: Destination | null = null
-  isAnimating = true
+  isAnimating = false
 
-  constructor(private routerExtensions: RouterExtensions) {}
+  constructor(private routerExtensions: RouterExtensions, private saved: FavoritesService) {}
 
   ngOnInit(): void {
     this.refreshList(false)
@@ -103,11 +104,7 @@ export class HomeComponent implements OnInit {
   }
 
   onToggleFavorite(name: string): void {
-    if (this.isFavorite(name)) {
-      this.favorites = this.favorites.filter((item) => item !== name)
-    } else {
-      this.favorites = [...this.favorites, name]
-    }
+    this.saved.toggle(name)
 
     if (this.showOnlyFavorites) {
       this.refreshList(false)
@@ -118,7 +115,6 @@ export class HomeComponent implements OnInit {
     if (!this.filteredDestinations.length) return
     this.currentIndex = (this.currentIndex + 1) % this.filteredDestinations.length
     this.selectedDestination = this.filteredDestinations[this.currentIndex]
-    this.onAnimateGlobe()
   }
 
   onPrevDestination(): void {
@@ -126,9 +122,9 @@ export class HomeComponent implements OnInit {
     this.currentIndex =
       (this.currentIndex - 1 + this.filteredDestinations.length) % this.filteredDestinations.length
     this.selectedDestination = this.filteredDestinations[this.currentIndex]
-    this.onAnimateGlobe()
   }
 
+  openSearch(): void { this.routerExtensions.navigate(['/search']) }
   onDiscoverTap(): void {
     this.routerExtensions.navigate(['/browse'], {
       transition: {
@@ -168,8 +164,6 @@ export class HomeComponent implements OnInit {
     this.selectedDestination =
       this.filteredDestinations.length > 0 ? this.filteredDestinations[0] : null
 
-    if (triggerSpin) {
-      this.onAnimateGlobe()
-    }
+
   }
 }
