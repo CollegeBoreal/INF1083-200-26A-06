@@ -1,3 +1,5 @@
+# ⚠️ Attention : la clé API Supabase se trouve dans src/app/config.ts.
+
 # 🎬 LingoScroll
 
 > **Scroll. Laugh. Learn a language.**
