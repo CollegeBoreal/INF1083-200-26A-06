@@ -1,8 +1,8 @@
 <ActionBar title="Nouvelle révision"></ActionBar>
 <StackLayout padding="20">
   <Label text="Choisis le cours"></Label>
-  <ListPicker height="120" [items]="carnet.courses" [selectedIndex]="selected" (selectedIndexChange)="selected = $event.object.selectedIndex"></ListPicker>
-  <TextField hint="Que veux-tu réviser ?" [text]="title" (textChange)="title = $event.object.text"></TextField>
+  <ListPicker height="120" [items]="carnet.courses" [selectedIndex]="selected" (selectedIndexChange)="selected = $any($event).object.selectedIndex"></ListPicker>
+  <TextField hint="Que veux-tu réviser ?" [text]="title" (textChange)="title = $any($event).object.text"></TextField>
   <Button text="Enregistrer" (tap)="add()"></Button>
   <Label [text]="message"></Label>
 </StackLayout>
