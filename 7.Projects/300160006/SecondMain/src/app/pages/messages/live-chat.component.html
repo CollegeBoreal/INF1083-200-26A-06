@@ -1,0 +1,31 @@
+<GridLayout rows="auto,*,auto,auto" class="body chat">
+ <Label text="Échange en direct" class="bold" ></Label>
+ @if (!signedIn()) {
+  <ScrollView row="1"><StackLayout>
+   <Label text="Utilise un compte de présentation différent sur chaque appareil." textWrap="true"></Label>
+   <TextField hint="Courriel de présentation" keyboardType="email" autocapitalizationType="none" (textChange)="email=$any($event).value"></TextField>
+   <TextField hint="Mot de passe" secure="true" [text]="password" (textChange)="password=$any($event).value"></TextField>
+   <Button text="Se connecter" [isEnabled]="!busy()" (tap)="login(false)"></Button>
+   <Button text="Créer mon compte de présentation" [isEnabled]="!busy()" (tap)="login(true)"></Button>
+  </StackLayout></ScrollView>
+ } @else if (!thread()) {
+  <StackLayout row="1">
+   @if (code()) {
+    <Label text="Saisis ce code sur le deuxième appareil." textWrap="true"></Label>
+    <Label [text]="code()" class="bold"></Label>
+   } @else {
+    <Button text="Créer une invitation" [isEnabled]="!busy()" (tap)="pair(false)"></Button>
+    <TextField hint="Code du premier appareil" maxLength="12" (textChange)="invitation=$any($event).value"></TextField>
+    <Button text="Rejoindre la conversation" [isEnabled]="!busy()" (tap)="pair(true)"></Button>
+   }
+  </StackLayout>
+ } @else {
+  <ScrollView row="1"><StackLayout>
+   @for (msg of rows(); track msg.id) {
+    <Label [text]="(msg.sender_id === actor ? 'Moi · ' : 'Contact · ') + msg.body" class="message-bubble" [class.outgoing]="msg.sender_id===actor" textWrap="true"></Label>
+   } @empty { <Label text="Conversation ouverte. Envoie le premier message." textWrap="true"></Label> }
+  </StackLayout></ScrollView>
+  <GridLayout row="2" columns="*,auto"><TextField hint="Ton message" maxLength="2000" [text]="draft()" (textChange)="draft.set($any($event).value)"></TextField><Button col="1" text="Envoyer" [isEnabled]="!busy() && !!draft().trim()" (tap)="send()"></Button></GridLayout>
+ }
+ @if (error()) { <Label row="3" [text]="error()" textWrap="true"></Label> }
+</GridLayout>

@@ -1,0 +1,10 @@
+<ScrollView><StackLayout class="body">
+  <Label text="Mes tenues" class="section-title section"></Label>
+  <sm-saved-outfits></sm-saved-outfits>
+  <Label text="Idées déco enregistrées" class="section-title section"></Label>
+  @for (idea of inspiration.data().ideas; track idea) {
+    <Button [text]="idea + ' ›'" class="menu-row" (tap)="navigation.open('Mon espace déco'); inspiration.roomStyle.set($any(idea))"></Button>
+  } @empty { <Label text="Aucune idée déco enregistrée." class="empty"></Label> }
+  <Label text="Publications enregistrées" class="section-title section"></Label>
+  <sm-post-feed [items]="community.savedPosts()"></sm-post-feed>
+</StackLayout></ScrollView>

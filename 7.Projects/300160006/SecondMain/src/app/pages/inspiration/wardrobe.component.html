@@ -1,0 +1,46 @@
+<ScrollView><StackLayout class="body">
+  <Button text="+ Ajouter un vêtement" class="button" (tap)="inspiration.addGarment()"></Button>
+  <TextField class="input" hint="Rechercher un vêtement" [text]="inspiration.garmentQuery()" (textChange)="inspiration.garmentQuery.set($any($event).value)"></TextField>
+  <Button [text]="inspiration.garmentSeason() || 'Toutes les saisons'" class="field-button" (tap)="inspiration.filterSeason()"></Button>
+  <WrapLayout>
+    @for (type of ['', ...inspiration.types]; track type) {
+      <Button [text]="type || 'Tous'" class="chip" [class.active]="inspiration.garmentType() === type" (tap)="inspiration.garmentType.set(type)"></Button>
+    }
+  </WrapLayout>
+  <WrapLayout>
+    @for (garment of inspiration.garments(); track garment.id) {
+      <StackLayout class="product garment" [class.selected]="inspiration.selected().includes(garment.id)">
+        <StackLayout accessibilityRole="button" [accessibilityLabel]="garment.name" (tap)="inspiration.toggleGarment(garment.id)">
+        @if (garment.photo) { <Image [src]="garment.photo" class="product-photo" stretch="aspectFill"></Image> }
+        @else { <GridLayout class="product-photo placeholder"><Image [src]="icon('shirt')" class="line-icon"></Image></GridLayout> }
+        <Label [text]="(inspiration.selected().includes(garment.id) ? '✓ ' : '') + garment.name" class="product-name" textWrap="true"></Label>
+        <Label [text]="garment.color + (garment.season ? ' · ' + garment.season : '')" class="muted" textWrap="true"></Label>
+        </StackLayout>
+        <Button text="Options" class="text-button" [accessibilityLabel]="'Options · ' + garment.name" (tap)="inspiration.garmentOptions(garment)"></Button>
+      </StackLayout>
+    }
+  </WrapLayout>
+  <Label text="Composer une tenue" class="section-title section"></Label>
+  @if (inspiration.pieces().length) {
+    <ScrollView orientation="horizontal">
+      <StackLayout orientation="horizontal" class="outfit-preview">
+        @for (piece of inspiration.pieces(); track piece.id) {
+          <StackLayout class="outfit-piece">
+            @if (piece.photo) {
+              <Image [src]="piece.photo" class="outfit-photo" stretch="aspectFill"></Image>
+            } @else {
+              <GridLayout class="outfit-photo placeholder"><Image [src]="icon('shirt')" class="line-icon"></Image></GridLayout>
+            }
+            <Label [text]="piece.name" class="category-label" textWrap="true"></Label>
+          </StackLayout>
+        }
+      </StackLayout>
+    </ScrollView>
+    <Label [text]="inspiration.advice()" class="panel" textWrap="true"></Label>
+    <Button [text]="inspiration.editingOutfit() === undefined ? 'Enregistrer la tenue (' + inspiration.pieces().length + ')' : 'Enregistrer les modifications'" class="button" (tap)="inspiration.saveOutfit()"></Button>
+    <Button text="Demander conseil à la communauté" class="outline" (tap)="inspiration.askOutfit()"></Button>
+  } @else { <Label text="Sélectionnez des pièces pour composer une tenue." class="empty" textWrap="true"></Label> }
+  @if (inspiration.editingOutfit() !== undefined) { <Button text="Annuler la modification" class="text-button" (tap)="inspiration.clearOutfit()"></Button> }
+  <Label text="Tenues enregistrées" class="section-title section"></Label>
+  <sm-saved-outfits></sm-saved-outfits>
+</StackLayout></ScrollView>

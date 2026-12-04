@@ -1,0 +1,35 @@
+@if (thread(); as chat) {
+  <GridLayout rows="auto,*,auto" class="chat">
+    <GridLayout columns="44,*,44" rows="auto,auto,auto" class="panel chat-header">
+      <Image rowSpan="2" [src]="chat.recipient.photo || avatar" class="avatar message-avatar" stretch="aspectFill"></Image>
+      <Label col="1" [text]="chat.recipient.name" class="bold" textWrap="true"></Label>
+      <Label col="1" row="1" [text]="chat.article.name + ' · ' + (chat.article.exchange ? 'Échange' : chat.article.price.toLocaleString('fr-CA') + ' $')" class="muted" textWrap="true"></Label>
+      <Button col="2" rowSpan="2" text="⋯" class="icon-button" accessibilityLabel="Options de conversation" [isEnabled]="!busy()" (tap)="actions()"></Button>
+      @if (chat.reported) {
+        <Label row="2" colSpan="3" text="Signalement enregistré." class="muted" textWrap="true"></Label>
+      }
+    </GridLayout>
+    <ScrollView row="1" (layoutChanged)="layout($any($event))">
+      <StackLayout class="chat-history">
+        @for (message of chat.messages; track message.id) {
+          <StackLayout class="message-bubble" [class.outgoing]="message.outgoing">
+            @if (message.text) { <Label [text]="message.text" textWrap="true"></Label> }
+            @if (message.photo) { <Image [src]="message.photo" class="chat-photo" stretch="aspectFit" accessibilityLabel="Photo envoyée dans la conversation"></Image> }
+            <Label [text]="dateLabel(message.sentAt)" class="chat-time"></Label>
+          </StackLayout>
+        } @empty {
+          <Label text="Écrivez un premier message au sujet de cette annonce." class="empty" textWrap="true"></Label>
+        }
+      </StackLayout>
+    </ScrollView>
+    @if (chat.canSend) {
+      <GridLayout row="2" columns="40,*,66" class="composer">
+        <Image [src]="'~/assets/icons/camera.png'" class="line-icon composer-photo" accessibilityLabel="Envoyer une photo" accessibilityRole="button" (tap)="sendPhoto()"></Image>
+        <TextField col="1" class="input" hint="Votre message" [text]="draft()" (textChange)="draft.set($any($event).value)" maxLength="2000" returnKeyType="send" (returnPress)="sendText()"></TextField>
+        <Button col="2" text="Envoyer" class="button composer-send" [isEnabled]="!busy() && !!draft().trim()" (tap)="sendText()"></Button>
+      </GridLayout>
+    } @else {
+      <Label row="2" class="panel" [text]="chat.blockedByMe ? 'Vous avez bloqué cette personne.' : 'L’envoi est indisponible avec cette personne.'" textWrap="true"></Label>
+    }
+  </GridLayout>
+}

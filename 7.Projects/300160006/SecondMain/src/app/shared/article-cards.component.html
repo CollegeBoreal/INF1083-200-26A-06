@@ -1,0 +1,19 @@
+<WrapLayout class="products">
+  @for (article of items(); track article.id) {
+    <StackLayout class="product">
+      <GridLayout class="product-photo placeholder">
+        @if (article.photos.length) {
+          <Image [src]="article.photos[0]" stretch="aspectFill" accessibilityRole="button" [accessibilityLabel]="article.name" (tap)="market.detail(article)"></Image>
+        } @else {
+          <GridLayout accessibilityRole="button" [accessibilityLabel]="article.name" (tap)="market.detail(article)"><Image [src]="icon(market.categoryIcons[market.categories.indexOf(article.cat)] || 'box')" class="line-icon"></Image></GridLayout>
+        }
+        <Button [text]="market.favorite(article.id) ? '♥' : '♡'" class="heart" horizontalAlignment="right" verticalAlignment="top" [accessibilityLabel]="market.favorite(article.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'" (tap)="market.toggleFavorite(article.id)"></Button>
+      </GridLayout>
+      <StackLayout class="product-copy" accessibilityRole="button" [accessibilityLabel]="article.name" (tap)="market.detail(article)">
+        <Label [text]="article.name" class="product-name" textWrap="true"></Label>
+        <Label [text]="market.price(article)" class="product-price"></Label>
+        <Label [text]="article.sold ? (article.type === 'Vente' ? 'Vendu' : 'Échangé') : article.state" class="badge" horizontalAlignment="left"></Label>
+      </StackLayout>
+    </StackLayout>
+  } @empty { <Label text="Aucun article à afficher." class="empty"></Label> }
+</WrapLayout>

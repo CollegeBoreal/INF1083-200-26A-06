@@ -1,0 +1,15 @@
+<ScrollView><StackLayout class="body auth-body">
+  <Label text="Inscription" class="title auth-title"></Label>
+  <Label [text]="auth.serverMode ? 'Utilise un mot de passe de 12 caractères ou plus.' : 'Crée un compte fictif avec une adresse en .test.'" class="muted auth-intro" textWrap="true"></Label>
+  <Label text="Nom" class="field-label"></Label>
+  <TextField class="input" hint="Nom" [(ngModel)]="lastName"></TextField>
+  <Label text="Prénom" class="field-label"></Label>
+  <TextField class="input" hint="Prénom" [(ngModel)]="firstName"></TextField>
+  <Label text="Adresse courriel" class="field-label"></Label>
+  <TextField class="input" hint="Adresse courriel" keyboardType="email" autocorrect="false"
+    autocapitalizationType="none" [(ngModel)]="email"></TextField>
+  <sm-password-field [(value)]="password"></sm-password-field>
+  <sm-password-field label="Confirmation du mot de passe" [(value)]="confirmation"></sm-password-field>
+  @if (error()) { <Label [text]="error()" class="auth-error" textWrap="true"></Label> }
+  <Button text="Créer mon compte" class="button" [isEnabled]="!auth.busy()" (tap)="submit()"></Button>
+</StackLayout></ScrollView>

@@ -1,0 +1,15 @@
+.message-row { padding: 8; }
+.message-avatar { background-color: #EBD8C3; padding: 0; }
+.message-preview { color: #735E4F; font-size: 13; }
+.message-count { background-color: #654429; color: white; border-radius: 10; min-width: 20; padding: 2 5; text-align: center; font-size: 10; }
+.chat { padding: 0 10; }
+.chat-header { padding: 5 7; }
+.chat-history { padding: 4 0 8; }
+.message-bubble { width: 84%; horizontal-align: left; margin: 4 0; background-color: #FCF8F2; border-color: #E7D9C8; border-width: 1; border-radius: 13; padding: 7 9; }
+.message-bubble.outgoing { horizontal-align: right; background-color: #EBD8C3; }
+.chat-time { color: #735E4F; text-align: right; font-size: 11; margin-top: 3; }
+.chat-photo { height: 160; background-color: #F7F2EA; border-radius: 8; }
+.composer { border-top-width: 1; border-color: #E7D9C8; padding: 3 0; }
+.composer-photo { width: 32; height: 36; padding: 3; }
+.composer-send { height: 39; vertical-align: center; padding: 0 4; }
+.composer-send:disabled { opacity: .6; }

@@ -1,0 +1,27 @@
+<ScrollView><StackLayout class="body">
+  <Button text="+ Ajouter une photo de ma pièce" class="button" (tap)="inspiration.addRoom()"></Button>
+  @if (inspiration.room(); as selectedRoom) {
+    <ScrollView orientation="horizontal"><StackLayout orientation="horizontal">
+      @for (item of inspiration.data().rooms; track item.id) {
+        <Button [text]="item.name" class="chip" [class.active]="selectedRoom.id === item.id" (tap)="inspiration.selectRoom(item.id, item.style)"></Button>
+      }
+    </StackLayout></ScrollView>
+    <Image [src]="selectedRoom.photo" class="feed-image" stretch="aspectFill"></Image>
+  } @else { <Image [src]="photo('living')" class="feed-image" stretch="aspectFill"></Image> }
+  <Label text="Choisir une ambiance" class="section-title section"></Label>
+  <WrapLayout>
+    @for (style of inspiration.styles; track style) {
+      <Button [text]="style" class="chip" [class.active]="inspiration.roomStyle() === style" (tap)="inspiration.changeStyle(style)"></Button>
+    }
+  </WrapLayout>
+  <StackLayout class="panel">
+    <Label text="Palette recommandée" class="bold"></Label>
+    <StackLayout orientation="horizontal">
+      @for (color of inspiration.deco[inspiration.roomStyle()].colors; track color) { <GridLayout class="swatch" [backgroundColor]="color"></GridLayout> }
+    </StackLayout>
+    <Label [text]="inspiration.deco[inspiration.roomStyle()].tips" textWrap="true"></Label>
+  </StackLayout>
+  <Button text="Voir les articles sur le marché" class="button" (tap)="market.openMarket(inspiration.deco[inspiration.roomStyle()].cat)"></Button>
+  <Button text="Demander conseil à la communauté" class="outline" (tap)="inspiration.askRoom()"></Button>
+  <Button [text]="inspiration.data().ideas.includes(inspiration.roomStyle()) ? 'Retirer cette inspiration' : 'Enregistrer cette inspiration'" class="outline" (tap)="inspiration.saveIdea(inspiration.roomStyle())"></Button>
+</StackLayout></ScrollView>

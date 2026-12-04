@@ -1,0 +1,13 @@
+<ScrollView><StackLayout class="body">
+  <Button text="Actualiser" class="outline" [isEnabled]="!busy()" (tap)="refresh()"></Button>
+  @if (busy()) { <ActivityIndicator busy="true"></ActivityIndicator> }
+  @if (error()) { <Label [text]="error()" class="auth-error" textWrap="true"></Label> }
+  @for (item of items(); track item.id) {
+    <StackLayout class="panel">
+      <Label [text]="item.actor + ' ' + descriptions[item.kind]" class="bold" textWrap="true"></Label>
+      @if (!item.read_at) { <Button text="Marquer comme lue" class="text-button" (tap)="mark(item)"></Button> }
+    </StackLayout>
+  } @empty {
+    @if (!busy() && !error()) { <Label text="Aucune notification." class="empty"></Label> }
+  }
+</StackLayout></ScrollView>

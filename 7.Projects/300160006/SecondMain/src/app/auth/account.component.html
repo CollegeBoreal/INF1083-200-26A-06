@@ -1,0 +1,27 @@
+<ScrollView><StackLayout class="body auth-body">
+  @if (auth.account(); as account) {
+    <Label [text]="auth.serverMode ? 'Compte TerangaEco' : 'Compte de démonstration'" class="section-title auth-intro" textWrap="true"></Label>
+    <StackLayout class="panel">
+      <Label text="Prénom et nom" class="muted"></Label>
+      <Label [text]="account.firstName + ' ' + account.lastName" class="field-label" textWrap="true"></Label>
+      <Label text="Adresse courriel" class="muted"></Label>
+      <Label [text]="account.email" class="field-label" textWrap="true"></Label>
+    </StackLayout>
+    @if (account.id === legacyId) {
+      <Label text="Cet espace contient les données de la version d’origine." class="muted auth-intro" textWrap="true"></Label>
+    }
+    <Button text="Modifier mon profil" class="outline" (tap)="profile.editProfile()"></Button>
+    @if (auth.serverMode) {
+      <Button text="Modifier le mot de passe" class="outline" [isEnabled]="!auth.busy()" (tap)="edit('password')"></Button>
+      @if (auth.canRemoveAccount) { <Button text="Supprimer le compte" class="text-button" [isEnabled]="!auth.busy()" (tap)="edit('delete')"></Button> }
+      @if (action()) {
+        <sm-password-field label="Mot de passe actuel" [(value)]="currentPassword"></sm-password-field>
+        @if (action() === 'password') { <sm-password-field label="Nouveau mot de passe" [(value)]="password"></sm-password-field> }
+        <Button text="Continuer" class="button" [isEnabled]="!auth.busy()" (tap)="save()"></Button>
+      }
+      @if (notice()) { <Label [text]="notice()" class="panel" textWrap="true"></Label> }
+    }
+    @if (error()) { <Label [text]="error()" class="auth-error" textWrap="true"></Label> }
+    <Button text="Se déconnecter" class="button" [isEnabled]="!auth.busy()" (tap)="signOut()"></Button>
+  }
+</StackLayout></ScrollView>

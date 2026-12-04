@@ -1,0 +1,29 @@
+<ScrollView><StackLayout class="body">
+  <TextField class="input" hint="Que recherchez-vous ?" returnKeyType="search" [(ngModel)]="home.homeQuery" (returnPress)="market.openMarket('', home.homeQuery)"></TextField>
+  <GridLayout class="hero" columns="1.7*,*">
+    <Image col="1" class="hero-photo" [src]="photo('hero')" stretch="aspectFill"></Image>
+    <StackLayout class="hero-copy">
+      <Label text="Consommer autrement." textWrap="true" class="hero-title"></Label>
+      <Label text="De belles découvertes à petits prix." textWrap="true" class="hero-subtitle"></Label>
+      <Button text="Explorer la collection ›" class="button hero-button" (tap)="market.openMarket()"></Button>
+    </StackLayout>
+  </GridLayout>
+  <GridLayout columns="*,auto" class="section">
+    <Label text="Catégories" class="section-title"></Label>
+    <Button col="1" [text]="home.showAllCategories ? 'Réduire' : 'Voir tout ›'" class="text-button" (tap)="home.showAllCategories = !home.showAllCategories"></Button>
+  </GridLayout>
+  <WrapLayout>
+    @for (category of (home.showAllCategories ? market.categories : [market.categories[0], market.categories[3], market.categories[8], market.categories[4]]); track category) {
+      <StackLayout class="category" accessibilityRole="button" [accessibilityLabel]="category" (tap)="market.openMarket(category)">
+        <GridLayout class="category-icon"><Image [src]="icon(market.categoryIcons[market.categories.indexOf(category)])" class="line-icon"></Image></GridLayout>
+        <Label [text]="category === 'Vêtements' ? 'Mode' : category === 'Meubles' ? 'Maison' : category === 'Décoration' ? 'Déco' : category" class="category-label" textWrap="true"></Label>
+      </StackLayout>
+    }
+  </WrapLayout>
+  <GridLayout columns="*,auto" class="section"><Label text="Nouveautés" class="section-title"></Label><Button col="1" text="Voir tout ›" class="text-button" (tap)="market.openMarket()"></Button></GridLayout>
+  <sm-article-cards [items]="home.latest()"></sm-article-cards>
+  @if (home.recommended().length) {
+    <Label text="À découvrir" class="section-title section"></Label>
+    <sm-article-cards [items]="home.recommended()"></sm-article-cards>
+  }
+</StackLayout></ScrollView>

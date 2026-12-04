@@ -1,0 +1,15 @@
+@for (outfit of inspiration.data().outfits; track outfit.id) {
+  <StackLayout class="panel">
+    <Label [text]="outfit.name" textWrap="true" class="bold"></Label>
+    <ScrollView orientation="horizontal"><StackLayout orientation="horizontal">
+      @for (piece of outfit.pieces; track piece.id) {
+        @if (piece.photo) { <Image [src]="piece.photo" class="thumbnail" stretch="aspectFill" [accessibilityLabel]="piece.name"></Image> }
+      }
+    </StackLayout></ScrollView>
+    <Label [text]="inspiration.outfitNames(outfit.pieces)" class="muted" textWrap="true"></Label>
+    <GridLayout columns="*,*">
+      <Button text="Modifier" class="text-button" (tap)="inspiration.editOutfit(outfit)"></Button>
+      <Button col="1" text="Supprimer" class="text-button" (tap)="inspiration.removeOutfit(outfit)"></Button>
+    </GridLayout>
+  </StackLayout>
+} @empty { <Label text="Aucune tenue enregistrée." class="empty"></Label> }

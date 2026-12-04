@@ -1,0 +1,8 @@
+<ScrollView><StackLayout class="body menu">
+  <Button text="Informations personnelles   ›" class="menu-row" (tap)="profile.editProfile()"></Button>
+  @if (store.remoteMode) { <Button text="Notifications   ›" class="menu-row" (tap)="navigation.open('Notifications')"></Button> }
+  <Button text="Confidentialité   ›" class="menu-row" (tap)="info('Confidentialité', store.remoteMode ? 'Les données de ce compte sont conservées sur le serveur TerangaEco.' : 'Les annonces, photos et réglages sont stockés dans TerangaEco sur cet appareil.')"></Button>
+  <Button text="Aide et assistance   ›" class="menu-row" (tap)="info('Aide', 'Publiez depuis le Marché. Retrouvez et modifiez vos contenus depuis votre profil.')"></Button>
+  <Button text="À propos   ›" class="menu-row" (tap)="info('TerangaEco', 'Une seconde vie, de nouvelles possibilités.')"></Button>
+  @if (!store.remoteMode) { <Button text="Réinitialiser les données" class="text-button" (tap)="reset()"></Button> }
+</StackLayout></ScrollView>

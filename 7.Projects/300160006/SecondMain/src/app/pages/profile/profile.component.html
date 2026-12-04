@@ -1,0 +1,26 @@
+<ScrollView><StackLayout class="body">
+  <GridLayout columns="104,*" class="profile-header">
+    <Image [src]="profile.data().profile.photo" class="avatar large-avatar" stretch="aspectFill"></Image>
+    <StackLayout col="1" verticalAlignment="center">
+      <Label [text]="profile.data().profile.name" class="section-title" textWrap="true"></Label>
+      <Label [text]="profile.data().profile.city" class="muted" textWrap="true"></Label>
+      <Button text="Modifier mon profil" class="outline small" (tap)="profile.editProfile()"></Button>
+    </StackLayout>
+  </GridLayout>
+  @if (profile.data().profile.bio) { <Label [text]="profile.data().profile.bio" class="panel" textWrap="true"></Label> }
+  <GridLayout columns="*,*,*" class="stats">
+    <StackLayout class="stat" (tap)="navigation.open('Mes annonces')"><Label [text]="market.own().length" class="stat-value"></Label><Label text="Annonces"></Label></StackLayout>
+    <StackLayout col="1" class="stat" (tap)="navigation.open('Favoris')"><Label [text]="market.favorites().length" class="stat-value"></Label><Label text="Favoris"></Label></StackLayout>
+    <StackLayout col="2" class="stat" (tap)="navigation.open('Mes publications')"><Label [text]="community.ownPosts().length" class="stat-value"></Label><Label text="Publications"></Label></StackLayout>
+  </GridLayout>
+  <StackLayout class="menu">
+    @for (item of profile.profileLinks; track item.label) {
+      <GridLayout columns="30,*,22" class="menu-link" accessibilityRole="button" [accessibilityLabel]="item.label" (tap)="navigation.open(item.screen)">
+        <Image [src]="icon(item.icon)" class="tab-icon"></Image>
+        <Label col="1" [text]="item.label" verticalAlignment="center"></Label>
+        <Label col="2" text="›" verticalAlignment="center"></Label>
+      </GridLayout>
+    }
+  </StackLayout>
+  <Button text="Mon compte" class="outline" (tap)="navigation.open('Mon compte')"></Button>
+</StackLayout></ScrollView>
