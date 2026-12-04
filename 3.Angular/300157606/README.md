@@ -51,7 +51,7 @@ Les dépendances npm ont été installées avec succès. J’ai accédé au doss
 La commande ng generate component accueil a généré les fichiers accueil.ts, accueil.html, accueil.css et accueil.spec.ts.
 
 
-<img width="2000" height="1500" alt="4" src="https://github.com/user-attachments/assets/49f5beab-68fc-4778-95cf-db46dc8ba74a" />
+<img width="1500" height="1000" alt="4" src="https://github.com/user-attachments/assets/49f5beab-68fc-4778-95cf-db46dc8ba74a" />
 
 
 
@@ -70,7 +70,7 @@ J’ai affiché le titre Bienvenue INF1083, mon nom et mon matricule grâce à l
 J’ai ajouté un bouton Cliquez-moi et associé son événement (click) à une méthode affichant le message Bonjour !. La capture montre la boîte de dialogue et les styles du composant.
 
 
-<img width="2000" height="1500" alt="6" src="https://github.com/user-attachments/assets/70a6e199-3df8-4699-8089-c3c7290ea5c7" />
+<img width="1500" height="1000" alt="6" src="https://github.com/user-attachments/assets/70a6e199-3df8-4699-8089-c3c7290ea5c7" />
 
 
 
