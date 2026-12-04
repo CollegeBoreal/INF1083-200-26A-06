@@ -86,6 +86,14 @@ Le nom TerangaEco associe deux notions essentielles. Le mot Teranga, issu du wol
 </p>
 
 
+## Conclusion
+
+TerangaEco est une application mobile Android de vente, d'achat et d'échange
+d'articles de seconde main, accompagnée d'un espace communautaire et d'outils
+d'inspiration (garde-robe numérique et décoration). Elle répond à mon objectif
+de départ : donner une seconde vie aux objets, réduire le gaspillage et aider
+les utilisateurs à économiser.
+
 
 
 
