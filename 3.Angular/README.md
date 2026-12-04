@@ -1,416 +1,139 @@
-# 🚀 Introduction à Angular
 
-[ 🎉 Participation](.scripts/Participation.md)
+TP03 – Angular
+
+Cours : INF1083 – Développement d’applications
+
+Étudiante : Ouahiba Bouzidi
+
+Matricule : 300157606
+
+Date : 3 décembre 2026
+
+Introduction
+
+	Ce travail pratique consiste à créer une application web avec Angular. L’objectif est de mettre en pratique la création de composants, l’interpolation des données, les styles CSS, la gestion des événements, l’affichage conditionnel, les listes dynamiques, la consommation d’une API REST et le routage entre les pages.
 
 
-## 🚀 Créer votre répertoire
+Étapes de réalisation
+
+1. Vérification de l’environnement
+
+J’ai vérifié les versions des outils avec node -v, npm -v et ng version. Le terminal affiche Node.js 24.21.0, npm 11.19.0 et Angular CLI 22.2.2 sous Windows 64 bits.
 
 
-- [ ] Créer un répertoire avec son 🆔 et ajouter le fichier README.md et un répertoire `images` 🖼️
+<img width="1200" height="900" alt="1" src="https://github.com/user-attachments/assets/8cf4bd60-0c45-4a1d-831b-bc675018c6a1" />
 
 
-## 🎯 Objectif
 
-À la fin de ce laboratoire, vous serez capable de :
+2. Création du projet Angular
 
-- Comprendre le rôle d'Angular
-- Installer Angular CLI
-- Créer une application Angular
-- Comprendre les composants
-- Utiliser le data binding
-- Créer des interfaces modernes
-- Consommer une API REST
+J’ai créé le projet avec la commande ng new B300157606 --routing --style=css --skip-git. Après une première interruption, la création a été relancée. Le routage et les styles CSS sont configurés, sans SSR ni SSG.
 
----
 
-# 🤔 Pourquoi Angular ?
+<img width="1200" height="900" alt="2" src="https://github.com/user-attachments/assets/399d9e31-f41e-439c-bbda-6708b517d040" />
 
-Imaginez une application moderne :
 
-- Netflix
-- Gmail
-- Microsoft 365
-- Tableau de bord Azure
-- Gestionnaire de tickets
 
-Ces applications ne rechargent pas la page à chaque clic.
+3. Installation des dépendances et démarrage
 
-Angular permet de créer ce type d'application.
+Les dépendances npm ont été installées avec succès. J’ai accédé au dossier B300157606 et exécuté ng serve. Le serveur de développement est accessible sur http://localhost:4200/.
 
----
 
-# 🏗️ Architecture Angular
+<img width="1200" height="900" alt="3" src="https://github.com/user-attachments/assets/98d94091-55ad-4240-abd8-9a114a8261be" />
 
-```text
-Application
-│
-├── Composants
-├── Services
-├── Routes
-├── Formulaires
-└── API REST
-```
 
-Chaque écran de l'application est composé de composants.
 
-Exemple :
+4. Création du composant Accueil
 
-```text
-Page d'accueil
-│
-├── Barre de navigation
-├── Liste des produits
-└── Pied de page
-```
+La commande ng generate component accueil a généré les fichiers accueil.ts, accueil.html, accueil.css et accueil.spec.ts.
 
-Chaque section devient un composant Angular.
 
----
+<img width="1200" height="900" alt="4" src="https://github.com/user-attachments/assets/76b82fc7-501a-4297-a80e-f6ee4eba62c8" />
 
-# 📦 Installation
 
-## Installer Node.js
 
-### Windows
+5. Personnalisation de la page Accueil
 
-```powershell
-choco install nodejs-lts -y
-```
+J’ai affiché le titre Bienvenue INF1083, mon nom et mon matricule grâce à l’interpolation Angular. Le titre est mis en bleu avec CSS.
 
-### macOS
 
-```bash
-brew install node
-```
+<img width="1200" height="900" alt="5" src="https://github.com/user-attachments/assets/41e57e83-07d8-4806-8c04-6f44500ead12" />
 
-### Vérification
 
-```bash
-node --version
-npm --version
-```
 
----
+6. Gestion des événements et styles CSS
 
-## Installer Angular CLI
+J’ai ajouté un bouton Cliquez-moi et associé son événement (click) à une méthode affichant le message Bonjour !. La capture montre la boîte de dialogue et les styles du composant.
 
-```bash
-npm install -g @angular/cli
-```
 
-### Vérification
+<img width="1200" height="900" alt="6" src="https://github.com/user-attachments/assets/17bb9255-2aa2-4232-a6e4-6f3101fec86c" />
 
-```bash
-ng version
-```
 
----
+7. Affichage conditionnel et liste dynamique
 
-# 🚀 Créer une application Angular
+J’ai utilisé les blocs Angular @if et @for pour afficher l’état de connexion et parcourir la liste des étudiants : Djida, Yamna, Yanis et Islem.
 
-Créer un projet :
 
-- [ ] Dans votre répertoire 🆔, Créer un projet :
+<img width="1200" height="900" alt="7" src="https://github.com/user-attachments/assets/81798a5a-85d5-4ea3-ad8d-35ef7efaf7d8" />
 
-```bash
-ng new B🆔
-```
 
-Répondre :
 
-```text
-Would you like to use routing? Yes
-```
+8. Intégration de l’API REST
 
-Puis :
+J’ai utilisé HttpClient pour récupérer les données de https://jsonplaceholder.typicode.com/users. L’application indique 10 utilisateurs. Les noms sont personnalisés localement et les adresses électroniques de démonstration sont conservées. La capture montre une partie de la liste.
 
-```text
-Which stylesheet format?
-CSS
-```
 
-Entrer dans le projet :
+<img width="1200" height="900" alt="8" src="https://github.com/user-attachments/assets/afb6596b-9d24-415a-a171-9ff3d8faaa76" />
 
-```bash
-cd B🆔
-```
 
-Démarrer le serveur :
 
-```bash
+9. Création de la page Contact
+
+J’ai ajouté un composant Contact contenant mon nom, mon matricule, mon établissement, mon programme et le code du cours. Le menu permet de naviguer entre les deux pages.
+
+
+<img width="1200" height="900" alt="9" src="https://github.com/user-attachments/assets/799cc950-17da-41d8-9b60-0f346cf70d11" />
+
+
+
+10. Vérification du routage
+
+La page Accueil s’affiche avec le menu Accueil – Contact. Le routage Angular permet de changer de composant tout en conservant les fonctionnalités de la page Accueil.
+
+
+<img width="1200" height="900" alt="10" src="https://github.com/user-attachments/assets/a56d3de8-2e0d-4703-b89a-58a6ae5ef8c4" />
+
+
+
+
+11. Compilation finale
+
+J’ai exécuté ng build. La compilation a réussi en 2,080 secondes, avec une taille initiale de 235,68 kB. Les fichiers compilés sont générés dans dist/B300157606.
+
+
+<img width="1200" height="900" alt="11" src="https://github.com/user-attachments/assets/549b1dd0-4b34-4739-9b81-e05a02c8c171" />
+
+
+
+
+Exécution du projet
+
+Depuis le dossier étudiant :
+
+cd B300157606
+
+npm ci
+
 ng serve
-```
 
-Ouvrir :
 
-```text
-http://localhost:4200
-```
+Ouvrir http://localhost:4200/ pour la page Accueil et http://localhost:4200/contact pour la page Contact. Une connexion Internet est nécessaire pour récupérer les données de l’API REST.
 
----
+Pour compiler le projet :
 
-# 📁 Structure d'un projet Angular
+ng build
 
-```text
-src/
-│
-├── app/
-│   ├── app.ts
-│   ├── app.html
-│   ├── app.css
-│
-├── assets/
-├── index.html
-└── main.ts
-```
 
----
+Conclusion
 
-# 🧩 Qu'est-ce qu'un composant ?
-
-Un composant représente une partie de l'interface utilisateur.
-
-Exemple :
-
-```text
-Accueil
-Profil
-Liste des utilisateurs
-Menu
-```
-
-Chaque élément devient un composant.
-
----
-
-# Créer un composant
-
-Créer un composant nommé accueil :
-
-```bash
-ng generate component accueil
-```
-
-ou
-
-```bash
-ng g c accueil
-```
-
-Résultat :
-
-```text
-src/app/accueil
-│
-├── accueil.ts
-├── accueil.html
-├── accueil.css
-└── accueil.spec.ts
-```
-
----
-
-# ✍️ Premier composant
-
-## accueil.component.ts
-
-```typescript
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-accueil',
-  templateUrl: './accueil.html'
-})
-export class AccueilComponent {
-  titre = 'Bienvenue INF1083';
-}
-```
-
----
-
-## accueil.component.html
-
-```html
-<h1>{{ titre }}</h1>
-```
-
-Résultat :
-
-```text
-Bienvenue INF1083
-```
-
----
-
-# 🔄 Data Binding
-
-Le Data Binding permet de connecter les données TypeScript à l'interface HTML.
-
-## Affichage
-
-```html
-<p>{{ nom }}</p>
-```
-
-```typescript
-nom = "Prof";
-```
-
-Résultat :
-
-```text
-Prof
-```
-
----
-
-# 🖱️ Évènements
-
-## Bouton
-
-```html
-<button (click)="saluer()">
-    Cliquez-moi
-</button>
-```
-
-```typescript
-saluer() {
-    alert("Bonjour !");
-}
-```
-
----
-
-# 📋 Directives
-
-## Afficher une condition
-
-```html
-<div ngIf="connecte">
-    Connecté
-</div>
-```
-
-```typescript
-connecte = true;
-```
-
----
-
-## Affic*er une liste
-
-```html
-<ul>
-  <li  ngFor "let nom of noms">
-    {{ nom }}
-  </li>
-</ul>
-```
-
-```typescript
-noms =[
-  "Alice",
-  "Bob",
-  "Charlie"
-];
-```
-
----
-
-# 🌐 Consommer une API*REST
-
-Très utile pour les étudiant* DevOps.
-
-## Importer HttpClient
-
-```typescript
-import { HttpClient } from '@angular/common/http';
-```
-
-## Utiliser une API
-
-```typescript
-this.http
-  .get('https://jsonplaceholder.typicode.com/users')
-  .subscribe(data => {
-      console.log(data);
-  });
-```
-
----
-
-# 🛣️ Routage
-Le routage permet de naviguer ent*e plusieurs pages.
-
-Exemple :
-
-```text
-/
-├── Accueil
-├── Utilisateurs*├── Configuration
-└── Contact
-```
-
----
-
-## Créer une route
-
-```typescript
-const routes = [
-  {
-    path: '',
-    component: Accueil
-  }
-];
-```
-
----
-
-# 🎨 Style CSS
-
-## accueil.css
-
-```css
-h1 {
-    color: blue;
-}
-```
-
----
-
-# *⚡ Pourquoi Angular est populaire ?*
-
-Angular offre :
-
-✅ TypeScript
-
-✅ Composants réutilisables
-
-✅ Routage intégré
-
-✅ Injection de dépendances
-
-✅ Formulaires
-
-✅ HTTP Client
-
-✅ Outils officiels
-
-✅ Architecture d' entreprise
-
----
-
-* 🏢 Angular dans le monde professi*nnel
-
-Angular est souvent utilisé *our :
-
-- Applications d'entreprise
-- Tableaux de bord
-- portails Web
-- Applications gouvern*mentales
-- Applications bancaires
-
-* Outils d'administration
-
----
+	Ce TP m’a permis de mettre en pratique les principales fonctionnalités d’Angular et de développer une application composée de deux pages. J’ai personnalisé l’interface, affiché des données dynamiques et intégré une API REST. Les captures montrent le fonctionnement des pages Accueil et Contact ainsi que la réussite de la compilation finale.
