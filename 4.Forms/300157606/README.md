@@ -48,7 +48,7 @@ Capture 2 — Synchronisation et accès à mon dossier
 J’ai exécuté git pull --ff-only origin main pour vérifier la mise à jour du dépôt. Le message « Already up to date » confirme qu’aucune mise à jour n’était nécessaire à ce moment. Ensuite, je suis entrée dans 4.Forms/300157606. Les commandes Get-Location et Get-ChildItem m’ont permis de vérifier mon emplacement et de constater la présence du dossier images et du fichier README.md avant la création de l’application.
 
 
-Capture 3 — Vérification de l’environnement 
+Capture 3 — Vérification de l’environnement  
 
 
 <img width="1000" height="600" alt="3" src="https://github.com/user-attachments/assets/f1d1dd96-0450-4af6-b5e0-81fb8553a192" />
