@@ -1,118 +1,134 @@
-TP03 – Introduction à Angular
-Nom : Ouahiba Bouzidi
-Matricule : 300157606
 
+TP03 – Angular
 
-INTRODUCTION:
+Cours : INF1083 – Développement d’applications  
 
-	Dans ce TP, j’ai découvert Angular et créé une petite application Web. J’ai installé les outils, créé un composant et testé plusieurs fonctionnalités comme les événements, les directives et une API REST.
+Étudiante : Ouahiba Bouzidi  
 
-Captures et Descriptions:
+Matricule : 300157606  
 
-Capture 1
+Date : 3 décembre 2026
 
-<img width="469" height="445" alt="1" src="https://github.com/user-attachments/assets/b4735a83-5ff3-4b0d-b1a0-d61982c2fd74" />
+Introduction
 
-J’ai vérifié les versions de Node.js, npm et Angular CLI dans PowerShell.
+	Ce travail pratique consiste à créer une application web avec Angular. L’objectif est de mettre en pratique la création de composants, l’interpolation des données, les styles CSS, la gestion des événements, l’affichage conditionnel, les listes dynamiques, la consommation d’une API REST et le routage entre les pages.
 
 
-Capture 2
+Étapes de réalisation
 
-<img width="461" height="491" alt="2" src="https://github.com/user-attachments/assets/3af4572f-ca15-46ae-9a16-a31e3a5687c4" />
+1. Vérification de l’environnement
 
-J’ai créé mon fichier README.md et le dossier images dans mon répertoire étudiant.
+J’ai vérifié les versions des outils avec node -v, npm -v et ng version. Le terminal affiche Node.js 24.21.0, npm 11.19.0 et Angular CLI 22.2.2 sous Windows 64 bits.
 
 
-Capture 3
+<img width="2000" height="1500" alt="1" src="https://github.com/user-attachments/assets/c439db6c-5d4a-4370-8827-9d43cafcc569" />
 
-<img width="460" height="257" alt="3" src="https://github.com/user-attachments/assets/f42c6c89-d95e-4322-8af3-dec8308b462f" />
 
-J’ai créé mon projet Angular B300157606 et choisi CSS pour les styles.
 
+2. Création du projet Angular
 
-Capture 4
+J’ai créé le projet avec la commande ng new B300157606 --routing --style=css --skip-git. Après une première interruption, la création a été relancée. Le routage et les styles CSS sont configurés, sans SSR ni SSG.
 
-<img width="947" height="461" alt="4" src="https://github.com/user-attachments/assets/560d2661-d917-4b5e-87c5-f92ef9f83ea7" />
 
-J’ai lancé ng serve et vérifié que l’application Angular s’ouvre dans le navigateur.
+<img width="2000" height="1500" alt="2" src="https://github.com/user-attachments/assets/9351c234-c071-4587-a6b0-50822943b6cd" />
 
 
-Capture 5
+3. Installation des dépendances et démarrage
 
-<img width="473" height="501" alt="5" src="https://github.com/user-attachments/assets/56e1fe23-d114-4cb7-a313-29dd19d0c41a" />
+Les dépendances npm ont été installées avec succès. J’ai accédé au dossier B300157606 et exécuté ng serve. Le serveur de développement est accessible sur http://localhost:4200/.
 
-J’ai créé le composant accueil avec la commande ng generate component accueil.
 
+<img width="2000" height="1500" alt="3" src="https://github.com/user-attachments/assets/bf17c012-fd1d-4df8-9338-853b4bd7289d" />
 
-Capture 6
 
-<img width="950" height="491" alt="6" src="https://github.com/user-attachments/assets/dcb9a927-2270-4ac9-ab16-4eb145a4518c" />
+4. Création du composant Accueil
 
-J’ai ouvert mon projet dans Visual Studio Code pour modifier les fichiers Angular.
+La commande ng generate component accueil a généré les fichiers accueil.ts, accueil.html, accueil.css et accueil.spec.ts.
 
 
-Capture 7
+<img width="2000" height="1500" alt="4" src="https://github.com/user-attachments/assets/49f5beab-68fc-4778-95cf-db46dc8ba74a" />
 
-<img width="458" height="471" alt="7" src="https://github.com/user-attachments/assets/bca5826a-81de-44b3-936c-10280a511cba" />
 
-J’ai ajouté le titre « Bienvenue INF1083 » dans le composant accueil.
+5. Personnalisation de la page Accueil
 
+J’ai affiché le titre Bienvenue INF1083, mon nom et mon matricule grâce à l’interpolation Angular. Le titre est mis en bleu avec CSS.
 
-Capture 8
+<img width="2000" height="1500" alt="5" src="https://github.com/user-attachments/assets/abdfe493-c91c-4a93-910f-077b5fc2a7fe" />
 
-<img width="475" height="293" alt="8" src="https://github.com/user-attachments/assets/f2498839-c386-4fbc-afdf-b6faaccc00a1" />
 
-J’ai utilisé le Data Binding pour afficher le titre dans le fichier HTML.
 
+6. Gestion des événements et styles CSS
 
-Capture 9
+J’ai ajouté un bouton Cliquez-moi et associé son événement (click) à une méthode affichant le message Bonjour !. La capture montre la boîte de dialogue et les styles du composant.
 
-<img width="475" height="290" alt="9" src="https://github.com/user-attachments/assets/70927541-429f-4392-9523-67423a4f6166" />
 
-J’ai appliqué une couleur bleue au titre avec le fichier CSS.
+<img width="2000" height="1500" alt="6" src="https://github.com/user-attachments/assets/70a6e199-3df8-4699-8089-c3c7290ea5c7" />
 
 
-Capture 10
+7. Affichage conditionnel et liste dynamique
 
-<img width="682" height="517" alt="10" src="https://github.com/user-attachments/assets/d7b94076-1abd-4cc4-bcc8-2cd583a5d8c8" />
+J’ai utilisé les blocs Angular @if et @for pour afficher l’état de connexion et parcourir la liste des étudiants : Djida, Yamna, Yanis et Islem.
 
-J’ai configuré la route principale pour afficher le composant accueil.
 
+<img width="2000" height="1500" alt="7" src="https://github.com/user-attachments/assets/5c4e8473-6a12-4fbd-8b94-1570f67621fe" />
 
-Capture 11
 
-<img width="947" height="331" alt="11" src="https://github.com/user-attachments/assets/7e5b9b48-756f-4629-8832-52a5424265b6" />
 
-J’ai vérifié que le routage affiche correctement la page d’accueil.
+8. Intégration de l’API REST
 
+J’ai utilisé HttpClient pour récupérer les données de https://jsonplaceholder.typicode.com/users. L’application indique 10 utilisateurs. Les noms sont personnalisés localement et les adresses électroniques de démonstration sont conservées. La capture montre une partie de la liste.
 
-Capture 12
 
-<img width="951" height="248" alt="12" src="https://github.com/user-attachments/assets/1ed29fa7-c79b-49be-8e51-c4d324b246ca" />
+<img width="2000" height="1500" alt="8" src="https://github.com/user-attachments/assets/be67dd88-55bd-4210-a85f-78a00aa046ce" />
 
-J’ai ajouté un bouton qui affiche le message « Bonjour ! » au clic.
 
+9. Création de la page Contact
 
-Capture 13
+J’ai ajouté un composant Contact contenant mon nom, mon matricule, mon établissement, mon programme et le code du cours. Le menu permet de naviguer entre les deux pages.
 
-<img width="944" height="380" alt="13" src="https://github.com/user-attachments/assets/42964f80-fbfc-4c26-a851-ffe9b65b1087" />
 
-J’ai utilisé les directives ngIf et ngFor pour afficher un message et une liste de noms.
+<img width="2000" height="1500" alt="9" src="https://github.com/user-attachments/assets/2401c49f-9558-438a-acd3-384b104c8c0a" />
 
 
-Capture 14
+10. Vérification du routage
 
-<img width="932" height="437" alt="14" src="https://github.com/user-attachments/assets/77dc37a7-0c8f-41fb-92c7-7fc71c6ba1d5" />
+La page Accueil s’affiche avec le menu Accueil – Contact. Le routage Angular permet de changer de composant tout en conservant les fonctionnalités de la page Accueil.
 
-J’ai ajouté une API REST et affiché une liste de dix utilisateurs avec des noms personnalisés.
 
+<img width="2000" height="1500" alt="10" src="https://github.com/user-attachments/assets/b048791b-0f34-4398-8546-63e2648feff0" />
 
-Capture 15
 
-<img width="482" height="320" alt="15" src="https://github.com/user-attachments/assets/c35307a1-58ee-4001-a441-f6f3d102f353" />
 
-J’ai exécuté ng build et confirmé que la compilation de mon application a réussi sans erreur.
+11. Compilation finale
 
-CONCLUSION:
+J’ai exécuté ng build. La compilation a réussi en 2,080 secondes, avec une taille initiale de 235,68 kB. Les fichiers compilés sont générés dans dist/B300157606.
 
-	Ce travail m’a permis de mieux comprendre Angular et le fonctionnement d’une application Web. Mon application fonctionne et la compilation s’est terminée sans erreur.
+
+<img width="2000" height="1500" alt="11" src="https://github.com/user-attachments/assets/4b7f66b1-6ee5-425f-baba-6bf0a41d2615" />
+
+
+
+Exécution du projet
+
+Depuis le dossier étudiant :
+
+cd B300157606
+
+npm ci
+
+ng serve
+
+Ouvrir http://localhost:4200/ pour la page Accueil et http://localhost:4200/contact pour la page Contact. Une connexion Internet est nécessaire pour récupérer les données de l’API REST.
+
+
+
+Pour compiler le projet :
+
+ng build
+
+
+
+Conclusion
+
+	Ce TP m’a permis de mettre en pratique les principales fonctionnalités d’Angular et de développer une application composée de deux pages. J’ai personnalisé l’interface, affiché des données dynamiques et intégré une API REST. Les captures montrent le fonctionnement des pages Accueil et Contact ainsi que la réussite de la compilation finale.
+
