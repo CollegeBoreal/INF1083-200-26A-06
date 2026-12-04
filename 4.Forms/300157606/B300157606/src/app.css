@@ -1,0 +1,98 @@
+
+ActionBar {
+    background-color: #194b8c;
+    color: white;
+}
+
+Page {
+    background-color: #f1f5f9;
+}
+
+.container {
+    padding: 25;
+    background-color: #f1f5f9;
+}
+
+.title {
+    font-size: 28;
+    font-weight: bold;
+    color: #194b8c;
+    text-align: center;
+    margin-top: 20;
+}
+
+.subtitle {
+    font-size: 16;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 30;
+}
+
+.field-label {
+    font-size: 16;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 8;
+}
+
+.input {
+    background-color: white;
+    color: #1e293b;
+    border-width: 1;
+    border-color: #b9c6d5;
+    border-radius: 10;
+    padding: 15;
+    font-size: 16;
+    margin-bottom: 20;
+}
+
+.submit-button {
+    background-color: #194b8c;
+    color: white;
+    font-size: 17;
+    font-weight: bold;
+    border-radius: 10;
+    height: 55;
+    margin-top: 10;
+}
+
+.reset-button {
+    background-color: white;
+    color: #194b8c;
+    border-color: #194b8c;
+    border-width: 1;
+    border-radius: 10;
+    font-size: 16;
+    height: 50;
+    margin-top: 10;
+}
+
+.success {
+    color: #15803d;
+    font-size: 16;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 15;
+}
+
+.error {
+    color: #dc2626;
+    font-size: 16;
+    text-align: center;
+    margin-top: 15;
+}
+
+.student-name {
+    color: #194b8c;
+    font-size: 18;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 35;
+}
+
+.student-info {
+    color: #64748b;
+    font-size: 14;
+    text-align: center;
+    margin-top: 5;
+}
