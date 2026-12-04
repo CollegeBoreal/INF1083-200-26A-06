@@ -105,7 +105,7 @@ J’ai démarré l’appareil virtuel Medium_Phone_API_37.0. Le terminal affiche
 Capture 8 — Test d’inscription valide 
 
 
-<img width="1000" height="600" alt="8a" src="https://github.com/user-attachments/assets/7d26f1d8-9ad7-4010-8d8f-1579eea6c20e" />
+<img width="666" height="455" alt="8a" src="https://github.com/user-attachments/assets/7d26f1d8-9ad7-4010-8d8f-1579eea6c20e" />
 
 
 
@@ -117,7 +117,7 @@ J’ai ouvert mon application « Inscription - TP04 » sur l’émulateur Androi
 Capture 9 — Validation des champs obligatoires 
 
 
-<img width="1000" height="600" alt="9" src="https://github.com/user-attachments/assets/77fef533-3550-4db8-aa69-253cc81c6581" />
+<img width="666" height="455" alt="9" src="https://github.com/user-attachments/assets/77fef533-3550-4db8-aa69-253cc81c6581" />
 
 
 
@@ -129,7 +129,7 @@ J’ai testé le formulaire en laissant les deux champs vides, puis en appuyant 
 Capture 10 — Réinitialisation du formulaire 
 
 
-<img width="1000" height="600" alt="10" src="https://github.com/user-attachments/assets/d379c1b3-ba7b-4727-9499-758005853727" />
+<img width="666" height="455" alt="10" src="https://github.com/user-attachments/assets/d379c1b3-ba7b-4727-9499-758005853727" />
 
 
 J’ai appuyé sur RESET pour remettre le formulaire dans son état initial. Les champs sont vides et le message d’erreur a disparu. Cette fonctionnalité permet à l’utilisateur de recommencer la saisie sans conserver les anciennes informations ni le message de validation.
