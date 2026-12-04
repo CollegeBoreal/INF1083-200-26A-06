@@ -25,12 +25,15 @@ J’ai vérifié les versions des outils avec node -v, npm -v et ng version. Le 
 
 
 
+
 2. Création du projet Angular
 
 J’ai créé le projet avec la commande ng new B300157606 --routing --style=css --skip-git. Après une première interruption, la création a été relancée. Le routage et les styles CSS sont configurés, sans SSR ni SSG.
 
 
 <img width="2000" height="1500" alt="2" src="https://github.com/user-attachments/assets/9351c234-c071-4587-a6b0-50822943b6cd" />
+
+
 
 
 3. Installation des dépendances et démarrage
@@ -41,6 +44,8 @@ Les dépendances npm ont été installées avec succès. J’ai accédé au doss
 <img width="2000" height="1500" alt="3" src="https://github.com/user-attachments/assets/bf17c012-fd1d-4df8-9338-853b4bd7289d" />
 
 
+
+
 4. Création du composant Accueil
 
 La commande ng generate component accueil a généré les fichiers accueil.ts, accueil.html, accueil.css et accueil.spec.ts.
@@ -49,11 +54,14 @@ La commande ng generate component accueil a généré les fichiers accueil.ts, a
 <img width="2000" height="1500" alt="4" src="https://github.com/user-attachments/assets/49f5beab-68fc-4778-95cf-db46dc8ba74a" />
 
 
+
+
 5. Personnalisation de la page Accueil
 
 J’ai affiché le titre Bienvenue INF1083, mon nom et mon matricule grâce à l’interpolation Angular. Le titre est mis en bleu avec CSS.
 
 <img width="2000" height="1500" alt="5" src="https://github.com/user-attachments/assets/abdfe493-c91c-4a93-910f-077b5fc2a7fe" />
+
 
 
 
@@ -65,12 +73,15 @@ J’ai ajouté un bouton Cliquez-moi et associé son événement (click) à une 
 <img width="2000" height="1500" alt="6" src="https://github.com/user-attachments/assets/70a6e199-3df8-4699-8089-c3c7290ea5c7" />
 
 
+
+
 7. Affichage conditionnel et liste dynamique
 
 J’ai utilisé les blocs Angular @if et @for pour afficher l’état de connexion et parcourir la liste des étudiants : Djida, Yamna, Yanis et Islem.
 
 
 <img width="2000" height="1500" alt="7" src="https://github.com/user-attachments/assets/5c4e8473-6a12-4fbd-8b94-1570f67621fe" />
+
 
 
 
@@ -82,12 +93,16 @@ J’ai utilisé HttpClient pour récupérer les données de https://jsonplacehol
 <img width="2000" height="1500" alt="8" src="https://github.com/user-attachments/assets/be67dd88-55bd-4210-a85f-78a00aa046ce" />
 
 
+
+
 9. Création de la page Contact
 
 J’ai ajouté un composant Contact contenant mon nom, mon matricule, mon établissement, mon programme et le code du cours. Le menu permet de naviguer entre les deux pages.
 
 
 <img width="2000" height="1500" alt="9" src="https://github.com/user-attachments/assets/2401c49f-9558-438a-acd3-384b104c8c0a" />
+
+
 
 
 10. Vérification du routage
@@ -99,12 +114,14 @@ La page Accueil s’affiche avec le menu Accueil – Contact. Le routage Angular
 
 
 
+
 11. Compilation finale
 
 J’ai exécuté ng build. La compilation a réussi en 2,080 secondes, avec une taille initiale de 235,68 kB. Les fichiers compilés sont générés dans dist/B300157606.
 
 
 <img width="2000" height="1500" alt="11" src="https://github.com/user-attachments/assets/4b7f66b1-6ee5-425f-baba-6bf0a41d2615" />
+
 
 
 
