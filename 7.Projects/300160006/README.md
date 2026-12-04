@@ -1,4 +1,14 @@
 # TerangaEco
+**Maimouna Ndiaye** · 300160006  
+**Techniques des systèmes informatiques · INF1083 — Développement mobile
+Collège Boréal**
+
+Plugins et bibliothèques NativeScript · NativeScript Angular et NativeScript Core. Patrons · adaptateurs, injection de dépendances et signaux Angular.
+
+
+## Slogan
+
+**Réutiliser plus. Gaspiller moins. Économiser davantage.**
 
 ## Présentation générale
 
@@ -75,18 +85,8 @@ Le nom TerangaEco associe deux notions essentielles. Le mot Teranga, issu du wol
   <img src="images/supabase-storage.png" alt="Compartiment photo Supabase" width="640">
 </p>
 
-## Informations scolaires
 
-**Maimouna Ndiaye** · 300160006  
-Techniques des systèmes informatiques · INF1083 — Développement mobile  
-Collège Boréal
 
-Plugins et bibliothèques NativeScript · NativeScript Angular et NativeScript Core. Patrons · adaptateurs, injection de dépendances et signaux Angular.
 
-ChatGPT et Codex ont assisté la conception, le développement, les tests et la documentation.
 
-## Slogan
 
-**Reuse more. Waste less. Save more.**
-
-**Réutiliser plus. Gaspiller moins. Économiser davantage.**
