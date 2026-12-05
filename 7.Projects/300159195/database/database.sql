@@ -1,0 +1,33 @@
+SET NAMES utf8mb4;
+CREATE TABLE users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(60) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE, city VARCHAR(80) NOT NULL,
+ phone VARCHAR(32) NULL,
+ password_hash VARCHAR(255) NOT NULL, token_hash CHAR(64) UNIQUE, token_until DATETIME,
+ reset_hash CHAR(64), reset_until DATETIME, device_token VARCHAR(700)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE listings (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, seller_id INT UNSIGNED NOT NULL,
+ request_id CHAR(36) NOT NULL, revision INT NOT NULL DEFAULT 1,
+ title VARCHAR(160) NOT NULL, category VARCHAR(64) NOT NULL, item_condition VARCHAR(64) NOT NULL,
+ city VARCHAR(80) NOT NULL, price DECIMAL(10,2) UNSIGNED NOT NULL, description TEXT NOT NULL,
+ extras JSON NOT NULL, negotiable BOOLEAN NOT NULL, handoff VARCHAR(64) NOT NULL,
+ video_file VARCHAR(64) NULL,
+ status ENUM('available','sold','deleted') NOT NULL DEFAULT 'available', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(seller_id) REFERENCES users(id), UNIQUE(seller_id,request_id), INDEX(status,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE listing_photos (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, listing_id INT UNSIGNED NOT NULL, filename VARCHAR(64) NOT NULL UNIQUE, position INT NOT NULL,
+ FOREIGN KEY(listing_id) REFERENCES listings(id) ON DELETE CASCADE, INDEX(listing_id,position)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE favorites (
+ user_id INT UNSIGNED NOT NULL, listing_id INT UNSIGNED NOT NULL, PRIMARY KEY(user_id,listing_id),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE, FOREIGN KEY(listing_id) REFERENCES listings(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE messages (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, listing_id INT UNSIGNED NOT NULL, buyer_id INT UNSIGNED NOT NULL,
+ sender_id INT UNSIGNED NOT NULL, body VARCHAR(2000) NOT NULL, client_id CHAR(36) NOT NULL,
+ seen_at DATETIME, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(listing_id) REFERENCES listings(id), FOREIGN KEY(buyer_id) REFERENCES users(id), FOREIGN KEY(sender_id) REFERENCES users(id),
+ UNIQUE(sender_id,client_id), INDEX(listing_id,buyer_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

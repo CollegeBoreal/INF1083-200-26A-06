@@ -1,0 +1,42 @@
+// You can add your native dependencies here
+dependencies {
+//  implementation 'androidx.multidex:multidex:2.0.1'
+}
+
+android {
+  compileSdkVersion 36
+  buildToolsVersion "36"
+  // ndkVersion ""
+
+  defaultConfig {
+    minSdkVersion 26
+    targetSdkVersion 36
+
+    // Version Information
+    versionCode 1
+    versionName "1.0.0"
+    
+    generatedDensities = []
+  }
+
+  aaptOptions {
+    additionalParameters "--no-version-vectors"
+  }
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.16.0')
+    implementation 'com.google.firebase:firebase-messaging'
+}
+def firebaseFile = new File(getAppResourcesPath().toString(), "Android/google-services.json")
+if (firebaseFile.exists()) {
+    def c = new groovy.json.JsonSlurper().parse(firebaseFile)
+    def client = c.client.find { it.client_info.android_client_info.package_name == 'ca.marchelocal.app' }
+    if (!client) throw new GradleException('Client ca.marchelocal.app absent de google-services.json')
+    android.defaultConfig {
+        resValue 'string','google_app_id',client.client_info.mobilesdk_app_id
+        resValue 'string','gcm_defaultSenderId',c.project_info.project_number.toString()
+        resValue 'string','google_api_key',client.api_key[0].current_key
+        resValue 'string','project_id',c.project_info.project_id
+    }
+}

@@ -1,0 +1,301 @@
+Page,
+.page {
+  background-color: #f7f8fa;
+  color: #171a20;
+  font-family: sans-serif;
+}
+.top {
+  padding: 11 9 7 12;
+}
+.brand,
+.heading {
+  font-size: 24;
+  font-weight: bold;
+  vertical-align: center;
+}
+.brand {
+  color: #171a20;
+}
+.brandIcon {
+  width: 30;
+  height: 30;
+  margin-right: 5;
+}
+.iconButton {
+  width: 43;
+  height: 43;
+  padding: 8;
+  vertical-align: center;
+}
+.body {
+  padding: 7 12 22;
+}
+.section {
+  font-size: 17;
+  font-weight: bold;
+  margin: 10 2 6;
+}
+.meta {
+  font-size: 13;
+  color: #596578;
+  margin: 3 0;
+}
+TextField,
+TextView {
+  background-color: white;
+  color: #171a20;
+  placeholder-color: #697489;
+  border-width: 1;
+  border-color: #d9deea;
+  border-radius: 10;
+  padding: 10 12;
+  margin: 2 0 7;
+  font-size: 16;
+  min-height: 45;
+}
+.searchBox {
+  background-color: white;
+  border-color: #e1e5ed;
+  border-width: 1;
+  border-radius: 13;
+  margin: 2 2 8;
+}
+.searchBox TextField {
+  border-width: 0;
+  background-color: transparent;
+  margin: 0;
+}
+.chips {
+  padding: 2 0 7;
+}
+.chip,
+.pill {
+  font-size: 14;
+  font-weight: bold;
+  border-width: 1;
+  border-color: #d9deea;
+  padding: 6 13;
+  margin: 2 5 2 0;
+  border-radius: 18;
+}
+.selected,
+.primary {
+  background-color: #315cf5;
+  color: white;
+}
+.pill {
+  background-color: #eaf0ff;
+  color: #2343ac;
+  horizontal-align: left;
+  margin-top: 7;
+}
+.card,
+.panel {
+  background-color: white;
+  border-color: #e1e5ed;
+  border-width: 1;
+  border-radius: 12;
+  margin: 3 3 9;
+}
+.rounded {
+  border-radius: 10;
+}
+.cardText {
+  padding: 6 9 8;
+}
+.price {
+  font-size: 21;
+  font-weight: bold;
+}
+.cardTitle {
+  font-size: 15;
+}
+.heart {
+  width: 35;
+  height: 35;
+  background-color: #ffffff;
+  border-radius: 18;
+  horizontal-align: right;
+  vertical-align: top;
+  margin: 7;
+}
+.listRow,
+.chatHeader {
+  padding: 10 4;
+  border-bottom-width: 1;
+  border-color: #e1e5ed;
+}
+.rowText {
+  margin-left: 12;
+  vertical-align: center;
+}
+.bigPrice {
+  font-size: 35;
+  font-weight: bold;
+  margin: 13 0 1;
+}
+.copy {
+  font-size: 16;
+  margin: 5 0 11;
+}
+Button {
+  text-transform: none;
+  android-elevation: 0;
+  android-dynamic-elevation-offset: 0;
+  font-size: 15;
+  min-height: 43;
+}
+.primary,
+.secondary,
+.select {
+  border-radius: 10;
+  margin: 6 1;
+  padding: 8 12;
+  font-weight: bold;
+}
+.secondary,
+.select {
+  background-color: white;
+  color: #2746ac;
+  border-color: #d7deeb;
+  border-width: 1;
+}
+.link,
+.danger,
+.small {
+  background-color: transparent;
+  color: #315cf5;
+  font-size: 14;
+  margin: 2 0;
+}
+.small {
+  min-width: 35;
+  width: 35;
+  padding: 0;
+}
+.danger {
+  color: #9f3b39;
+}
+.textlink {
+  color: #315cf5;
+  font-weight: bold;
+  padding: 11 3 6 12;
+}
+.field {
+  font-size: 14;
+  font-weight: bold;
+  margin: 10 0 4;
+}
+.panel,
+.composer,
+.chatHeader {
+  padding: 10;
+}
+.thumb {
+  width: 60;
+  height: 57;
+  border-radius: 7;
+  margin: 6 5 4 0;
+}
+.bottomNav {
+  background-color: #ffffff;
+  border-top-width: 1;
+  border-color: #dee3ea;
+  padding: 6 0;
+}
+.navItem {
+  padding: 3 0;
+}
+.navText {
+  text-align: center;
+  font-size: 11;
+  margin-top: 3;
+  color: #566176;
+}
+.chosen {
+  color: #315cf5;
+  font-weight: bold;
+}
+.status {
+  padding: 7 12;
+  font-size: 14;
+}
+.error {
+  color: #8c3331;
+  background-color: #ffedea;
+}
+.notice {
+  color: #155447;
+  background-color: #e3eee4;
+}
+.empty {
+  text-align: center;
+  color: #52605a;
+  padding: 36 12;
+}
+.authLogo {
+  width: 48;
+  height: 48;
+  margin: 18 0;
+  horizontal-align: left;
+}
+.badge {
+  background-color: #c95046;
+  color: white;
+  font-size: 9;
+  border-radius: 8;
+  min-width: 15;
+  text-align: center;
+  horizontal-align: right;
+  vertical-align: top;
+}
+.bubble {
+  border-radius: 14;
+  padding: 9 12;
+  margin: 4 1;
+}
+.outgoing {
+  background-color: #315cf5;
+  color: white;
+  horizontal-align: right;
+  margin-left: 32;
+}
+.incoming {
+  background-color: #edf0f6;
+  horizontal-align: left;
+  margin-right: 32;
+}
+.time {
+  font-size: 10;
+  margin-top: 3;
+}
+.composer {
+  background-color: white;
+}
+
+.top { background-color: #ffffff; padding: 12 16; }
+.brand { font-size: 26; }
+.heading { font-size: 22; }
+.body { padding: 12 16 28; }
+.headerAction { width: 44; height: 44; border-radius: 22; background-color: #f1f4fa; }
+.searchBox { background-color: #edf0f6; border-width: 0; border-radius: 16; padding: 2 5; }
+.chips { padding: 4 0 8; }
+.chip { background-color: white; padding: 8 14; }
+.chip.selected { background-color: #1b2541; border-color: #1b2541; color: white; }
+.card { border-width: 0; background-color: transparent; margin: 3 4 14; }
+.cardText { padding: 8 1 2; }
+.rounded { border-radius: 16; }
+.cardTitle { font-size: 16; font-weight: bold; }
+.listRow, .chatHeader, .surface { background-color: #ffffff; border-width: 0; border-radius: 16; padding: 16; margin: 4 0 8; }
+.identity { background-color: #192442; border-radius: 20; padding: 21 18; margin: 4 0 12; }
+.identityTitle { font-size: 25; font-weight: bold; color: white; }
+.identitySmall { font-size: 14; color: #d5dfff; }
+.avatar { background-color: #e5ebff; color: #2746ac; font-size: 20; font-weight: bold; text-align: center; vertical-align: middle; width: 40; height: 40; padding-top: 6; border-radius: 20; horizontal-align: left; }
+.stage { background-color: #e7edff; color: #2343ac; font-weight: bold; font-size: 16; padding: 14 16; margin: 2 0 12; border-radius: 14; }
+.sticky { background-color: white; padding: 6 16; border-top-width: 1; border-color: #dee3ea; }
+.sticky .price { vertical-align: center; margin-right: 16; }
+.primary, .secondary, .select { min-height: 48; border-radius: 14; }
+.navPlus { width: 40; height: 28; border-radius: 12; text-align: center; font-size: 22; font-weight: bold; background-color: #315cf5; color: white; }
+.empty { background-color: white; border-radius: 16; color: #58657b; padding: 30 18; white-space: normal; }
+.incoming { background-color: white; border-bottom-left-radius: 4; }
+.outgoing { border-bottom-right-radius: 4; }
