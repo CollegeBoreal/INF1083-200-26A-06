@@ -14,7 +14,7 @@
   </GridLayout>
 </ActionBar>
 
-<StackLayout padding="20">
+<ScrollView><StackLayout padding="20">
 
   <Label text="Ma localisation"
          fontSize="26"
@@ -47,7 +47,7 @@
            fontWeight="bold">
     </Label>
 
-    <Label [text]="latitude"
+    <Label [text]="hasPosition ? latitude : '—'"
            fontSize="22"
            marginBottom="20">
     </Label>
@@ -56,18 +56,19 @@
            fontWeight="bold">
     </Label>
 
-    <Label [text]="longitude"
+    <Label [text]="hasPosition ? longitude : '—'"
            fontSize="22">
     </Label>
 
   </StackLayout>
 
   <Button text="Obtenir ma position"
-          (tap)="obtenirPosition()"
+          (tap)="obtenirPosition()" [isEnabled]="!busy"
           backgroundColor="#00796B"
           color="white"
           borderRadius="12"
           marginTop="20">
   </Button>
 
-</StackLayout>
+<ActivityIndicator [busy]="busy || weatherBusy"></ActivityIndicator><Button *ngIf="hasPosition" text="Ouvrir la carte interactive" (tap)="openMap()"></Button><Label text="Météo en direct" class="travel-title"></Label><Button *ngFor="let city of cities" [text]="city.name" [isEnabled]="!weatherBusy" (tap)="loadWeather(city.name, city.lat, city.lon)"></Button><Button *ngIf="hasPosition" text="Météo de ma position" [isEnabled]="!weatherBusy" (tap)="loadWeather('Ma position', latitude, longitude)"></Button><Label [text]="weather" textWrap="true" class="travel-card"></Label><Label text="Source : Open-Meteo" textWrap="true"></Label></StackLayout>
+</ScrollView>
