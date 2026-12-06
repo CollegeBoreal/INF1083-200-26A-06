@@ -1,99 +1,60 @@
-# TP7 – Projects : Travel Explorer
+# 🌍 Travel Explorer 2.0
 
-**Cours :** INF1083 – Développement d’applications mobiles  
-**Étudiant :** Oualid Salhi  
-**Matricule :** 300156534  
-**Date :** 1 décembre 2026
+**Explorez le monde, découvrez de nouvelles destinations et préparez votre prochain voyage.**
 
-## 1. Présentation du projet
+**Étudiant :** Salhi Oualid — 300156534  
+**Cours :** INF1083 — Projet final  
+**Établissement :** Collège Boréal
 
-Travel Explorer est une application mobile qui permet de découvrir des destinations, de rechercher des pays, de gérer une liste de favoris et de consulter sa position géographique. J’ai repris mon application du TP6 pour ajouter une fonctionnalité de géolocalisation et personnaliser le menu.
+## Présentation de l’application
 
-## 2. Template et technologies
+Travel Explorer 2.0 est une application mobile destinée aux personnes qui souhaitent découvrir le monde et organiser leurs voyages. Elle rassemble dans une interface moderne et intuitive des informations touristiques, des outils de recherche et des fonctionnalités de planification.
 
-- Template : Drawer Navigation Angular (`drawer-navigation-ng`).
-- NativeScript, Angular, TypeScript, HTML, SCSS et RxJS.
-- Plateforme de test : Android, émulateur Pixel_9.
+L’utilisateur peut explorer 20 destinations, découvrir des villes selon ses centres d’intérêt, enregistrer ses lieux préférés et estimer le coût de son séjour. Le guide local permet également de découvrir des attractions au Canada. L’application propose sept pages accessibles depuis un menu latéral.
 
-## 3. Plugins utilisés
+## Objectifs
 
-| Plugin | Utilisation |
-|---|---|
-| `nativescript-ui-sidedrawer` | Menu latéral de navigation |
-| `@nativescript/geolocation` | Récupération de la latitude et de la longitude |
+- Faciliter la découverte de destinations touristiques.
+- Personnaliser l’exploration selon les intérêts de l’utilisateur.
+- Simplifier la préparation d’un voyage et de son budget.
+- Regrouper les informations utiles dans une seule application.
 
-## 4. Pages de l’application
+## Fonctionnalités et aperçu de l’application
 
-| Page | Fonctionnalité |
-|---|---|
-| Accueil | Présentation et animation déclarative CSS |
-| Destinations | Animation impérative TypeScript |
-| Recherche | Recherche de pays via une API avec RxJS |
-| Mes favoris | Ajout et suppression de destinations |
-| Ma localisation | Affichage des coordonnées GPS |
+| 1. Accueil | 2. Menu de navigation |
+| --- | --- |
+| <img src="images/01-accueil.png" width="260" alt="Accueil"> | <img src="images/02-menu.png" width="260" alt="Menu de navigation"> |
+| Découverte de 20 destinations, navigation entre les villes et filtres par catégorie : culture, nature, ville et histoire. | Accès aux sept pages depuis un menu latéral. |
 
-L’application possède cinq pages, ce qui dépasse le minimum de trois pages demandé.
+| 3. Destinations | 4. Recherche |
+| --- | --- |
+| <img src="images/03-destinations.png" width="260" alt="Destinations"> | <img src="images/04-recherche.png" width="260" alt="Recherche"> |
+| Présentation des villes, des pays, des coordonnées, des fuseaux horaires et des informations de séjour. | Recherche par ville, pays ou thème. Le test avec Paris affiche la destination correspondante. |
 
-## 5. Réalisation et tests
+| 5. Guide local | 6. Mes favoris |
+| --- | --- |
+| <img src="images/05-guide-local.png" width="260" alt="Guide local"> | <img src="images/06-favoris.png" width="260" alt="Mes favoris"> |
+| Exploration de lieux touristiques à Toronto, Montréal et Québec, avec sélection du rayon de recherche. | Consultation et gestion des destinations enregistrées. Kyoto apparaît dans la liste après son ajout. |
 
-J’ai copié le projet du TP6 dans le dossier du TP7, installé les dépendances avec `npm install`, puis lancé l’application avec `ns run android`.
+| 7. GPS et météo | 8. Budget voyage |
+| --- | --- |
+| <img src="images/07-gps-meteo.png" width="260" alt="GPS et météo"> | <img src="images/08-budget.png" width="260" alt="Budget voyage"> |
+| Interface destinée à la localisation et à la consultation météo. Les résultats GPS et météo n’ont pas été confirmés lors de cette démonstration. | Estimation des dépenses en dollars canadiens selon la durée, le budget quotidien et le transport. Exemple : 5 × 120 + 400 = 1 000 CAD. |
 
-Pour la géolocalisation, j’ai ajouté les permissions `ACCESS_FINE_LOCATION` et `ACCESS_COARSE_LOCATION` dans AndroidManifest.xml. J’ai utilisé une position simulée dans l’émulateur Android avec `adb emu geo fix -79.3832 43.6532`.
+## Évolution du projet
 
-### Capture 1 – Lancement de Travel Explorer
+Cette deuxième version améliore la première application Travel Explorer en proposant une navigation enrichie, une interface renouvelée, des filtres, un guide local et un calculateur de budget. Elle offre une expérience davantage orientée vers la préparation de voyages.
 
-J’ai compilé et lancé le projet mobile dans le répertoire du TP7.
+## Installation et exécution
 
-![Lancement de Travel Explorer](images/capture-01.webp)
+Depuis le dossier du projet, avec l’environnement de développement Android déjà configuré :
 
-### Capture 2 – Installation du plugin
+```powershell
+cd b300156534
+npm install
+ns run android
+```
 
-J’ai installé le plugin @nativescript/geolocation avec la commande ns plugin add.
+## Conclusion
 
-![Installation du plugin](images/capture-02.webp)
-
-### Capture 3 – Interface de localisation
-
-J’ai créé une interface avec un bouton et deux champs pour les coordonnées.
-
-![Interface de localisation](images/capture-03.webp)
-
-### Capture 4 – Premier test GPS
-
-Le premier test a échoué avec un délai d’attente dépassé.
-
-![Premier test GPS](images/capture-04.webp)
-
-### Capture 5 – Configuration de l’émulateur
-
-J’ai ouvert les contrôles avancés de l’émulateur.
-
-![Configuration de l’émulateur](images/capture-05.webp)
-
-### Capture 6 – Configuration GPS
-
-J’ai vérifié que le signal GPS était activé et préparé une position simulée.
-
-![Configuration GPS](images/capture-06.webp)
-
-### Capture 7 – Erreur de compilation
-
-Une erreur XML est apparue après la modification du manifeste. J’ai ensuite nettoyé et validé le fichier avec PowerShell.
-
-![Erreur de compilation](images/capture-07.webp)
-
-### Capture 8 – Test GPS réussi
-
-Après la correction du manifeste et la recompilation, les coordonnées simulées de Toronto sont affichées : 43.6531983 et -79.3832.
-
-![Test GPS réussi](images/capture-08.webp)
-
-### Capture 9 – Menu final
-
-Le menu présente les cinq pages et la nouvelle entrée Ma localisation.
-
-![Menu final](images/capture-09.webp)
-
-## 6. Conclusion
-
-J’ai réalisé une application mobile de cinq pages avec un menu latéral, des animations, une recherche de pays, des favoris et une fonctionnalité GPS. La compilation Android et le test de géolocalisation simulée ont réussi. Les avertissements Sass et les vulnérabilités signalées par npm restent à examiner. Le test GPS a été réalisé sur un émulateur et non sur un téléphone physique.
+Ce projet m’a permis de développer une application mobile organisée autour des besoins du voyageur. Les essais sur l’émulateur ont permis de vérifier l’affichage des pages, la recherche, l’ajout d’un favori et le calcul du budget. La validation des résultats GPS et météo reste à compléter.
