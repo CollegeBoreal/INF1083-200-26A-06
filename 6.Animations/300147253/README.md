@@ -62,13 +62,17 @@ Le décorateur charge la feuille de styles du composant.
 
 ### 8. Gabarit de Browse
 
-L’image et le bouton **Animate** avant l’ajustement de typage Angular décrit plus haut.
+L’image cible et le bouton **Animate** dans le gabarit corrigé. Le bouton appelle `animate($any(cible))`.
 
 ![8. Gabarit de Browse](images/08-browse-html.png)
 
 ### 9. Animation TypeScript
 
-La suite des transformations et le message de fin de la séquence.
+Le début de la méthode montre la durée de 300 ms et les deux étapes qui modifient l’opacité.
+
+![Début de la méthode animate dans Browse](images/09-browse-ts-debut.png)
+
+La seconde capture montre les étapes de déplacement, d’agrandissement et de rotation, ainsi que le message de fin.
 
 ![9. Animation TypeScript](images/09-browse-ts.png)
 
