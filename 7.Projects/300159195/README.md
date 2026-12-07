@@ -30,191 +30,81 @@ L’accueil présente les articles sur deux colonnes. Chaque carte montre la pho
 
 Toucher une annonce ouvre sa **fiche détaillée**. L’acheteur peut faire défiler les photos, lire la description, regarder la vidéo et toucher **Écrire au vendeur**. Le numéro de téléphone enregistré dans le profil reste privé.
 
-## Guide d’utilisation en images
+## 📸 Parcours de l’application
 
-Utiliser un compte vendeur et un compte acheteur pour suivre le guide. Pour chaque étape, placer une capture PNG dans le dossier `images/` sous le nom indiqué. Photographier les formulaires remplis avec des données de démonstration et masquer les mots de passe et les codes.
+Les captures suivantes montrent le parcours sur Android. Les annonces et les comptes affichés servent à la démonstration. Les éléments importants sont indiqués dans les légendes ; les flèches entre les captures montrent le résultat de chaque action.
 
-### 01. Configurer le serveur
+### 1. Créer un compte et se connecter
 
-1. Ouvrir **Configurer le serveur** depuis Explorer en cas d’erreur, ou **Profil → Adresse du serveur** après connexion.
-2. Saisir l’URL HTTPS de l’API terminée par `index.php`, puis toucher **Se connecter au serveur**.
+Depuis **Profil**, ouvrir **Créer un compte**, remplir le nom affiché, la ville, le courriel et le mot de passe, puis toucher **Créer mon compte**. Le téléphone est facultatif. Pour revenir plus tard, ouvrir **Profil**, saisir le courriel et le mot de passe, puis toucher **Se connecter**.
 
-**Capture** · L’adresse HTTPS saisie avant la connexion au serveur.
+| Créer un compte | Connexion |
+|:---:|:---:|
+| <img src="images/01-inscription.webp" width="250" alt="Formulaire de création de compte MarchéLocal"> | <img src="images/02-connexion.webp" width="250" alt="Écran de connexion MarchéLocal"> |
 
-`01-serveur.png`
+Le profil permet ensuite de modifier le nom, la ville et le téléphone avec **Enregistrer**, d’ouvrir **Mes annonces** et de se déconnecter. Le courriel du compte est affiché en lecture seule.
 
-### 02. Créer un compte
+### 2. Explorer les annonces
 
-1. Toucher **Profil → Créer un compte**. Saisir le nom affiché, la ville, le courriel et le mot de passe. Le téléphone est facultatif.
-2. Toucher **Créer mon compte**. Explorer s’ouvre avec la nouvelle session.
+**Explorer** est l’écran principal après la connexion. La barre de recherche, les catégories et **Filtres** aident à trouver un article. Chaque carte affiche la photo principale, le prix, le titre et la ville. Toucher une carte ouvre sa fiche.
 
-**Capture** · Le formulaire rempli avec les coordonnées de démonstration et le mot de passe masqué, avant de créer le compte.
+<p align="center"><img src="images/03-explorer.webp" width="310" alt="Recherche d’une maison dans Explorer"></p>
 
-`02-inscription.png`
+**Exemple :** saisir **Maison** dans la recherche ➜ l’annonce de maison apparaît dans les résultats. Les filtres permettent aussi de limiter les résultats selon la ville et le prix.
 
-<img src="images/02-inscription.png" width="320" alt="Le formulaire rempli avec les coordonnées de démonstration et le mot de passe masqué, avant de créer le compte.">
+### 3. Publier : photos et vidéo
 
-### 03. Se connecter et se déconnecter
+Toucher **Publier** dans la barre du bas. À l’étape **1/3**, ajouter les photos ; la première devient la couverture. Les boutons **↑**, **↓** et **×** servent à réordonner ou retirer une photo. On peut ajouter une vidéo MP4 facultative, puis la lire, la remplacer ou la retirer avant de continuer. Les limites affichées par l’application dépendent de la configuration du serveur.
 
-1. Depuis **Profil**, toucher **Se déconnecter**. Le catalogue reste accessible.
-2. Toucher de nouveau **Profil**, saisir le courriel et le mot de passe, puis **Se connecter**. Vérifier le retour sur Explorer.
+| Au départ | Après sélection |
+|:---:|:---:|
+| <img src="images/04-medias-vides.webp" width="250" alt="Formulaire de publication sans média"> | <img src="images/05-medias-selectionnes.webp" width="250" alt="Trois photos et une vidéo sélectionnées"> |
 
-**Capture** · Le courriel saisi et le mot de passe masqué, juste avant de se connecter.
+**0/8 photos → 3/8 photos**, avec le lien **Lire la vidéo** : la sélection est visible avant publication.
 
-`03-connexion.png`
+### 4. Renseigner les détails et publier
 
-### 04. Modifier son profil
+À l’étape **2/3**, saisir le titre, choisir la catégorie et l’état, définir le prix, la ville et le mode de remise, puis rédiger une description. Activer **Prix négociable** si souhaité. Toucher **Aperçu de l’annonce** pour vérifier l’étape **3/3**, puis publier. La fiche publiée présente la galerie, la vidéo et les informations de l’article.
 
-1. Dans **Profil**, modifier le nom affiché, la ville ou le téléphone. Pour retirer le numéro, vider le champ.
-2. Toucher **Enregistrer**, quitter le profil puis y revenir pour vérifier les valeurs. Le courriel est affiché en lecture seule.
+| Détails de l’annonce | Suite du formulaire | Annonce publiée |
+|:---:|:---:|:---:|
+| <img src="images/06-details.webp" width="205" alt="Titre, catégorie, état, prix et ville"> | <img src="images/07-details-suite.webp" width="205" alt="Description et aperçu de l’annonce"> | <img src="images/08-annonce-publiee.webp" width="205" alt="Fiche d’un vélo électrique publié"> |
 
-**Capture** · Les nouvelles valeurs du profil avant de toucher Enregistrer.
+**Remarque :** l’aperçu est une étape de contrôle avant publication ; la dernière capture montre la fiche après enregistrement.
 
-`04-profil.png`
+### 5. Modifier une annonce
 
-### 05. Ajouter et organiser les photos
+Dans **Profil → Mes annonces**, ouvrir son annonce et toucher **Modifier l’annonce**. Corriger ses médias, son prix, sa description ou les autres champs, puis enregistrer depuis l’aperçu. Ici, le prix d’une maison a été modifié et la nouvelle valeur apparaît dans sa fiche.
 
-1. Avec le compte vendeur, toucher **Publier → Ajouter des photos** et choisir deux photos du même article.
-2. Utiliser **↑** ou **↓** pour choisir la couverture. La première photo est celle du catalogue. Utiliser **×** pour retirer une photo.
+| Formulaire de modification | ➜ Résultat sur la fiche |
+|:---:|:---:|
+| <img src="images/10-modifier.webp" width="255" alt="Prix de la maison saisi dans le formulaire Modifier"> | <img src="images/12-prix-modifie.webp" width="255" alt="Prix actualisé à 1 000 000 dollars dans la fiche"> |
 
-**Capture** · Les photos dans leur ordre définitif avec la couverture en première position.
+### 6. Ajouter une annonce aux favoris
 
-`05-photos.png`
+Dans **Explorer** ou sur la fiche, toucher le **cœur**. Le cœur rose indique que l’annonce est enregistrée. L’onglet **Favoris** sert à retrouver les annonces sauvegardées ; toucher une deuxième fois le cœur les retire.
 
-### 06. Ajouter une vidéo facultative
+| Avant : cœur vide | ➜ Après : cœur rose |
+|:---:|:---:|
+| <img src="images/13-coeur-avant.webp" width="255" alt="Annonce de maison avec cœur vide"> | <img src="images/14-coeur-apres.webp" width="255" alt="Annonce de maison avec cœur rose"> |
 
-1. Sur la même page, toucher **Ajouter une vidéo** et sélectionner un MP4 dans la limite indiquée.
-2. Toucher **Lire la vidéo** pour contrôler le résultat. **Remplacer la vidéo** et **Retirer la vidéo** permettent de corriger la sélection.
+### 7. Échanger avec le vendeur
 
-**Capture** · La vidéo sélectionnée avec le bouton de lecture visible.
+Depuis la fiche d’un article appartenant à un autre compte, toucher **Écrire au vendeur**, saisir le message et l’envoyer. Le vendeur retrouve la conversation dans **Messages**, répond et peut revenir au même fil plus tard. La conversation reste associée à l’annonce.
 
-`06-video.png`
+| Liste des discussions | ➜ Conversation sur l’annonce Maison |
+|:---:|:---:|
+| <img src="images/15-messagerie.webp" width="255" alt="Conversations dans la messagerie"> | <img src="images/16-conversation.webp" width="255" alt="Échange de messages à propos de la maison"> |
 
-### 07. Reprendre un brouillon
+### 8. Gérer une annonce vendue
 
-1. Commencer une nouvelle annonce, ajouter une photo et saisir un titre à l’étape Détails.
-2. Quitter le formulaire avant publication. Revenir dans **Publier** avec le même compte et le même téléphone, puis ouvrir les détails.
+Sur sa propre fiche, le vendeur peut choisir **Modifier l’annonce**, **Marquer comme vendu**, **Supprimer l’annonce** ou **Partager l’annonce**. Après confirmation de la vente, l’annonce porte la mention **Vendu** dans **Mes annonces**.
 
-**Capture** · Le brouillon rouvert avec le titre déjà saisi.
+| Actions du vendeur | ➜ Statut vendu |
+|:---:|:---:|
+| <img src="images/09-annonce-actions.webp" width="255" alt="Boutons modifier, marquer comme vendu, supprimer et partager"> | <img src="images/17-vendu.webp" width="255" alt="Annonce marquée Vendu dans Mes annonces"> |
 
-`07-brouillon.png`
-
-### 08. Remplir les détails de l’annonce
-
-1. Toucher **Continuer vers les détails**. Saisir le titre, le prix, la ville et la description. Choisir la catégorie, l’état et le mode de remise.
-2. Renseigner les champs propres à la catégorie, par exemple la taille pour **Vêtements**. Activer **Prix négociable** si nécessaire.
-
-**Capture** · Les détails remplis, avec le titre, le prix et un champ de la catégorie visibles si possible.
-
-`08-details.png`
-
-### 09. Vérifier et publier
-
-1. Toucher **Aperçu de l’annonce**. Vérifier la photo, le prix et la description. Pour corriger un champ, toucher **Revenir au formulaire**.
-2. Toucher **Publier l’annonce**. La fiche de l’article s’ouvre.
-
-**Capture** · L’aperçu de l’article avec son prix et le bouton de publication.
-
-`09-apercu.png`
-
-### 10. Modifier une annonce publiée
-
-1. Dans **Profil → Mes annonces**, ouvrir l’article puis toucher **Modifier l’annonce**.
-2. Conserver ou remplacer les médias, ouvrir les détails et modifier le prix. Toucher **Aperçu de l’annonce → Enregistrer les modifications**. Rouvrir la fiche pour vérifier le nouveau prix.
-
-**Capture** · Le nouveau prix saisi dans le formulaire de modification.
-
-`10-modification.png`
-
-### 11. Rechercher et filtrer
-
-1. Avec le compte acheteur, ouvrir **Explorer**, saisir un mot du titre et lancer la recherche. Toucher une catégorie pour limiter les résultats.
-2. Ouvrir **Filtres**, saisir la ville ou le prix maximum et toucher **Appliquer**. **Effacer** réinitialise les critères. **Afficher la suite** charge les résultats suivants lorsqu’ils existent.
-
-**Capture** · La recherche et les filtres remplis avant de toucher Appliquer.
-
-`11-explorer.png`
-
-### 12. Consulter un article
-
-1. Toucher la photo d’un article dans Explorer. Faire glisser la photo ou toucher une miniature pour parcourir la galerie.
-2. Lire le prix, l’état et la description. Si le vendeur a joint un MP4, toucher **Lire la vidéo**.
-
-**Capture** · La fiche de l’article avec son prix et le bouton de contact.
-
-`12-fiche.png`
-
-### 13. Partager une annonce
-
-1. Sur la fiche, toucher **Partager l’annonce**.
-2. Choisir une application dans le menu Android pour transmettre le résumé, ou revenir à la fiche pour annuler.
-
-**Capture** · Le menu de partage Android avec les contacts personnels masqués.
-
-`13-partage.png`
-
-### 14. Ajouter et retirer un favori
-
-1. Toucher le cœur sur la fiche ou dans Explorer, puis ouvrir **Favoris**.
-2. Vérifier que l’article apparaît. Toucher de nouveau le cœur pour le retirer. Pour la suite de la démonstration, le remettre en favori.
-
-**Capture** · L’article enregistré dans Favoris avant son retrait.
-
-`14-favoris.png`
-
-### 15. Écrire au vendeur
-
-1. Sur la fiche de l’article d’un autre compte, toucher **Écrire au vendeur**. Saisir une question ou choisir la suggestion, puis toucher **Envoyer**.
-2. Avec le compte vendeur, ouvrir le fil et répondre. Les messages précédents sont accessibles lorsque le bouton correspondant apparaît.
-
-**Capture** · La question saisie dans le champ de message avant de toucher Envoyer.
-
-`15-conversation.png`
-
-### 16. Retrouver une discussion
-
-1. Ouvrir **Messages**. Repérer l’annonce, le nom de l’interlocuteur et le dernier message.
-2. Toucher la ligne pour reprendre la conversation. Pour voir un compteur de messages non lus, faire envoyer un nouveau message pendant que le destinataire se trouve hors du fil.
-
-**Capture** · La discussion dans la liste avec le dernier message reçu.
-
-`16-messagerie.png`
-
-### 17. Recevoir une notification Android
-
-1. Sur deux téléphones connectés à la même API, utiliser deux comptes distincts. Configurer Firebase comme indiqué dans la partie installation et autoriser les notifications sur le téléphone destinataire.
-2. Placer l’application du destinataire en arrière-plan. Envoyer un message depuis l’autre téléphone. Toucher la notification pour ouvrir la conversation.
-
-**Capture** · La notification reçue avant son ouverture.
-
-`17-notification.png`
-
-### 18. Marquer un article comme vendu
-
-1. Avec le compte vendeur, ouvrir **Profil → Mes annonces**, choisir l’article puis toucher **Marquer comme vendu → Confirmer**.
-2. Vérifier la mention **Vendu** dans Mes annonces. L’acheteur qui avait sauvegardé l’article peut aussi voir cette mention dans ses favoris.
-
-**Capture** · L’article portant la mention Vendu.
-
-`18-vendu.png`
-
-### 19. Supprimer une annonce
-
-1. Dans **Profil → Mes annonces**, ouvrir une annonce de démonstration, puis toucher **Supprimer l’annonce**.
-2. Observer la boîte de dialogue avant de toucher **Confirmer**. Vérifier ensuite que l’annonce a disparu de Mes annonces.
-
-**Capture** · La demande de confirmation avant la suppression.
-
-`19-suppression.png`
-
-### 20. Réinitialiser un mot de passe
-
-1. Lorsque le service de courriel est configuré, se déconnecter puis ouvrir **Profil → Mot de passe oublié ?**. Saisir le courriel du compte et demander un code.
-2. Saisir le code reçu et le nouveau mot de passe, enregistrer puis se connecter avec ce mot de passe.
-
-**Capture** · Le formulaire de réinitialisation rempli, avec le code et le nouveau mot de passe entièrement masqués.
-
-`20-reinitialisation.png`
+> La suppression demande une confirmation avant de retirer une annonce. Les notifications Android et la réinitialisation du mot de passe exigent respectivement la configuration de Firebase et du service de courriel sur le serveur.
 
 ## ✨ Interactions
 
@@ -222,9 +112,9 @@ Dans la fiche d’un article, un glissement horizontal change la photo affichée
 
 ## 🎬 Photos et vidéo
 
-Par défaut, une annonce contient **1 à 3 photos** de **2 Mio maximum chacune** et peut inclure **1 vidéo MP4 de 8 Mio maximum**. La première photo sert de couverture dans Explorer. Les médias sont conservés dans des fichiers sur le serveur. MySQL enregistre leurs références.
+Dans la configuration montrée ici, une annonce contient **1 à 8 photos** de **2 Mio maximum chacune** et peut inclure **1 vidéo MP4 de 8 Mio maximum**. La première photo sert de couverture dans Explorer. Les médias sont conservés dans des fichiers sur le serveur. MySQL enregistre leurs références.
 
-Pour autoriser cinq photos, modifier `max_photos` dans `server/config/marketplace.php`. Le formulaire récupère la nouvelle limite à sa prochaine ouverture. Le même fichier contient les catégories, les états des articles et la taille maximale des vidéos.
+Pour modifier la limite des photos, changer `max_photos` dans `server/config/marketplace.php`. Le formulaire récupère la nouvelle limite à sa prochaine ouverture. Le même fichier contient les catégories, les états des articles et la taille maximale des vidéos.
 
 ## 🧩 Template utilisé
 
