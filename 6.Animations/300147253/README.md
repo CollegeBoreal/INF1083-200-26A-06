@@ -75,9 +75,8 @@ La suite des transformations et le message de fin de la séquence.
 ## Résultats des tests
 
 - `npm ls --depth=0` confirme l’installation des dépendances. La vérification TypeScript avec `tsc --noEmit` a réussi.
-- `ns run android --device emulator-5554 --no-watch` a compilé le projet et installé l’APK sur **Medium_Phone**. Le thème du modèle a émis des avertissements de dépréciation Sass.
-- La compilation Android a utilisé le JDK 25, configuré dans `JAVA_HOME`. La relance avec le JDK 17 reste à faire.
-- Le changement de couleur de Home, l’ouverture du menu, les quatre transformations de Browse, le retour à l’état initial et le message `Animation finished` restent à vérifier sur l’émulateur. Les captures 05, 06, 07, 10, 11 et 12 restent à prendre.
+- `ns run android --device emulator-5554 --no-watch` a compilé le projet avec **Temurin 17.0.20.1**, installé l’APK sur **Medium_Phone** et démarré l’application. La console a confirmé le démarrage d’Angular en mode développement. Le JDK a été sélectionné via `JAVA_HOME` pour le processus de compilation. Le thème du modèle a émis des avertissements de dépréciation Sass.
+- Le changement de couleur de Home, l’ouverture du menu, les quatre transformations de Browse, le retour à l’état initial et le message `Animation finished` restent à vérifier sur l’émulateur. Les captures 05, 06, 07, 10, 11 et 12 restent à prendre. Lors du relevé des coordonnées, une boîte de dialogue Android « System UI isn't responding » recouvrait Home sur Medium_Phone.
 
 ## Conclusion
 
