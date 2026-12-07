@@ -16,7 +16,7 @@ J'ai choisi le nom **BudgetMalin**, qui associe « budget » et « malin », dan
 L'application compte trois onglets, et je navigue entre eux avec la barre du bas :
 ### 1.🏠 Accueil
 
-<img width="3840" height="2877" alt="225547c6-30d0-4d3c-9def-288f2ce3d170" src="https://github.com/CollegeBoreal/INF1083-200-26A-06/blob/main/7.Projects/300152004/images/01-accueil.png?raw=true" />
+<img width="300" height="2877" alt="225547c6-30d0-4d3c-9def-288f2ce3d170" src="https://github.com/CollegeBoreal/INF1083-200-26A-06/blob/main/7.Projects/300152004/images/01-accueil.png?raw=true" />
 
 L'onglet Accueil me donne une vue d'ensemble de mes finances. En haut, une carte affiche le solde actuel (`450.00 $`), calculé à partir du total des revenus (`2000.00 $`) et du total des dépenses (`1550.00 $`). En dessous, la section « Mes budgets » montre une barre de progression pour chaque catégorie. Le Logement est à `1200 / 1500 $`, alors que la Nourriture est à `350 / 300 $` : sa barre passe au rouge et le message « Budget dépassé ! » apparaît.
 
