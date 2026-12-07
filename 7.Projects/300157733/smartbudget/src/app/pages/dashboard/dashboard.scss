@@ -1,0 +1,73 @@
+.dashboard {
+  padding: 30px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.balance {
+  background: #1976d2;
+}
+
+.income {
+  background: #2e7d32;
+}
+
+.expenses {
+  background: #d32f2f;
+}
+
+.savings {
+  background: #7b1fa2;
+}
+
+.trial-banner {
+  margin-top: 25px;
+  background: #fff3cd;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.goal-card {
+  margin-top: 30px;
+}
+
+.progress-bar {
+  height: 25px;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  width: 37%;
+  height: 100%;
+  background: #2e7d32;
+}
+
+.theme-btn {
+  margin-top: 30px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #333;
+  color: white;
+  cursor: pointer;
+}

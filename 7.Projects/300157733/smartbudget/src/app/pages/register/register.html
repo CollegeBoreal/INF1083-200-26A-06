@@ -1,0 +1,52 @@
+<div class="register-container">
+
+  <h1>Créer un compte</h1>
+
+  <p class="trial">
+    🎁 Essai gratuit de 60 jours
+  </p>
+
+  <form (ngSubmit)="register()">
+
+    <input
+      type="text"
+      placeholder="Nom complet"
+      [(ngModel)]="fullName"
+      name="fullName"
+    >
+
+    <input
+      type="email"
+      placeholder="Adresse email"
+      [(ngModel)]="email"
+      name="email"
+    >
+
+    <input
+      type="password"
+      placeholder="Mot de passe"
+      [(ngModel)]="password"
+      name="password"
+    >
+
+    <input
+      type="password"
+      placeholder="Confirmer le mot de passe"
+      [(ngModel)]="confirmPassword"
+      name="confirmPassword"
+    >
+
+    <button type="submit">
+      Créer mon compte
+    </button>
+
+  </form>
+
+  <p>
+    Déjà inscrit ?
+    <a routerLink="/login">
+      Se connecter
+    </a>
+  </p>
+
+</div>
