@@ -12,6 +12,8 @@ export class AppComponent {
     email = '';
     username = '';
 
+    message = '';
+
     setEmail(event: any) {
         this.email = event.object.text;
     }
@@ -21,6 +23,10 @@ export class AppComponent {
     }
 
     onButtonTap() {
+
+        this.message =
+          'Bienvenue ' + this.username + ' ! Email : ' + this.email;
+
         console.log(
             JSON.stringify({
                 email: this.email,
