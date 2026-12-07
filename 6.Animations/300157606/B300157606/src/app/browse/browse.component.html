@@ -1,0 +1,51 @@
+
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Browse" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout padding="10">
+
+  <Label text="TP06 - Animations"
+         fontSize="24"
+         fontWeight="bold"
+         horizontalAlignment="center"
+         margin="10">
+  </Label>
+
+  <Label text="Ouahiba Bouzidi - 300157606"
+         fontSize="16"
+         horizontalAlignment="center">
+  </Label>
+
+  <AbsoluteLayout width="300"
+                  height="300"
+                  backgroundColor="#29B6F6"
+                  borderRadius="20"
+                  margin="15">
+
+    <Label #cible
+           text="&#9733;"
+           color="#FFD700"
+           fontSize="65"
+           width="80"
+           height="80"
+           textAlignment="center"
+           left="10"
+           top="10">
+    </Label>
+
+  </AbsoluteLayout>
+
+  <Button text="Animate"
+          (tap)="animate(cible)"
+          backgroundColor="#1565C0"
+          color="white"
+          borderRadius="10"
+          margin="10">
+  </Button>
+
+</StackLayout>
