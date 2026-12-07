@@ -60,6 +60,12 @@ Le décorateur charge la feuille de styles du composant.
 
 ![4. Composant Home](images/04-home-ts.png)
 
+### 6. Home après l’animation
+
+Sur Medium_Phone, le bouton `{N}` reste vert après le démarrage de Home.
+
+![Bouton vert dans Home sur Medium_Phone](images/06-home-vert.png)
+
 ### 8. Gabarit de Browse
 
 L’image cible et le bouton **Animate** dans le gabarit corrigé. Le bouton appelle `animate($any(cible))`.
@@ -80,7 +86,8 @@ La seconde capture montre les étapes de déplacement, d’agrandissement et de 
 
 - `npm ls --depth=0` confirme l’installation des dépendances. La vérification TypeScript avec `tsc --noEmit` a réussi.
 - `ns run android --device emulator-5554 --no-watch` a compilé le projet avec **Temurin 17.0.20.1**, installé l’APK sur **Medium_Phone** et démarré l’application. La console a confirmé le démarrage d’Angular en mode développement. Le JDK a été sélectionné via `JAVA_HOME` pour le processus de compilation. Le thème du modèle a émis des avertissements de dépréciation Sass.
-- Le changement de couleur de Home, l’ouverture du menu, les quatre transformations de Browse, le retour à l’état initial et le message `Animation finished` restent à vérifier sur l’émulateur. Les captures 05, 06, 07, 10, 11 et 12 restent à prendre. Lors du relevé des coordonnées, une boîte de dialogue Android « System UI isn't responding » recouvrait Home sur Medium_Phone. La demande d’autorisation de la commande ADB destinée à reprendre les essais a été rejetée avant son exécution. La dernière commande de vérification de la fenêtre et de capture a également été rejetée, ce qui a empêché de vérifier la visibilité de l’émulateur et les couleurs de Home.
+- Le bouton de Home est vert à la fin de l’animation sur Medium_Phone. Une boîte Android « System UI isn't responding » avait bloqué un premier relevé et plusieurs demandes d’exécution ADB ont été rejetées. Le dernier redémarrage a permis de capturer l’état final. Les prises successives n’ont pas saisi l’état rouge, de sorte que le début de la transition et sa durée effective restent à vérifier visuellement.
+- Le menu, la séquence Browse, le retour de l’image à son état initial et le message `Animation finished` restent à vérifier. La commande ADB pour ouvrir le menu et lancer Browse a été rejetée avant son exécution. Les captures 05, 07, 10, 11 et 12 restent à prendre.
 
 ## Conclusion
 
