@@ -1,0 +1,24 @@
+html, body { margin: 0; padding: 0; height: 100%; overflow-x: hidden; }
+body { font-family: 'Inter', 'Segoe UI', sans-serif; color: #0f172a; transition: background .5s, color .5s;
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 40%, #ecfeff 100%); }
+body.dark { color: #e8eef8; background: #0f1524; }
+
+/* Halos animés, présents dans les deux thèmes */
+body::before {
+  content: ''; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(139,92,246,.55), transparent 45%),
+    radial-gradient(circle at 82% 18%, rgba(217,70,239,.45), transparent 45%),
+    radial-gradient(circle at 62% 78%, rgba(56,189,248,.42), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(16,185,129,.38), transparent 45%);
+  filter: blur(70px);
+  animation: drift 30s ease-in-out infinite alternate;
+}
+body:not(.dark)::before { opacity: .42; }
+body.dark::before { opacity: 1; }
+
+@keyframes drift {
+  0%   { transform: translate3d(-6%, -4%, 0) scale(1); }
+  50%  { transform: translate3d(6%, 5%, 0) scale(1.18); }
+  100% { transform: translate3d(-4%, 7%, 0) scale(1.06); }
+}
