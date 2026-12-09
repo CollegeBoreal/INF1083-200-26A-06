@@ -1,10 +1,10 @@
 
 ArtizaNova
 
-                    Quand les mathématiques deviennent de l’art
+                  				  Quand les mathématiques deviennent de l’art
 
                     
-<img width="413" height="413" alt="logo" src="https://github.com/user-attachments/assets/9ece08f0-0397-42e8-b62b-91d9ab970885" />
+							<img width="413" height="413" alt="logo" src="https://github.com/user-attachments/assets/9ece08f0-0397-42e8-b62b-91d9ab970885" />
 
 
 Étudiante : Ouahiba Bouzidi 
