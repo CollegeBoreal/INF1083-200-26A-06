@@ -417,8 +417,6 @@ Ce projet m'a permis de mettre en pratique :
 - l'intégration de **photographies locales** dans une `ListView` ;
 - la validation d'une application sur **émulateur** et sur **téléphone physique**.
 
-> **Note sur les photographies :** les images des races proviennent de sources variées. Le respect des licences et des crédits photographiques doit être vérifié avant toute publication publique, notamment pour les fichiers dont les conditions de réutilisation ne sont pas établies. Cette note concerne les photos du catalogue, distinctes des captures d'écran de ce README.
-
 ---
 
 <p align="center"><strong>TP 5 — RxJS · CanariPassion · INF1083-200-26A-06 · Étudiant 300153405</strong></p>
