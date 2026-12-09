@@ -1,0 +1,22 @@
+<ActionBar class="action-bar">
+    <NavigationButton visibility="collapsed"></NavigationButton>
+    <GridLayout columns="50, *">
+        <Label col="0" text="☰" fontSize="24" textAlignment="center" (tap)="onDrawerButtonTap()"></Label>
+        <Label col="1" text="b300160504 - Animation CSS" class="action-bar-title"></Label>
+    </GridLayout>
+</ActionBar>
+
+<StackLayout class="page__content" padding="20">
+
+    <Label text="🎨 Animation déclarative (CSS)" fontSize="22" fontWeight="bold"
+           textAlignment="center" textWrap="true" marginTop="10"></Label>
+
+    <!-- 1. Animation demandée par le prof : rouge vers vert en 2 secondes -->
+    <Label text="1. Couleur : rouge → vert (2 s)" fontSize="15" marginTop="25"></Label>
+    <Button text="{N}" class="background" width="160" height="160" marginTop="10"></Button>
+
+    <!-- 2. Animation supplémentaire : pulsation qui se répète à l'infini -->
+    <Label text="2. Pulsation infinie (scale)" fontSize="15" marginTop="30"></Label>
+    <Label text="🏎️" class="pulse" fontSize="60" textAlignment="center" marginTop="10"></Label>
+
+</StackLayout>
