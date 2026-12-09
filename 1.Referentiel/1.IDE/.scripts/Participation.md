@@ -1,4 +1,4 @@
-# Participation au 03-12-2026 15:29
+# Participation au 09-12-2026 05:19
 
 | Table des matières            | Description                                             |
 |-------------------------------|---------------------------------------------------------|
@@ -30,7 +30,7 @@
 | 11 | [300157250](../300157250/README.md) :point_right: [jeanpi-erre01](https://github.com/jeanpi-erre01) <image src='https://avatars0.githubusercontent.com/u/261491627?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 12 | [300157307](../300157307/README.md) :point_right: [amaradjida7-hub](https://github.com/amaradjida7-hub) <image src='https://avatars0.githubusercontent.com/u/261494517?s=460&v=4' width=20 height=20></image> | :x: | :x: |
 | 13 | [300157423](../300157423/README.md) :point_right: [gaya-994](https://github.com/gaya-994) <image src='https://avatars0.githubusercontent.com/u/261497291?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
-| 14 | [300157606](../300157606/README.md) :point_right: [ouahiba1994](https://github.com/ouahiba1994) <image src='https://avatars0.githubusercontent.com/u/261497731?s=460&v=4' width=20 height=20></image> | :x: | :x: |
+| 14 | [300157606](../300157606/README.md) :point_right: [ouahiba1994](https://github.com/ouahiba1994) <image src='https://avatars0.githubusercontent.com/u/261497731?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 15 | [300157727](../300157727/README.md) :point_right: [rayan23082001](https://github.com/rayan23082001) <image src='https://avatars0.githubusercontent.com/u/262933367?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 16 | [300157733](../300157733/README.md) :point_right: [albachiralmouhamad](https://github.com/albachiralmouhamad) <image src='https://avatars0.githubusercontent.com/u/261491303?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 17 | [300158085](../300158085/README.md) :point_right: [kevinmayele-ai](https://github.com/kevinmayele-ai) <image src='https://avatars0.githubusercontent.com/u/258312358?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
@@ -44,7 +44,7 @@
 | 25 | [300159887](../300159887/README.md) :point_right: [hammichebillal06-dot](https://github.com/hammichebillal06-dot) <image src='https://avatars0.githubusercontent.com/u/261490027?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 26 | [300160006](../300160006/README.md) :point_right: [maimouna247](https://github.com/maimouna247) <image src='https://avatars0.githubusercontent.com/u/261489041?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 27 | [300160424](../300160424/README.md) :point_right: [youcef-1994](https://github.com/youcef-1994) <image src='https://avatars0.githubusercontent.com/u/261502136?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
-| 28 | [300160504](../300160504/README.md) :point_right: [Mmounir07](https://github.com/Mmounir07) <image src='https://avatars0.githubusercontent.com/u/261492337?s=460&v=4' width=20 height=20></image> | :x: | :x: |
+| 28 | [300160504](../300160504/README.md) :point_right: [Mmounir07](https://github.com/Mmounir07) <image src='https://avatars0.githubusercontent.com/u/261492337?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 29 | [300160733](../300160733/README.md) :point_right: [belhadiyanis200-a11y](https://github.com/belhadiyanis200-a11y) <image src='https://avatars0.githubusercontent.com/u/261489188?s=460&v=4' width=20 height=20></image> | :x: | :x: |
 | 30 | [300160862](../300160862/README.md) :point_right: [cherifyamna](https://github.com/cherifyamna) <image src='https://avatars0.githubusercontent.com/u/261494322?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :x: |
-| :abacus: | \$\\frac{19}{31}\$ = 61.29% | \$\displaystyle\sum_{i=1}^{31} s_i\$ = 19 |
+| :abacus: | \$\\frac{21}{31}\$ = 67.74% | \$\displaystyle\sum_{i=1}^{31} s_i\$ = 21 |

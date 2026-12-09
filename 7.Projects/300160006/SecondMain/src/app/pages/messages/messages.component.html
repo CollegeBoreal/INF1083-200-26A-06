@@ -1,0 +1,20 @@
+<GridLayout rows="auto,*" class="body">
+  <TextField class="input" hint="Rechercher une conversation" [text]="query()" (textChange)="query.set($any($event).value)" returnKeyType="search"></TextField>
+  <ScrollView row="1">
+    <StackLayout>
+      @for (thread of filtered(); track thread.id) {
+        <GridLayout columns="42,*,auto" rows="auto,auto,auto" class="panel message-row"
+          accessibilityRole="button" [accessibilityLabel]="thread.recipient.name + ' · ' + thread.article.name + (thread.unread ? ' · ' + thread.unread + ' non lu(s)' : '')" (tap)="open(thread)">
+          <Image rowSpan="3" [src]="thread.recipient.photo || avatar" class="avatar message-avatar" stretch="aspectFill"></Image>
+          <Label col="1" [text]="thread.recipient.name" class="bold"></Label>
+          @if (thread.unread) { <Label col="2" [text]="thread.unread" class="message-count"></Label> }
+          <Label row="1" col="1" colSpan="2" [text]="thread.article.name" class="muted"></Label>
+          <Label row="2" col="1" colSpan="2" [text]="thread.messages.at(-1)?.text || 'Photo'" class="message-preview"></Label>
+        </GridLayout>
+      } @empty {
+        <Label [text]="query().trim() ? 'Aucune conversation trouvée.' : 'Aucune conversation. Ouvrez une annonce pour contacter son vendeur.'" class="empty" textWrap="true"></Label>
+      }
+    </StackLayout>
+  </ScrollView>
+</GridLayout>
+

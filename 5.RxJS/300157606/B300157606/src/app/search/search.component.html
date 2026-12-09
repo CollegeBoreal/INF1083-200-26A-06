@@ -1,0 +1,62 @@
+<GridLayout rows="auto, auto, auto, auto, *"
+            class="page"
+            padding="20">
+
+    <Label row="0"
+           text="Atlas des capitales"
+           fontSize="26"
+           fontWeight="bold"
+           color="#1565C0"
+           textAlignment="center"
+           marginBottom="20">
+    </Label>
+
+    <TextField row="1"
+               class="input"
+               hint="Saisir une capitale"
+               [(ngModel)]="name">
+    </TextField>
+
+    <Button row="2"
+            text="Rechercher"
+            class="btn btn-primary"
+            [isEnabled]="!loading"
+            (tap)="searchCapital()">
+    </Button>
+
+    <StackLayout row="3">
+
+        <ActivityIndicator [busy]="loading">
+        </ActivityIndicator>
+
+        <Label [text]="message"
+               color="#D32F2F"
+               textWrap="true"
+               textAlignment="center">
+        </Label>
+
+    </StackLayout>
+
+    <ListView row="4" [items]="countries">
+
+        <ng-template let-item="item">
+
+            <StackLayout padding="15">
+
+                <Label [text]="item.name"
+                       fontSize="22"
+                       fontWeight="bold"
+                       color="#1565C0">
+                </Label>
+
+                <Label [text]="item.capital"
+                       fontSize="18">
+                </Label>
+
+            </StackLayout>
+
+        </ng-template>
+
+    </ListView>
+
+</GridLayout>

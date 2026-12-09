@@ -1,0 +1,84 @@
+﻿
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo">
+
+    <ActionBar title="ArtizaNova - Art Studio"
+               backgroundColor="#05091C"
+               color="#FFD700" />
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                   width="180"
+                   height="180"
+                   stretch="aspectFit" />
+
+            <Label text="Art Studio"
+                   class="slogan" />
+
+            <Label text="Quand les équations deviennent des œuvres d'art"
+                   class="subtitle"
+                   textWrap="true" />
+
+            <Label text="Entrez votre équation :"
+                   color="#FFFFFF" />
+
+            <TextField id="equation"
+                       hint="Exemple : cos(x)+sin(x^3)"
+                       color="#FFFFFF"
+                       placeholderColor="#AAAAAA"
+                       backgroundColor="#151B35"
+                       autocorrect="false"
+                       autocapitalizationType="none"
+                       padding="15" />
+
+            <Label text="Nombre de rotations"
+                   color="#FFD700"
+                   marginTop="15" />
+
+            <Slider id="rotations"
+                    minValue="4"
+                    maxValue="60"
+                    value="24"
+                    color="#00D500" />
+
+            <Button text="Générer une création"
+                    tap="genererArt"
+                    class="menu-button green" />
+
+            <WebView id="creation"
+                     height="350"
+                     marginTop="15"
+                     marginBottom="15" />
+
+            <Button text="Animer la création"
+                    tap="animerArt"
+                    class="menu-button white" />
+
+            <Button text="Arrêter l'animation"
+                    tap="arreterArt"
+                    class="menu-button red" />
+
+            <Label id="description"
+                   text="Votre création artistique apparaîtra ici."
+                   color="#FFFFFF"
+                   textWrap="true" />
+
+            <Button text="Retour"
+                    tap="retour"
+                    class="menu-button gold" />
+
+        <Button text="Enregistrer dans la galerie"
+        tap="enregistrerCreation"
+        class="menu-button gold"/>
+
+<Button text="Partager l'image"
+        tap="partagerImage"
+        class="menu-button white"/>
+        </StackLayout>
+    </ScrollView>
+
+</Page>
+
+

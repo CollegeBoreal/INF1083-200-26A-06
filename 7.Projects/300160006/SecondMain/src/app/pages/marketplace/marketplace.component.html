@@ -1,0 +1,27 @@
+<ScrollView><StackLayout class="body">
+  <TextField hint="Rechercher un article" class="input" [ngModel]="market.filter().query" (ngModelChange)="market.setFilter('query', $event)"></TextField>
+  <GridLayout columns="*,*,*,auto">
+    @for (action of ['', 'Vente', 'Échange']; track action; let col = $index) {
+      <Button [col]="col" [text]="action || 'Tous'" class="chip transaction-chip" [textWrap]="false" [class.active]="market.filter().type === action" (tap)="market.setFilter('type', action)"></Button>
+    }
+    <Button col="3" [text]="market.filterOpen() ? 'Fermer' : 'Filtres'" class="chip" (tap)="market.filterOpen.set(!market.filterOpen())"></Button>
+  </GridLayout>
+  @if (market.filterOpen()) {
+    <StackLayout class="panel">
+      <Button [text]="'Catégorie · ' + (market.filter().cat || 'Toutes') + ' ›'" class="field-button" (tap)="market.chooseFilter('cat', ['Tous', ...market.categories])"></Button>
+      <Button [text]="'État · ' + (market.filter().state || 'Tous') + ' ›'" class="field-button" (tap)="market.chooseFilter('state', ['Tous', ...market.states])"></Button>
+      <GridLayout columns="*,*">
+        <TextField hint="Prix minimum" keyboardType="decimal" class="input" [ngModel]="market.filter().min" (ngModelChange)="market.setFilter('min', $event)"></TextField>
+        <TextField col="1" hint="Prix maximum" keyboardType="decimal" class="input" [ngModel]="market.filter().max" (ngModelChange)="market.setFilter('max', $event)"></TextField>
+      </GridLayout>
+      <TextField hint="Ville ou secteur" class="input" [ngModel]="market.filter().city" (ngModelChange)="market.setFilter('city', $event)"></TextField>
+      <Button text="Réinitialiser les filtres" class="text-button" (tap)="market.resetFilters()"></Button>
+    </StackLayout>
+  }
+  <GridLayout columns="*,auto" class="section">
+    <Label [text]="market.market().length + ' article(s) disponible(s)' + (market.filter().cat ? ' · ' + market.filter().cat : '')" class="muted" textWrap="true"></Label>
+    <Button col="1" [text]="market.filter().sort + ' ⌄'" class="text-button" (tap)="market.chooseFilter('sort', ['Plus récents', 'Prix croissant', 'Prix décroissant'])"></Button>
+  </GridLayout>
+  <Button text="+ Publier un article" class="button" (tap)="market.edit()"></Button>
+  <sm-article-cards [items]="market.market()"></sm-article-cards>
+</StackLayout></ScrollView>

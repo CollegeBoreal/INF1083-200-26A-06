@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== BudgetMalin : à coller À LA FIN de src/app.css ===== */
+ActionBar.bm-actionbar { background-color: #0f766e; color: #ffffff; font-weight: bold; }
+.bm-page { background-color: #f1f5f9; }
+ListView { background-color: transparent; }
+
+/* Carte du solde */
+.bm-hero { margin: 14 14 6 14; padding: 22 18; border-radius: 24; background-image: linear-gradient(to right, #0f766e, #4338ca); }
+.bm-hero-label { color: #cbd5e1; font-size: 14; text-align: center; }
+.bm-hero-amount { color: #ffffff; font-size: 42; font-weight: bold; text-align: center; margin: 4 0 14 0; }
+.bm-chip { background-color: rgba(255,255,255,0.18); border-radius: 16; margin: 0 4; padding: 10; }
+.bm-chip-label { color: #e2e8f0; font-size: 12; text-align: center; }
+.bm-chip-value { color: #ffffff; font-size: 17; font-weight: bold; text-align: center; }
+
+/* Titres et cartes */
+.bm-title { font-size: 18; font-weight: bold; color: #0f172a; margin: 14 18 6 18; }
+.bm-card { background-color: #ffffff; border-radius: 18; margin: 5 14; padding: 14; box-shadow: 0 2 6 rgba(15,23,42,0.12); }
+.bm-icon { font-size: 22; margin-right: 10; }
+.bm-cat { font-size: 16; font-weight: bold; color: #1e293b; vertical-align: center; }
+.bm-amt { font-size: 14; color: #64748b; vertical-align: center; }
+.bm-amt.bm-over-text { color: #e11d48; font-weight: bold; }
+.bm-progress { color: #0d9488; background-color: #e2e8f0; margin-top: 10; height: 8; }
+.bm-progress.bm-over { color: #e11d48; }
+.bm-warn { color: #e11d48; font-size: 12; margin-top: 6; }
+.bm-hint { color: #94a3b8; font-size: 12; text-align: center; margin: 10 18; }
+.bm-empty { color: #94a3b8; font-size: 15; text-align: center; margin-top: 40; }
+
+/* Formulaire */
+.bm-input { background-color: #f1f5f9; border-width: 0; border-radius: 12; padding: 12 14; font-size: 16; color: #0f172a; placeholder-color: #94a3b8; margin-bottom: 8; }
+.bm-seg { background-color: #e2e8f0; color: #475569; border-radius: 12; padding: 11; margin: 2; text-align: center; font-weight: bold; }
+.bm-seg.exp-on { background-color: #e11d48; color: #ffffff; }
+.bm-seg.inc-on { background-color: #0d9488; color: #ffffff; }
+.bm-pill { background-color: #e2e8f0; color: #334155; border-radius: 20; padding: 8 14; margin: 3; font-size: 13; }
+.bm-pill.on { background-color: #4338ca; color: #ffffff; font-weight: bold; }
+.bm-cta { background-color: #0f766e; color: #ffffff; border-radius: 14; padding: 13; margin-top: 10; text-align: center; font-size: 16; font-weight: bold; }
+
+/* Liste des opérations */
+.bm-row { background-color: #ffffff; border-radius: 16; margin: 4 14; padding: 12; }
+.bm-row-title { font-size: 16; font-weight: bold; color: #1e293b; }
+.bm-row-sub { font-size: 12; color: #94a3b8; }
+.bm-plus { color: #0d9488; font-weight: bold; font-size: 16; vertical-align: center; }
+.bm-minus { color: #e11d48; font-weight: bold; font-size: 16; vertical-align: center; }
+
+/* Barre d'onglets */
+.bm-tabbar { background-color: #ffffff; border-top-width: 1; border-top-color: #e2e8f0; height: 66; }
+.bm-tab-icon { font-size: 22; text-align: center; margin-top: 8; opacity: 0.45; }
+.bm-tab-text { font-size: 11; text-align: center; color: #94a3b8; }
+.bm-tab.on .bm-tab-icon { opacity: 1; }
+.bm-tab-text.on { color: #0f766e; font-weight: bold; }

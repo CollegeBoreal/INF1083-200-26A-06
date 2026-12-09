@@ -1,0 +1,35 @@
+@if (market.currentArticle(); as article) {
+  <ScrollView><StackLayout class="body">
+    <sm-article-summary [article]="article" [photoIndex]="market.photoIndex"></sm-article-summary>
+    @if (article.photos.length > 1) {
+      <ScrollView orientation="horizontal"><StackLayout orientation="horizontal">
+        @for (image of article.photos; track image; let index = $index) {
+          <Image [src]="image" class="thumbnail" stretch="aspectFill" accessibilityRole="button" [accessibilityLabel]="'Photo ' + (index + 1)" (tap)="market.photoIndex = index"></Image>
+        }
+      </StackLayout></ScrollView>
+    }
+    <Label [text]="'Vendeur · ' + (article.own ? market.data().profile.name : article.seller || 'TerangaEco')" class="panel" textWrap="true"></Label>
+    <GridLayout columns="*,*">
+      <Button [text]="market.favorite(article.id) ? '♥ Favori' : '♡ Favori'" class="chip" (tap)="market.toggleFavorite(article.id)"></Button>
+      <Button col="1" text="Partager" class="chip" (tap)="share(article.name + ' · ' + market.price(article) + '\n' + article.desc)"></Button>
+    </GridLayout>
+    @if (article.own) {
+      <Button text="Modifier l’annonce" class="button" (tap)="market.edit(article)"></Button>
+      <Button [text]="article.sold ? 'Remettre en ligne' : article.type === 'Vente' ? 'Marquer comme vendu' : 'Marquer comme échangé'" class="outline" (tap)="market.markSold(article)"></Button>
+      <Button text="Supprimer l’annonce" class="text-button" (tap)="market.deleteArticle(article)"></Button>
+    } @else if (canContact(article)) {
+      <Button text="Contacter le vendeur" class="button" [isEnabled]="!contacting" (tap)="contact(article.id)"></Button>
+      <Button text="Profil du vendeur" class="outline" (tap)="showSeller(article)"></Button>
+      @if (seller) {
+        <StackLayout class="panel">
+          @if (seller.photo) { <Image [src]="seller.photo" class="avatar" stretch="aspectFill"></Image> }
+          <Label [text]="seller.name" class="bold" textWrap="true"></Label>
+          <Label [text]="seller.city" class="muted" textWrap="true"></Label>
+          <Label [text]="seller.bio" textWrap="true"></Label>
+        </StackLayout>
+      }
+    } @else {
+      <Label text="Annonce de démonstration · Messagerie indisponible" class="muted" textWrap="true"></Label>
+    }
+  </StackLayout></ScrollView>
+}

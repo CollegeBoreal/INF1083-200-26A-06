@@ -6,12 +6,12 @@ Carnet de campus organise les révisions par cours. L’étudiant peut ajouter u
 
 ## Les trois écrans
 
-Ces captures montrent l’aperçu web des trois onglets. Il reprend le service de révisions du projet et utilise le stockage local du navigateur. Les exemples affichés sont des données de démonstration.
+Captures des trois onglets de Carnet de campus sur un émulateur Android.
 
 | Cours | Ajouter | Révisions |
 | --- | --- | --- |
 | Liste des cours et nombre de révisions restantes | Choix du cours et saisie de la tâche | Tâches à faire et terminées, avec possibilité de rouvrir une tâche |
-| [![Liste des cours et compteur](images/apercu-01-cours.jpg)](images/apercu-01-cours.jpg) | [![Formulaire de nouvelle révision](images/apercu-02-ajouter.jpg)](images/apercu-02-ajouter.jpg) | [![Liste des révisions et leur état](images/apercu-03-revisions.jpg)](images/apercu-03-revisions.jpg) |
+| [![Liste des cours et compteur](images/01-cours.png)](images/01-cours.png) | [![Formulaire de nouvelle révision](images/02-ajouter.png)](images/02-ajouter.png) | [![Liste des révisions et leur état](images/03-revisions.png)](images/03-revisions.png) |
 
 ## Patron et dépendances
 
@@ -35,6 +35,6 @@ Dans Ajouter, choisir un cours et saisir une tâche. Dans Révisions, la marquer
 
 ## Vérification locale
 
-Le test du service couvre l’ajout, la validation, la réouverture et la relecture des révisions avec un stockage simulé. La vérification sur Android reste à faire.
+Le test du service couvre l’ajout, la validation, la réouverture et la relecture des révisions avec un stockage simulé. Le [test sur Android](https://github.com/zakariamamssi05/INF1083-200-26A-06/actions/runs/47214026458) a vérifié l’’ajout, la validation, le compteur et la réouverture d’’une révision après redémarrage.
 
 ![Résultats de la vérification](images/verification.png)

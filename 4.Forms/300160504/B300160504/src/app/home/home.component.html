@@ -1,0 +1,49 @@
+<ActionBar title="B300160504 - Inscription"></ActionBar>
+
+<ScrollView backgroundColor="#F3F5FA">
+  <StackLayout [formGroup]="signUpForm" padding="24">
+
+    <Label text="🏁 Club F1 - Inscription" fontSize="26" fontWeight="bold"
+           color="#1E3059" textAlignment="center" marginTop="10"></Label>
+    <Label text="Remplis le formulaire ci-dessous" fontSize="14" color="#71839E"
+           textAlignment="center" marginBottom="20"></Label>
+
+    <!-- Courriel -->
+    <Label text="Courriel *" fontWeight="bold" color="#1E3059"></Label>
+    <TextField formControlName="email" hint="nom@exemple.com" keyboardType="email"
+               autocorrect="false" autocapitalizationType="none"
+               backgroundColor="#FFFFFF" borderWidth="1" borderColor="#DCE4F0"
+               borderRadius="8" padding="10" marginTop="4"></TextField>
+    <Label *ngIf="email.value && email.invalid" text="Courriel invalide"
+           color="#EF4444" fontSize="12"></Label>
+
+    <!-- Nom d'utilisateur -->
+    <Label text="Nom d'utilisateur *" fontWeight="bold" color="#1E3059" marginTop="14"></Label>
+    <TextField formControlName="username" hint="Au moins 3 caractères"
+               autocorrect="false" autocapitalizationType="none"
+               backgroundColor="#FFFFFF" borderWidth="1" borderColor="#DCE4F0"
+               borderRadius="8" padding="10" marginTop="4"></TextField>
+    <Label *ngIf="username.value && username.invalid" text="Minimum 3 caractères"
+           color="#EF4444" fontSize="12"></Label>
+
+    <!-- Équipe préférée (facultatif) -->
+    <Label text="Équipe préférée" fontWeight="bold" color="#1E3059" marginTop="14"></Label>
+    <TextField formControlName="equipe" hint="ex. Ferrari"
+               backgroundColor="#FFFFFF" borderWidth="1" borderColor="#DCE4F0"
+               borderRadius="8" padding="10" marginTop="4"></TextField>
+
+    <!-- Boutons -->
+    <Button text="S'INSCRIRE" (tap)="onButtonTap()" [isEnabled]="signUpForm.valid"
+            [backgroundColor]="signUpForm.valid ? '#DD0031' : '#B8BFCC'" color="#FFFFFF"
+            fontWeight="bold" height="50" borderRadius="8" marginTop="24"></Button>
+    <Button text="EFFACER" (tap)="onReset()" backgroundColor="#E8EEFA" color="#1E3059"
+            height="45" borderRadius="8" marginTop="10"></Button>
+
+    <!-- Résultat -->
+    <Label [text]="message" fontSize="15" fontWeight="bold" color="#16A34A"
+           textAlignment="center" textWrap="true" marginTop="18"></Label>
+    <Label text="Le courriel et l'utilisateur s'affichent aussi dans la console."
+           fontSize="11" color="#94A3B8" textAlignment="center" textWrap="true" marginTop="6"></Label>
+
+  </StackLayout>
+</ScrollView>

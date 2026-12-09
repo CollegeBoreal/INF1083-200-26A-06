@@ -1,0 +1,12 @@
+@if (article(); as article) {
+  @if (article.photos.length) {
+    <Image [src]="article.photos[photoIndex()]" class="detail-image" stretch="aspectFit"></Image>
+  }
+  <Label [text]="article.name" class="detail-title" textWrap="true"></Label>
+  <Label [text]="market.price(article)" class="detail-price"></Label>
+  <Label [text]="article.state + ' · ' + article.cat + ' · ' + article.city" class="muted" textWrap="true"></Label>
+  @if (article.size) { <Label [text]="'Taille ou dimensions · ' + article.size" class="muted" textWrap="true"></Label> }
+  @if (article.sold) { <Label [text]="article.type === 'Vente' ? 'Vendu' : 'Échangé'" class="badge" horizontalAlignment="left"></Label> }
+  <Label text="Description" class="section-title section"></Label>
+  <Label [text]="article.desc" class="description" textWrap="true"></Label>
+}

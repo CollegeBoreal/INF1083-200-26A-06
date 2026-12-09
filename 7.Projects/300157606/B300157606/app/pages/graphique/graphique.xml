@@ -1,0 +1,47 @@
+
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo">
+
+    <ActionBar title="ArtizaNova - Graphique"
+               backgroundColor="#05091C"
+               color="#FFD700" />
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                   width="180"
+                   height="180"
+                   stretch="aspectFit" />
+
+            <Label text="Graphique mathématique"
+                   class="slogan"
+                   textWrap="true" />
+
+            <Label id="formule"
+                   color="#FFFFFF"
+                   fontSize="18"
+                   textAlignment="center"
+                   textWrap="true" />
+
+            <WebView id="graphique"
+                     height="350"
+                     marginTop="20"
+                     marginBottom="20" />
+
+            <Label text="Représentation graphique de votre fonction"
+                   class="subtitle"
+                   textWrap="true" />
+
+            <Button text="Transformer en art"
+                    tap="transformerArt"
+                    class="menu-button gold" />
+
+            <Button text="Retour à Math Studio"
+                    tap="retour"
+                    class="menu-button green" />
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>

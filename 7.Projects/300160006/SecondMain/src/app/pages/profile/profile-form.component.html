@@ -1,0 +1,8 @@
+<ScrollView><StackLayout class="body">
+  <Image [src]="profile.draftProfile.photo" class="avatar large-avatar" stretch="aspectFill"></Image>
+  <Button text="Modifier ma photo" class="outline" (tap)="profile.profilePhoto()"></Button>
+  <Label text="Nom" class="field-label"></Label><TextField class="input" [(ngModel)]="profile.draftProfile.name"></TextField>
+  <Label text="Localisation" class="field-label"></Label><TextField class="input" [(ngModel)]="profile.draftProfile.city"></TextField>
+  <Label text="À propos de moi" class="field-label"></Label><TextView class="input area" [(ngModel)]="profile.draftProfile.bio"></TextView>
+  <Button text="Enregistrer mon profil" class="button" (tap)="profile.saveProfile()"></Button>
+</StackLayout></ScrollView>

@@ -1,0 +1,27 @@
+@for (post of items(); track post.id) {
+  <StackLayout class="post">
+    <GridLayout columns="44,*,44" class="post-header">
+      @if (post.own || post.avatar) {
+        <Image [src]="post.own ? community.data().profile.photo : post.avatar" class="avatar" stretch="aspectFill"></Image>
+      } @else { <GridLayout class="avatar placeholder"><Image [src]="icon('person')" class="line-icon"></Image></GridLayout> }
+      <StackLayout col="1" verticalAlignment="center">
+        <Label [text]="community.postAuthor(post)" class="bold"></Label>
+        <Label [text]="post.topic + ' · ' + community.postDate(post)" class="muted"></Label>
+      </StackLayout>
+      <Button col="2" text="⋯" class="icon-button" accessibilityLabel="Options de publication" (tap)="community.postOptions(post)"></Button>
+    </GridLayout>
+    @if (post.photo) { <Image [src]="post.photo" class="feed-image" stretch="aspectFill"></Image> }
+    <GridLayout columns="48,*,76,44">
+      <Button [text]="(post.liked ? '♥ ' : '♡ ') + post.likes" class="text-button" accessibilityLabel="Réagir" (tap)="community.like(post)"></Button>
+      <Button col="1" [text]="post.comments.length + ' Commentaire(s)'" class="text-button" (tap)="community.openComments.set(community.openComments() === post.id ? undefined : post.id)"></Button>
+      <Button col="2" text="Partager" class="text-button" (tap)="share(community.postAuthor(post) + ' · ' + post.topic + '\n' + post.text)"></Button>
+      <Button col="3" [text]="post.saved ? '✓' : '＋'" class="text-button" [accessibilityLabel]="post.saved ? 'Retirer des inspirations' : 'Enregistrer dans mes inspirations'" (tap)="community.bookmark(post)"></Button>
+    </GridLayout>
+    <Label [text]="post.text" class="description" textWrap="true"></Label>
+    @if (post.advice) { <Label text="Demande de conseils" class="muted"></Label> }
+    @if (community.openComments() === post.id) {
+      @for (commentText of post.comments; track $index) { <Label [text]="commentText" class="muted comment" textWrap="true"></Label> }
+      <Button text="Ajouter un commentaire" class="outline" (tap)="community.comment(post)"></Button>
+    }
+  </StackLayout>
+} @empty { <Label text="Aucune publication à afficher." class="empty"></Label> }

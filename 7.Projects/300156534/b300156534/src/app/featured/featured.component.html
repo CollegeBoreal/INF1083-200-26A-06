@@ -1,127 +1,79 @@
 <ActionBar class="action-bar">
-    <NavigationButton visibility="hidden"></NavigationButton>
-    <GridLayout columns="50, *">
-        <Label class="action-bar-title"
-               text="Mes favoris"
-               colSpan="2">
-        </Label>
-        <Label class="fas"
-               text="&#xf0c9;"
-               (tap)="onDrawerButtonTap()">
-        </Label>
-    </GridLayout>
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Guide local" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
 </ActionBar>
 
-<ScrollView backgroundColor="#F1F5F9">
-
-    <StackLayout>
-
-        <StackLayout backgroundColor="#0F766E" padding="20">
-
-            <Label text="Mes favoris"
-                fontSize="24"
-                fontWeight="bold"
-                color="white">
-            </Label>
-
-            <Label text="Choisissez vos destinations préférées"
-                color="white"
-                textWrap="true">
-            </Label>
-
+<ScrollView>
+  <StackLayout class="page__content">
+    <StackLayout class="gps-banner">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label text="GUIDE LOCAL • DISTANCES INDICATIVES" class="gps-badge"></Label>
+          <Label [text]="selectedCity.name" class="gps-city"></Label>
+          <Label [text]="selectedCity.coords" class="gps-coords"></Label>
         </StackLayout>
+        <Label col="1" class="fas gps-icon" text="&#xf3c5;"></Label>
+      </GridLayout>
 
-        <Label text="Destinations disponibles"
-            fontSize="18"
-            fontWeight="bold"
-            margin="15"
-            color="#0F766E">
-        </Label>
-
-        <StackLayout *ngFor="let item of destinations"
-            backgroundColor="white"
-            margin="10"
-            padding="10"
-            borderRadius="15">
-
-            <GridLayout columns="60, *, 80">
-
-                <Image col="0"
-                    [src]="item.flag"
-                    width="50">
-                </Image>
-
-                <StackLayout col="1" padding="10">
-
-                    <Label [text]="item.name"
-                        fontWeight="bold"
-                        color="#0F766E">
-                    </Label>
-
-                    <Label [text]="item.city"
-                        color="#64748B">
-                    </Label>
-
-                </StackLayout>
-
-                <Button col="2"
-                    text="Ajouter"
-                    backgroundColor="#0F766E"
-                    color="white"
-                    fontSize="12"
-                    borderRadius="8"
-                    (tap)="ajouterFavori(item)">
-                </Button>
-
-            </GridLayout>
-
-        </StackLayout>
-
-        <Label text="Mes destinations favorites"
-            fontSize="18"
-            fontWeight="bold"
-            margin="15"
-            color="#0F766E">
-        </Label>
-
-        <Label *ngIf="favoris.length === 0"
-            text="Aucun favori pour le moment"
-            margin="15"
-            color="#64748B">
-        </Label>
-
-        <StackLayout *ngFor="let item of favoris"
-            backgroundColor="white"
-            margin="10"
-            padding="10"
-            borderRadius="15">
-
-            <GridLayout columns="60, *, 90">
-
-                <Image col="0"
-                    [src]="item.flag"
-                    width="50">
-                </Image>
-
-                <Label col="1"
-                    [text]="item.name"
-                    verticalAlignment="center"
-                    color="#0F766E">
-                </Label>
-
-                <Button col="2"
-                    text="Supprimer"
-                    backgroundColor="#DC2626"
-                    color="white"
-                    fontSize="11"
-                    borderRadius="8"
-                    (tap)="supprimerFavori(item)">
-                </Button>
-
-            </GridLayout>
-
-        </StackLayout>
-
+      <StackLayout orientation="horizontal" class="city-switcher">
+        <Button
+          *ngFor="let city of cities"
+          [text]="city.short"
+          class="city-btn"
+          [class.city-btn-active]="selectedCity.name === city.name"
+          (tap)="onSelectCity(city)"
+        ></Button>
+      </StackLayout>
     </StackLayout>
 
+    <Label text="Rayon d'exploration" class="section-label"></Label>
+    <GridLayout columns="*, *, *" class="radius-row">
+      <Label
+        col="0"
+        text="2 km"
+        class="chip"
+        [class.chip-active]="maxRadius === 2"
+        (tap)="onSelectRadius(2)"
+      ></Label>
+      <Label
+        col="1"
+        text="5 km"
+        class="chip"
+        [class.chip-active]="maxRadius === 5"
+        (tap)="onSelectRadius(5)"
+      ></Label>
+      <Label
+        col="2"
+        text="15 km"
+        class="chip"
+        [class.chip-active]="maxRadius === 15"
+        (tap)="onSelectRadius(15)"
+      ></Label>
+    </GridLayout>
+
+    <Label
+      [text]="'Lieux à moins de ' + maxRadius + ' km (' + nearbyPlaces.length + ')'"
+      class="section-label"
+    ></Label>
+
+    <StackLayout *ngFor="let place of nearbyPlaces" class="place-card">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="place.name" class="place-title"></Label>
+          <Label [text]="place.type + ' • ' + place.walkTime" class="place-sub"></Label>
+        </StackLayout>
+        <Label col="1" [text]="place.distanceKm + ' km'" class="dist-badge"></Label>
+      </GridLayout>
+    </StackLayout>
+
+    <Label
+      *ngIf="nearbyPlaces.length === 0"
+      text="Aucun lieu dans ce rayon. Augmente la distance à 5 km ou 15 km."
+      class="empty-msg"
+      textWrap="true"
+    ></Label>
+  </StackLayout>
 </ScrollView>

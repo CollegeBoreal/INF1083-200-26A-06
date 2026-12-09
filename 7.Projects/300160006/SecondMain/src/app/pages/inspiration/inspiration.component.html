@@ -1,0 +1,16 @@
+<ScrollView><StackLayout class="body">
+  <GridLayout columns="*,*">
+    <Button text="Ma garde-robe" class="button" (tap)="navigation.open('Ma garde-robe')"></Button>
+    <Button col="1" text="Mon espace déco" class="outline" (tap)="navigation.open('Mon espace déco')"></Button>
+  </GridLayout>
+  <GridLayout columns="*,auto" class="section"><Label text="Idées de tenues" class="section-title"></Label><Button col="1" text="Voir tout ›" class="text-button" (tap)="navigation.open('Ma garde-robe')"></Button></GridLayout>
+  <GridLayout columns="*,*">
+    <Image [src]="photo('outfit1')" class="inspiration-image" stretch="aspectFill" accessibilityLabel="Tenue crème et jean" (tap)="navigation.open('Ma garde-robe')"></Image>
+    <Image col="1" [src]="photo('outfit2')" class="inspiration-image" stretch="aspectFill" accessibilityLabel="Tenue brun et sable" (tap)="navigation.open('Ma garde-robe')"></Image>
+  </GridLayout>
+  <GridLayout columns="*,auto" class="section"><Label text="Idées déco" class="section-title"></Label><Button col="1" text="Voir tout ›" class="text-button" (tap)="navigation.open('Mon espace déco')"></Button></GridLayout>
+  <GridLayout columns="*,*">
+    <Image [src]="photo('bedroom')" class="inspiration-image short" stretch="aspectFill" accessibilityLabel="Chambre minimaliste" (tap)="navigation.open('Mon espace déco'); inspiration.roomStyle.set('Minimaliste')"></Image>
+    <Image col="1" [src]="photo('plants')" class="inspiration-image short" stretch="aspectFill" accessibilityLabel="Salon bohème" (tap)="navigation.open('Mon espace déco'); inspiration.roomStyle.set('Bohème')"></Image>
+  </GridLayout>
+</StackLayout></ScrollView>

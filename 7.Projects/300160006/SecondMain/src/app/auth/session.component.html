@@ -1,0 +1,23 @@
+@if (auth.loading()) {
+  <GridLayout class="page"><ActivityIndicator busy="true"></ActivityIndicator></GridLayout>
+} @else if (auth.account()) {
+  <!-- Le cadre et ses états d’écran sont recréés après chaque déconnexion. -->
+  <sm-second-main></sm-second-main>
+} @else {
+  <GridLayout rows="auto,*" class="page">
+    <GridLayout columns="44,*" class="header">
+      @if (navigation.screen() !== 'login') {
+        <Button text="‹" class="icon-button" accessibilityLabel="Retour à la connexion"
+          [isEnabled]="!auth.busy()" (tap)="navigation.set('login')"></Button>
+      }
+      <Label col="1" text="TerangaEco" class="brand auth-brand"></Label>
+    </GridLayout>
+    <GridLayout row="1">
+      @switch (navigation.screen()) {
+        @case ('register') { <sm-register></sm-register> }
+        @case ('forgot-password') { <sm-forgot-password></sm-forgot-password> }
+        @default { <sm-login></sm-login> }
+      }
+    </GridLayout>
+  </GridLayout>
+}

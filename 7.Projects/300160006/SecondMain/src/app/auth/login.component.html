@@ -1,0 +1,20 @@
+<ScrollView><StackLayout class="body auth-body">
+  <Label text="Connexion" class="title auth-title"></Label>
+  <Label [text]="auth.serverMode ? 'Connexion au serveur TerangaEco' : 'Mode démonstration · comptes fictifs sur cet appareil.'" class="muted auth-intro" textWrap="true"></Label>
+  <Label text="Adresse courriel" class="field-label"></Label>
+  <TextField class="input" hint="Adresse courriel" keyboardType="email" autocorrect="false"
+    autocapitalizationType="none" [(ngModel)]="email"></TextField>
+  <sm-password-field [(value)]="password"></sm-password-field>
+  @if (error()) { <Label [text]="error()" class="auth-error" textWrap="true"></Label> }
+  <Button text="Se connecter" class="button" [isEnabled]="!auth.busy()" (tap)="submit()"></Button>
+  <GridLayout columns="*,*">
+    <Button text="Mot de passe oublié" class="text-button auth-link" [isEnabled]="!auth.busy()" (tap)="navigation.set('forgot-password')"></Button>
+    <Button col="1" text="Créer un compte" class="text-button auth-link" [isEnabled]="!auth.busy()" (tap)="navigation.set('register')"></Button>
+  </GridLayout>
+  @if (!auth.serverMode) { <StackLayout class="panel">
+    <Label text="Comptes de démonstration" class="field-label"></Label>
+    <Label text="L’espace d’origine contient les données déjà présentes sur cet appareil." class="muted" textWrap="true"></Label>
+    <Button text="Ouvrir · Espace d’origine" class="outline" [isEnabled]="!auth.busy()" (tap)="useDemo('local@secondmain.test')"></Button>
+    <Button text="Ouvrir · Camille" class="outline" [isEnabled]="!auth.busy()" (tap)="useDemo('camille@secondmain.test')"></Button>
+  </StackLayout> }
+</StackLayout></ScrollView>

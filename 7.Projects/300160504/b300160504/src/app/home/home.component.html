@@ -1,0 +1,45 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="collapsed"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label col="0" text="☰" fontSize="24" textAlignment="center" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="F1 Paddock" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView backgroundColor="#15151E">
+  <StackLayout padding="20">
+
+    <!-- Bannière avec animation CSS -->
+    <GridLayout height="140" backgroundColor="#E10600" borderRadius="16">
+      <Label text="🏎️" class="voiture" fontSize="56" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Label [text]="'Bienvenue, ' + nom + ' 👋'" fontSize="24" fontWeight="bold" color="#FFFFFF"
+           marginTop="20" textWrap="true"></Label>
+    <Label [text]="equipe ? 'Ton écurie préférée : ' + equipe : 'Choisis ton écurie préférée dans Mon profil'"
+           fontSize="14" color="#B0B0C0" textWrap="true" marginTop="4"></Label>
+
+    <!-- Raccourcis vers les pages -->
+    <GridLayout columns="*, 12, *" rows="auto, 12, auto" marginTop="24">
+      <StackLayout row="0" col="0" class="tuile" (tap)="aller('/browse')">
+        <Label text="🏆" fontSize="32"></Label>
+        <Label text="Classement" class="tuile-titre"></Label>
+      </StackLayout>
+      <StackLayout row="0" col="2" class="tuile" (tap)="aller('/search')">
+        <Label text="📅" fontSize="32"></Label>
+        <Label text="Calendrier" class="tuile-titre"></Label>
+      </StackLayout>
+      <StackLayout row="2" col="0" class="tuile" (tap)="aller('/featured')">
+        <Label text="❓" fontSize="32"></Label>
+        <Label text="Quiz F1" class="tuile-titre"></Label>
+      </StackLayout>
+      <StackLayout row="2" col="2" class="tuile" (tap)="aller('/settings')">
+        <Label text="👤" fontSize="32"></Label>
+        <Label text="Mon profil" class="tuile-titre"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Label text="Données en direct : API Jolpica F1" fontSize="11" color="#6E6E80"
+           textAlignment="center" marginTop="24"></Label>
+  </StackLayout>
+</ScrollView>

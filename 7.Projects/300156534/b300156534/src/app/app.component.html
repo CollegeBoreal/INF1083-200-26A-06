@@ -1,4 +1,4 @@
-﻿<RadSideDrawer [drawerTransition]="sideDrawerTransition">
+<RadSideDrawer [drawerTransition]="sideDrawerTransition">
 
   <GridLayout tkDrawerContent rows="auto, *" class="nt-drawer__content">
 
@@ -65,23 +65,19 @@
           (tap)="onNavItemTap('/featured')">
 
           <Label col="0" text="&#xf004;" class="nt-icon fas"></Label>
-          <Label col="1" text="Mes favoris" class="p-r-10"></Label>
+          <Label col="1" text="Guide local" class="p-r-10"></Label>
 
         </GridLayout>
 
-        <StackLayout class="hr"></StackLayout>
-
-        <GridLayout
-          columns="auto, *"
-          class="nt-drawer__list-item"
-          [class.-selected]="isComponentSelected('/settings')"
-          (tap)="onNavItemTap('/settings')">
-
-          <Label col="0" text="&#xf3c5;" class="nt-icon fas"></Label>
-          <Label col="1" text="Ma localisation" class="p-r-10"></Label>
-
+        <GridLayout columns="auto, *" class="nt-drawer__list-item" [class.-selected]="isComponentSelected('/saved')" (tap)="onNavItemTap('/saved')">
+          <Label col="0" text="&#xf004;" class="nt-icon fas"></Label><Label col="1" text="Mes favoris" class="p-r-10"></Label>
         </GridLayout>
-
+        <GridLayout columns="auto, *" class="nt-drawer__list-item" [class.-selected]="isComponentSelected('/settings')" (tap)="onNavItemTap('/settings')">
+          <Label col="0" text="&#xf3c5;" class="nt-icon fas"></Label><Label col="1" text="GPS et météo" class="p-r-10"></Label>
+        </GridLayout>
+        <GridLayout columns="auto, *" class="nt-drawer__list-item" [class.-selected]="isComponentSelected('/budget')" (tap)="onNavItemTap('/budget')">
+          <Label col="0" text="&#xf1ec;" class="nt-icon fas"></Label><Label col="1" text="Budget voyage" class="p-r-10"></Label>
+        </GridLayout>
       </StackLayout>
 
     </ScrollView>

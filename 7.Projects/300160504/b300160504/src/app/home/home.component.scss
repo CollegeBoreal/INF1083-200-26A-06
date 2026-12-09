@@ -1,0 +1,25 @@
+// Animation CSS : la voiture traverse la bannière de gauche à droite, sans arrêt
+@keyframes course {
+  0%   { transform: translate(-60, 0); }
+  100% { transform: translate(360, 0); }
+}
+
+.voiture {
+  animation-name: course;
+  animation-duration: 2.5s;
+  animation-iteration-count: infinite;
+}
+
+.tuile {
+  background-color: #2A2A38;
+  border-radius: 14;
+  padding: 18;
+  text-align: center;
+}
+
+.tuile-titre {
+  color: #FFFFFF;
+  font-size: 15;
+  font-weight: bold;
+  margin-top: 6;
+}

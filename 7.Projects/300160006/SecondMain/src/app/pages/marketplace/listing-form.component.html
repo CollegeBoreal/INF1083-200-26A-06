@@ -1,0 +1,39 @@
+<ScrollView><StackLayout class="body">
+  @if (market.preview) {
+    <sm-article-summary [article]="market.draft" [photoIndex]="0"></sm-article-summary>
+    <ScrollView orientation="horizontal"><StackLayout orientation="horizontal">
+      @for (image of market.draft.photos; track image) { <Image [src]="image" class="thumbnail" stretch="aspectFill"></Image> }
+    </StackLayout></ScrollView>
+    <Button [text]="market.draftId ? 'Enregistrer les modifications' : 'Publier mon annonce'" class="button" (tap)="market.publish()"></Button>
+    <Button text="Revenir au formulaire" class="outline" (tap)="navigation.back()"></Button>
+  } @else {
+    <GridLayout class="photo-prompt" accessibilityRole="button" accessibilityLabel="Ajouter des photos" (tap)="market.listingPhoto()">
+      <StackLayout verticalAlignment="center">
+        <Image [src]="icon('camera')" class="camera-icon"></Image>
+        <Label text="Ajouter des photos" class="bold centered"></Label>
+        <Label text="Appareil photo ou galerie" class="muted centered"></Label>
+      </StackLayout>
+    </GridLayout>
+    <ScrollView orientation="horizontal"><StackLayout orientation="horizontal">
+      @for (image of market.draft.photos; track image) {
+        <StackLayout><Image [src]="image" class="thumbnail" stretch="aspectFill"></Image><Button text="Retirer" class="text-button" (tap)="market.removeDraftPhoto(image)"></Button></StackLayout>
+      }
+    </StackLayout></ScrollView>
+    <Label text="Nom de l’article *" class="field-label"></Label><TextField hint="Ex. Veste en jean" class="input" [(ngModel)]="market.draft.name"></TextField>
+    <Label text="Description *" class="field-label"></Label><TextView hint="Décrivez votre article…" class="input area" [(ngModel)]="market.draft.desc"></TextView>
+    <GridLayout columns="*,1.4*"><Label text="Catégorie" class="field-label"></Label><Button col="1" [text]="market.draft.cat + ' ⌄'" class="field-button" (tap)="market.listingOption('cat')"></Button></GridLayout>
+    <GridLayout columns="*,1.4*"><Label text="État de l’article" class="field-label"></Label><Button col="1" [text]="market.draft.state + ' ⌄'" class="field-button" (tap)="market.listingOption('state')"></Button></GridLayout>
+    <Label text="Type de transaction" class="field-label"></Label>
+    <GridLayout columns="*,*">
+      @for (type of market.transactions; track type; let col = $index) {
+        <Button [col]="col" [text]="type" class="chip" [class.active]="market.draft.type === type" (tap)="market.draft.type = type"></Button>
+      }
+    </GridLayout>
+    @if (market.draft.type === 'Vente') {
+      <Label text="Prix (CAD) *" class="field-label"></Label><TextField hint="Ex. 20,00" keyboardType="decimal" class="input" [(ngModel)]="market.draftPrice"></TextField>
+    }
+    <Label text="Localisation *" class="field-label"></Label><TextField hint="Ville ou secteur" class="input" [(ngModel)]="market.draft.city"></TextField>
+    <Label text="Taille ou dimensions" class="field-label"></Label><TextField hint="Ex. M ou 45 × 35 cm" class="input" [(ngModel)]="market.draft.size"></TextField>
+    <Button text="Prévisualiser mon annonce" class="button" (tap)="market.review()"></Button>
+  }
+</StackLayout></ScrollView>

@@ -1,0 +1,58 @@
+﻿<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo">
+
+    <ActionBar title="ArtizaNova - Galerie"
+        backgroundColor="#05091C"
+        color="#FFD700"/>
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                width="180"
+                height="180"
+                stretch="aspectFit"/>
+
+            <Label text="Galerie ArtizaNova"
+                class="slogan"/>
+
+            <Label text="Votre univers artistique personnel"
+                class="subtitle"
+                textWrap="true"/>
+
+            <Label text="Mes créations"
+                color="#FFD700"
+                fontSize="22"
+                marginTop="25"
+                textAlignment="center"/>
+
+            <Label id="message"
+                text="Aucune création enregistrée."
+                color="#FFFFFF"
+                textAlignment="center"
+                textWrap="true"
+                marginTop="20"/>
+
+            <StackLayout id="listeCreations"
+                marginTop="20"/>
+
+            <Button text="Actualiser la galerie"
+                tap="actualiser"
+                class="menu-button green"/>
+
+            <Button text="Supprimer toutes les créations"
+                tap="supprimerTout"
+                class="menu-button red"/>
+
+            <Button text="Retour à l'accueil"
+                tap="retour"
+                class="menu-button gold"/>
+
+            <Label text="ArtizaNova - Votre imagination sans limites"
+                class="footer"
+                textWrap="true"
+                marginTop="20"/>
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>

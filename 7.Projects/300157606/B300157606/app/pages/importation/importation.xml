@@ -1,0 +1,62 @@
+﻿<Page xmlns="http://schemas.nativescript.org/tns.xsd">
+
+    <ActionBar title="ArtizaNova - Importation"
+               backgroundColor="#05091C"
+               color="#FFD700"/>
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                   width="180"
+                   height="180"
+                   stretch="aspectFit"/>
+
+            <Label text="Importation artistique"
+                   class="slogan"
+                   textWrap="true"/>
+
+            <Label text="Transformez vos photos en art"
+                   class="subtitle"
+                   textWrap="true"/>
+
+            <Button text="Importer une image"
+                    tap="importerImage"
+                    class="menu-button green"/>
+
+            <Image id="photo"
+                   height="250"
+                   stretch="aspectFit"/>
+
+            <Label id="information"
+                   text="Selectionnez une image."
+                   color="#FFFFFF"
+                   textWrap="true"/>
+
+            <Button text="Extraire les couleurs"
+                    tap="extraireCouleurs"
+                    class="menu-button white"/>
+
+            <Button text="Transformer en art"
+                    tap="transformerImage"
+                    class="menu-button red"/>
+
+            <WebView id="creation"
+                     height="350"/>
+
+            <Button text="Enregistrer la creation"
+                    tap="enregistrerImage"
+                    class="menu-button gold"/>
+
+            <Button text="Partager la creation"
+                    tap="partagerImage"
+                    class="menu-button white"/>
+
+            <Button text="Retour"
+                    tap="retour"
+                    class="menu-button gold"/>
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>

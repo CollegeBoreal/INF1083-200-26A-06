@@ -1,0 +1,126 @@
+
+<Page xmlns="http://schemas.nativescript.org/tns.xsd">
+
+    <ActionBar title="ArtizaNova - Dictionnaire"
+               backgroundColor="#05091C"
+               color="#FFD700" />
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                   width="180"
+                   height="180"
+                   stretch="aspectFit" />
+
+            <Label text="Dictionnaire ArtizaNova"
+                   class="slogan"
+                   textWrap="true" />
+
+            <Label text="Découvrez le sens des mots et leur univers mathématique"
+                   class="subtitle"
+                   textWrap="true" />
+
+            <Label text="Rechercher un mot"
+                   color="#FFD700"
+                   fontSize="18"
+                   marginTop="20" />
+
+            <TextField id="recherche"
+                       hint="Exemple : Yema, Algérie, Amour"
+                       color="#FFFFFF"
+                       placeholderColor="#AAAAAA"
+                       backgroundColor="#151B35"
+                       autocorrect="false"
+                       padding="15"
+                       marginBottom="15" />
+
+            <Button text="Rechercher"
+                    tap="rechercher"
+                    class="menu-button green" />
+
+            <Label id="mot"
+                   text="Mot recherché"
+                   color="#FFD700"
+                   fontSize="22"
+                   textAlignment="center"
+                   textWrap="true"
+                   marginTop="15" />
+
+            <Label id="categorie"
+                   text=""
+                   color="#00D500"
+                   fontSize="16"
+                   textAlignment="center"
+                   textWrap="true" />
+
+            <Label text="Signification"
+                   color="#FFD700"
+                   fontSize="18"
+                   marginTop="20" />
+
+            <Label id="definition"
+                   text="La définition apparaîtra ici."
+                   color="#FFFFFF"
+                   backgroundColor="#151B35"
+                   padding="15"
+                   textWrap="true" />
+
+            <Label text="Origine"
+                   color="#FFD700"
+                   fontSize="18"
+                   marginTop="15" />
+
+            <Label id="origine"
+                   text=""
+                   color="#FFFFFF"
+                   textWrap="true" />
+
+            <Label text="Équation mathématique"
+                   color="#FFD700"
+                   fontSize="18"
+                   marginTop="20" />
+
+            <Label id="equation"
+                   text=""
+                   color="#FFFFFF"
+                   backgroundColor="#151B35"
+                   padding="15"
+                   textWrap="true"
+                   marginBottom="20" />
+
+            <Button text="Afficher le graphique"
+                    tap="afficherGraphique"
+                    class="menu-button white" />
+
+            <Button text="Transformer en art"
+                    tap="transformerArt"
+                    class="menu-button red" />
+
+            <Button text="Afficher tous les mots"
+                    tap="afficherTous"
+                    class="menu-button gold" />
+
+            <Label id="listeMots"
+                   text=""
+                   color="#FFFFFF"
+                   textWrap="true"
+                   marginBottom="15" />
+
+            <Button text="Effacer"
+                    tap="effacer"
+                    class="menu-button white" />
+
+            <Button text="Retour à l'accueil"
+                    tap="retour"
+                    class="menu-button gold" />
+
+            <Label text="ArtizaNova - Culture, Mathématiques et Art"
+                   class="footer"
+                   textWrap="true"
+                   marginTop="15" />
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>

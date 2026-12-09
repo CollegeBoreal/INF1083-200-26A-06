@@ -6,14 +6,141 @@
   </GridLayout>
 </ActionBar>
 
-<StackLayout class="page__content">
-  <Label text="Travel Explorer" class="titre"></Label>
+<ScrollView>
+  <StackLayout class="page__content">
+    <GridLayout columns="*, auto" class="header-row">
+      <StackLayout col="0">
+        <Label text="Travel Explorer" class="titre"></Label>
+        <Label text="Explorez le monde" class="description"></Label>
+      </StackLayout>
 
-  <Label text="Explorez le monde" class="description"></Label>
+      <StackLayout col="1" class="fav-counter" (tap)="onToggleShowOnlyFavorites()">
+        <Label
+          class="fas fav-counter-icon"
+          [class.fav-active]="favorites.length > 0"
+          text="&#xf004;"
+        ></Label>
+        <Label
+          [text]="favorites.length + ' favori' + (favorites.length > 1 ? 's' : '')"
+          class="fav-counter-text"
+        ></Label>
+      </StackLayout>
+    </GridLayout>
 
-  <Label class="page__content-icon fas" text="&#xf0ac;"></Label>
+    <Label
+      class="page__content-icon fas globe-icon"
+      [class.spin-anim]="isAnimating"
+      text="&#xf0ac;"
+      (tap)="onAnimateGlobe()"
+    ></Label>
 
-  <Button text="Découvrir les destinations" class="background"></Button>
+    <Button text="Rechercher une ville ou un pays" class="btn-secondary" (tap)="openSearch()"></Button>
+    <Label text="Filtrer par style" class="section-label"></Label>
+    <ScrollView orientation="horizontal" class="chips-scroll">
+      <StackLayout orientation="horizontal" class="chips-row">
+        <Label
+          *ngFor="let cat of categories"
+          [text]="cat"
+          class="chip"
+          [class.chip-active]="selectedCategory === cat"
+          (tap)="onSelectCategory(cat)"
+        ></Label>
+      </StackLayout>
+    </ScrollView>
 
-  <Label text="Animation déclarative CSS" class="description"></Label>
-</StackLayout>
+    <StackLayout *ngIf="selectedDestination; else emptyState" class="card">
+      <GridLayout columns="*, auto" class="card-top">
+        <Label
+          col="0"
+          [text]="'DESTINATION ' + (currentIndex + 1) + ' / ' + filteredDestinations.length"
+          class="card-badge"
+        ></Label>
+        <Label
+          col="1"
+          class="fas heart-btn"
+          [class.fav-active]="isFavorite(selectedDestination.name)"
+          text="&#xf004;"
+          (tap)="onToggleFavorite(selectedDestination.name)"
+        ></Label>
+      </GridLayout>
+
+      <Label [text]="selectedDestination.name" class="card-title"></Label>
+      <Label
+        [text]="selectedDestination.country + ' • ' + selectedDestination.category"
+        class="card-subtitle"
+      ></Label>
+
+      <GridLayout columns="*, *" class="meta-row">
+        <Label
+          col="0"
+          [text]="'⏱ ' + selectedDestination.duration"
+          class="meta-pill"
+        ></Label>
+        <Label
+          col="1"
+          [text]="'💳 ' + selectedDestination.budget"
+          class="meta-pill"
+        ></Label>
+      </GridLayout>
+
+      <Label
+        [text]="selectedDestination.description"
+        class="card-desc"
+        textWrap="true"
+      ></Label>
+
+      <StackLayout class="highlight-box">
+        <Label text="À ne pas manquer :" class="highlight-title"></Label>
+        <Label
+          [text]="selectedDestination.highlight"
+          class="highlight-text"
+          textWrap="true"
+        ></Label>
+      </StackLayout>
+    </StackLayout>
+
+    <ng-template #emptyState>
+      <StackLayout class="card empty-card">
+        <Label class="fas empty-icon" text="&#xf004;"></Label>
+        <Label text="Aucun favori pour le moment" class="card-title"></Label>
+        <Label
+          text="Appuie sur le cœur d'une destination pour l'ajouter à ta liste."
+          class="card-desc"
+          textWrap="true"
+        ></Label>
+        <Button
+          text="Voir toutes les destinations"
+          class="btn-secondary"
+          (tap)="onResetFilter()"
+        ></Button>
+      </StackLayout>
+    </ng-template>
+
+    <GridLayout *ngIf="filteredDestinations.length > 1" columns="*, *" class="nav-buttons">
+      <Button
+        col="0"
+        text="← Précédente"
+        class="btn-secondary btn-half-left"
+        (tap)="onPrevDestination()"
+      ></Button>
+      <Button
+        col="1"
+        text="Suivante →"
+        class="btn-secondary btn-half-right"
+        (tap)="onNextDestination()"
+      ></Button>
+    </GridLayout>
+
+    <Button
+      text="Découvrir toutes les destinations"
+      class="background"
+      (tap)="onDiscoverTap()"
+    ></Button>
+
+    <Label
+      text="Astuce : tape sur le globe pour déclencher l'animation CSS"
+      class="description anim-label"
+      textWrap="true"
+    ></Label>
+  </StackLayout>
+</ScrollView>

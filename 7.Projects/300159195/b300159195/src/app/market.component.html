@@ -1,0 +1,588 @@
+<GridLayout rows="auto,auto,*,auto" class="page">
+  <GridLayout row="0" columns="auto,*,auto,auto" class="top">
+    @if (!primary) {
+      <Image class="iconButton" [src]="icon('back')" (tap)="back()" accessibilityLabel="Retour"></Image>
+    } @else if (screen === 'explore') {
+      <Image class="brandIcon" [src]="icon('tag', 'on')"></Image>
+    }
+    <Label
+      col="1"
+      [class]="screen === 'explore' ? 'brand' : 'heading'"
+      [text]="screen === 'publish' && editor?.id ? 'Modifier' : titles[screen]"
+    ></Label>
+    @if (screen === 'explore') {
+      <GridLayout col="3" class="headerAction" (tap)="inbox()" accessibilityLabel="Messages">
+        <Image width="23" height="23" [src]="icon('chat')"></Image>
+        @if (unread) { <Label class="badge" [text]="unread"></Label> }
+      </GridLayout>
+    }
+  </GridLayout>
+  <StackLayout row="1">
+    @if (busy) {
+      <ActivityIndicator busy="true" height="22" color="#315cf5"></ActivityIndicator>
+    }
+    @if (error) {
+      <Label class="error status" textWrap="true" [text]="error"></Label>
+      @if (screen === 'explore') {
+        <Button class="link" text="Configurer le serveur" (tap)="serverPage()"></Button>
+      }
+    }
+    @if (notice) {
+      <Label class="notice status" textWrap="true" [text]="notice"></Label>
+    }
+  </StackLayout>
+  @if (screen !== 'chat') {
+    <ScrollView #contentScroll row="2" [isEnabled]="!busy"
+      ><StackLayout class="body">
+        @if (screen === 'explore' || screen === 'mine' || screen === 'favorites') {
+          @if (screen === 'explore') {
+            <GridLayout columns="*,auto" class="searchBox"
+              ><TextField
+                [text]="filters.q"
+                (textChange)="filters.q = $any($event).value"
+                hint="Que cherchez-vous ?"
+                returnKeyType="search"
+                (returnPress)="search()"
+              ></TextField
+              ><Image
+                col="1"
+                class="iconButton"
+                [src]="icon('explore', 'on')"
+                (tap)="search()"
+                accessibilityLabel="Rechercher"
+              ></Image
+            ></GridLayout>
+            <ScrollView orientation="horizontal" scrollBarIndicatorVisible="false"
+              ><StackLayout orientation="horizontal" class="chips">
+                <Label
+                  text="Tout"
+                  [class]="!filters.category ? 'chip selected' : 'chip'"
+                  (tap)="filters.category = ''; search()"
+                ></Label>
+                @for (c of entries(rules?.categories); track c.key) {
+                  <Label
+                    [text]="c.label"
+                    [class]="filters.category === c.key ? 'chip selected' : 'chip'"
+                    (tap)="filters.category = c.key; search()"
+                  ></Label>
+                }</StackLayout
+            ></ScrollView>
+            <GridLayout columns="*,auto"
+              ><Label class="section" [text]="filters.city || 'Près de chez vous'"></Label
+              ><Label
+                col="1"
+                class="textlink"
+                (tap)="filterOpen = !filterOpen"
+                [text]="filterOpen ? 'Fermer' : 'Filtres'"
+              ></Label
+            ></GridLayout>
+            @if (filterOpen) {
+              <StackLayout class="panel"
+                ><TextField
+                  [text]="filters.city"
+                  (textChange)="filters.city = $any($event).value"
+                  hint="Ville"
+                ></TextField
+                ><TextField
+                  [text]="filters.max"
+                  (textChange)="filters.max = $any($event).value"
+                  hint="Prix maximum ($)"
+                  keyboardType="number"
+                ></TextField>
+                <GridLayout columns="*,*"
+                  ><Button
+                    col="0"
+                    class="secondary"
+                    text="Effacer"
+                    (tap)="filters = { q: '', city: '', max: '', category: '' }; search()"
+                  ></Button
+                  ><Button
+                    col="1"
+                    class="primary"
+                    text="Appliquer"
+                    (tap)="filterOpen = false; search()"
+                  ></Button></GridLayout
+              ></StackLayout>
+            }
+          }
+          @if (!items.length && !busy && !error) {
+            <Label
+              class="empty"
+              textWrap="true"
+              [text]="
+                screen === 'favorites'
+                  ? 'Touchez le cœur d’une annonce pour la retrouver ici.'
+                  : screen === 'mine'
+                    ? 'Vos annonces apparaîtront ici après publication.'
+                    : 'Aucune annonce pour cette recherche.'
+              "
+            ></Label>
+          }
+          @if (screen !== 'mine') {
+            @for (pair of rows; track pair[0].id) {
+              <GridLayout columns="*,*">
+                @for (r of pair; track r.id; let i = $index) {
+                  <StackLayout [col]="i" class="card">
+                    <GridLayout height="185"
+                      ><Image
+                        class="rounded"
+                        stretch="aspectFill"
+                        [src]="api.photo(r.cover)"
+                        (tap)="openItem(r.id)"
+                      ></Image
+                      ><GridLayout class="heart" (tap)="favorite(r)" accessibilityLabel="Favori"
+                        ><Image
+                          width="21"
+                          height="21"
+                          [src]="icon('heart', +r.saved ? 'save' : 'base')"
+                        ></Image></GridLayout
+                    ></GridLayout>
+                    <StackLayout class="cardText" (tap)="openItem(r.id)"
+                      ><Label class="price" [text]="money(r.price)"></Label
+                      ><Label class="cardTitle" [text]="r.title"></Label
+                      ><Label class="meta" [text]="r.city"></Label
+                    ></StackLayout>
+                  </StackLayout>
+                }
+              </GridLayout>
+            }
+          } @else {
+            @for (r of items; track r.id) {
+              <GridLayout columns="97,*,auto" class="listRow">
+                <Image
+                  col="0"
+                  class="rounded"
+                  height="92"
+                  stretch="aspectFill"
+                  [src]="api.photo(r.cover)"
+                  (tap)="openItem(r.id)"
+                ></Image>
+                <StackLayout col="1" class="rowText" (tap)="openItem(r.id)"
+                  ><Label class="price" [text]="money(r.price)"></Label
+                  ><Label [text]="r.title" textWrap="true"></Label
+                  ><Label class="meta" [text]="r.city"></Label>
+                  @if (r.status === 'sold') {
+                    <Label class="pill" text="Vendu"></Label>
+                  }
+                </StackLayout>
+
+              </GridLayout>
+            }
+          }
+          @if (more) {
+            <Button class="secondary" text="Afficher la suite" (tap)="search(true)"></Button>
+          }
+        }
+        @if (screen === 'detail' && item) {
+          <GridLayout height="302" (swipe)="photoIndex = $any($event).direction === 2 ? (photoIndex + 1) % item.photos.length : $any($event).direction === 1 ? (photoIndex + item.photos.length - 1) % item.photos.length : photoIndex"
+            ><Image
+              class="rounded"
+              stretch="aspectFill"
+              [src]="api.photo(item.photos[photoIndex]?.id)"
+            ></Image
+            ><GridLayout class="heart" (tap)="favorite(item)" accessibilityLabel="Favori"
+              ><Image
+                width="22"
+                height="22"
+                [src]="icon('heart', +item.saved ? 'save' : 'base')"
+              ></Image></GridLayout
+          ></GridLayout>
+          @if (item.photos.length > 1) {
+            <ScrollView orientation="horizontal"
+              ><StackLayout orientation="horizontal">
+                @for (p of item.photos; track p.id; let i = $index) {
+                  <Image
+                    class="thumb"
+                    [src]="api.photo(p.id)"
+                    stretch="aspectFill"
+                    (tap)="photoIndex = i"
+                  ></Image>
+                }</StackLayout
+            ></ScrollView>
+          }
+          @if (item.has_video) {
+            <Button class="secondary" text="Lire la vidéo" (tap)="playVideo(api.url + '?op=video&id=' + item.id)"></Button>
+          }
+          <Label class="bigPrice" [text]="money(item.price)"></Label
+          ><Label class="heading" textWrap="true" [text]="item.title"></Label
+          ><Label class="meta" [text]="item.city + ' · ' + item.created_at.slice(0, 10)"></Label>
+          <WrapLayout
+            ><Label
+              class="pill"
+              [text]="rules?.conditions[item.item_condition] || item.item_condition"
+            ></Label>
+            @if (item.status === 'sold') {
+              <Label class="pill" text="Vendu"></Label>
+            }
+            @if (+item.negotiable) {
+              <Label class="pill" text="Prix négociable"></Label>
+            }
+          </WrapLayout>
+          <Label class="section" text="Description"></Label
+          ><Label textWrap="true" [text]="item.description" class="copy"></Label
+          ><Label
+            class="meta"
+            [text]="
+              (rules?.categories[item.category] || item.category) +
+              ' · ' +
+              (rules?.handoffs[item.handoff] || item.handoff)
+            "
+            textWrap="true"
+          ></Label>
+          @for (v of entries(item.extras); track v.key) {
+            <Label
+              class="meta"
+              [text]="(rules?.fields[item.category]?.[v.key]?.label || v.key) + ' · ' + v.label"
+            ></Label>
+          }
+          <Label class="section" [text]="'Vendeur · ' + item.seller_name"></Label>
+          @if (user?.id === item.seller_id) {
+            <Button class="primary" text="Modifier l’annonce" (tap)="edit()"></Button>
+            @if (item.status === 'available') {
+              <Button class="secondary" text="Marquer comme vendu" (tap)="mutate('sold')"></Button>
+            }
+            <Button class="danger" text="Supprimer l’annonce" (tap)="mutate('delete')"></Button>
+                    }
+          <Button class="link" text="Partager l’annonce" (tap)="share()"></Button>
+        }
+        @if (screen === 'publish' && editor) {
+          <Label class="stage" [text]="publishStep === 1 ? '1 / 3   •   Photos et vidéo' : '2 / 3   •   Détails'"></Label>
+          @if (publishStep === 1) {
+          <Label
+            class="section"
+            [text]="'Photos · ' + editor.photos.length + '/' + rules.max_photos"
+          ></Label
+          ><Label
+            class="meta"
+            textWrap="true"
+            [text]="
+              'De ' +
+              rules.min_photos +
+              ' à ' +
+              rules.max_photos +
+              ' photos. La première est la couverture.'
+            "
+          ></Label>
+          @for (p of editor.photos; track p.src; let i = $index) {
+            <GridLayout columns="65,*,auto,auto,auto" class="photoRow"
+              ><Image class="thumb" [src]="p.src" stretch="aspectFill"></Image
+              ><Label col="1" class="meta" [text]="i === 0 ? 'Couverture' : 'Photo ' + (i + 1)"></Label
+              ><Button col="2" class="small" text="↑" (tap)="editor.move(i, i - 1)"></Button
+              ><Button col="3" class="small" text="↓" (tap)="editor.move(i, i + 1)"></Button
+              ><Button
+                col="4"
+                class="small"
+                text="×"
+                (tap)="editor.remove(i)"
+                accessibilityLabel="Retirer la photo"
+              ></Button
+            ></GridLayout>
+          }
+          @if (editor.photos.length < rules.max_photos) {
+            <Button class="secondary" text="Ajouter des photos" (tap)="photos()"></Button>
+          }
+          @if (rules.video_bytes || editor.videoSource) {
+            <Label class="section" text="Vidéo facultative"></Label>
+            @if (rules.video_bytes) {
+              <Label class="meta" [text]="'1 fichier MP4 · ' + (rules.video_bytes / 1048576) + ' Mio maximum'"></Label>
+              <Button class="secondary" [text]="editor.videoSource ? 'Remplacer la vidéo' : 'Ajouter une vidéo'" (tap)="selectVideo()"></Button>
+            }
+            @if (editor.videoSource) {
+              <Button class="link" text="Lire la vidéo" (tap)="playVideo(editor.videoSource)"></Button>
+              <Button class="link" text="Retirer la vidéo" (tap)="editor.removeVideo()"></Button>
+            }
+          }
+          <Button class="primary" text="Continuer vers les détails" (tap)="nextDetails()"></Button>
+          } @else {
+          <Button class="link" text="‹  Modifier les médias" (tap)="setPublishStep(1)"></Button>
+          <Label class="field" text="Titre"></Label
+          ><TextField
+            [text]="editor.title"
+            (textChange)="editor.title = $any($event).value; editor.save()"
+            hint="Ex. Vélo de ville"
+            [maxLength]="rules.title_max"
+          ></TextField>
+          <Label class="field" text="Catégorie"></Label
+          ><Button
+            class="select"
+            [text]="rules.categories[editor.category] || 'Choisir une catégorie'"
+            (tap)="choose('category')"
+          ></Button>
+          <Label class="field" text="État"></Label
+          ><Button
+            class="select"
+            [text]="rules.conditions[editor.item_condition] || 'Choisir un état'"
+            (tap)="choose('item_condition')"
+          ></Button>
+          @for (f of extraFields; track f.key) {
+            <Label class="field" [text]="f.label"></Label
+            ><TextField
+              [keyboardType]="f.type === 'number' ? 'number' : 'text'"
+              [text]="editor.extras[f.key] || ''"
+              (textChange)="editor.extras[f.key] = $any($event).value; editor.save()"
+            ></TextField>
+          }
+          <Label class="field" text="Prix ($)"></Label
+          ><TextField
+            [text]="editor.price"
+            (textChange)="editor.price = $any($event).value; editor.save()"
+            hint="0 pour un don"
+            keyboardType="number"
+          ></TextField>
+          <GridLayout columns="*,auto"
+            ><Label class="field" text="Prix négociable"></Label
+            ><Switch
+              col="1"
+              [checked]="editor.negotiable"
+              (checkedChange)="editor.negotiable = $any($event).value; editor.save()"
+            ></Switch
+          ></GridLayout>
+          <Label class="field" text="Ville"></Label
+          ><TextField
+            [text]="editor.city"
+            (textChange)="editor.city = $any($event).value; editor.save()"
+            hint=""
+            maxLength="80"
+          ></TextField>
+          <Label class="field" text="Mode de remise"></Label
+          ><Button
+            class="select"
+            [text]="rules.handoffs[editor.handoff] || editor.handoff"
+            (tap)="choose('handoff')"
+          ></Button>
+          <Label class="field" text="Description"></Label
+          ><TextView
+            height="102"
+            [text]="editor.description"
+            [maxLength]="rules.description_max"
+            hint="État, dimensions, accessoires…"
+            (textChange)="editor.description = $any($event).value; editor.save()"
+          ></TextView>
+          <Button class="primary" text="Aperçu de l’annonce" (tap)="preview()"></Button>
+          }
+        }
+        @if (screen === 'preview' && editor) {
+          <Label class="stage" text="3 / 3   •   Vérifier l’annonce"></Label>
+          <Image
+            class="rounded"
+            height="245"
+            stretch="aspectFill"
+            [src]="editor.photos[photoIndex]?.src"
+          ></Image
+          ><WrapLayout>
+            @for (p of editor.photos; track p.src; let i = $index) {
+              <Image class="thumb" [src]="p.src" stretch="aspectFill" (tap)="photoIndex = i"></Image>
+            }
+          </WrapLayout>
+          @if (editor.videoSource) {
+            <Button class="secondary" text="Lire la vidéo" (tap)="playVideo(editor.videoSource)"></Button>
+          }
+          <Label class="bigPrice" [text]="money(editor.price.replace(',', '.'))"></Label
+          ><Label class="heading" [text]="editor.title" textWrap="true"></Label
+          ><Label class="meta" [text]="editor.city + ' · ' + rules.categories[editor.category]"></Label
+          ><Label class="pill" [text]="rules.conditions[editor.item_condition]"></Label>
+          <Label class="copy" [text]="editor.description" textWrap="true"></Label
+          ><Label class="meta" [text]="rules.handoffs[editor.handoff]"></Label>
+          @if (editor.negotiable) {
+            <Label class="meta" text="Prix négociable"></Label>
+          }
+          @for (f of extraFields; track f.key) {
+            @if (editor.extras[f.key]) {
+              <Label class="meta" [text]="f.label + ' · ' + editor.extras[f.key]"></Label>
+            }
+          }
+          <Button
+            class="primary"
+            [text]="editor.id ? 'Enregistrer les modifications' : 'Publier l’annonce'"
+            (tap)="publish()"
+          ></Button
+          ><Button class="link" text="Revenir au formulaire" (tap)="back()"></Button>
+        }
+        @if (screen === 'auth') {
+          <StackLayout class="identity"><Label class="identitySmall" text="MarchéLocal"></Label>
+            <Label class="identityTitle" [text]="auth === 'login' ? 'Connexion' : auth === 'signup' ? 'Créer un compte' : auth === 'forgot' ? 'Mot de passe oublié' : 'Nouveau mot de passe'"></Label>
+          </StackLayout><StackLayout class="surface">
+          @if (auth === 'signup') {
+            <Label class="field" text="Nom affiché"></Label
+            ><TextField
+              [text]="form.name"
+              (textChange)="form.name = $any($event).value"
+              hint=""
+              maxLength="60"
+            ></TextField
+            ><Label class="field" text="Ville"></Label
+            ><TextField
+              [text]="form.city"
+              (textChange)="form.city = $any($event).value"
+              hint=""
+              maxLength="80"
+            ></TextField>
+          }
+          @if (auth === 'signup') {
+            <Label class="field" text="Téléphone (facultatif · privé)"></Label>
+          <TextField [text]="form.phone" (textChange)="form.phone = $any($event).value" keyboardType="phone" maxLength="32" hint="+1 613 555 0123"></TextField>
+          }
+          <Label class="field" text="Courriel"></Label
+          ><TextField
+            [text]="form.email"
+            (textChange)="form.email = $any($event).value"
+            hint="vous@exemple.ca"
+            keyboardType="email"
+            autocapitalizationType="none"
+          ></TextField>
+          @if (auth === 'reset') {
+            <Label class="field" text="Code reçu par courriel"></Label
+            ><TextField
+              [text]="form.code"
+              (textChange)="form.code = $any($event).value"
+              hint=""
+            ></TextField>
+          }
+          @if (auth !== 'forgot') {
+            <Label class="field" text="Mot de passe"></Label
+            ><TextField
+              [text]="form.password"
+              (textChange)="form.password = $any($event).value"
+              hint=""
+              secure="true"
+              (returnPress)="login()"
+            ></TextField>
+          }
+          <Button
+            class="primary"
+            [text]="
+              auth === 'login'
+                ? 'Se connecter'
+                : auth === 'signup'
+                  ? 'Créer mon compte'
+                  : auth === 'forgot'
+                    ? 'Recevoir un code'
+                    : 'Enregistrer'
+            "
+            (tap)="login()"
+          ></Button>
+          @if (auth === 'login') {
+            <Button class="secondary" text="Créer un compte" (tap)="loginMode('signup')"></Button
+            ><Button class="link" text="Mot de passe oublié ?" (tap)="loginMode('forgot')"></Button>
+          } @else {
+            <Button class="link" text="Retour à la connexion" (tap)="loginMode('login')"></Button>
+          }
+        </StackLayout>}
+        @if (screen === 'profile' && user) {
+          <GridLayout columns="54,*" class="identity"><Label class="avatar" [text]="user.name.slice(0,1).toUpperCase()"></Label>
+            <StackLayout col="1"><Label class="identityTitle" [text]="user.name"></Label><Label class="identitySmall" [text]="user.email"></Label></StackLayout></GridLayout>
+          <Button class="secondary" text="Mes annonces   ›" (tap)="tab('mine')"></Button><StackLayout class="surface">
+          <Label class="field" text="Nom affiché"></Label
+          ><TextField
+            [text]="form.name"
+            (textChange)="form.name = $any($event).value"
+            hint=""
+          ></TextField
+          ><Label class="field" text="Ville"></Label
+          ><TextField
+            [text]="form.city"
+            (textChange)="form.city = $any($event).value"
+            hint=""
+          ></TextField
+          ><Label class="field" text="Téléphone (facultatif · privé)"></Label>
+          <TextField [text]="form.phone" (textChange)="form.phone = $any($event).value" keyboardType="phone" maxLength="32" hint="+1 613 555 0123"></TextField>
+          <Button class="primary" text="Enregistrer" (tap)="saveProfile()"></Button
+          ></StackLayout><Button class="secondary" text="Adresse du serveur" (tap)="serverPage()"></Button
+          ><Button class="link" text="Se déconnecter" (tap)="logout()"></Button>
+        }
+        @if (screen === 'server') {
+          <StackLayout class="surface"><Label class="section" text="Connexion au serveur"></Label>
+          <Label class="field" text="Adresse de l’API PHP"></Label
+          ><TextField
+            [text]="serverUrl"
+            (textChange)="serverUrl = $any($event).value"
+            hint="https://…/index.php"
+            keyboardType="url"
+            autocapitalizationType="none"
+          ></TextField
+          ><Button class="primary" text="Se connecter au serveur" (tap)="serverSave()"></Button></StackLayout>
+        }
+        @if (screen === 'inbox') {
+          @if (!threads.length) {
+            <Label
+              class="empty"
+              textWrap="true"
+              text="Vos échanges avec les acheteurs et les vendeurs apparaîtront ici."
+            ></Label>
+          }
+          @for (t of threads; track t.listing_id + '-' + t.buyer_id) {
+            <GridLayout columns="50,*,auto" class="listRow" (tap)="openThread(t)"
+              ><Label class="avatar" [text]="t.other_name.slice(0,1).toUpperCase()"></Label><StackLayout col="1"
+                ><Label class="cardTitle" [text]="t.other_name"></Label><Label class="textlink" [text]="t.title"></Label
+                ><Label class="meta" [text]="t.body"></Label
+              ></StackLayout>
+              @if (+t.unread) {
+                <Label col="2" class="pill" [text]="t.unread"></Label>
+              }
+            </GridLayout>
+          }
+        }</StackLayout
+    ></ScrollView>
+  } @else if (thread) {
+    <GridLayout row="2" rows="auto,*,auto"
+      ><GridLayout row="0" columns="48,*" class="chatHeader"><Label class="avatar" [text]="thread.other.slice(0,1).toUpperCase()"></Label><StackLayout col="1"
+        ><Label class="section" [text]="thread.listing.title"></Label
+        ><Label class="meta" [text]="thread.other"></Label
+      ></StackLayout></GridLayout>
+      <ScrollView row="1" #chatScroll
+        ><StackLayout class="body">
+          @if (older) {
+            <Button class="link" text="Messages précédents" (tap)="earlier()"></Button>
+          }
+          @for (m of messages; track m.id) {
+            <StackLayout [class]="m.sender_id === user?.id ? 'bubble outgoing' : 'bubble incoming'"
+              ><Label textWrap="true" [text]="m.body"></Label
+              ><Label class="time" [text]="m.created_at.slice(11, 16) + ' UTC'"></Label
+            ></StackLayout>
+          }
+          @if (!messages.length) {
+            <Button
+              class="secondary"
+              text="Bonjour, cet article est-il disponible ?"
+              (tap)="chatText = 'Bonjour, cet article est-il disponible ?'"
+            ></Button>
+          }</StackLayout
+      ></ScrollView>
+      @if (thread.listing.status !== 'deleted') {
+        <GridLayout row="2" columns="*,auto" class="composer"
+          ><TextField
+            [text]="chatText"
+            (textChange)="chatText = $any($event).value"
+            hint="Votre message…"
+            maxLength="2000"
+            (returnPress)="send()"
+          ></TextField
+          ><Button
+            col="1"
+            class="primary"
+            text="Envoyer"
+            [isEnabled]="!busy &amp;&amp; !!chatText.trim()"
+            (tap)="send()"
+          ></Button
+        ></GridLayout>
+      } @else {
+        <Label row="2" class="status" text="Cette annonce a été retirée."></Label>
+      }
+    </GridLayout>
+  }
+  @if (screen === 'detail' && item && user?.id !== item.seller_id && item.status === 'available') {
+    <GridLayout row="3" columns="auto,*" class="sticky"><Label class="price" [text]="money(item.price)"></Label><Button col="1" class="primary" text="Écrire au vendeur" (tap)="contact()"></Button></GridLayout>
+  }
+  @if (primary) {
+    <GridLayout row="3" columns="*,*,*,*,*" class="bottomNav">
+      @for (t of tabs; track t.key; let i = $index) {
+        <StackLayout [col]="i" class="navItem" (tap)="tab(t.key)" [isEnabled]="!busy"
+          >@if (t.key === 'publish') { <Label class="navPlus" text="+"></Label> } @else {
+            <GridLayout height="28"><Image width="22" height="22" [src]="icon(t.icon, screen === t.key ? 'on' : 'base')"></Image>
+            @if (t.key === 'inbox' && unread) { <Label class="badge" [text]="unread"></Label> }</GridLayout> }
+          <Label [class]="screen === t.key ? 'navText chosen' : 'navText'" [text]="t.name"></Label
+        ></StackLayout>
+      }
+    </GridLayout>
+  }
+</GridLayout>

@@ -3,6 +3,8 @@ import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
 
 const routes: Routes = [
+  { path: 'budget', loadChildren: () => import('~/app/budget/budget.module').then(m => m.BudgetModule) },
+  { path: 'saved', loadChildren: () => import('~/app/saved/saved.module').then(m => m.SavedModule) },
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   {
     path: 'home',

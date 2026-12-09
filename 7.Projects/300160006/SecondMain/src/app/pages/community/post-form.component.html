@@ -1,0 +1,11 @@
+<ScrollView><StackLayout class="body">
+  <Button [text]="'Thème · ' + community.draftPost.topic + ' ›'" class="field-button" (tap)="community.postTopic()"></Button>
+  <Button [text]="community.draftPost.advice ? 'Demande de conseils · Oui' : 'Demande de conseils · Non'" class="chip" [class.active]="community.draftPost.advice" (tap)="community.toggleAdvice()"></Button>
+  <TextView class="input area" hint="Partagez une idée ou posez une question…" [(ngModel)]="community.draftPost.text"></TextView>
+  @if (community.draftPost.photo) { <Image [src]="community.draftPost.photo" class="feed-image" stretch="aspectFill"></Image> }
+  @if (community.editId === undefined) {
+  <Button [text]="community.draftPost.photo ? 'Changer la photo' : '+ Ajouter une photo'" class="outline" (tap)="community.postPhoto()"></Button>
+  @if (community.draftPost.photo) { <Button text="Retirer la photo" class="text-button" (tap)="community.removePostPhoto()"></Button> }
+  }
+  <Button [text]="community.editId === undefined ? 'Publier' : 'Enregistrer'" class="button" (tap)="community.publishPost()"></Button>
+</StackLayout></ScrollView>

@@ -1,0 +1,95 @@
+
+<Page xmlns="http://schemas.nativescript.org/tns.xsd">
+
+    <ActionBar title="ArtizaNova - Conversions"
+               backgroundColor="#05091C"
+               color="#FFD700" />
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                   width="180"
+                   height="180"
+                   stretch="aspectFit" />
+
+            <Label text="Conversions"
+                   class="slogan" />
+
+            <Label text="Transformez vos mots et vos souvenirs en équations mathématiques"
+                   class="subtitle"
+                   textWrap="true" />
+
+            <Label text="Que souhaitez-vous convertir ?"
+                   color="#FFD700"
+                   fontSize="18"
+                   marginTop="20"
+                   textWrap="true" />
+
+            <Label text="Prénoms • Mots • Lettres • Dates • Pays • Villes • Nombres • Symboles"
+                   color="#FFFFFF"
+                   textAlignment="center"
+                   textWrap="true"
+                   marginBottom="20" />
+
+            <TextField id="entree"
+                       hint="Exemple : Tina, Algérie, 1994, 42"
+                       color="#FFFFFF"
+                       placeholderColor="#AAAAAA"
+                       backgroundColor="#151B35"
+                       autocorrect="false"
+                       padding="15"
+                       marginBottom="15" />
+
+            <Button text="Convertir en équation"
+                    tap="convertir"
+                    class="menu-button green" />
+
+            <Label text="Équation générée"
+                   color="#FFD700"
+                   fontSize="18"
+                   marginTop="15"
+                   textAlignment="center" />
+
+            <Label id="resultat"
+                   text="Votre équation apparaîtra ici."
+                   color="#FFFFFF"
+                   fontSize="18"
+                   textWrap="true"
+                   textAlignment="center"
+                   backgroundColor="#151B35"
+                   padding="15"
+                   marginTop="10"
+                   marginBottom="15" />
+
+            <Label id="explication"
+                   text=""
+                   color="#FFFFFF"
+                   textWrap="true"
+                   marginBottom="20" />
+
+            <Button text="Afficher le graphique"
+                    tap="afficherGraphique"
+                    class="menu-button white" />
+
+            <Button text="Transformer en art"
+                    tap="transformerArt"
+                    class="menu-button red" />
+
+            <Button text="Effacer"
+                    tap="effacer"
+                    class="menu-button gold" />
+
+            <Button text="Retour à l'accueil"
+                    tap="retour"
+                    class="menu-button gold" />
+
+            <Label text="ArtizaNova - Les mathématiques au service de la créativité"
+                   class="footer"
+                   textWrap="true"
+                   marginTop="15" />
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>

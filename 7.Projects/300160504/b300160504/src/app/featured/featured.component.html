@@ -1,0 +1,43 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="collapsed"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label col="0" text="☰" fontSize="24" textAlignment="center" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Quiz F1" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView backgroundColor="#15151E">
+  <StackLayout padding="20">
+
+    <!-- Pendant le quiz -->
+    <StackLayout *ngIf="!termine">
+      <Label [text]="'Question ' + (index + 1) + ' / ' + questions.length + '   •   Score : ' + score"
+             fontSize="14" color="#A0A0B0"></Label>
+      <Progress [value]="index + 1" [maxValue]="questions.length" color="#E10600" marginTop="8"></Progress>
+
+      <StackLayout #carte backgroundColor="#1F1F2B" borderRadius="16" padding="20" marginTop="20">
+        <Label [text]="question.texte" fontSize="20" fontWeight="bold" color="#FFFFFF" textWrap="true"></Label>
+      </StackLayout>
+
+      <Button *ngFor="let c of question.choix; let i = index" [text]="c" (tap)="choisir(i)"
+              [backgroundColor]="couleurChoix(i)" color="#FFFFFF" fontSize="16" height="54"
+              borderRadius="12" marginTop="12"></Button>
+
+      <Button *ngIf="reponse !== -1" [text]="index < questions.length - 1 ? 'QUESTION SUIVANTE ➜' : 'VOIR MON SCORE 🏁'"
+              (tap)="suivante()" backgroundColor="#E10600" color="#FFFFFF" fontWeight="bold"
+              height="52" borderRadius="12" marginTop="24"></Button>
+    </StackLayout>
+
+    <!-- Fin du quiz -->
+    <StackLayout *ngIf="termine" marginTop="40">
+      <Label text="🏁" fontSize="70" textAlignment="center"></Label>
+      <Label [text]="'Score : ' + score + ' / ' + questions.length" fontSize="30" fontWeight="bold"
+             color="#FFFFFF" textAlignment="center"></Label>
+      <Label [text]="score === questions.length ? 'Parfait, champion du monde ! 🏆' : (score >= 3 ? 'Bien joué, sur le podium ! 🥈' : 'Retour aux stands, réessaie ! 🔧')"
+             fontSize="16" color="#A0A0B0" textAlignment="center" textWrap="true" marginTop="10"></Label>
+      <Button text="RECOMMENCER" (tap)="recommencer()" backgroundColor="#E10600" color="#FFFFFF"
+              fontWeight="bold" height="52" borderRadius="12" marginTop="30"></Button>
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

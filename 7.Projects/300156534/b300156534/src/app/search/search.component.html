@@ -1,121 +1,89 @@
 <ActionBar class="action-bar">
-    <NavigationButton visibility="hidden"></NavigationButton>
-    <GridLayout columns="50, *">
-        <Label class="action-bar-title"
-               text="Recherche"
-               colSpan="2">
-        </Label>
-        <Label class="fas"
-               text="&#xf0c9;"
-               (tap)="onDrawerButtonTap()">
-        </Label>
-    </GridLayout>
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Recherche" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
 </ActionBar>
 
-<GridLayout rows="auto, auto, auto, auto, *"
-    backgroundColor="#F1F5F9">
+<ScrollView>
+  <StackLayout class="page__content">
+    <Label text="Trouver une destination" class="titre"></Label>
+    <Label text="Recherche instantanée par ville, pays ou thème" class="description"></Label>
 
-    <StackLayout row="0"
-        backgroundColor="#0F766E"
-        padding="20">
-
-        <Label text="Travel Explorer"
-            fontSize="28"
-            fontWeight="bold"
-            color="white">
-        </Label>
-
-        <Label text="Découvrez votre prochaine destination"
-            fontSize="14"
-            color="#CCFBF1"
-            textWrap="true">
-        </Label>
-
-    </StackLayout>
-
-    <GridLayout row="1"
-        columns="*, auto"
-        margin="15">
-
-        <TextField col="0"
-            hint="Nom du pays (ex: Japan)"
-            [(ngModel)]="name"
-            backgroundColor="white"
-            borderRadius="10"
-            padding="12"
-            color="#0F172A">
-        </TextField>
-
-        <Button col="1"
-            text="Rechercher"
-            (tap)="searchCountry()"
-            [isEnabled]="!loading"
-            backgroundColor="#0F766E"
-            color="white"
-            borderRadius="10">
-        </Button>
-
+    <GridLayout columns="*, auto" class="search-box">
+      <TextField
+        col="0"
+        [text]="searchQuery"
+        hint="Ex: Japon, Nature, Toronto, Plage..."
+        class="search-input"
+        returnKeyType="search"
+        (textChange)="onTextChange($event)"
+      ></TextField>
+      <Label
+        *ngIf="searchQuery.length > 0"
+        col="1"
+        text="✕"
+        class="clear-btn"
+        (tap)="onClearSearch()"
+      ></Label>
     </GridLayout>
 
-    <ActivityIndicator row="2"
-        [busy]="loading"
-        color="#0F766E">
-    </ActivityIndicator>
+    <Label text="Suggestions rapides" class="section-label"></Label>
+    <ScrollView orientation="horizontal" class="chips-scroll">
+      <StackLayout orientation="horizontal">
+        <Label
+          *ngFor="let tag of quickTags"
+          [text]="tag"
+          class="chip"
+          [class.chip-active]="searchQuery.toLowerCase() === tag.toLowerCase()"
+          (tap)="onQuickTag(tag)"
+        ></Label>
+      </StackLayout>
+    </ScrollView>
 
-    <Label row="3"
-        [text]="message"
-        color="#DC2626"
-        textAlignment="center"
-        textWrap="true">
-    </Label>
+    <GridLayout columns="*, auto" class="status-bar">
+      <Label
+        col="0"
+        [text]="results.length + ' destination' + (results.length > 1 ? 's' : '') + ' trouvée' + (results.length > 1 ? 's' : '')"
+        class="result-count"
+      ></Label>
+      <Label
+        *ngIf="searchQuery.length > 0"
+        col="1"
+        text="Tout afficher"
+        class="reset-link"
+        (tap)="onClearSearch()"
+      ></Label>
+    </GridLayout>
 
-    <ListView row="4" [items]="countries">
+    <StackLayout *ngFor="let item of shownResults" class="result-card">
+      <GridLayout columns="*, auto" class="card-header">
+        <StackLayout col="0">
+          <Label [text]="item.name + ', ' + item.country" class="result-title"></Label>
+          <Label [text]="item.continent + ' • ' + item.theme" class="result-sub"></Label>
+        </StackLayout>
+        <Label col="1" [text]="saved.has(item.name) ? '♥' : '♡'" class="rating-pill" (tap)="saved.toggle(item.name)"></Label>
+      </GridLayout>
 
-        <ng-template let-item="item">
+      <Label [text]="item.description" class="result-desc" textWrap="true"></Label>
 
-            <GridLayout columns="100, *"
-                backgroundColor="white"
-                margin="10"
-                padding="12"
-                borderRadius="12">
+      <GridLayout columns="*, auto" class="card-footer">
+        <Label col="0" [text]="'Saison idéale : ' + item.bestSeason" class="season-text"></Label>
+        <Label col="1" [text]="item.budget" class="budget-pill"></Label>
+      </GridLayout>
+    </StackLayout>
 
-                <Image col="0"
-                    [src]="item.flag"
-                    width="90"
-                    height="65"
-                    stretch="aspectFit">
-                </Image>
-
-                <StackLayout col="1" padding="10">
-
-                    <Label [text]="item.name"
-                        fontSize="21"
-                        fontWeight="bold"
-                        color="#0F766E">
-                    </Label>
-
-                    <Label [text]="'Capitale : ' + item.capital"
-                        color="#334155">
-                    </Label>
-
-                    <Label [text]="'Continent : ' + item.region"
-                        color="#334155">
-                    </Label>
-
-                    <Label [text]="'Population : ' + item.population"
-                        color="#334155">
-                    </Label>
-
-                    <Label [text]="'Monnaie : ' + item.currency"
-                        color="#334155">
-                    </Label>
-
-                </StackLayout>
-
-            </GridLayout>
-
-        </ng-template>
-
-    </ListView>
-
-</GridLayout>
+    <Button *ngIf="results.length > limit" text="Afficher 10 destinations de plus" (tap)="more()"></Button>
+    <StackLayout *ngIf="results.length === 0" class="empty-box">
+      <Label class="fas empty-icon" text="&#xf002;"></Label>
+      <Label text="Aucun résultat trouvé" class="empty-title"></Label>
+      <Label
+        [text]="'Aucune destination ne correspond à « ' + searchQuery + ' ».'"
+        class="empty-sub"
+        textWrap="true"
+      ></Label>
+      <Button text="Réinitialiser la recherche" class="btn-reset" (tap)="onClearSearch()"></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<ScrollView><StackLayout class="body">
+  <GridLayout columns="*,*,*,*">
+    @for (item of community.topics; track item; let col = $index) {
+      <StackLayout [col]="col" class="topic" accessibilityRole="button" [accessibilityLabel]="item" (tap)="community.topic.set(community.topic() === item ? '' : item)">
+        <GridLayout class="category-icon" [class.active]="community.topic() === item"><Image [src]="icon(community.topicsIcons[col])" class="line-icon"></Image></GridLayout>
+        <Label [text]="item" class="category-label"></Label>
+      </StackLayout>
+    }
+  </GridLayout>
+  <sm-post-feed [items]="community.posts()"></sm-post-feed>
+</StackLayout></ScrollView>

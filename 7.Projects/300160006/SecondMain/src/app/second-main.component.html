@@ -1,0 +1,74 @@
+<GridLayout rows="auto,*,auto" class="page">
+  <GridLayout row="0" [columns]="screen() === 'Accueil' ? '44,*,42,38' : '44,*,44'" class="header">
+    @if (history().length) { <Button text="‹" class="icon-button" accessibilityLabel="Retour" (tap)="back()"></Button> }
+    @switch (screen()) {
+      @case ('Accueil') {
+        <Label colSpan="2" text="TerangaEco" class="brand"></Label>
+        <GridLayout col="2" accessibilityRole="button" [accessibilityLabel]="messages.unread() ? 'Messages · ' + messages.unread() + ' non lu(s)' : 'Messages'" (tap)="openMessages()">
+          <Image [src]="icon('message')" class="line-icon"></Image>
+          @if (messages.unread()) { <Label [text]="messages.unread() > 99 ? '99+' : messages.unread()" class="header-message-count"></Label> }
+        </GridLayout>
+        <Button col="3" text="♡" class="icon-button" accessibilityLabel="Mes favoris" (tap)="open('Favoris')"></Button>
+      }
+      @case ('Marché') {
+        <Label col="1" text="Marché" class="title"></Label>
+        <Button col="2" text="♡" class="icon-button" accessibilityLabel="Mes favoris" (tap)="open('Favoris')"></Button>
+      }
+      @case ('Communauté') {
+        <Label colSpan="2" text="Communauté" class="title left"></Label>
+        <Button col="2" text="+" class="icon-button" accessibilityLabel="Nouvelle publication" (tap)="community.newPost()"></Button>
+      }
+      @case ('Mon profil') {
+        <Label col="1" text="Mon profil" class="title"></Label>
+        <Image col="2" [src]="icon('settings')" class="line-icon" accessibilityRole="button" accessibilityLabel="Paramètres" (tap)="open('Paramètres')"></Image>
+      }
+      @default {
+        <Label col="1" [text]="screen() === 'Annonce' ? (market.preview ? 'Prévisualisation' : market.draftId ? 'Modifier mon annonce' : 'Nouvelle annonce') : screen() === 'Détail' ? 'Article' : screen() === 'Publication' ? 'Nouvelle publication' : screen()" class="title"></Label>
+      }
+    }
+  </GridLayout>
+
+  <!-- Le contenu défile dans sa propre ligne, au-dessus des onglets. -->
+  <GridLayout row="1" rows="auto,*">
+    @if (store.remoteError()) {
+      <StackLayout class="panel">
+        <Label [text]="store.remoteError()" class="auth-error" textWrap="true"></Label>
+        <Button text="Réessayer" class="text-button" (tap)="store.refreshRemote()"></Button>
+      </StackLayout>
+    } @else if (store.loading()) { <ActivityIndicator busy="true" height="24"></ActivityIndicator> }
+    <GridLayout row="1">
+    @switch (screen()) {
+      @case ('Accueil') { <sm-home></sm-home> }
+      @case ('Marché') { <sm-marketplace></sm-marketplace> }
+      @case ('Communauté') { <sm-community></sm-community> }
+      @case ('Inspiration') { <sm-inspiration></sm-inspiration> }
+      @case ('Mon profil') { <sm-profile></sm-profile> }
+      @case ('Favoris') { <sm-favorites></sm-favorites> }
+      @case ('Mes annonces') { <sm-my-listings></sm-my-listings> }
+      @case ('Détail') { <sm-article-detail></sm-article-detail> }
+      @case ('Annonce') { <sm-listing-form></sm-listing-form> }
+      @case ('Mes publications') { <sm-my-posts></sm-my-posts> }
+      @case ('Publication') { <sm-post-form></sm-post-form> }
+      @case ('Ma garde-robe') { <sm-wardrobe></sm-wardrobe> }
+      @case ('Mon espace déco') { <sm-room-decor></sm-room-decor> }
+      @case ('Mes inspirations') { <sm-saved-inspiration></sm-saved-inspiration> }
+      @case ('Modifier mon profil') { <sm-profile-form></sm-profile-form> }
+      @case ('Paramètres') { <sm-settings></sm-settings> }
+      @case ('Mon compte') { <sm-account></sm-account> }
+      @case ('Messages') { <sm-messages></sm-messages> }
+      @case ('Conversation') { <sm-conversation></sm-conversation> }
+      @case ('Notifications') { <sm-notifications></sm-notifications> }
+    }
+    </GridLayout>
+  </GridLayout>
+  @if (screen() !== 'Conversation') {
+  <GridLayout row="2" columns="*,*,*,*,*" class="tabs">
+    @for (item of tabs; track item.label; let col = $index) {
+      <StackLayout [col]="col" class="tab" [class.current]="tab() === item.screen" accessibilityRole="button" [accessibilityLabel]="item.label" (tap)="selectTab(item.screen)">
+        <Image [src]="icon(item.icon)" class="tab-icon"></Image>
+        <Label [text]="item.label" class="tab-label" [class.bold]="tab() === item.screen"></Label>
+      </StackLayout>
+    }
+  </GridLayout>
+  }
+</GridLayout>
