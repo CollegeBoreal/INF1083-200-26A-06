@@ -1,0 +1,143 @@
+<ActionBar>
+  <Label text="Destinations" fontWeight="bold" color="#444444" textTransform="none"></Label>
+</ActionBar>
+
+<GridLayout rows="auto,auto,*">
+
+  <!-- Bandeau vert de confirmation -->
+  <Label row="0" *ngIf="confirmation" [text]="confirmation" (tap)="fermerConfirmation()"
+    backgroundColor="#2e7d32" color="white" fontWeight="bold" padding="14" textWrap="true" textTransform="none"></Label>
+
+  <!-- Boutons Pays du monde / Nos offres (hauteur toujours identique) -->
+  <GridLayout row="1" columns="*,*" padding="12" backgroundColor="white"
+    [visibility]="offreChoisie ? 'collapse' : 'visible'">
+    <Button col="0" text="Pays du monde" (tap)="afficher('pays')"
+      [backgroundColor]="vue === 'pays' ? '#ff7a00' : '#efefef'" [color]="vue === 'pays' ? 'white' : '#444444'"
+      height="42" borderRadius="4" marginRight="4" textTransform="none"></Button>
+    <Button col="1" text="Nos offres" (tap)="afficher('offres')"
+      [backgroundColor]="vue === 'offres' ? '#ff7a00' : '#efefef'" [color]="vue === 'offres' ? 'white' : '#444444'"
+      height="42" borderRadius="4" marginLeft="4" textTransform="none"></Button>
+  </GridLayout>
+
+  <!-- Vue Pays du monde : recherche + liste -->
+  <GridLayout row="2" rows="auto,*" [opacity]="(!offreChoisie && vue === 'pays') ? 1 : 0" [isUserInteractionEnabled]="!offreChoisie && vue === 'pays'">
+
+    <StackLayout row="0" padding="0 12 6 12" backgroundColor="white">
+      <TextField [text]="recherche" (textChange)="rechercher($any($event).value)"
+        hint="Rechercher un pays…" autocorrect="false" autocapitalizationType="none"
+        backgroundColor="#f5f5f5" padding="12" borderRadius="4"></TextField>
+      <Label [text]="resultats.length + ' pays'" color="#777777" fontSize="12" marginTop="6" textTransform="none"></Label>
+    </StackLayout>
+
+    <ListView row="1" [items]="resultats" (itemTap)="choisirPays($any($event).index)"
+      separatorColor="#e0e0e0" rowHeight="72" marginBottom="80">
+      <ng-template let-p="item">
+        <GridLayout columns="56,*,auto" padding="0 14">
+          <Label col="0" [text]="p.drapeau" fontSize="32" verticalAlignment="center"></Label>
+          <StackLayout col="1" verticalAlignment="center">
+            <Label [text]="p.nom" fontSize="17" fontWeight="bold" color="#444444" textWrap="true" textTransform="none"></Label>
+            <Label *ngIf="p.monument" [text]="p.monument" fontSize="13" color="#777777" textWrap="false" textTransform="none"></Label>
+          </StackLayout>
+          <Label col="2" text="›" fontSize="26" color="#ff7a00" verticalAlignment="center"></Label>
+        </GridLayout>
+      </ng-template>
+    </ListView>
+
+    <Label row="1" *ngIf="resultats.length === 0"
+      text="Aucun pays trouvé." color="#777777" textAlignment="center" marginTop="40" textTransform="none"></Label>
+  </GridLayout>
+    <!-- Offres et formulaire de réservation -->
+  <ScrollView row="2" [opacity]="(offreChoisie || vue === 'offres') ? 1 : 0" [isUserInteractionEnabled]="!!offreChoisie || vue === 'offres'">
+    <StackLayout paddingBottom="100">
+
+      <!-- Formulaire de réservation -->
+      <StackLayout *ngIf="offreChoisie" padding="16" backgroundColor="#fdf1e3">
+
+        <GridLayout *ngIf="paysChoisi" columns="auto,*" backgroundColor="white" borderRadius="8" padding="10" marginBottom="12">
+          <Label col="0" [text]="paysChoisi.drapeau" fontSize="34" verticalAlignment="center" marginRight="10"></Label>
+          <StackLayout col="1" verticalAlignment="center">
+            <Label [text]="'Destination : ' + paysChoisi.nom" fontWeight="bold" color="#444444" textWrap="true" textTransform="none"></Label>
+            <Label *ngIf="paysChoisi.monument" [text]="paysChoisi.monument" color="#777777" textWrap="true" textTransform="none"></Label>
+          </StackLayout>
+        </GridLayout>
+
+        <Label [text]="'Réserver : ' + offreChoisie.titre" fontSize="20" fontWeight="bold" color="#444444" textWrap="true" textTransform="none"></Label>
+        <Label text="Les champs marqués d’une * sont obligatoires." color="#777777" fontSize="12" marginTop="4" textWrap="true" textTransform="none"></Label>
+
+        <Label text="Prénom *" color="#777777" marginTop="14" textTransform="none"></Label>
+        <TextField [text]="prenom" (textChange)="prenom = $any($event).value" hint="Votre prénom" autocapitalizationType="words" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="Nom *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="nom" (textChange)="nom = $any($event).value" hint="Votre nom" autocapitalizationType="words" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="E-mail *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="email" (textChange)="email = $any($event).value" hint="Votre e-mail" keyboardType="email" autocorrect="false" autocapitalizationType="none" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="Nombre de voyageurs *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="voyageurs" (textChange)="voyageurs = $any($event).value" hint="Ex. : 2" keyboardType="number" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="Pays actuel *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="paysActuel" (textChange)="paysActuel = $any($event).value" hint="Ex. : Canada" autocapitalizationType="words" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="Pays de destination *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="paysDestination" (textChange)="paysDestination = $any($event).value" hint="Ex. : Guinée" autocapitalizationType="words" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="Ville de destination *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="villeDestination" (textChange)="villeDestination = $any($event).value" hint="Ex. : Conakry" autocapitalizationType="words" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label text="Date de départ *" color="#777777" marginTop="10" textTransform="none"></Label>
+        <TextField [text]="dateDepart" (textChange)="dateDepart = $any($event).value" hint="JJ/MM/AAAA" keyboardType="number" backgroundColor="white" padding="12" borderRadius="4"></TextField>
+
+        <Label *ngIf="erreur" [text]="erreur" color="#c62828" fontWeight="bold" marginTop="12" textWrap="true" textTransform="none"></Label>
+
+        <GridLayout columns="*,*" marginTop="16">
+          <Button col="0" text="Confirmer" (tap)="confirmer()" backgroundColor="#ff7a00" color="white" height="48" borderRadius="4" marginRight="6" textTransform="none"></Button>
+          <Button col="1" text="Annuler" (tap)="annuler()" backgroundColor="#777777" color="white" height="48" borderRadius="4" marginLeft="6" textTransform="none"></Button>
+        </GridLayout>
+      </StackLayout>
+
+            <!-- Liste des offres -->
+      <StackLayout *ngIf="!offreChoisie">
+
+        <StackLayout *ngFor="let o of offres" margin="12 12 0 12" backgroundColor="#efefef" borderRadius="8">
+          <Image [src]="o.image" height="180" stretch="aspectFill"></Image>
+
+          <StackLayout padding="14">
+            <Label [text]="o.titre" fontSize="22" fontWeight="bold" color="#444444" textTransform="none"></Label>
+            <Label [text]="o.texte" color="#777777" textWrap="true" marginTop="4" textTransform="none"></Label>
+
+            <StackLayout *ngIf="o.ouvert" backgroundColor="white" borderRadius="8" padding="14" marginTop="12">
+              <Label [text]="o.intro" fontSize="20" fontWeight="bold" color="#ff7a00" textWrap="true" textTransform="none"></Label>
+
+              <GridLayout *ngFor="let a of o.avantages" columns="26,*" marginTop="8">
+                <Label col="0" text="✔" color="#2e7d32" fontWeight="bold"></Label>
+                <Label col="1" [text]="a" color="#444444" textWrap="true" textTransform="none"></Label>
+              </GridLayout>
+
+              <Label [text]="o.conclusion" fontStyle="italic" color="#777777" textWrap="true" marginTop="12" textTransform="none"></Label>
+            </StackLayout>
+
+            <GridLayout columns="*,*" marginTop="14">
+              <Button col="0" [text]="o.ouvert ? 'Fermer' : 'Plus d’infos'" (tap)="plusInfos(o)" backgroundColor="white" color="#ff7a00" height="46" borderRadius="4" marginRight="6" textTransform="none"></Button>
+              <Button col="1" text="Réserver" (tap)="reserver(o)" backgroundColor="#ff7a00" color="white" height="46" borderRadius="4" marginLeft="6" textTransform="none"></Button>
+            </GridLayout>
+          </StackLayout>
+        </StackLayout>
+
+      </StackLayout>
+
+      <!-- Mes réservations -->
+      <StackLayout *ngIf="!offreChoisie && reservations.length > 0" margin="16 12 0 12">
+        <Label text="Mes réservations" fontSize="18" fontWeight="bold" color="#2e7d32" textTransform="none"></Label>
+
+        <StackLayout *ngFor="let r of reservations" backgroundColor="white" borderRadius="8" padding="12" marginTop="8">
+          <Label [text]="'N° ' + r.numero + ' · ' + r.offre" fontWeight="bold" color="#2e7d32" textWrap="true" textTransform="none"></Label>
+          <Label [text]="r.client + ' · ' + r.voyageurs + ' voyageur(s)'" color="#444444" textWrap="true" textTransform="none"></Label>
+          <Label [text]="r.trajet + ' · départ le ' + r.date" color="#777777" textWrap="true" textTransform="none"></Label>
+        </StackLayout>
+      </StackLayout>
+
+    </StackLayout>
+  </ScrollView>
+
+</GridLayout>

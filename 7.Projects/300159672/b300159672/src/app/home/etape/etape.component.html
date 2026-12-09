@@ -1,0 +1,32 @@
+<ActionBar>
+  <NavigationButton (tap)="onBackTap()" android.systemIcon="ic_menu_back"></NavigationButton>
+  <Label [text]="etape.titre" fontWeight="bold" color="#444444" textTransform="none"></Label>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout>
+
+    <GridLayout height="210">
+      <Image src="~/assets/images/main.jpg" stretch="aspectFill"></Image>
+      <StackLayout backgroundColor="#66000000" verticalAlignment="center">
+        <Image [src]="etape.icone" width="72" height="72" backgroundColor="white" borderRadius="36"></Image>
+        <Label [text]="'Étape ' + etape.numero + ' sur 3'" color="white" textAlignment="center" marginTop="8" textTransform="none"></Label>
+        <Label [text]="etape.titre" color="white" fontSize="28" fontWeight="bold" textAlignment="center" textTransform="none"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <StackLayout padding="20">
+      <Label [text]="etape.accroche" fontSize="18" color="#444444" textWrap="true" textTransform="none"></Label>
+
+      <Label text="Ce que nous faisons pour vous" fontWeight="bold" color="#ff7a00" fontSize="16" marginTop="20" textTransform="none"></Label>
+
+      <GridLayout *ngFor="let p of etape.points" columns="30,*" marginTop="10">
+        <Label col="0" text="✔" color="#2e7d32" fontWeight="bold"></Label>
+        <Label col="1" [text]="p" color="#444444" textWrap="true" textTransform="none"></Label>
+      </GridLayout>
+
+      <Button text="Voir nos destinations" (tap)="voirDestinations()" backgroundColor="#ff7a00" color="white" height="48" borderRadius="4" marginTop="24" textTransform="none"></Button>
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

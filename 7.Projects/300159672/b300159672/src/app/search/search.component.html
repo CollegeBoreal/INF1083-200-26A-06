@@ -1,0 +1,36 @@
+<ActionBar>
+  <Label text="Contact" fontWeight="bold" color="#444444" textTransform="none"></Label>
+</ActionBar>
+
+<GridLayout rows="auto,*">
+
+  <Label row="0" *ngIf="confirmation" [text]="confirmation" (tap)="fermerConfirmation()"
+    backgroundColor="#2e7d32" color="white" fontWeight="bold" padding="14" textWrap="true" textTransform="none"></Label>
+
+  <ScrollView row="1">
+    <StackLayout padding="20" paddingBottom="100">
+
+      <Label text="Contactez-nous" fontSize="26" fontWeight="bold" color="#444444" textAlignment="center" textTransform="none"></Label>
+      <Label text="Notre équipe est à votre écoute pour prendre en compte chacune de vos attentes et vous aider dans la préparation de votre séjour, circuit ou voyage sur mesure."
+        color="#777777" textWrap="true" textAlignment="center" marginTop="8" textTransform="none"></Label>
+
+      <Label text="Prénom *" color="#777777" marginTop="20" textTransform="none"></Label>
+      <TextField [text]="prenom" (textChange)="prenom = $any($event).value" hint="Votre prénom" autocapitalizationType="words" backgroundColor="#f5f5f5" padding="12" borderRadius="4"></TextField>
+
+      <Label text="Nom *" color="#777777" marginTop="10" textTransform="none"></Label>
+      <TextField [text]="nom" (textChange)="nom = $any($event).value" hint="Votre nom" autocapitalizationType="words" backgroundColor="#f5f5f5" padding="12" borderRadius="4"></TextField>
+
+      <Label text="E-mail *" color="#777777" marginTop="10" textTransform="none"></Label>
+      <TextField [text]="email" (textChange)="email = $any($event).value" hint="Votre e-mail" keyboardType="email" autocorrect="false" autocapitalizationType="none" backgroundColor="#f5f5f5" padding="12" borderRadius="4"></TextField>
+
+      <Label text="Numéro de téléphone *" color="#777777" marginTop="10" textTransform="none"></Label>
+      <TextField [text]="telephone" (textChange)="telephone = $any($event).value" hint="Ex. : 416 555 0123" keyboardType="phone" backgroundColor="#f5f5f5" padding="12" borderRadius="4"></TextField>
+
+      <Label *ngIf="erreur" [text]="erreur" color="#c62828" fontWeight="bold" marginTop="12" textWrap="true" textTransform="none"></Label>
+
+      <Button text="Envoyer" (tap)="envoyer()" backgroundColor="#ff7a00" color="white" height="48" borderRadius="4" marginTop="18" textTransform="none"></Button>
+
+    </StackLayout>
+  </ScrollView>
+
+</GridLayout>

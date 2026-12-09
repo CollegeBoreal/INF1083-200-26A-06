@@ -1,0 +1,13 @@
+<TabView androidTabsPosition="bottom" [selectedIndex]="tabs.index" (selectedIndexChanged)="tabs.index = $any($event).newIndex" selectedTabTextColor="#ff7a00" tabTextColor="#444444">
+  <GridLayout *tabItem="{ title: 'Accueil' }">
+    <page-router-outlet name="homeTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Destinations' }">
+    <page-router-outlet name="browseTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Contact' }">
+    <page-router-outlet name="searchTab"></page-router-outlet>
+  </GridLayout>
+</TabView>

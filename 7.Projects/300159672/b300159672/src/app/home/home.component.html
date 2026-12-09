@@ -1,0 +1,38 @@
+<ActionBar>
+  <Label text="Ahmad travel." fontWeight="bold" color="#444444" textTransform="none"></Label>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout>
+
+    <GridLayout height="260">
+      <Image src="~/assets/images/main.jpg" stretch="aspectFill"></Image>
+      <StackLayout verticalAlignment="center" backgroundColor="#55000000">
+        <Label text="ORGANISEZ VOTRE" color="white" fontSize="22" textAlignment="center" textTransform="none"></Label>
+        <Label text="VOYAGE SUR MESURE" color="white" fontSize="26" fontWeight="bold" textAlignment="center" textTransform="none"></Label>
+        <Button text="par ici" (tap)="goDestinations()" backgroundColor="#ff7a00" color="white" width="140" height="44" borderRadius="4" marginTop="16" textTransform="none"></Button>
+      </StackLayout>
+    </GridLayout>
+
+    <StackLayout padding="20">
+      <StackLayout marginBottom="20" [nsRouterLink]="['../etape', 0]">
+        <Image src="~/assets/images/steps-icon-1.png" width="64" height="64"></Image>
+        <Label text="PLANIFIER" fontWeight="bold" color="#444444" textAlignment="center" marginTop="6" textTransform="none"></Label>
+        <Label text="Confiez-nous vos rêves d'évasion : en famille ou entre amis, nous trouverons la formule qui comblera vos attentes." color="#777777" textWrap="true" textAlignment="center" textTransform="none"></Label>
+      </StackLayout>
+
+      <StackLayout marginBottom="20" [nsRouterLink]="['../etape', 1]">
+        <Image src="~/assets/images/steps-icon-2.png" width="64" height="64"></Image>
+        <Label text="ORGANISER" fontWeight="bold" color="#444444" textAlignment="center" marginTop="6" textTransform="none"></Label>
+        <Label text="Bénéficiez de l'expertise de nos spécialistes de chaque destination, ils vous accompagnent dans la réalisation de votre voyage." color="#777777" textWrap="true" textAlignment="center" textTransform="none"></Label>
+      </StackLayout>
+
+      <StackLayout [nsRouterLink]="['../etape', 2]">
+        <Image src="~/assets/images/steps-icon-3.png" width="64" height="64"></Image>
+        <Label text="VOYAGER" fontWeight="bold" color="#444444" textAlignment="center" marginTop="6" textTransform="none"></Label>
+        <Label text="Nous nous chargeons d'assurer votre sécurité et de veiller à votre pleine sérénité tout au long de votre voyage." color="#777777" textWrap="true" textAlignment="center" textTransform="none"></Label>
+      </StackLayout>
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>
