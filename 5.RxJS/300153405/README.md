@@ -1,9 +1,8 @@
 # 🐤 TP 5 — RxJS | Développement de CanariPassion
 
 <p align="center"><strong>Collège Boréal · INF1083-200-26A-06 · Étudiant 300153405</strong></p>
-# Nom : Rekaik
-# Prénom : Khaled
-
+** Nom : Rekaik
+** Prénom : Khaled
 > **Projet :** une application mobile Android de recherche et de découverte de **25 races de canaris**, développée avec **NativeScript, Angular, TypeScript et RxJS**.  
 > **Nom de l’application affiché sur le téléphone :** **CanariPassion**.  
 > **Nom du dossier du projet pour la remise :** **`B300153405`**.
