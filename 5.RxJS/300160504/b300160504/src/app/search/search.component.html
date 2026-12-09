@@ -1,0 +1,41 @@
+<ActionBar>
+  <Label text="b300160504 - Recherche"></Label>
+</ActionBar>
+
+<GridLayout rows="auto, *" backgroundColor="#F3F6FC">
+
+  <!-- Formulaire de recherche -->
+  <StackLayout row="0" padding="20">
+    <Label text="🌍 Explorateur de capitales" fontSize="24" fontWeight="bold" color="#20345C"></Label>
+    <Label text="Tape une capitale (ex. Paris, Ottawa, Rabat)" fontSize="13" color="#6B7A99" marginBottom="12"></Label>
+
+    <TextField hint="Capitale" [(ngModel)]="name" returnKeyType="search" (returnPress)="searchCapital()"
+               backgroundColor="#FFFFFF" borderWidth="1" borderColor="#D5DEEE" borderRadius="8"
+               padding="10" autocorrect="false"></TextField>
+
+    <GridLayout columns="*, 10, auto" marginTop="12">
+      <Button col="0" text="RECHERCHER" (tap)="searchCapital()" [isEnabled]="!loading"
+              backgroundColor="#2563EB" color="#FFFFFF" fontWeight="bold" borderRadius="8" height="48"></Button>
+      <Button col="2" text="EFFACER" (tap)="resetSearch()"
+              backgroundColor="#E8EEFA" color="#20345C" borderRadius="8" height="48"></Button>
+    </GridLayout>
+
+    <ActivityIndicator [busy]="loading" [visibility]="loading ? 'visible' : 'collapsed'" marginTop="10"></ActivityIndicator>
+    <Label [text]="message" fontSize="14" fontWeight="bold" color="#20345C" textWrap="true" marginTop="8"></Label>
+  </StackLayout>
+
+  <!-- Résultats -->
+  <ListView row="1" [items]="countries" separatorColor="transparent" backgroundColor="#F3F6FC">
+    <ng-template let-item="item">
+      <GridLayout columns="auto, *" backgroundColor="#FFFFFF" borderRadius="10" padding="14" margin="6 20">
+        <Label col="0" [text]="item.flag" fontSize="34" verticalAlignment="center" marginRight="14"></Label>
+        <StackLayout col="1">
+          <Label [text]="item.name" fontSize="18" fontWeight="bold" color="#20345C"></Label>
+          <Label [text]="'Capitale : ' + item.capital" fontSize="14" color="#2563EB"></Label>
+          <Label [text]="'Région : ' + item.region + '  •  Population : ' + item.population" fontSize="12" color="#6B7A99" textWrap="true"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+
+</GridLayout>
