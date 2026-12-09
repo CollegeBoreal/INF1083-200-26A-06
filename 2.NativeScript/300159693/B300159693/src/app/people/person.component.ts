@@ -1,25 +1,38 @@
-import { Component, OnInit } from '@angular/core';
-import { NativeScriptCommonModule } from '@nativescript/angular';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+ 
+import { Component } from '@angular/core';
+
+import {
+  NativeScriptCommonModule,
+  NativeScriptFormsModule
+} from '@nativescript/angular';
 
 @Component({
   selector: 'ns-person',
-  templateUrl: './person.component.html',
-  imports: [NativeScriptCommonModule, ReactiveFormsModule],
+  standalone: true,
+  imports: [
+    NativeScriptCommonModule,
+    NativeScriptFormsModule
+  ],
+  templateUrl: './person.component.html'
 })
-export class PersonComponent implements OnInit {
-  signUpForm!: FormGroup;
+export class PersonComponent {
 
-  constructor(private fb: FormBuilder) {}
-
-  ngOnInit(): void {
-    this.signUpForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      username: ['', Validators.required],
-    });
-  }
+  email: string = '';
+  username: string = '';
 
   onButtonTap(): void {
-    console.log(this.signUpForm.value);
+
+    if (!this.email.trim() || !this.username.trim()) {
+      console.log('Veuillez remplir tous les champs.');
+      return;
+    }
+
+    console.log('Inscription reussie :', {
+      email: this.email,
+      username: this.username
+    });
+
+    this.email = '';
+    this.username = '';
   }
 }
