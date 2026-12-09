@@ -1,0 +1,58 @@
+﻿<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+    actionBarHidden="true">
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                class="logo"
+                stretch="aspectFit"/>
+
+            <Label text="Quand les mathématiques deviennent de l'art"
+                class="slogan"
+                textWrap="true"/>
+
+            <Label text="Mathématiques • Art • Créativité"
+                class="subtitle"
+                textWrap="true"/>
+
+            <Button text="Math Studio"
+                tap="openMathStudio"
+                class="menu-button green"/>
+
+            <Button text="Art Studio"
+                tap="openArtStudio"
+                class="menu-button white"/>
+
+            <Button text="Dictionnaire"
+                tap="openDictionnaire"
+                class="menu-button red"/>
+
+            <Button text="Conversions"
+                tap="openConversions"
+                class="menu-button gold"/>
+
+            <Button text="Importation d'images"
+        tap="openImportation"
+        class="menu-button green"/>
+<Button text="Galerie"
+                tap="openGalerie"
+                class="menu-button gold"/>
+
+            <Label text="Ouahiba Bouzidi"
+                class="author"
+                textAlignment="center"/>
+
+            <Label text="300157606"
+                class="author"
+                textAlignment="center"/>
+
+            <Label text="Collège Boréal | INF1083"
+                class="footer"
+                textAlignment="center"/>
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>
+

@@ -1,0 +1,55 @@
+
+<Page xmlns="http://schemas.nativescript.org/tns.xsd">
+
+    <ActionBar title="ArtizaNova - Math Studio"
+               backgroundColor="#05091C"
+               color="#FFD700" />
+
+    <ScrollView>
+        <StackLayout class="home">
+
+            <Image src="~/assets/logo.gif"
+                   width="180"
+                   height="180"
+                   stretch="aspectFit" />
+
+            <Label text="Math Studio"
+                   class="slogan" />
+
+            <Label text="Transformez vos équations en art"
+                   class="subtitle"
+                   textWrap="true" />
+
+            <Label text="Entrez votre équation :"
+                   color="#FFFFFF" />
+
+            <TextField id="equation"
+                       hint="Exemple : 2*x^2+3*x+1"
+                       color="#FFFFFF"
+                       placeholderColor="#AAAAAA"
+                       backgroundColor="#151B35"
+                       autocorrect="false"
+                       autocapitalizationType="none"
+                       padding="15" />
+
+            <Button text="Calculer"
+                    tap="calculer"
+                    class="menu-button green" />
+
+            <Button text="Afficher le graphique"
+                    tap="afficherGraphique"
+                    class="menu-button white" />
+
+            <Button text="Transformer en art"
+                    tap="transformerArt"
+                    class="menu-button gold" />
+
+            <Label id="resultat"
+                   text="Les résultats seront affichés ici."
+                   textWrap="true"
+                   color="#FFFFFF" />
+
+        </StackLayout>
+    </ScrollView>
+
+</Page>
