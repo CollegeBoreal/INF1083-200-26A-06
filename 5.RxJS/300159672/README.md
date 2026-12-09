@@ -39,7 +39,7 @@ Le modèle ne contient pas de fichier `angular.json` : les commandes `ng generat
 
 | Fichier | Rôle |
 |---|---|
-| `src/app/shared/country.ts` | Modèle de données (`id`, `name`, `capital`) |
+| `src/app/shared/country.ts` | Modèle de données (`id`, `name`, `capital`, `flag`) |
 | `src/app/shared/apicall.service.ts` | Service qui appelle l'API et retourne un `Observable<Country[]>` |
 | `src/app/app.module.ts` | Ajout de `NativeScriptHttpClientModule` |
 | `src/app/search/search.component.ts` | Propriétés `name` et `countries`, méthode `searchCapital()` |
@@ -84,6 +84,10 @@ Dans le simulateur, j'ai ouvert l'onglet **Search**, saisi `Paris` et touché **
 
 <img width="3024" height="1964" alt="03-recherche" src="https://github.com/user-attachments/assets/e9d8d353-bc84-4fac-bdfc-1ffabfb08213" />
 
+Après la correction avec `ChangeDetectorRef`, la recherche d'`Ottawa` affiche le drapeau, le pays et la capitale :
+
+<img src="images/06-resultat-drapeau.png" alt="Résultat avec le drapeau" width="400">
+
 
 ## 8. Compte RapidAPI
 
@@ -108,6 +112,8 @@ ns run ios
 - **Erreur npm** `Cannot read properties of null (reading 'edgesOut')` pendant `ns create` : j'ai mis à jour npm avec `npm install -g npm@11`. Je n'ai pas utilisé `--force`.
 - **Fichiers modifiés dans le mauvais dossier** : VS Code avait ouvert le projet d'un autre étudiant dans `5.RxJS`. J'ai remis ses fichiers à l'état d'origine avec `git restore`, puis j'ai refait mes modifications dans mon projet.
 - **Soulignés TypeScript dans `country.ts`** (propriétés sans valeur initiale) : j'ai gardé le code de l'énoncé. L'application se compile et fonctionne.
+- **Code absent de GitHub** : mon code (service, modèle et recherche) était resté dans un `git stash` et n'avait pas été envoyé. Je l'ai récupéré avec `git stash apply`, puis envoyé avec un commit.
+- **Liste qui ne s'affichait pas** : l'API répondait bien (le terminal affichait `France / Paris`), mais l'écran ne se mettait pas à jour. J'ai ajouté `ChangeDetectorRef` dans `search.component.ts` et j'appelle `this.cdr.detectChanges()` après avoir reçu les pays. La liste s'affiche maintenant avec le drapeau, le pays et la capitale.
 
 ## 11. Ce que j'ai appris
 

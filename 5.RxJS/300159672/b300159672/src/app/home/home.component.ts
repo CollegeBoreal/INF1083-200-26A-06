@@ -1,18 +1,20 @@
 import { Component, OnInit } from '@angular/core'
 
-import { DataService, DataItem } from '../shared/data.service'
-
 @Component({
   standalone: false,
   selector: 'Home',
   templateUrl: './home.component.html',
 })
 export class HomeComponent implements OnInit {
-  items: Array<DataItem>
+  countries = [
+    { name: 'Canada', capital: 'Ottawa', flag: '🇨🇦' },
+    { name: 'France', capital: 'Paris', flag: '🇫🇷' },
+    { name: 'Sénégal', capital: 'Dakar', flag: '🇸🇳' },
+    { name: 'Guinée', capital: 'Conakry', flag: '🇬🇳' },
+    { name: 'Japon', capital: 'Tokyo', flag: '🇯🇵' },
+  ]
 
-  constructor(private _itemService: DataService) {}
+  constructor() {}
 
-  ngOnInit(): void {
-    this.items = this._itemService.getItems()
-  }
+  ngOnInit(): void {}
 }

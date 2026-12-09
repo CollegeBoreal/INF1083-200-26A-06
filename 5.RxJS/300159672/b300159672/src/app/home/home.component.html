@@ -3,10 +3,14 @@
 </ActionBar>
 
 <GridLayout>
-  <ListView [items]="items">
+  <ListView [items]="countries">
     <ng-template let-item="item">
-      <StackLayout [nsRouterLink]="['../item', item.id]">
-        <Label [text]="item.name"></Label>
+      <StackLayout orientation="horizontal" padding="10">
+        <Label [text]="item.flag" fontSize="36" marginRight="12"></Label>
+        <StackLayout>
+          <Label [text]="item.name"></Label>
+          <Label [text]="item.capital"></Label>
+        </StackLayout>
       </StackLayout>
     </ng-template>
   </ListView>
