@@ -1,0 +1,35 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="collapsed"></NavigationButton>
+  <GridLayout columns="50, *, 50">
+    <Label col="0" text="☰" fontSize="24" textAlignment="center" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Classement pilotes" class="action-bar-title"></Label>
+    <Label col="2" text="⟳" fontSize="24" textAlignment="center" (tap)="charger()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, *" backgroundColor="#15151E">
+  <StackLayout row="0" padding="16 20 8 20">
+    <Label text="🏆" fontSize="30"></Label>
+    <Label [text]="titre" fontSize="18" fontWeight="bold" color="#FFFFFF" textWrap="true"></Label>
+    <ActivityIndicator [busy]="chargement" [visibility]="chargement ? 'visible' : 'collapsed'" color="#E10600"></ActivityIndicator>
+    <Label [text]="message" color="#FF6B6B" textWrap="true"></Label>
+  </StackLayout>
+
+  <ListView row="1" [items]="pilotes" separatorColor="transparent" backgroundColor="#15151E">
+    <ng-template let-p="item">
+      <GridLayout columns="50, *, auto" backgroundColor="#1F1F2B" borderRadius="12" padding="12" margin="5 16">
+        <Label col="0" [text]="p.position" fontSize="18" fontWeight="bold" textAlignment="center"
+               verticalAlignment="center" width="38" height="38" borderRadius="19"
+               [backgroundColor]="couleur(p.position)" [color]="p.position <= 3 ? '#15151E' : '#FFFFFF'"></Label>
+        <StackLayout col="1" marginLeft="10">
+          <Label [text]="p.nom + (p.code ? '  (' + p.code + ')' : '')" fontSize="16" fontWeight="bold" color="#FFFFFF"></Label>
+          <Label [text]="p.ecurie + ' • ' + p.nationalite" fontSize="12" color="#A0A0B0"></Label>
+        </StackLayout>
+        <StackLayout col="2" verticalAlignment="center">
+          <Label [text]="p.points + ' pts'" fontSize="16" fontWeight="bold" color="#E10600" textAlignment="right"></Label>
+          <Label [text]="p.victoires + ' victoire(s)'" fontSize="11" color="#A0A0B0" textAlignment="right"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>
