@@ -11,7 +11,7 @@ Ahmad Travel est la version mobile de mon site web d'agence de voyage. L'applica
 
 ### Problème résolu
 
-Aujourd'hui, la plupart des gens préparent leurs voyages sur leur téléphone. Sur un site web classique, il faut souvent passer par plusieurs pages pour trouver une destination, comparer les offres et contacter l'agence. Ahmad Travel regroupe tout au même endroit : le client choisit un pays, découvre les offres, réserve son voyage et reçoit un numéro de confirmation, directement sur son téléphone.
+Aujourd'hui, la plupart des gens préparent leurs voyages sur leur ordinateurs. Sur un site web classique, il faut souvent passer par plusieurs pages pour trouver une destination, comparer les offres et contacter l'agence. Ahmad Travel regroupe tout au même endroit : le client choisit un pays, découvre les offres, réserve son voyage et reçoit un numéro de confirmation, directement sur son téléphone.
 
 ### Objectifs de l'application
 
