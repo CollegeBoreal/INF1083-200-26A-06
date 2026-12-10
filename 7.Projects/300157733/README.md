@@ -73,3 +73,36 @@ serveur qui vérifie le rôle administrateur.
 ![Connexion](images/login.png)
 ![Tableau de bord](images/dashboard.png)
 ![Administration](images/admin.png)
+
+
+
+<img width="1918" height="1008" alt="image" src="https://github.com/user-attachments/assets/48b71334-0983-49b6-8e97-cd8df66a2f8e" />
+
+<img width="1913" height="1002" alt="image" src="https://github.com/user-attachments/assets/403b8ccf-7020-4fa2-a1a7-867af88e9fc6" />
+
+<img width="1911" height="976" alt="image" src="https://github.com/user-attachments/assets/8d472702-3ff1-4964-9b71-39f340ff9095" />
+
+<img width="1883" height="1018" alt="image" src="https://github.com/user-attachments/assets/d6efb82f-d9c6-4c67-be5d-15c6d9b3406e" />
+
+<img width="1912" height="1003" alt="image" src="https://github.com/user-attachments/assets/f60ad332-8c86-4d87-9fe2-c8273ab73cfa" />
+
+
+<img width="1905" height="782" alt="image" src="https://github.com/user-attachments/assets/eba558c6-cd91-4b44-8783-34e218db28d6" />
+
+<img width="1918" height="975" alt="image" src="https://github.com/user-attachments/assets/4e8fa675-9de1-4726-8ac2-513be6510a99" />
+
+<img width="1547" height="593" alt="image" src="https://github.com/user-attachments/assets/32c91af5-9113-4a3e-912d-ba009a520961" />
+
+<img width="1903" height="866" alt="image" src="https://github.com/user-attachments/assets/8082896a-21a0-4949-86e8-c040030435ca" />
+
+<img width="1908" height="1002" alt="image" src="https://github.com/user-attachments/assets/7e06430f-f25d-4923-8e24-699d829dd07b" />
+
+<img width="1913" height="1017" alt="image" src="https://github.com/user-attachments/assets/f8a8e180-a6eb-4cd5-8d20-7cc48a7cf453" />
+
+<img width="1916" height="997" alt="image" src="https://github.com/user-attachments/assets/7b312b89-5dcb-4c4c-9120-f82a2635fe6f" />
+
+<img width="1901" height="967" alt="image" src="https://github.com/user-attachments/assets/d5ca2f22-dc42-4504-b5a7-ec38d74a6347" />
+
+<img width="1787" height="1012" alt="image" src="https://github.com/user-attachments/assets/03a6bdd3-1534-4145-80f9-327329fcf602" />
+
+<img width="1687" height="971" alt="image" src="https://github.com/user-attachments/assets/e54e4522-660c-4523-b837-d434bf853ccb" />
