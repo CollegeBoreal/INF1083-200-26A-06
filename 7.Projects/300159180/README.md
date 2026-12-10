@@ -33,6 +33,8 @@ L'application comprend plusieurs écrans :
 - Écran de détails d'une personne.
 
 L'interface est conçue pour faciliter la navigation et rendre l'utilisation de l'application simple.
+<img width="887" height="1774" alt="816b6120-ecb9-46aa-bc3f-ca453f1fa4ff" src="https://github.com/user-attachments/assets/e51d755f-89f6-4c8d-9b03-eab8f3efa39c" />
+
 
 ## Objectif du projet
 
