@@ -1,21 +1,30 @@
- <ActionBar title="Inscription"></ActionBar>
+ 
+<ActionBar title="Inscription"></ActionBar>
 
-<StackLayout class="p-4" [formGroup]="signUpForm">
-  <Label text="Email"></Label>
+<StackLayout class="p-4">
+
+  <Label
+    text="Formulaire d'inscription"
+    class="h2 text-center">
+  </Label>
+
+  <Label text="Email" class="m-t-4"></Label>
   <TextField
     hint="Entrez votre email"
     keyboardType="email"
-    formControlName="email">
+    [(ngModel)]="email">
   </TextField>
 
-  <Label text="Username"></Label>
+  <Label text="Nom d'utilisateur" class="m-t-3"></Label>
   <TextField
     hint="Entrez votre nom d'utilisateur"
-    formControlName="username">
+    [(ngModel)]="username">
   </TextField>
 
   <Button
-    text="Sign Up"
+    text="S'inscrire"
+    class="btn btn-primary m-t-4"
     (tap)="onButtonTap()">
   </Button>
+
 </StackLayout>

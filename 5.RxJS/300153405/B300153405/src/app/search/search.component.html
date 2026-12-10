@@ -1,0 +1,174 @@
+<ActionBar title="CanariPassion"></ActionBar>
+
+<GridLayout
+    rows="auto,auto,auto,*"
+    backgroundColor="#FFFDE7"
+    padding="14">
+
+    <!-- TITRE -->
+
+    <StackLayout
+        row="0"
+        marginTop="8"
+        marginBottom="16">
+
+        <Label
+            text="Canari Passion"
+            fontSize="24"
+            fontWeight="bold"
+            color="#F9A825"
+            textAlignment="center">
+        </Label>
+
+        <Label
+            text="Découvrez les races de canaris"
+            fontSize="15"
+            color="#444444"
+            textAlignment="center"
+            marginTop="6">
+        </Label>
+
+    </StackLayout>
+
+    <!-- CHAMP DE RECHERCHE -->
+
+    <TextField
+        row="1"
+        #champRecherche
+        [(ngModel)]="nom"
+        hint="Entrez une race de canari"
+        autocorrect="false"
+        autocapitalizationType="none"
+        returnKeyType="search"
+        (returnPress)="searchCanari()"
+        fontSize="16"
+        backgroundColor="#FFFFFF"
+        color="#222222"
+        padding="10"
+        marginBottom="12">
+    </TextField>
+
+    <!-- BOUTON -->
+
+    <Button
+        row="2"
+        text="RECHERCHER"
+        (tap)="searchCanari()"
+        backgroundColor="#FFC533"
+        color="#222222"
+        fontSize="15"
+        borderRadius="8"
+        height="50"
+        marginBottom="10">
+    </Button>
+
+    <!-- RÉSULTATS -->
+
+    <GridLayout
+        row="3"
+        rows="auto,auto,*">
+
+        <!-- MESSAGE -->
+
+        <Label
+            row="0"
+            [text]="message"
+            textWrap="true"
+            textAlignment="center"
+            color="#555555"
+            fontSize="14"
+            marginBottom="8">
+        </Label>
+
+        <!-- INFORMATION SCIENTIFIQUE -->
+
+        <Label
+            row="1"
+            *ngIf="nomScientifique"
+            [text]="nomScientifique"
+            textWrap="true"
+            textAlignment="center"
+            color="#777777"
+            fontSize="12"
+            marginBottom="8">
+        </Label>
+
+        <!-- LISTE DES CANARIS -->
+
+        <ListView
+            row="2"
+            [items]="canaris"
+            separatorColor="#DDDDDD">
+
+            <ng-template let-item="item">
+
+                <StackLayout
+                    padding="14"
+                    backgroundColor="#FFFFFF"
+                    marginBottom="8">
+
+                    <!-- PHOTO LOCALE -->
+
+                    <Image
+                        [src]="item.image"
+                        height="170"
+                        stretch="aspectFit"
+                        marginBottom="10">
+                    </Image>
+
+                    <!-- NOM -->
+
+                    <Label
+                        [text]="item.nom"
+                        fontSize="20"
+                        fontWeight="bold"
+                        color="#F9A825"
+                        textAlignment="center"
+                        marginBottom="12">
+                    </Label>
+
+                    <!-- ORIGINE -->
+
+                    <Label
+                        [text]="'Origine : ' + item.origine"
+                        fontSize="14"
+                        textWrap="true"
+                        marginBottom="6">
+                    </Label>
+
+                    <!-- CATÉGORIE -->
+
+                    <Label
+                        [text]="'Catégorie : ' + item.categorie"
+                        fontSize="14"
+                        textWrap="true"
+                        marginBottom="6">
+                    </Label>
+
+                    <!-- COULEURS -->
+
+                    <Label
+                        [text]="'Couleurs : ' + item.couleur"
+                        fontSize="14"
+                        textWrap="true"
+                        marginBottom="8">
+                    </Label>
+
+                    <!-- DESCRIPTION -->
+
+                    <Label
+                        [text]="item.description"
+                        fontSize="14"
+                        color="#555555"
+                        textWrap="true">
+                    </Label>
+
+                </StackLayout>
+
+            </ng-template>
+
+        </ListView>
+
+    </GridLayout>
+
+</GridLayout>
