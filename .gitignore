@@ -8,9 +8,9 @@
 .angular/
 
 # Node modules and dependency files
-/node_modules/
-/package-lock.json
-/yarn.lock
+node_modules/
+package-lock.json
+yarn.lock
 
 # Environment files
 /.env
@@ -21,6 +21,23 @@
 
 # TypeScript cache
 *.tsbuildinfo
+
+# NativeScript
+**/platforms/
+**/node_modules/
+**/hooks/
+
+# Android builds
+*.apk
+*.aab
+
+# iOS builds
+*.ipa
+*.dSYM/
+
+# Temporary files
+*.log
+.DS_Store
 
 # Logs
 npm-debug.log*
