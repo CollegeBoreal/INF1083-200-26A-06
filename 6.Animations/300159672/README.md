@@ -150,6 +150,9 @@ ns run ios
 - **Mauvais projet lancé** : mon terminal était dans le projet `b300159672` du laboratoire RxJS (même nom de projet, dossier `5.RxJS`). Le simulateur affichait donc une liste « Item 1, 2, 3… » au lieu de mon bouton. J'ai vérifié le dossier avec `pwd`, puis je me suis placé dans `6.Animations/300159672/b300159672` avant de relancer `ns run ios`.
 - **Erreur TypeScript `TS2345`** sur la page Browse : `Argument of type 'HTMLElement' is not assignable to parameter of type 'View'`. Angular considère `#cible` comme un `HTMLElement`. J'ai changé le type du paramètre de `view: View` à `view: any` dans la méthode `animate()`, et l'application se compile.
 - **Styles non appliqués sur Home** : il faut ajouter `styleUrls: ["./home.component.scss"]` dans `home.component.ts`, sinon le fichier `.scss` n'est pas pris en compte.
+
+- **Image introuvable chez le professeur** : l'image utilisait `src="res://icon"`, une ressource qui n'existe pas dans le projet (erreur `Missing Image with resourceID: res://icon`). J'ai copié le logo dans `src/assets/images/logo.png` et utilisé `src="~/assets/images/logo.png"`. L'image fait maintenant partie de l'application et l'animation fonctionne sur iOS et Android.
+
 - **Git** : le dépôt de la classe est partagé. J'ai dû faire un `git pull --no-edit` avant chaque `git push` pour récupérer le travail des autres étudiants.
 
 ## 9. Ce que j'ai appris
