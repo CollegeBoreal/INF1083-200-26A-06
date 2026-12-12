@@ -1,5 +1,5 @@
 {
-  "name": "B300157307",
+  "name": "b300157307",
   "main": "src/main.ts",
   "version": "1.0.0",
   "private": true,
@@ -12,7 +12,6 @@
     "@angular/platform-browser": "~22.0.0",
     "@angular/platform-browser-dynamic": "~22.0.0",
     "@angular/router": "~22.0.0",
-    "@nativescript/android": "^9.1.3",
     "@nativescript/angular": "~22.0.0",
     "@nativescript/core": "~9.1.0",
     "rxjs": "~7.8.0",
@@ -21,6 +20,7 @@
   "devDependencies": {
     "@angular-devkit/build-angular": "~22.0.0",
     "@angular/compiler-cli": "~22.0.0",
+    "@nativescript/android": "9.1.3",
     "@nativescript/tailwind": "^2.1.0",
     "@nativescript/types": "~9.0.0",
     "@nativescript/webpack": "~5.0.25",

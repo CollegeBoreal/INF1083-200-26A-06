@@ -1,0 +1,164 @@
+.search-action-bar {
+  background-color: #F9A825;
+  color: #28382E;
+}
+
+.search-page,
+.search-list,
+.search-result-row {
+  background-color: #FFFDE7;
+}
+
+.search-controls {
+  padding: 12 14 8;
+}
+
+.search-heading {
+  color: #28382E;
+  font-size: 23;
+  font-weight: bold;
+}
+
+.search-subtitle {
+  color: #62685C;
+  font-size: 12;
+  margin-top: 4;
+  margin-bottom: 10;
+}
+
+.search-input {
+  background-color: #FFFFFF;
+  color: #28382E;
+  border-color: #EFE6C8;
+  border-width: 1;
+  border-radius: 10;
+  font-size: 16;
+  padding: 10;
+  margin: 0 0 10;
+}
+
+.filter-label {
+  color: #856119;
+  font-size: 12;
+  font-weight: bold;
+  margin: 0 4 4;
+}
+
+.filter-button {
+  background-color: #FFFFFF;
+  color: #414D43;
+  border-color: #EFE6C8;
+  border-width: 1;
+  border-radius: 10;
+  min-height: 48;
+  padding: 6;
+  font-size: 12;
+  text-transform: none;
+  margin: 0 3;
+}
+
+.filter-active {
+  background-color: #FFF3C4;
+  color: #785512;
+  border-color: #F9A825;
+}
+
+.search-actions {
+  margin: 6 14 10;
+}
+
+.search-button,
+.reset-button {
+  min-height: 48;
+  border-radius: 10;
+  font-size: 12;
+  font-weight: bold;
+  padding: 8;
+  margin: 0 3;
+}
+
+.search-button {
+  background-color: #FFC533;
+  color: #28382E;
+}
+
+.reset-button {
+  background-color: #FFFFFF;
+  border-color: #EFE6C8;
+  border-width: 1;
+  color: #785512;
+}
+
+.search-summary {
+  padding: 0 18 10;
+}
+
+.search-counter {
+  color: #604817;
+  font-size: 14;
+  font-weight: bold;
+}
+
+.search-message {
+  color: #62685C;
+  font-size: 14;
+  margin-top: 6;
+}
+
+.search-scientific-name {
+  color: #62685C;
+  font-size: 12;
+  margin-top: 6;
+}
+
+.search-list {
+  border-width: 0;
+}
+
+.search-result-row {
+  padding: 0 14 12;
+}
+
+.search-result-card {
+  background-color: #FFFFFF;
+  border-color: #EFE6C8;
+  border-width: 1;
+  border-radius: 18;
+  padding: 14;
+}
+
+.search-result-photo {
+  height: 170;
+  background-color: #FAF8EF;
+  border-radius: 12;
+}
+
+.search-result-name {
+  color: #28382E;
+  font-size: 21;
+  font-weight: bold;
+  margin-top: 10;
+  margin-bottom: 8;
+}
+
+.search-result-info {
+  color: #414D43;
+  font-size: 14;
+  margin-bottom: 6;
+}
+
+.search-result-description {
+  color: #62685C;
+  font-size: 14;
+  margin-top: 4;
+}
+
+.result-detail-button {
+  background-color: #FFF3C4;
+  color: #785512;
+  border-radius: 10;
+  min-height: 48;
+  padding: 10;
+  font-size: 14;
+  margin: 14 0 0;
+}

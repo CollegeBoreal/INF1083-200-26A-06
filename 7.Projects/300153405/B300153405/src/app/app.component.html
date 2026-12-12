@@ -1,0 +1,28 @@
+<TabView
+  androidTabsPosition="bottom"
+  androidOffscreenTabLimit="3"
+  tabBackgroundColor="#FFF9DE"
+  tabTextColor="#414D43"
+  selectedTabTextColor="#785512"
+  androidSelectedTabHighlightColor="#A66E00"
+  tabTextFontSize="13"
+  [selectedIndex]="navigation.selectedIndex$ | async"
+  (selectedIndexChanged)="onTabChanged($event)">
+
+  <GridLayout *tabItem="{ title: 'Accueil', textTransform: 'none' }">
+    <page-router-outlet name="homeTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Catalogue', textTransform: 'none' }">
+    <page-router-outlet name="browseTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Recherche', textTransform: 'none' }">
+    <page-router-outlet name="searchTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Favoris', textTransform: 'none' }">
+    <page-router-outlet name="favoritesTab"></page-router-outlet>
+  </GridLayout>
+
+</TabView>

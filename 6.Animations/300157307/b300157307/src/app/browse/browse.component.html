@@ -1,0 +1,33 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Pink Motion" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout class="pink-page">
+  <StackLayout class="browse-content" verticalAlignment="center">
+
+    <Label text="INTERACTIF" class="welcome"></Label>
+
+    <Label text="La magie du mouvement"
+           class="main-title" textWrap="true"></Label>
+
+    <Label text="Animation impérative" class="subtitle"></Label>
+
+    <GridLayout class="animation-zone" width="260" height="260">
+      <Label #cible text="♥" class="heart"
+             horizontalAlignment="center"
+             verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <Button text="LANCER L'ANIMATION"
+            (tap)="animate($any(cible))"
+            class="animate-button"></Button>
+
+    <Label text="Pink Motion — Djida Amara"
+           class="signature"></Label>
+
+  </StackLayout>
+</GridLayout>

@@ -1,0 +1,136 @@
+.screen {
+  background-color: #f3f6fa;
+}
+
+.page-content {
+  padding: 28 20 24;
+}
+
+.eyebrow {
+  color: #0f766e;
+  font-size: 11;
+  font-weight: bold;
+  letter-spacing: 0.12;
+  margin-bottom: 12;
+}
+
+.page-title {
+  color: #14283f;
+  font-size: 29;
+  font-weight: bold;
+  margin-bottom: 12;
+}
+
+.page-subtitle {
+  color: #53647a;
+  font-size: 15;
+  margin-bottom: 24;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border-color: #dde5ee;
+  border-width: 1;
+  border-radius: 20;
+  padding: 22 18;
+}
+
+.card-heading {
+  color: #14283f;
+  font-size: 12;
+  font-weight: bold;
+  letter-spacing: 0.06;
+  margin-bottom: 8;
+}
+
+.field-help {
+  color: #64748b;
+  font-size: 13;
+  margin-bottom: 6;
+}
+
+.field-label {
+  color: #243b53;
+  font-size: 14;
+  font-weight: bold;
+  margin-top: 20;
+  margin-bottom: 8;
+}
+
+.form-input {
+  color: #14283f;
+  placeholder-color: #68798c;
+  background-color: #f8fafc;
+  border-color: #ccd7e3;
+  border-width: 1;
+  border-radius: 10;
+  font-size: 16;
+  min-height: 54;
+  padding: 12 14;
+  margin: 0;
+}
+
+.form-input:focus {
+  border-color: #0f766e;
+  background-color: #ffffff;
+}
+
+.form-input.input-invalid {
+  border-color: #b42318;
+  background-color: #fff5f4;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 12;
+  margin-top: 6;
+}
+
+.submit-button {
+  color: #ffffff;
+  background-color: #0f766e;
+  border-radius: 12;
+  min-height: 54;
+  font-size: 14;
+  font-weight: bold;
+  letter-spacing: 0.06;
+  margin: 26 0 0;
+  padding: 12 16;
+  android-elevation: 0;
+}
+
+.submit-button:highlighted {
+  background-color: #115e59;
+}
+
+.confirmation {
+  color: #116149;
+  background-color: #eaf7f0;
+  border-radius: 10;
+  padding: 12;
+  margin-top: 16;
+  font-size: 13;
+}
+
+.lab-note {
+  padding: 20 4 0;
+}
+
+.note-title {
+  color: #0f766e;
+  font-size: 11;
+  font-weight: bold;
+  margin-bottom: 7;
+}
+
+.note-text {
+  color: #53647a;
+  font-size: 13;
+}
+
+.page-footer {
+  color: #64748b;
+  font-size: 11;
+  text-align: center;
+  margin-top: 26;
+}

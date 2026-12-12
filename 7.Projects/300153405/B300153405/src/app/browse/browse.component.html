@@ -1,0 +1,41 @@
+<ActionBar title="Catalogue des canaris" class="catalogue-action-bar">
+</ActionBar>
+
+<GridLayout
+  *ngIf="canaris$ | async as canaris"
+  rows="auto,*"
+  class="catalogue-page">
+
+  <StackLayout row="0" class="catalogue-header">
+    <Label text="CANARIPASSION" class="catalogue-brand"></Label>
+    <Label text="Une passion, mille couleurs" class="catalogue-heading" textWrap="true"></Label>
+    <Label
+      text="Explorez les races et leurs origines."
+      class="catalogue-subtitle"
+      textWrap="true">
+    </Label>
+    <Label [text]="canaris.length + ' races à découvrir'" class="catalogue-counter" textWrap="true"></Label>
+  </StackLayout>
+
+  <ListView
+    row="1"
+    [items]="canaris"
+    class="catalogue-list"
+    separatorColor="transparent">
+    <ng-template let-item="item">
+      <StackLayout class="catalogue-row" [nsRouterLink]="['../canari', item.id]">
+        <StackLayout class="canari-card">
+          <Image
+            [src]="item.image"
+            [accessibilityLabel]="'Photographie du canari ' + item.nom"
+            class="canari-photo"
+            stretch="aspectFit">
+          </Image>
+          <Label [text]="item.nom" class="canari-name" textWrap="true"></Label>
+          <Label [text]="'Origine : ' + item.origine" class="canari-origin" textWrap="true"></Label>
+          <Label [text]="item.categorie" class="canari-category" textWrap="true"></Label>
+        </StackLayout>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

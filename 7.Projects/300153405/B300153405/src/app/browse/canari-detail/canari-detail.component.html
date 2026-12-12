@@ -1,0 +1,67 @@
+<ActionBar title="Détails du canari" class="detail-action-bar">
+  <NavigationButton
+    text="Retour"
+    android.systemIcon="ic_menu_back"
+    (tap)="onRetourCatalogue()">
+  </NavigationButton>
+</ActionBar>
+
+<GridLayout *ngIf="detail$ | async as detail" rows="*,auto" class="detail-page">
+  <ScrollView row="0">
+    <StackLayout class="detail-content">
+      <ng-container *ngIf="detail.canari as canari; else raceInconnue">
+        <Label text="CANARIPASSION" class="detail-brand"></Label>
+        <Label [text]="canari.nom" class="detail-name" textWrap="true"></Label>
+
+        <Button
+          [text]="detail.isFavorite ? '❤️ Retirer des favoris' : '♡ Ajouter aux favoris'"
+          [accessibilityLabel]="(detail.isFavorite ? 'Retirer ' : 'Ajouter ') + canari.nom + (detail.isFavorite ? ' des favoris' : ' aux favoris')"
+          class="detail-favorite-button"
+          textWrap="true"
+          [class.detail-favorite-active]="detail.isFavorite"
+          (tap)="onToggleFavorite(canari.id)">
+        </Button>
+
+        <StackLayout class="detail-card">
+          <Image
+            [src]="canari.image"
+            [accessibilityLabel]="'Photographie du canari ' + canari.nom"
+            class="detail-photo"
+            stretch="aspectFit">
+          </Image>
+
+          <Label text="Pays d’origine" class="detail-field-title"></Label>
+          <Label [text]="canari.origine" class="detail-field-value" textWrap="true"></Label>
+
+          <Label text="Catégorie" class="detail-field-title"></Label>
+          <Label [text]="canari.categorie" class="detail-category" textWrap="true"></Label>
+
+          <Label text="Couleurs" class="detail-field-title"></Label>
+          <Label [text]="canari.couleur" class="detail-field-value" textWrap="true"></Label>
+
+          <Label text="Description" class="detail-field-title"></Label>
+          <Label [text]="canari.description" class="detail-field-value" textWrap="true"></Label>
+        </StackLayout>
+      </ng-container>
+
+      <ng-template #raceInconnue>
+        <StackLayout class="detail-card detail-not-found">
+          <Label text="Race introuvable" class="detail-name" textWrap="true"></Label>
+          <Label
+            text="L’identifiant est invalide ou ne correspond à aucune race du catalogue."
+            class="detail-field-value"
+            textWrap="true">
+          </Label>
+        </StackLayout>
+      </ng-template>
+    </StackLayout>
+  </ScrollView>
+
+  <Button
+    row="1"
+    text="Retour au catalogue"
+    class="detail-back-button"
+    textWrap="true"
+    (tap)="onRetourCatalogue()">
+  </Button>
+</GridLayout>

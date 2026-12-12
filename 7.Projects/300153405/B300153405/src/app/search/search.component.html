@@ -1,0 +1,138 @@
+<ActionBar title="CanariPassion" class="search-action-bar"></ActionBar>
+
+<GridLayout rows="3*,auto,auto,4*" class="search-page">
+    <ScrollView row="0">
+        <StackLayout class="search-controls">
+            <Label text="Recherche avancée" class="search-heading" textWrap="true"></Label>
+            <Label
+                text="Combinez les filtres, puis touchez RECHERCHER."
+                class="search-subtitle"
+                textWrap="true">
+            </Label>
+
+            <TextField
+                #champRecherche
+                [(ngModel)]="nom"
+                hint="Entrez une race de canari"
+                accessibilityLabel="Nom de la race"
+                autocorrect="false"
+                autocapitalizationType="none"
+                returnKeyType="search"
+                (returnPress)="searchCanari()"
+                class="search-input">
+            </TextField>
+
+            <GridLayout columns="*,*,*" rows="auto,auto" class="search-filters">
+                <Label row="0" col="0" text="Catégorie" class="filter-label"></Label>
+                <Label row="0" col="1" text="Origine" class="filter-label"></Label>
+                <Label row="0" col="2" text="Couleur" class="filter-label"></Label>
+
+                <Button
+                    row="1" col="0"
+                    [text]="categorie || 'Toutes'"
+                    [accessibilityLabel]="'Choisir la catégorie : ' + (categorie || 'Toutes')"
+                    class="filter-button"
+                    [class.filter-active]="categorie !== ''"
+                    textWrap="true"
+                    (tap)="choisirFiltre('categorie')">
+                </Button>
+                <Button
+                    row="1" col="1"
+                    [text]="origine || 'Tous les pays'"
+                    [accessibilityLabel]="'Choisir le pays : ' + (origine || 'Tous les pays')"
+                    class="filter-button"
+                    [class.filter-active]="origine !== ''"
+                    textWrap="true"
+                    (tap)="choisirFiltre('origine')">
+                </Button>
+                <Button
+                    row="1" col="2"
+                    [text]="couleur || 'Toutes les couleurs'"
+                    [accessibilityLabel]="'Choisir la couleur : ' + (couleur || 'Toutes les couleurs')"
+                    class="filter-button"
+                    [class.filter-active]="couleur !== ''"
+                    textWrap="true"
+                    (tap)="choisirFiltre('couleur')">
+                </Button>
+            </GridLayout>
+
+        </StackLayout>
+    </ScrollView>
+
+    <GridLayout row="1" columns="*,*" class="search-actions">
+        <Button
+            col="0"
+            text="RECHERCHER"
+            class="search-button"
+            textWrap="true"
+            (tap)="searchCanari()">
+        </Button>
+        <Button
+            col="1"
+            text="RÉINITIALISER"
+            class="reset-button"
+            textWrap="true"
+            (tap)="reinitialiser()">
+        </Button>
+    </GridLayout>
+
+    <GridLayout row="2" rows="auto,auto,auto" columns="*,auto" class="search-summary">
+        <Label
+            row="0" col="0"
+            [text]="canaris.length + (canaris.length === 1 ? ' résultat' : ' résultats')"
+            class="search-counter"
+            textWrap="true">
+        </Label>
+        <ActivityIndicator
+            row="0" col="1"
+            [busy]="chargement"
+            [visibility]="chargement ? 'visible' : 'collapsed'"
+            width="20" height="20"
+            color="#F9A825">
+        </ActivityIndicator>
+        <Label
+            *ngIf="message"
+            row="1" colSpan="2"
+            [text]="message"
+            class="search-message"
+            textWrap="true">
+        </Label>
+        <Label
+            *ngIf="nomScientifique"
+            row="2" colSpan="2"
+            [text]="nomScientifique"
+            class="search-scientific-name"
+            textWrap="true">
+        </Label>
+    </GridLayout>
+
+    <ListView
+        row="3"
+        [items]="canaris"
+        class="search-list"
+        separatorColor="transparent">
+        <ng-template let-item="item">
+            <StackLayout class="search-result-row">
+                <StackLayout class="search-result-card">
+                    <Image
+                        [src]="item.image"
+                        [accessibilityLabel]="'Photographie du canari ' + item.nom"
+                        class="search-result-photo"
+                        stretch="aspectFit">
+                    </Image>
+                    <Label [text]="item.nom" class="search-result-name" textWrap="true"></Label>
+                    <Label [text]="'Origine : ' + item.origine" class="search-result-info" textWrap="true"></Label>
+                    <Label [text]="'Catégorie : ' + item.categorie" class="search-result-info" textWrap="true"></Label>
+                    <Label [text]="'Couleurs : ' + item.couleur" class="search-result-info" textWrap="true"></Label>
+                    <Label [text]="item.description" class="search-result-description" textWrap="true"></Label>
+                    <Button
+                        text="Voir la fiche"
+                        class="result-detail-button"
+                        textWrap="true"
+                        (tap)="navigation.openCanari(item.id)">
+                    </Button>
+                </StackLayout>
+            </StackLayout>
+        </ng-template>
+    </ListView>
+</GridLayout>

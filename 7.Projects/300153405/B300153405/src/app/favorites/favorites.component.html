@@ -1,0 +1,61 @@
+<ActionBar title="Mes favoris" class="favorites-action-bar"></ActionBar>
+
+<GridLayout
+  *ngIf="canarisFavoris$ | async as canaris"
+  rows="auto,*"
+  class="favorites-page">
+
+  <StackLayout row="0" class="favorites-header">
+    <Label text="CANARIPASSION" class="favorites-brand"></Label>
+    <Label text="Vos races préférées" class="favorites-heading" textWrap="true"></Label>
+    <Label
+      [text]="canaris.length + (canaris.length === 1 ? ' race favorite' : ' races favorites')"
+      class="favorites-counter"
+      textWrap="true">
+    </Label>
+  </StackLayout>
+
+  <ListView
+    *ngIf="canaris.length > 0; else aucunFavori"
+    row="1"
+    [items]="canaris"
+    class="favorites-list"
+    separatorColor="transparent">
+    <ng-template let-item="item">
+      <StackLayout class="favorites-row">
+        <StackLayout class="favorite-card">
+          <Image
+            [src]="item.image"
+            [accessibilityLabel]="'Photographie du canari ' + item.nom"
+            class="favorite-photo"
+            stretch="aspectFit">
+          </Image>
+          <Label [text]="item.nom" class="favorite-name" textWrap="true"></Label>
+          <Label [text]="'Origine : ' + item.origine" class="favorite-origin" textWrap="true"></Label>
+          <Label [text]="item.categorie" class="favorite-category" textWrap="true"></Label>
+          <Button
+            text="Retirer des favoris"
+            [accessibilityLabel]="'Retirer ' + item.nom + ' des favoris'"
+            class="favorite-remove-button"
+            textWrap="true"
+            (tap)="retirerFavori(item.id)">
+          </Button>
+        </StackLayout>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+
+  <ng-template #aucunFavori>
+    <ScrollView row="1">
+      <StackLayout class="favorites-empty">
+        <Label text="♡" class="favorites-empty-heart" textAlignment="center"></Label>
+        <Label text="Aucun favori pour le moment" class="favorites-empty-title" textWrap="true"></Label>
+        <Label
+          text="Ouvrez une fiche dans le catalogue et touchez le cœur pour retrouver ici vos races préférées."
+          class="favorites-empty-message"
+          textWrap="true">
+        </Label>
+      </StackLayout>
+    </ScrollView>
+  </ng-template>
+</GridLayout>
