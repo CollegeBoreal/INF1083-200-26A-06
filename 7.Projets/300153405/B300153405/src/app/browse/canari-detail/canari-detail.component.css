@@ -1,0 +1,95 @@
+.detail-action-bar {
+  background-color: #F9A825;
+  color: #28382E;
+}
+
+.detail-page {
+  background-color: #FFFDE7;
+}
+
+.detail-content {
+  padding: 20 16 8;
+}
+
+.detail-brand {
+  color: #856119;
+  font-size: 12;
+  font-weight: bold;
+  margin-bottom: 6;
+}
+
+.detail-name {
+  color: #28382E;
+  font-size: 28;
+  font-weight: bold;
+  margin-bottom: 16;
+}
+
+.detail-card {
+  background-color: #FFFFFF;
+  border-color: #EFE6C8;
+  border-width: 1;
+  border-radius: 18;
+  padding: 16;
+}
+
+.detail-photo {
+  height: 280;
+  background-color: #FAF8EF;
+  border-radius: 12;
+}
+
+.detail-field-title {
+  color: #856119;
+  font-size: 13;
+  font-weight: bold;
+  margin-top: 20;
+  margin-bottom: 5;
+}
+
+.detail-field-value {
+  color: #414D43;
+  font-size: 16;
+}
+
+.detail-category {
+  horizontal-align: left;
+  background-color: #FFF3C4;
+  color: #785512;
+  border-radius: 10;
+  padding: 5 12;
+  font-size: 15;
+  font-weight: bold;
+}
+
+.detail-not-found {
+  margin-top: 16;
+}
+
+.detail-favorite-button {
+  background-color: #FFFFFF;
+  color: #785512;
+  border-color: #F9A825;
+  border-width: 1;
+  border-radius: 12;
+  min-height: 52;
+  font-size: 15;
+  margin: 0 0 16;
+  padding: 12;
+}
+
+.detail-favorite-active {
+  background-color: #FFF3C4;
+  color: #8B342B;
+}
+
+.detail-back-button {
+  background-color: #FFC533;
+  color: #28382E;
+  border-radius: 12;
+  font-size: 15;
+  font-weight: bold;
+  min-height: 52;
+  margin: 12 16 16;
+  padding: 12;
+}

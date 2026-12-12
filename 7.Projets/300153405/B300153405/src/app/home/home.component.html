@@ -1,0 +1,55 @@
+<ActionBar title="CanariPassion" class="home-action-bar"></ActionBar>
+
+<ScrollView class="home-page">
+  <StackLayout *ngIf="accueil$ | async as accueil" class="home-content">
+    <StackLayout class="home-hero">
+      <Label text="LA PASSION DES CANARIS" class="home-brand" textWrap="true"></Label>
+      <Label text="Bienvenue dans CanariPassion" class="home-title" textWrap="true"></Label>
+      <Label
+        text="Un projet du Collège Boréal pour découvrir les races de canaris, leurs origines et leurs particularités."
+        class="home-description"
+        textWrap="true">
+      </Label>
+      <Image
+        *ngIf="accueil.imageBienvenue"
+        [src]="accueil.imageBienvenue"
+        accessibilityLabel="Canari du catalogue CanariPassion"
+        class="home-hero-photo"
+        stretch="aspectFit">
+      </Image>
+      <Label text="Explorez, apprenez et gardez vos coups de cœur." class="home-description" textWrap="true"></Label>
+    </StackLayout>
+
+    <GridLayout columns="*,*" class="home-statistics">
+      <StackLayout col="0" class="home-stat home-stat-first">
+        <Label [text]="accueil.totalRaces" class="home-stat-number"></Label>
+        <Label text="Races à explorer" class="home-stat-label" textWrap="true"></Label>
+      </StackLayout>
+      <StackLayout col="1" class="home-stat">
+        <Label [text]="accueil.totalFavoris" class="home-stat-number"></Label>
+        <Label text="Dans vos favoris" class="home-stat-label" textWrap="true"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Button text="Découvrir le catalogue" class="home-primary-button" textWrap="true" (tap)="navigation.openTab('catalogue')"></Button>
+    <Button text="Recherche avancée" class="home-secondary-button" textWrap="true" (tap)="navigation.openTab('recherche')"></Button>
+    <Button text="Mes favoris" class="home-secondary-button" textWrap="true" (tap)="navigation.openTab('favoris')"></Button>
+
+    <Label text="Race à découvrir" class="home-section-title" textWrap="true"></Label>
+    <StackLayout *ngIf="accueil.raceDecouverte as canari" class="home-discovery-card">
+      <Image [src]="canari.image" [accessibilityLabel]="'Photographie du canari ' + canari.nom" class="home-discovery-photo" stretch="aspectFit"></Image>
+      <Label [text]="canari.nom" class="home-discovery-name" textWrap="true"></Label>
+      <Label [text]="'Origine : ' + canari.origine" class="home-description" textWrap="true"></Label>
+      <Label [text]="canari.categorie" class="home-category" textWrap="true"></Label>
+      <Label [text]="'Couleurs : ' + canari.couleur" class="home-description" textWrap="true"></Label>
+      <Label [text]="canari.description" class="home-description" textWrap="true"></Label>
+      <Button text="Voir la fiche" class="home-secondary-button" textWrap="true" (tap)="navigation.openCanari(canari.id)"></Button>
+    </StackLayout>
+
+    <Label
+      text="Le catalogue, les photos et vos favoris vous accompagnent aussi hors connexion."
+      class="home-footer"
+      textWrap="true">
+    </Label>
+  </StackLayout>
+</ScrollView>
