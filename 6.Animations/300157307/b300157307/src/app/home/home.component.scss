@@ -1,0 +1,69 @@
+.pink-page {
+    background-color: #FFF1F5;
+}
+
+.home-content {
+    padding: 30;
+}
+
+.flower {
+    font-size: 90;
+    color: #EC4899;
+    text-align: center;
+    margin-bottom: 20;
+}
+
+.welcome {
+    font-size: 15;
+    font-weight: bold;
+    color: #DB2777;
+    text-align: center;
+    letter-spacing: 0.2;
+}
+
+.main-title {
+    font-size: 36;
+    font-weight: bold;
+    color: #9D174D;
+    text-align: center;
+    margin-top: 10;
+}
+
+.subtitle {
+    font-size: 17;
+    color: #BE185D;
+    text-align: center;
+    margin-top: 15;
+    margin-bottom: 35;
+}
+
+@keyframes bgAnimation {
+    from { background-color: red; }
+    to { background-color: green; }
+}
+
+.background {
+    animation-name: bgAnimation;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    color: white;
+    font-size: 20;
+    font-weight: bold;
+    border-radius: 25;
+    height: 60;
+}
+
+.signature {
+    font-size: 18;
+    font-weight: bold;
+    color: #9D174D;
+    text-align: center;
+    margin-top: 25;
+}
+
+.course {
+    font-size: 13;
+    color: #BE185D;
+    text-align: center;
+    margin-top: 8;
+}
