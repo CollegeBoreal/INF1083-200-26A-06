@@ -91,7 +91,11 @@ La durée totale programmée est de 2,4 secondes.
 
 ### 🎬 Vidéo complète
 
-[Voir la vidéo de démonstration de Pink Motion](images/vid1.mp4)
+
+
+https://github.com/user-attachments/assets/847b1c7f-4809-4862-88dc-9ce1045bf840
+
+
 
 ## 🌷 6. Personnalisation de l'application
 
