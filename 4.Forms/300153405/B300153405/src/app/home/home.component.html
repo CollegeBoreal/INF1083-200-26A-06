@@ -1,0 +1,75 @@
+<ActionBar title="Reactive Forms" class="action-bar"></ActionBar>
+
+<ScrollView class="screen">
+  <StackLayout class="page-content">
+    <Label text="COLLÈGE BORÉAL · TP 04" class="eyebrow"></Label>
+    <Label text="Formulaire d'inscription" class="page-title" textWrap="true"></Label>
+    <Label
+      text="Découvrez les formulaires réactifs Angular : saisissez vos données, puis consultez le résultat dans la console."
+      class="page-subtitle"
+      textWrap="true">
+    </Label>
+
+    <StackLayout [formGroup]="signUpForm" class="form-card">
+      <Label text="VOS INFORMATIONS" class="card-heading"></Label>
+      <Label text="Les deux champs sont obligatoires." class="field-help" textWrap="true"></Label>
+
+      <Label text="Courriel *" class="field-label"></Label>
+      <TextField
+        formControlName="email"
+        hint="Votre adresse courriel"
+        keyboardType="email"
+        autocapitalizationType="none"
+        [autocorrect]="false"
+        returnKeyType="next"
+        accessibilityLabel="Courriel obligatoire"
+        class="form-input"
+        [class.input-invalid]="isFieldInvalid('email')"
+        (textChange)="confirmationMessage = ''">
+      </TextField>
+      <Label
+        text="Veuillez saisir votre courriel."
+        class="field-error"
+        textWrap="true"
+        [visibility]="isFieldInvalid('email') ? 'visible' : 'collapsed'">
+      </Label>
+
+      <Label text="Nom d'utilisateur *" class="field-label"></Label>
+      <TextField
+        formControlName="username"
+        hint="Votre nom d'utilisateur"
+        autocapitalizationType="none"
+        [autocorrect]="false"
+        returnKeyType="done"
+        accessibilityLabel="Nom d'utilisateur obligatoire"
+        class="form-input"
+        [class.input-invalid]="isFieldInvalid('username')"
+        (textChange)="confirmationMessage = ''">
+      </TextField>
+      <Label
+        text="Veuillez saisir votre nom d'utilisateur."
+        class="field-error"
+        textWrap="true"
+        [visibility]="isFieldInvalid('username') ? 'visible' : 'collapsed'">
+      </Label>
+
+      <Button text="S'INSCRIRE" class="submit-button" (tap)="onButtonTap()"></Button>
+      <Label
+        [text]="confirmationMessage"
+        class="confirmation"
+        textWrap="true"
+        [visibility]="confirmationMessage ? 'visible' : 'collapsed'">
+      </Label>
+    </StackLayout>
+
+    <StackLayout class="lab-note">
+      <Label text="COMPRENDRE LE RÉSULTAT" class="note-title"></Label>
+      <Label
+        text="Le bouton affiche un objet JSON contenant email et username dans le terminal NativeScript. Cet exercice ne crée aucun compte."
+        class="note-text"
+        textWrap="true">
+      </Label>
+    </StackLayout>
+    <Label text="INF1083 · Khaled Rekaik · 300153405" class="page-footer" textWrap="true"></Label>
+  </StackLayout>
+</ScrollView>

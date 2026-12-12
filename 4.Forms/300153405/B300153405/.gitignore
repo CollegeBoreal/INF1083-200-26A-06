@@ -1,0 +1,11 @@
+node_modules/
+platforms/
+hooks/before-checkForChanges/
+hooks/before-watchPatterns/
+hooks/after-watch/
+hooks/before-prepare/
+.angular/
+out-tsc/
+*.tsbuildinfo
+*.log
+.DS_Store
