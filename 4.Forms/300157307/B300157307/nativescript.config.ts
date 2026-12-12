@@ -1,7 +1,7 @@
 import { NativeScriptConfig } from '@nativescript/core';
 
 export default {
-  id: 'org.nativescript.B300157307',
+  id: 'org.nativescript.b300157307',
   appPath: 'src',
   appResourcesPath: 'App_Resources',
   android: {
