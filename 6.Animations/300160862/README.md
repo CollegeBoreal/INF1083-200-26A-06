@@ -11,7 +11,8 @@ INF1083 — Développement d’applications, Collège Boréal
 
 Réaliser une animation déclarative en SCSS et une animation impérative en TypeScript dans une application NativeScript Angular avec menu latéral.
 
-## Lancement sur Android
+<img width="1920" height="1080" alt="ChatGPT Image Dec 12, 2026, 11_41_22 PM" src="https://github.com/user-attachments/assets/cd8d0c07-1bdc-4781-a258-39908c8798b9" />
+
 
 Démarrer le Pixel 7a dans Android Studio. Depuis le dossier `b300160862`, exécuter les commandes suivantes.
 
@@ -23,13 +24,15 @@ ns run android
 
 L’application a compilé et démarré sur `emulator-5554`. Le terminal affiche des avertissements Sass et confirme la synchronisation avec l’émulateur.
 
-00-lancement-android.png
+<img width="1920" height="1080" alt="ChatGPT Image Dec 12, 2026, 11_42_13 PM" src="https://github.com/user-attachments/assets/9edbd2af-d649-40c1-aed8-52210921920f" />
+
 
 ## Home — Animation déclarative
 
 Le bouton `{N}` utilise l’animation SCSS `bgAnimation`. Après un délai d’une seconde, son fond passe du rouge au vert en deux secondes. La propriété `animation-fill-mode: forwards` conserve le fond vert à la fin.
 
-01-home-vert.png
+<img width="1920" height="1080" alt="ChatGPT Image Dec 12, 2026, 11_42_48 PM" src="https://github.com/user-attachments/assets/291bc6b1-329f-47f9-abcb-b257556ec020" />
+
 
 ## Browse — Animation impérative
 
