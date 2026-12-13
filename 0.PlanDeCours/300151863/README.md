@@ -1,14 +1,10 @@
 # Première page GitHub
 
-Collège Boréal · INF1083 · 300151863 · [Hannibalcarthage](https://github.com/Hannibalcarthage)
+Collège Boréal · INF1083 · 300151863 
 
 Bonjour,
 
 Voici mon premier README.md.
-
-## Objectif
-
-Créer une page Markdown dans le répertoire 300151863 et y afficher une image enregistrée dans le sous-dossier images. Le fichier .gitkeep permet de conserver ce répertoire dans Git avant l’ajout d’images.
 
 ## Image initiale
 
