@@ -1,0 +1,21 @@
+﻿<ActionBar title="Search"></ActionBar>
+
+<GridLayout rows="auto, auto, auto, *" padding="16">
+  <TextField row="0" hint="Capital" #capitalField
+    returnKeyType="search" (returnPress)="searchCapital($any(capitalField).text)">
+  </TextField>
+  <Button row="1" text="Search" class="btn btn-primary"
+    [isEnabled]="!loading()" (tap)="searchCapital($any(capitalField).text)">
+  </Button>
+  <Label row="2" [text]="loading() ? 'Recherche en cours...' : message()" textWrap="true"></Label>
+  <ScrollView row="3">
+    <StackLayout>
+      @for (country of countries(); track country.name) {
+        <StackLayout padding="10">
+          <Label [text]="country.name" fontSize="20" fontWeight="bold" textWrap="true"></Label>
+          <Label [text]="country.capital" fontSize="18" textWrap="true"></Label>
+        </StackLayout>
+      }
+    </StackLayout>
+  </ScrollView>
+</GridLayout>
