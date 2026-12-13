@@ -2,12 +2,12 @@
 <ScrollView>
   <StackLayout class="ecran">
     <StackLayout class="examen-entete incident-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
-      <Label text="&#xf071;" class="icone entete-icone"></Label>
+      <Label text="&#xe193;" class="icone entete-icone"></Label>
       <Label [text]="l.t('incident.titre')" class="formateur-titre" style="margin-top: 10"></Label>
       <Label [text]="l.t('incident.texte')" textWrap="true" class="formateur-texte"></Label>
     </StackLayout>
 
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Button *ngIf="!nouveau && !chargement" [text]="l.t('incident.declarer')" class="bouton" (tap)="nouveau = true"></Button>
 
     <!-- Déclaration -->
@@ -62,7 +62,7 @@
           <Label *ngIf="i.statut !== 'resolu' && i.statut !== 'ferme'" [text]="delai(i)" class="badge badge-gris" [class.badge-rouge]="i.gravite === 'critique'"></Label>
         </WrapLayout>
       </StackLayout>
-      <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
     </GridLayout>
   </StackLayout>
 </ScrollView>

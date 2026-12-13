@@ -1,0 +1,5 @@
+# Secrets : ne jamais versionner (dépôt public)
+.env
+.env.*
+*.pem
+*.key

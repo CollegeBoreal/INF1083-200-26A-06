@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core'
 import { ImageSource } from '@nativescript/core'
 import qrcode from 'qrcode-generator'
 import { CompteService } from './compte.service'
+import { formatDate } from './formats'
 
 // Inscriptions en ligne, paiement simulé et fiches de paie vérifiables.
 // Le serveur fixe toujours le montant : l'application n'envoie jamais de prix.
@@ -53,6 +54,86 @@ export interface FichePaie {
 }
 
 export const MOYENS_PAIEMENT = ['mobile_money', 'carte', 'virement']
+
+// ---- Relevés hebdomadaires, fiches mensuelles, rectificatifs et journal des consultations (migration 0052) ----
+export interface Rectificatif {
+  id: string
+  publicId: string
+  ficheId: string
+  remplaceId: string | null
+  brut: number
+  commission: number
+  frais: number
+  net: number
+  devise: string
+  motif: string
+  date: string
+  jeton: string
+}
+
+export interface LignePeriode {
+  document: string
+  origine: string
+  rectifie: boolean
+  date: string
+  net: number
+}
+
+export interface PeriodePaie {
+  periode: string // « 2026-S49 » (semaine ISO) ou « 2026-11 » (mois), au fuseau Africa/Kinshasa
+  debut: string
+  fin: string
+  devise: string
+  documents: number
+  rectifies: number
+  brut: number
+  commission: number
+  frais: number
+  net: number
+  detail: LignePeriode[]
+}
+
+export interface AccesDocument {
+  date: string
+  role: 'titulaire' | 'administration'
+  type: string
+  reference: string
+  action: 'consultation' | 'telechargement'
+}
+
+export type TypePeriode = 'semaine' | 'mois'
+
+// Dernier rectificatif d'une fiche (celui que personne n'a remplacé), ou null si la fiche n'a jamais été rectifiée
+export function rectificatifEnVigueur(ficheId: string, rectificatifs: Rectificatif[]): Rectificatif | null {
+  const chaine = rectificatifs.filter((r) => r.ficheId === ficheId)
+  return chaine.find((r) => !chaine.some((n) => n.remplaceId === r.id)) || null
+}
+
+// Libellé lisible d'une période : « Semaine 49 · 2026 » ou « novembre 2026 »
+export function libellePeriode(cle: string, langue: 'fr' | 'en'): string {
+  const s = /^(\d{4})-S(\d{2})$/.exec(cle || '')
+  if (s) return `${langue === 'fr' ? 'Semaine' : 'Week'} ${Number(s[2])} · ${s[1]}`
+  const m = /^(\d{4})-(\d{2})$/.exec(cle || '')
+  if (!m) return cle || ''
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 15))
+  return formatDate(d, langue, 'moisLongAn', 0)
+}
+
+export function versPeriode(p: any): PeriodePaie {
+  return {
+    periode: p?.periode || '',
+    debut: p?.debut || '',
+    fin: p?.fin || '',
+    devise: p?.devise || '',
+    documents: Number(p?.documents || 0),
+    rectifies: Number(p?.rectifies || 0),
+    brut: Number(p?.brut || 0),
+    commission: Number(p?.commission || 0),
+    frais: Number(p?.frais || 0),
+    net: Number(p?.net || 0),
+    detail: (p?.detail || []).map((d: any) => ({ document: d.document, origine: d.origine, rectifie: !!d.rectifie, date: d.date, net: Number(d.net) })),
+  }
+}
 
 @Injectable({ providedIn: 'root' })
 export class PaiementsService {
@@ -154,6 +235,43 @@ export class PaiementsService {
       date: f.issued_at,
       jeton: f.verification_token,
     }))
+  }
+
+  // Rectificatifs : un document rectifié n'est jamais modifié, un nouveau document le remplace (migration 0052)
+  async rectificatifs(): Promise<Rectificatif[]> {
+    const l = await this.cs.lire(
+      'pay_statement_corrections?select=id,public_id,statement_id,remplace_id,gross,commission,fees,net,currency,motif,issued_at,verification_token&order=issued_at.asc',
+    )
+    return (l || []).map((r: any) => ({
+      id: r.id,
+      publicId: r.public_id,
+      ficheId: r.statement_id,
+      remplaceId: r.remplace_id,
+      brut: Number(r.gross),
+      commission: Number(r.commission),
+      frais: Number(r.fees),
+      net: Number(r.net),
+      devise: r.currency,
+      motif: r.motif,
+      date: r.issued_at,
+      jeton: r.verification_token,
+    }))
+  }
+
+  // Relevés hebdomadaires ou fiches mensuelles calculés par le serveur (fuseau Africa/Kinshasa)
+  async periodes(type: TypePeriode): Promise<PeriodePaie[]> {
+    const r = await this.cs.rpc('pay_period_statements', { p_periode: type })
+    return (r?.periodes || []).map(versPeriode)
+  }
+
+  // Journal des consultations et téléchargements : chaque ouverture d'un document est inscrite par le serveur
+  journaliser(type: 'releve' | 'rectificatif' | 'hebdomadaire' | 'mensuel', reference: string, action: 'consultation' | 'telechargement' = 'consultation'): Promise<any> {
+    return this.cs.rpc('log_pay_document_access', { p_type: type, p_ref: reference, p_action: action })
+  }
+
+  async journalAcces(): Promise<AccesDocument[]> {
+    const l = await this.cs.lire('pay_document_access_log?select=occurred_at,actor_role,document_type,document_ref,action&order=occurred_at.desc&limit=50')
+    return (l || []).map((a: any) => ({ date: a.occurred_at, role: a.actor_role, type: a.document_type, reference: a.document_ref, action: a.action }))
   }
 
   verifierFiche(jeton: string): Promise<any> {

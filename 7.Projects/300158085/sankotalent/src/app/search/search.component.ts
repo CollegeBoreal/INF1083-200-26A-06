@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ApplicationSettings, CoreTypes, Dialogs, ImageAsset, Page } from '@nativescript/core'
 import { isAvailable, requestPermissions, takePicture } from '@nativescript/camera'
 import * as geolocation from '@nativescript/geolocation'
@@ -14,8 +14,11 @@ import { EspaceService } from '../shared/espace.service'
 import { categorieDe } from '../shared/categories'
 import { courrielValide } from '../shared/courriel'
 import { EconomieService, ModeEconomie } from '../shared/economie.service'
+import { VERSION_APP, nouveautesNonVues } from '../shared/version'
 
+import { HorsLigneService, erreurTemporaire } from '../shared/hors-ligne.service'
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Search',
   templateUrl: './search.component.html',
@@ -33,12 +36,15 @@ export class SearchComponent implements OnInit {
 
   // Compte SankoTalent (le mot de passe n'est jamais enregistré, il est effacé après l'envoi)
   modeInscription = false
+  // Adresse d'une inscription pas encore confirmée : propose le renvoi du courriel
+  courrielAConfirmer = ''
   // Type de compte choisi à l'inscription : il décide de ce que la personne verra ensuite
   typeCompte = 'talent'
   typesCompte = [
-    { code: 'apprenant', icone: '\uf19d', cle: 'inscription.type.etudiant' },
-    { code: 'talent', icone: '\uf0ad', cle: 'inscription.type.professionnel' },
-    { code: 'entreprise', icone: '\uf1ad', cle: 'inscription.type.entreprise' },
+    { code: 'apprenant', icone: '\ue234', cle: 'inscription.type.etudiant' },
+    { code: 'talent', icone: '\ue1b1', cle: 'inscription.type.professionnel' },
+    { code: 'entreprise', icone: '\ue290', cle: 'inscription.type.entreprise' },
+    { code: 'client', icone: '\ue0e8', cle: 'inscription.type.client' },
   ]
   prenom = ''
   nomFamille = ''
@@ -59,48 +65,60 @@ export class SearchComponent implements OnInit {
   messageOk = false
 
   // Entrées de « Mon espace » (icônes Font Awesome)
-  // « Mon espace » regroupé en trois thèmes, une seule couleur d'accent (voir DESIGN.md)
+  // « Mon espace » regroupé en quatre thèmes (Missions en tête), une seule couleur d'accent (voir DESIGN.md)
   private tousLesGroupes = [
+    {
+      titre: 'espace.groupe.missions',
+      entrees: [
+        { route: 'mon-travail', icone: '\ue062', titre: 'espace.monTravail', texte: 'espace.monTravail.texte' },
+        { route: 'opportunites', icone: '\ue062', titre: 'espace.opportunites', texte: 'espace.opportunites.texte' },
+        { route: 'demandes-service', icone: '\ue1b1', titre: 'espace.demandesService', texte: 'espace.demandesService.texte' },
+        { route: 'offres-entreprise', icone: '\ue235', titre: 'espace.offresEntreprise', texte: 'espace.offresEntreprise.texte' },
+        { route: 'demandes', icone: '\ue1b1', titre: 'espace.demandes', texte: 'espace.demandes.texte' },
+        { route: 'equipe', icone: '\ue290', titre: 'espace.equipe', texte: 'espace.equipe.texte' },
+      ],
+    },
     {
       titre: 'espace.groupe.activite',
       entrees: [
-        { route: 'profil-pro', icone: '\uf2c2', titre: 'espace.profilPro', texte: 'espace.profilPro.texte' },
-        { route: 'mon-travail', icone: '\uf0b1', titre: 'espace.monTravail', texte: 'espace.monTravail.texte' },
-        { route: 'documents', icone: '\uf15b', titre: 'espace.documents', texte: 'espace.documents.texte' },
-        { route: 'opportunites', icone: '\uf0b1', titre: 'espace.opportunites', texte: 'espace.opportunites.texte' },
-        { route: 'mon-stage', icone: '\uf501', titre: 'espace.monStage', texte: 'espace.monStage.texte' },
-        { route: 'offres-entreprise', icone: '\uf0a1', titre: 'espace.offresEntreprise', texte: 'espace.offresEntreprise.texte' },
-        { route: 'demandes', icone: '\uf0ad', titre: 'espace.demandes', texte: 'espace.demandes.texte' },
-        { route: 'progression', icone: '\uf201', titre: 'espace.progression', texte: 'espace.progression.texte' },
-        { route: 'bourses', icone: '\uf4b9', titre: 'espace.bourses', texte: 'espace.bourses.texte' },
-        { route: 'observatoire', icone: '\uf080', titre: 'espace.observatoire', texte: 'espace.observatoire.texte' },
-        { route: 'simulation', icone: '\uf130', titre: 'espace.simulation', texte: 'espace.simulation.texte' },
-        { route: 'laboratoires', icone: '\uf120', titre: 'espace.laboratoires', texte: 'espace.laboratoires.texte' },
-        { route: 'examens', icone: '\uf3ed', titre: 'espace.examens', texte: 'espace.examens.texte' },
-        { route: 'badges', icone: '\uf559', titre: 'espace.badges', texte: 'espace.badges.texte' },
-        { route: 'portail', icone: '\uf19d', titre: 'espace.portail', texte: 'espace.portail.texte' },
-        { route: 'notifications', icone: '\uf0f3', titre: 'espace.notifications', texte: 'espace.notifications.texte' },
+        { route: 'profil-pro', icone: '\ue617', titre: 'espace.profilPro', texte: 'espace.profilPro.texte' },
+        { route: 'documents', icone: '\ue0c0', titre: 'espace.documents', texte: 'espace.documents.texte' },
+        { route: 'mon-stage', icone: '\ue54d', titre: 'espace.monStage', texte: 'espace.monStage.texte' },
+        { route: 'progression', icone: '\ue2a5', titre: 'espace.progression', texte: 'espace.progression.texte' },
+        { route: 'bourses', icone: '\ue5b9', titre: 'espace.bourses', texte: 'espace.bourses.texte' },
+        { route: 'observatoire', icone: '\ue2a3', titre: 'espace.observatoire', texte: 'espace.observatoire.texte' },
+        { route: 'simulation', icone: '\ue118', titre: 'espace.simulation', texte: 'espace.simulation.texte' },
+        { route: 'laboratoires', icone: '\ue181', titre: 'espace.laboratoires', texte: 'espace.laboratoires.texte' },
+        { route: 'examens', icone: '\ue1ff', titre: 'espace.examens', texte: 'espace.examens.texte' },
+        { route: 'badges', icone: '\ue04f', titre: 'espace.badges', texte: 'espace.badges.texte' },
+        { route: 'admin-badges', icone: '\ue04f', titre: 'espace.adminBadges', texte: 'espace.adminBadges.texte' },
+        { route: 'portail', icone: '\ue234', titre: 'espace.portail', texte: 'espace.portail.texte' },
+        { route: 'notifications', icone: '\ue059', titre: 'espace.notifications', texte: 'espace.notifications.texte' },
+        { route: 'historique', icone: '\ue1f5', titre: 'espace.historique', texte: 'espace.historique.texte' },
+        { route: 'vues-profil', icone: '\ue0ba', titre: 'espace.vuesProfil', texte: 'espace.vuesProfil.texte' },
       ],
     },
     {
       titre: 'espace.groupe.argent',
       entrees: [
-        { route: 'abonnement', icone: '\uf005', titre: 'espace.abonnement', texte: 'espace.abonnement.texte' },
-        { route: 'offres', icone: '\uf02b', titre: 'espace.offres', texte: 'espace.offres.texte' },
-        { route: 'recus', icone: '\uf543', titre: 'espace.recus', texte: 'espace.recus.texte' },
-        { route: 'fiches', icone: '\uf571', titre: 'espace.fiches', texte: 'espace.fiches.texte' },
-        { route: 'finances', icone: '\uf201', titre: 'espace.finances', texte: 'espace.finances.texte' },
+        { route: 'abonnement', icone: '\ue176', titre: 'espace.abonnement', texte: 'espace.abonnement.texte' },
+        { route: 'offres', icone: '\ue17f', titre: 'espace.offres', texte: 'espace.offres.texte' },
+        { route: 'recus', icone: '\ue3d3', titre: 'espace.recus', texte: 'espace.recus.texte' },
+        { route: 'factures', icone: '\ue0cc', titre: 'espace.factures', texte: 'espace.factures.texte' },
+        { route: 'rapport-mois', icone: '\ue2a5', titre: 'espace.rapportMois', texte: 'espace.rapportMois.texte' },
+        { route: 'fiches', icone: '\ue0cc', titre: 'espace.fiches', texte: 'espace.fiches.texte' },
+        { route: 'finances', icone: '\ue2a5', titre: 'espace.finances', texte: 'espace.finances.texte' },
       ],
     },
     {
       titre: 'espace.groupe.aide',
       entrees: [
-        { route: 'assistant', icone: '\uf544', titre: 'espace.assistant', texte: 'espace.assistant.texte' },
-        { route: 'mineur', icone: '\uf4c4', titre: 'espace.mineur', texte: 'espace.mineur.texte' },
-        { route: 'accords', icone: '\uf56c', titre: 'espace.accords', texte: 'espace.accords.texte' },
-        { route: 'assistance', icone: '\uf590', titre: 'espace.assistance', texte: 'espace.assistance.texte' },
-        { route: 'incidents', icone: '\uf071', titre: 'espace.incidents', texte: 'espace.incidents.texte' },
-        { route: 'etat-service', icone: '\uf201', titre: 'espace.etat', texte: 'espace.etat.texte' },
+        { route: 'assistant', icone: '\ue1bb', titre: 'espace.assistant', texte: 'espace.assistant.texte' },
+        { route: 'mineur', icone: '\ue647', titre: 'espace.mineur', texte: 'espace.mineur.texte' },
+        { route: 'accords', icone: '\ue320', titre: 'espace.accords', texte: 'espace.accords.texte' },
+        { route: 'assistance', icone: '\ue5bd', titre: 'espace.assistance', texte: 'espace.assistance.texte' },
+        { route: 'incidents', icone: '\ue193', titre: 'espace.incidents', texte: 'espace.incidents.texte' },
+        { route: 'etat-service', icone: '\ue2a5', titre: 'espace.etat', texte: 'espace.etat.texte' },
       ],
     },
   ]
@@ -126,7 +144,10 @@ export class SearchComponent implements OnInit {
     return ordre.filter((x) => p.has(x as any)).map((x) => this.l.t('profil.type.' + x)).join(' · ')
   }
 
-  constructor(private zone: NgZone, public l: LangueService, public cs: CompteService, public es: EspaceService, public eco: EconomieService, page: Page) {
+  versionApp = VERSION_APP
+  nouveautesNonVues = nouveautesNonVues
+
+  constructor(private zone: NgZone, public l: LangueService, public cs: CompteService, public es: EspaceService, public eco: EconomieService, public hl: HorsLigneService, page: Page) {
     page.actionBarHidden = true
     // Le compteur de notifications se met à jour à chaque retour sur Mon profil
     page.on('navigatedTo', () => {
@@ -272,15 +293,21 @@ export class SearchComponent implements OnInit {
       if (this.modeInscription) {
         await this.cs.inscrire(this.courriel, this.motDePasse, this.prenom, this.nomFamille, this.l.base, this.typeCompte, jeton, naissance,
           this.typeCompte === 'entreprise' ? { nom: this.entrepriseNom, ville: this.entrepriseVille, rccm: this.entrepriseRccm, fonction: this.entrepriseFonction } : undefined)
-        this.zone.run(() => (this.modeInscription = false))
+        this.zone.run(() => {
+          this.modeInscription = false
+          this.courrielAConfirmer = this.courriel.trim().toLowerCase()
+        })
         this.afficher('compte.verifierCourriel', true)
       } else {
         await this.cs.connecter(this.courriel, this.motDePasse, jeton)
         await this.demanderCode()
+        this.zone.run(() => (this.courrielAConfirmer = ''))
         this.afficher('compte.bienvenue', true)
       }
     } catch (e) {
-      this.afficher(e instanceof ErreurCompte ? e.cle : 'compte.erreur.inconnue')
+      const cle = e instanceof ErreurCompte ? e.cle : 'compte.erreur.inconnue'
+      if (cle === 'compte.erreur.nonConfirme') this.zone.run(() => (this.courrielAConfirmer = this.courriel.trim().toLowerCase()))
+      this.afficher(cle)
     } finally {
       this.zone.run(() => {
         this.motDePasse = ''
@@ -309,6 +336,19 @@ export class SearchComponent implements OnInit {
       } catch {
         // code faux ou expiré : nouvel essai
       }
+    }
+  }
+
+  // Vérification du compte : renvoi du courriel de confirmation (même réponse que l'adresse existe ou non)
+  async renvoyerConfirmation(): Promise<void> {
+    if (!this.courrielAConfirmer) return
+    if (this.captchaActif && !this.jetonRobot) return this.demanderRobot(() => this.renvoyerConfirmation())
+    try {
+      await this.cs.renvoyerConfirmation(this.courrielAConfirmer, this.prendreJeton())
+      this.afficher('compte.renvoye', true)
+    } catch (e) {
+      const tropTot = e instanceof ErreurCompte && e.cle === 'compte.erreur.tropDeDemandes'
+      this.afficher(tropTot ? e.cle : 'compte.renvoye', !tropTot)
     }
   }
 
@@ -426,16 +466,28 @@ export class SearchComponent implements OnInit {
     }
     // Connecté : le dossier part aussi sur le serveur
     const [premier, ...reste] = this.nom.trim().split(/\s+/)
+    const dossier = {
+      prenom: premier || '',
+      nom: reste.join(' '),
+      ville: '',
+      telephone: '',
+      specialite: categorieDe({ specialite: { fr: this.specialite, en: this.specialite } }),
+      experience: parseInt(this.experience, 10),
+    }
+    // Sans réseau (ou coupure pendant l'envoi) : le dossier attend dans la file hors ligne.
+    // L'envoi est une mise à jour : le rejouer plus tard ne crée pas de doublon.
+    const enFile = () => {
+      this.hl.mettreEnFile('dossier', 'dossier', dossier)
+      Dialogs.alert({ title: this.l.t('profil.dialogue'), message: this.l.t('hl.dossierEnFile'), okButtonText: 'OK' })
+    }
+    if (!this.hl.enLigne) return enFile()
     this.cs
-      .synchroniserDossier({
-        prenom: premier || '',
-        nom: reste.join(' '),
-        ville: '',
-        telephone: '',
-        specialite: categorieDe({ specialite: { fr: this.specialite, en: this.specialite } }),
-        experience: parseInt(this.experience, 10),
-      })
+      .synchroniserDossier(dossier)
       .then(() => Dialogs.alert({ title: this.l.t('profil.dialogue'), message: this.l.t('compte.synchronise'), okButtonText: 'OK' }))
-      .catch((e) => Dialogs.alert({ title: this.l.t('profil.dialogue'), message: this.l.t(e instanceof ErreurCompte ? e.cle : 'compte.erreur.inconnue'), okButtonText: 'OK' }))
+      .catch((e) =>
+        erreurTemporaire(e) && e.cle !== 'compte.erreur.session'
+          ? enFile()
+          : Dialogs.alert({ title: this.l.t('profil.dialogue'), message: this.l.t(e instanceof ErreurCompte ? e.cle : 'compte.erreur.inconnue'), okButtonText: 'OK' }),
+      )
   }
 }

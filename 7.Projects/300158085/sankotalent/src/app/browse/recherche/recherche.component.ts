@@ -1,9 +1,10 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { RouterExtensions } from '@nativescript/angular'
 import { LangueService } from '../../shared/langue.service'
 import { DataService, DataItem } from '../../shared/data.service'
 import { FormationsService } from '../../shared/formations.service'
-import { Formation, symboleFormation } from '../../shared/formations'
+import { Formation, symboleFormation, marqueFormation, iconeFormation } from '../../shared/formations'
+import { iconeCategorie } from '../../shared/categories'
 import { CATEGORIES, Categorie } from '../../shared/categories'
 import { NavigationService } from '../../shared/navigation.service'
 import { apparaitre, pulser } from '../../shared/animations'
@@ -19,6 +20,7 @@ function normaliser(t: string): string {
 
 // Recherche unique : talents, formations, services et numéros ST-…, au même endroit
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Recherche',
   templateUrl: './recherche.component.html',
@@ -26,6 +28,9 @@ function normaliser(t: string): string {
 export class RechercheComponent {
   apparaitre = apparaitre
   symbole = symboleFormation
+  marque = marqueFormation
+  icone = iconeFormation
+  iconeCategorie = iconeCategorie
   texte = ''
   talents: DataItem[] = []
   formations: Formation[] = []
@@ -69,7 +74,9 @@ export class RechercheComponent {
 
   ouvrirTalent(args: any, t: DataItem): void {
     pulser(args.object)
-    this.allerDans(1, 'homeTab', ['home', 'item', String(t.id)])
+    // Profil du serveur : fiche complète dans Mon profil ; profil de démonstration : fiche intégrée
+    if (t.uuid) this.allerDans(3, 'searchTab', ['search', 'profil-pro', t.uuid])
+    else this.allerDans(1, 'homeTab', ['home', 'item', String(t.id)])
   }
 
   ouvrirFormation(args: any, f: Formation): void {

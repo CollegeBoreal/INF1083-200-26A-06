@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('prog2.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <!-- Tableau de bord : dossier, étape du recrutement, radar des compétences (migration 0029) -->
@@ -28,6 +28,18 @@
       </StackLayout>
     </ng-container>
 
+    <!-- Prochain examen par spécialité suivie : le niveau juste au-dessus de celui déjà validé -->
+    <ng-container *ngIf="prochains.length && !chargement">
+      <Label [text]="l.t('prog.prochains')" class="legende" style="margin-top: 18"></Label>
+      <GridLayout *ngFor="let p of prochains" columns="*, auto" class="carte" (tap)="ouvrirExamen(p.examen.niveau)">
+        <StackLayout col="0">
+          <Label [text]="l.t('prog2.specialite.' + p.specialite)" class="nom" style="font-size: 15"></Label>
+          <Label [text]="(p.valide ? l.t('prog.valide') + ' ' + l.t('niveau.' + niveauDe(p.valide)) + ' · ' : '') + l.t('prog.prochain') + ' ' + l.t('niveau.' + p.examen.niveau)" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+    </ng-container>
+
     <!-- Courbe des examens : progression vers la certification visée (migration 0030) -->
     <ng-container *ngIf="courbes.length && !chargement">
       <Label [text]="l.t('tdb.courbes')" class="legende" style="margin-top: 18"></Label>
@@ -49,7 +61,7 @@
           <Label *ngIf="o.atteint_le" [text]="'✓ ' + l.t('prog2.atteint')" class="badge badge-vert" horizontalAlignment="left"></Label>
           <Label *ngIf="!o.atteint_le && o.date_visee" [text]="l.t('prog2.visee').replace('{date}', date(o.date_visee)).replace('{n}', o.jours_restants)" textWrap="true" class="formation-meta"></Label>
         </StackLayout>
-        <Label col="1" text="&#xf2ed;" class="icone" verticalAlignment="top" (tap)="retirerObjectif(o)"></Label>
+        <Label col="1" text="&#xe18e;" class="icone" verticalAlignment="top" (tap)="retirerObjectif(o)"></Label>
       </GridLayout>
       <StackLayout class="carte">
         <Button *ngIf="!nouvelObjectif" [text]="l.t('prog2.ajouterObjectif')" class="bouton-secondaire" style="margin: 0" (tap)="choisirObjectif()"></Button>

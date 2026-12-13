@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('dem.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
     <Label *ngIf="!chargement && !verifiee" [text]="l.t('offre.nonVerifiee')" textWrap="true" class="etat-liste hors-ligne" style="margin-top: 10"></Label>
@@ -47,6 +47,13 @@
         <TextField class="champ" maxLength="200" [hint]="l.t('dem.titre.ex')" [text]="f.title" (textChange)="f.title = $any($event).value"></TextField>
         <Label [text]="l.t('dem.description')" class="etiquette"></Label>
         <TextView class="champ" style="height: 110" maxLength="8000" [hint]="l.t('dem.description.ex')" [text]="f.description" (textChange)="f.description = $any($event).value"></TextView>
+        <Label [text]="l.t('dem.devise')" class="etiquette"></Label>
+        <WrapLayout style="margin-top: 6">
+          <GridLayout *ngFor="let m of ['USD', 'CDF']" class="puce" [class.active]="f.devise === m" (tap)="f.devise = m">
+            <Label [text]="m" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('dem.devise.aide')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
         <Label [text]="l.t('dem.devis.texte')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
         <Button [text]="l.t('dem.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="creer()"></Button>
         <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="formulaire = false"></Button>
@@ -75,24 +82,26 @@
       <!-- Suivi de l'argent -->
       <ng-container *ngIf="d.milestones.length">
         <GridLayout columns="*, *, *" style="margin-top: 12">
-          <StackLayout col="0"><Label [text]="l.t('dem.argent.total')" class="formation-meta"></Label><Label [text]="usd(total(d))" class="nom" style="font-size: 14"></Label></StackLayout>
-          <StackLayout col="1"><Label [text]="l.t('dem.argent.reserve')" class="formation-meta"></Label><Label [text]="usd(total(d, ['fonds_reserves', 'livre', 'valide']))" class="nom" style="font-size: 14"></Label></StackLayout>
-          <StackLayout col="2"><Label [text]="l.t('dem.argent.verse')" class="formation-meta"></Label><Label [text]="usd(total(d, ['verse']))" class="nom texte-accent" style="font-size: 14"></Label></StackLayout>
+          <StackLayout col="0"><Label [text]="l.t('dem.argent.total')" class="formation-meta"></Label><Label [text]="montant(d, total(d))" class="nom" style="font-size: 14"></Label></StackLayout>
+          <StackLayout col="1"><Label [text]="l.t('dem.argent.reserve')" class="formation-meta"></Label><Label [text]="montant(d, total(d, ['fonds_reserves', 'livre', 'valide']))" class="nom" style="font-size: 14"></Label></StackLayout>
+          <StackLayout col="2"><Label [text]="l.t('dem.argent.verse')" class="formation-meta"></Label><Label [text]="montant(d, total(d, ['verse']))" class="nom texte-accent" style="font-size: 14"></Label></StackLayout>
         </GridLayout>
         <GridLayout *ngFor="let m of d.milestones" columns="*, auto" class="ligne-recu">
           <StackLayout col="0">
-            <Label [text]="m.position + '. ' + m.title + ' · ' + usd(+m.amount_usd)" textWrap="true" class="texte"></Label>
+            <Label [text]="m.position + '. ' + m.title + ' · ' + montant(d, +m.amount_usd)" textWrap="true" class="texte"></Label>
             <Label [text]="l.t('dem.jalon.' + m.status)" class="formation-meta" [class.texte-accent]="m.status === 'verse' || m.status === 'valide'"></Label>
           </StackLayout>
-          <Label col="1" *ngIf="m.status === 'a_payer' && (d.status === 'devis_accepte' || d.status === 'en_cours')" [text]="l.t('dem.payer')" class="texte-accent" verticalAlignment="center" (tap)="payer($event, m)"></Label>
+          <Label col="1" *ngIf="m.status === 'a_payer' && (d.status === 'devis_accepte' || d.status === 'en_cours')" [text]="l.t('dem.payer')" class="texte-accent" verticalAlignment="center" (tap)="payer($event, d, m)"></Label>
           <Label col="1" *ngIf="m.status === 'livre'" [text]="l.t('dem.valider')" class="texte-accent" verticalAlignment="center" (tap)="valider($event, m)"></Label>
         </GridLayout>
       </ng-container>
       <Label *ngIf="d.urgency === 'urgente' && !d.assigned_to && (d.status === 'devis_accepte' || d.status === 'en_cours')" [text]="'⚡ ' + l.t('garde.recherche')" textWrap="true" class="formation-meta texte-ambre" style="margin-top: 8"></Label>
       <Label *ngIf="d.status === 'soumise'" [text]="l.t('dem.attenteDevis')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
       <Button *ngIf="d.assigned_to && d.milestones.length" [text]="l.t('contrat.ouvrir')" class="bouton-secondaire" [nsRouterLink]="['../contrat', d.id]"></Button>
+      <Button *ngIf="d.assigned_to" [text]="l.t('msg.ouvrir')" class="bouton-secondaire" [nsRouterLink]="['../messages', d.id]"></Button>
+      <Button *ngIf="d.assigned_to && d.milestones.length" [text]="l.t('interv.liste')" class="bouton-secondaire" [nsRouterLink]="['../rapports-intervention', d.id]"></Button>
       <Button *ngIf="peutEvaluer(d)" [text]="l.t('avis.bouton.pro')" class="bouton-secondaire" (tap)="evaluer($event, d)"></Button>
-      <Button *ngIf="d.status === 'devis_envoye'" [text]="l.t('dem.accepter') + ' · ' + usd(total(d))" class="bouton" (tap)="accepter($event, d)"></Button>
+      <Button *ngIf="d.status === 'devis_envoye'" [text]="l.t('dem.accepter') + ' · ' + montant(d, total(d))" class="bouton" (tap)="accepter($event, d)"></Button>
     </StackLayout>
     <Label *ngIf="!chargement && verifiee && !demandes.length" [text]="l.t('dem.aucune')" textWrap="true" class="formation-meta" style="margin-top: 14"></Label>
   </StackLayout>

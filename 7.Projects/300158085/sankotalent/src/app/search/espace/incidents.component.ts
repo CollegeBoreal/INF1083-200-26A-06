@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 import { Page } from '@nativescript/core'
@@ -8,6 +8,7 @@ import { apparaitre, pulser } from '../../shared/animations'
 
 // Espace Incidents : déclarer et suivre
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Incidents',
   templateUrl: './incidents.component.html',

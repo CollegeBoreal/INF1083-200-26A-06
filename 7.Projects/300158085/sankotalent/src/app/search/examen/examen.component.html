@@ -13,7 +13,7 @@
     <GridLayout columns="*, auto">
       <Label col="0" [text]="compteur" class="nom" verticalAlignment="center"></Label>
       <GridLayout col="1" columns="auto, auto" class="chrono" [class.chrono-urgent]="urgent">
-        <Label col="0" text="&#xf2f2;" class="icone chrono-icone"></Label>
+        <Label col="0" text="&#xe1e0;" class="icone chrono-icone"></Label>
         <Label col="1" [text]="chrono" class="chrono-texte"></Label>
       </GridLayout>
     </GridLayout>
@@ -27,7 +27,7 @@
 
   <ScrollView row="1">
     <StackLayout class="ecran">
-      <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+      <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
       <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
       <StackLayout *ngIf="question" class="carte">
@@ -42,7 +42,7 @@
           <GridLayout *ngFor="let o of question.options" columns="28, *" class="option" [class.option-choisie]="choisi(o.id)"
             (tap)="toucherOption($event, o.id)">
             <Label col="0" class="icone option-case" [class.option-carree]="multiple" [class.cochee]="choisi(o.id)"
-              [text]="choisi(o.id) ? '&#xf00c;' : ''" verticalAlignment="top"></Label>
+              [text]="choisi(o.id) ? '&#xe06c;' : ''" verticalAlignment="top"></Label>
             <Label col="1" [text]="l.tr(o.libelle)" textWrap="true" class="option-texte"></Label>
           </GridLayout>
         </ng-container>

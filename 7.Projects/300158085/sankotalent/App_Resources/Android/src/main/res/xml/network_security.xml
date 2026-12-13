@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SankoTalent : HTTPS obligatoire partout (Supabase est en https ; la synchronisation
+     NativeScript/HMR passe par adb, pas par le réseau de l'application : aucun domaine
+     local n'a besoin du HTTP en clair). OWASP MASVS-NETWORK-1 et 2. -->
 <network-security-config>
-  <base-config cleartextTrafficPermitted="true">
+  <base-config cleartextTrafficPermitted="false">
     <trust-anchors>
       <certificates src="system" />
-      <certificates src="user" />
     </trust-anchors>
   </base-config>
-  <domain-config cleartextTrafficPermitted="true">
-    <domain includeSubdomains="true">localhost</domain>
-    <domain includeSubdomains="true">127.0.0.1</domain>
-    <domain includeSubdomains="true">10.0.2.2</domain>
-  </domain-config>
+  <!-- Builds de débogage seulement (android:debuggable) : certificats utilisateur
+       acceptés pour inspecter le trafic avec un proxy (Charles, mitmproxy). -->
+  <debug-overrides>
+    <trust-anchors>
+      <certificates src="user" />
+    </trust-anchors>
+  </debug-overrides>
 </network-security-config>
-
-

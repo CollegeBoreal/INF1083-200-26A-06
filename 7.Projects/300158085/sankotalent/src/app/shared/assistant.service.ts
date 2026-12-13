@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core'
-import { CompteService } from './compte.service'
+import { CompteService, ErreurCompte } from './compte.service'
 import { LangueService } from './langue.service'
 
 export interface Bulle {
   auteur: 'sanko' | 'moi'
+  limite?: boolean // message « limite atteinte » (section 49.5)
   texte: string
   suggestions?: string[] // clés de langue des réponses rapides
   action?: 'ticket' | 'examens' | 'formations' | 'profil'
@@ -33,6 +34,11 @@ export class AssistantService {
   // La conversation reste ouverte quand on change d'écran
   bulles: Bulle[] = []
   iaEnLigne = true
+  // Conversation enregistrée côté serveur (personnes connectées, migration 0050)
+  conversationId: string | null = null
+  transfert: { numero: string; ticket_id?: string } | null = null
+  transfertEnCours = false
+  private historiqueCharge = false
 
   constructor(private cs: CompteService, private l: LangueService) {}
 
@@ -48,6 +54,63 @@ export class AssistantService {
     })
   }
 
+  // Historique de la conversation courante (la dernière), relu sur le serveur à l'ouverture
+  async chargerHistorique(): Promise<void> {
+    if (this.historiqueCharge || !this.cs.connecte) return
+    this.historiqueCharge = true
+    try {
+      const h = await this.cs.rpc('assistant_historique', { p_conversation: null })
+      if (!h?.conversation_id || !Array.isArray(h.messages) || !h.messages.length) return
+      this.conversationId = h.conversation_id
+      this.transfert = h.transfert?.numero ? { numero: h.transfert.numero, ticket_id: h.transfert.ticket_id } : null
+      const anciennes: Bulle[] = h.messages.map((m: { role: string; contenu: string }) => ({
+        auteur: m.role === 'user' ? 'moi' : 'sanko',
+        texte: m.contenu,
+      }))
+      // Accueil d'abord, puis l'historique ; les messages déjà affichés dans cette session ne sont pas doublés
+      const accueil = this.bulles.length && this.bulles[0].auteur === 'sanko' ? [{ ...this.bulles[0], suggestions: undefined }] : []
+      this.bulles = [...accueil, ...anciennes]
+    } catch {
+      // Migration 0050 absente ou hors ligne : la conversation repart à zéro, sans erreur affichée
+    }
+  }
+
+  // « Parler à un humain » : transfert de la conversation avec tout l'historique (section 49.4)
+  async parlerHumain(): Promise<void> {
+    if (this.transfertEnCours) return
+    if (!this.cs.connecte) return void this.bulles.push({ auteur: 'sanko', texte: this.l.t('sanko.humain.connexion'), action: 'ticket' })
+    if (!this.conversationId) return void this.bulles.push({ auteur: 'sanko', texte: this.l.t('sanko.humain.vide'), action: 'ticket' })
+    this.transfertEnCours = true
+    try {
+      const r = await this.cs.fonctionEdge('assistant', {
+        action: 'transfert', conversation_id: this.conversationId, raison: 'demande', langue: this.l.langue,
+      })
+      if (!r?.transfert?.numero) throw new Error('vide')
+      this.transfert = { numero: r.transfert.numero, ticket_id: r.transfert.ticket_id }
+      this.bulles.push({ auteur: 'sanko', texte: this.l.t('sanko.humain.ok').replace('{n}', r.transfert.numero), action: 'ticket' })
+    } catch {
+      this.bulles.push({ auteur: 'sanko', texte: this.l.t('sanko.humain.erreur'), action: 'ticket' })
+    } finally {
+      this.transfertEnCours = false
+    }
+  }
+
+  // Suppression de la conversation courante à la demande de la personne (section 49.5, migration 0050).
+  // Renvoie true si elle a été supprimée ; une conversation transmise ne l'est qu'une fois le ticket résolu.
+  async supprimer(): Promise<boolean> {
+    if (!this.cs.connecte || !this.conversationId) return false
+    try {
+      await this.cs.rpc('assistant_supprimer', { p_conversation: this.conversationId })
+      this.recommencer()
+      this.bulles.push({ auteur: 'sanko', texte: this.l.t('sanko.supprimer.ok') })
+      return true
+    } catch (e) {
+      const refus = e instanceof ErreurCompte && /ticket/i.test(e.detail)
+      this.bulles.push({ auteur: 'sanko', texte: this.l.t(refus ? 'sanko.supprimer.refus' : 'sanko.supprimer.erreur'), action: refus ? 'ticket' : undefined })
+      return false
+    }
+  }
+
   async envoyer(texte: string): Promise<void> {
     const t = texte.trim().slice(0, 2000)
     if (!t) return
@@ -61,10 +124,17 @@ export class AssistantService {
     }
     try {
       const historique = this.bulles.slice(-12).map((b) => ({ role: b.auteur === 'moi' ? 'user' : 'assistant', content: b.texte }))
-      const r = await this.cs.fonctionEdge('assistant', { messages: historique, langue: this.l.langue })
+      const r = await this.cs.fonctionEdge('assistant', { messages: historique, langue: this.l.langue, conversation_id: this.conversationId })
       if (!r?.reponse) throw new Error('vide')
-      this.bulles.push({ auteur: 'sanko', texte: r.reponse, action: locale.action })
-    } catch {
+      if (r.conversation_id) this.conversationId = r.conversation_id
+      if (r.transfert?.numero) this.transfert = { numero: r.transfert.numero, ticket_id: r.transfert.ticket_id }
+      this.bulles.push({ auteur: 'sanko', texte: r.reponse, action: r.transfert ? 'ticket' : locale.action })
+    } catch (e) {
+      // Limite de messages par minute (429) : message clair, l'IA reste active
+      if (e instanceof ErreurCompte && e.cle === 'sanko.limite') {
+        this.bulles.push({ auteur: 'sanko', texte: this.l.t('sanko.limite'), limite: true })
+        return
+      }
       // Fonction pas encore déployée ou hors ligne : on bascule sur les réponses intégrées
       this.iaEnLigne = false
       this.bulles.push(this.bulleLocale(locale))
@@ -74,6 +144,10 @@ export class AssistantService {
   recommencer(): void {
     this.bulles = []
     this.iaEnLigne = true
+    // Nouvelle conversation au prochain message ; l'ancienne reste sur le serveur (et dans le ticket si transférée)
+    this.conversationId = null
+    this.transfert = null
+    this.historiqueCharge = true
     this.ouvrir()
   }
 

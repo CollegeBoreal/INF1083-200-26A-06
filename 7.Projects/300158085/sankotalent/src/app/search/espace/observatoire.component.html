@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('obs.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
     <Label *ngIf="!chargement && !r" [text]="l.t('obs.aucun')" textWrap="true" class="etat-liste"></Label>

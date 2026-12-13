@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('offre.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
 
@@ -131,7 +131,8 @@
         <StackLayout *ngFor="let c of candidats[o.id]" class="ligne-recu">
           <GridLayout columns="*, auto">
             <StackLayout col="0">
-              <Label [text]="c.nom + (c.titre ? ' · ' + c.titre : '')" textWrap="true" class="nom" style="font-size: 15"></Label>
+              <Label *ngIf="fiche(c)" [text]="c.nom + (c.titre ? ' · ' + c.titre : '')" textWrap="true" class="nom" style="font-size: 15" [nsRouterLink]="fiche(c)"></Label>
+              <Label *ngIf="!fiche(c)" [text]="c.nom + (c.titre ? ' · ' + c.titre : '')" textWrap="true" class="nom" style="font-size: 15"></Label>
               <Label [text]="c.candidat_numero + ' · ' + (c.ville || '') + ' · ' + c.badges + ' ' + l.t('espace.badges').toLowerCase()" textWrap="true" class="formation-meta"></Label>
               <Label *ngIf="c.score !== undefined" [text]="c.score + '/100 · ' + raisons(c, true)" textWrap="true" class="texte-accent" style="margin-top: 4"></Label>
               <Label *ngIf="raisons(c, false)" [text]="raisons(c, false)" textWrap="true" class="formation-meta"></Label>
@@ -140,6 +141,7 @@
             <Label col="1" [text]="l.t('opp.statut.' + c.statut)" class="badge" verticalAlignment="top"></Label>
           </GridLayout>
           <WrapLayout style="margin-top: 6">
+            <Label *ngIf="fiche(c)" [text]="l.t('offre.fiche')" class="texte-accent" style="margin-right: 16" [nsRouterLink]="fiche(c)"></Label>
             <Label *ngIf="c.cv" [text]="l.t('offre.cv')" class="texte-accent" style="margin-right: 16" (tap)="document(c.cv)"></Label>
             <Label *ngIf="c.video" [text]="l.t('offre.video')" class="texte-accent" style="margin-right: 16" (tap)="document(c.video, true)"></Label>
             <Label [text]="l.t('offre.decider')" class="texte-accent" (tap)="decider(o, c)"></Label>
@@ -154,10 +156,12 @@
           <StackLayout *ngFor="let s of suggestions[o.id]" class="ligne-recu">
             <GridLayout columns="*, auto">
               <StackLayout col="0">
-                <Label [text]="s.nom + (s.titre ? ' · ' + s.titre : '')" textWrap="true" class="nom" style="font-size: 15"></Label>
+                <Label *ngIf="fiche(s)" [text]="s.nom + (s.titre ? ' · ' + s.titre : '')" textWrap="true" class="nom" style="font-size: 15" [nsRouterLink]="fiche(s)"></Label>
+                <Label *ngIf="!fiche(s)" [text]="s.nom + (s.titre ? ' · ' + s.titre : '')" textWrap="true" class="nom" style="font-size: 15"></Label>
                 <Label [text]="s.candidat_numero + ' · ' + (s.ville || '')" textWrap="true" class="formation-meta"></Label>
                 <Label [text]="raisons(s, true)" textWrap="true" class="texte-accent" style="margin-top: 4"></Label>
                 <Label *ngIf="raisons(s, false)" [text]="raisons(s, false)" textWrap="true" class="formation-meta"></Label>
+                <Label *ngIf="fiche(s)" [text]="l.t('offre.fiche')" class="texte-accent" style="margin-top: 4" [nsRouterLink]="fiche(s)"></Label>
               </StackLayout>
               <Label col="1" [text]="s.score + '/100'" class="badge badge-vert" verticalAlignment="top"></Label>
             </GridLayout>

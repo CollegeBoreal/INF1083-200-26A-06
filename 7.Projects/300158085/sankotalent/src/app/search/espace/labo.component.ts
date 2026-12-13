@@ -1,4 +1,4 @@
-import { Component, NgZone, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { ApplicationSettings, Dialogs, ScrollView, TextField } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
@@ -13,6 +13,7 @@ interface Ligne { texte: string; commande: boolean }
 // même moteur et enregistre la note. Les commandes sont sauvegardées sur l'appareil à chaque
 // ligne : une coupure de courant ou de réseau ne fait rien perdre.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Labo',
   templateUrl: './labo.component.html',

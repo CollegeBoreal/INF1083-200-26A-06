@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 import { ApplicationSettings, Dialogs } from '@nativescript/core'
@@ -7,13 +7,15 @@ import { FormationsService } from '../../shared/formations.service'
 import { CompteService } from '../../shared/compte.service'
 import { NavigationService } from '../../shared/navigation.service'
 import { MonInscription, OffreFormation, PaiementsService } from '../../shared/paiements.service'
-import { Formation, COULEURS, symboleFormation } from '../../shared/formations'
+import { Formation, COULEURS, symboleFormation, marqueFormation, iconeFormation } from '../../shared/formations'
 import { categorieParCle } from '../../shared/categories'
 import { courrielValide, envoyerCourriel } from '../../shared/courriel'
 import { VILLES } from '../../shared/villes'
 import { apparaitre, pulser, zoomer } from '../../shared/animations'
+import { formatDate } from '../../shared/formats'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'FormationDetail',
   templateUrl: './formation-detail.component.html',
@@ -24,6 +26,8 @@ export class FormationDetailComponent implements OnInit {
   apparaitre = apparaitre
   zoomer = zoomer
   symbole = symboleFormation
+  marque = marqueFormation
+  icone = iconeFormation
   niveaux = ['debutant', 'intermediaire', 'avance']
 
   // Formulaire d'inscription (prérempli avec le nom de « Mon profil »)
@@ -109,7 +113,7 @@ export class FormationDetailComponent implements OnInit {
 
   dateSession(i: number): string {
     const s = this.offre.sessions[i]
-    const f = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' })
+    const f = (d: string) => formatDate(new Date(d + 'T12:00:00'), this.l.base, 'court')
     return `${f(s.debut)} → ${f(s.fin)}`
   }
 
@@ -155,7 +159,7 @@ export class FormationDetailComponent implements OnInit {
   }
 
   get couleur(): string {
-    return COULEURS[this.f.categorie] || '#22E39A'
+    return COULEURS[this.f.categorie] || '#007FFF'
   }
 
   get fond(): string {

@@ -2,11 +2,11 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('labo.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <GridLayout *ngFor="let lab of labos; let i = index" columns="auto, *, auto" class="carte" (tap)="ouvrir(lab)" (loaded)="apparaitre($event, i)">
-      <Label col="0" text="&#xf120;" class="icone texte-accent" verticalAlignment="center" style="font-size: 22"></Label>
+      <Label col="0" text="&#xe181;" class="icone texte-accent" verticalAlignment="center" style="font-size: 22"></Label>
       <StackLayout col="1" style="margin-left: 12">
         <Label [text]="l.base === 'fr' ? lab.titre_fr : lab.titre_en" textWrap="true" class="nom" style="font-size: 15"></Label>
         <Label [text]="l.t('prog2.specialite.' + lab.specialite) + ' · ' + l.t('sim.niveau.' + lab.niveau) + ' · ' + lab.duree_minutes + ' min'" textWrap="true" class="formation-meta"></Label>

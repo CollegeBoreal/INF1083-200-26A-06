@@ -1,0 +1,23 @@
+<ActionBar [title]="l.t('espace.vuesProfil')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('vues.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !erreur" class="carte">
+      <Label [text]="resume()" textWrap="true" class="nom"></Label>
+    </StackLayout>
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xe0ba;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('vues.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+    <GridLayout *ngFor="let v of liste; let i = index" columns="44, *" class="carte" (loaded)="apparaitre($event, i)">
+      <Label col="0" [text]="icone(v)" class="icone pastille cyan" verticalAlignment="top"></Label>
+      <StackLayout col="1" style="margin-left: 12">
+        <Label [text]="qui(v)" textWrap="true" class="nom"></Label>
+        <Label [text]="detail(v)" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+    </GridLayout>
+    <Label *ngIf="!chargement && !erreur" [text]="note()" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+  </StackLayout>
+</ScrollView>

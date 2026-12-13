@@ -1,10 +1,12 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { LangueService } from '../../shared/langue.service'
 import { EspaceService, MessageTicket, Ticket } from '../../shared/espace.service'
 import { apparaitre, pulser } from '../../shared/animations'
+import { formatDateHeure } from '../../shared/formats'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'TicketDetail',
   templateUrl: './ticket.component.html',
@@ -44,7 +46,7 @@ export class TicketComponent implements OnInit {
   }
 
   echeance(): string {
-    return new Date(this.ticket.echeance).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'medium', timeStyle: 'short' })
+    return formatDateHeure(new Date(this.ticket.echeance), this.l.base, 'court')
   }
 
   quand(m: MessageTicket): string {

@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ApplicationSettings, Dialogs, isIOS, Utils } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService, URL_SITE } from '../../shared/compte.service'
@@ -10,6 +10,7 @@ const RELATIONS = ['mere', 'pere', 'tuteur_legal', 'autre']
 // Un candidat de moins de 18 ans indique son parent ou tuteur, puis lui transmet un lien
 // (WhatsApp ou SMS) : le tuteur choisit ce qu'il autorise sur sankoveya.com/tuteur.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Mineur',
   templateUrl: './mineur.component.html',

@@ -1,0 +1,85 @@
+<ActionBar [title]="d ? d.numero : l.t('srv.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement && !d" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="d">
+      <Label *ngIf="sp.copieDu" [text]="l.t('srv.copieHorsLigne').replace('{date}', sp.copieDu.slice(0, 16).replace('T', ' '))" textWrap="true"
+        class="carte texte-ambre" style="margin-top: 8"></Label>
+      <!-- La demande -->
+      <StackLayout class="carte" style="margin-top: 8">
+        <Label [text]="l.t('srv.statut.' + d.statut)" class="badge" horizontalAlignment="left"
+               [class.badge-vert]="d.statut === 'reservee' || d.statut === 'terminee' || d.statut === 'acceptee' || d.statut === 'devis_envoye'"></Label>
+        <Label [text]="d.titre" textWrap="true" class="titre" style="font-size: 20; margin-top: 8"></Label>
+        <Label [text]="l.t('srv.avec.' + cote).replace('{n}', nom)" textWrap="true" class="texte"></Label>
+        <Label [text]="d.description" textWrap="true" class="texte" style="margin-top: 10"></Label>
+        <Label [text]="d.ville + (d.adresse ? ' · ' + d.adresse : '')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+        <Label *ngIf="cote === 'professionnel' && !d.adresse" [text]="l.t('srv.adresseApres')" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="l.t('srv.urgence.' + d.urgence) + (d.devis_demande ? ' · ' + l.t('srv.devisDemande') : '')" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="d.creneau_souhaite" [text]="l.t('srv.creneauSouhaite') + ' : ' + date(d.creneau_souhaite)" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="l.t('srv.envoyeeLe') + ' ' + date(d.date)" class="formation-meta"></Label>
+        <Image *ngFor="let u of photos" [src]="u" class="image-projet" stretch="aspectFill" style="margin-top: 10"></Image>
+      </StackLayout>
+
+      <!-- Réponse du professionnel -->
+      <StackLayout *ngIf="d.devis || d.reponse_note || d.creneau_propose || d.rdv_le" class="carte">
+        <Label [text]="l.t('srv.reponse')" class="nom"></Label>
+        <Label *ngIf="d.devis" [text]="l.t('srv.devis') + ' : ' + prix" class="prix texte-accent"></Label>
+        <Label *ngIf="d.reponse_note" [text]="d.reponse_note" textWrap="true" class="texte"></Label>
+        <Label *ngIf="d.creneau_propose" [text]="l.t('srv.creneauPropose') + ' : ' + date(d.creneau_propose)" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="d.rdv_le" [text]="l.t('srv.rdv') + ' : ' + date(d.rdv_le)" textWrap="true" class="nom" style="margin-top: 6"></Label>
+      </StackLayout>
+
+      <StackLayout *ngIf="d.statut === 'annulee'" class="carte">
+        <Label [text]="l.t('srv.annuleePar.' + (d.annulee_par || 'client'))" class="nom"></Label>
+        <Label *ngIf="d.annulation_raison" [text]="d.annulation_raison" textWrap="true" class="texte"></Label>
+      </StackLayout>
+
+      <!-- Professionnel : répondre ou envoyer un devis -->
+      <Button *ngIf="peut('repondre') && !reponse" [text]="l.t(d.devis_demande ? 'srv.envoyerDevis' : 'srv.repondre')" class="bouton" (tap)="reponse = true"></Button>
+      <StackLayout *ngIf="reponse" class="carte carte-recommandee">
+        <ng-container *ngIf="d.devis_demande">
+          <Label [text]="l.t('srv.devis')" class="etiquette"></Label>
+          <GridLayout columns="*, auto">
+            <TextField col="0" class="champ" keyboardType="number" [hint]="l.t('srv.montant')" [text]="montantSaisi" (textChange)="montantSaisi = $any($event).value"></TextField>
+            <WrapLayout col="1" verticalAlignment="center" style="margin-left: 8">
+              <GridLayout *ngFor="let x of devises" class="puce" [class.active]="devise === x" (tap)="devise = x"><Label [text]="x" class="puce-texte"></Label></GridLayout>
+            </WrapLayout>
+          </GridLayout>
+        </ng-container>
+        <Label [text]="l.t('srv.note')" class="etiquette"></Label>
+        <TextView class="champ champ-long" maxLength="2000" [hint]="l.t('srv.note.ex')" [text]="note" (textChange)="note = $any($event).value"></TextView>
+        <Label [text]="l.t('srv.creneauPropose')" class="etiquette"></Label>
+        <TextField class="champ" keyboardType="datetime" [hint]="l.t('srv.date.ex')" [text]="creneau" (textChange)="creneau = $any($event).value"></TextField>
+        <GridLayout columns="*, *">
+          <Button col="0" [text]="l.t('srv.decliner')" class="bouton-secondaire" style="margin-right: 4" [isEnabled]="!envoi" (tap)="repondre(false)"></Button>
+          <Button col="1" [text]="l.t(d.devis_demande ? 'srv.envoyerDevis' : 'srv.accepter')" class="bouton" style="margin-left: 4" [isEnabled]="!envoi" (tap)="repondre(true)"></Button>
+        </GridLayout>
+      </StackLayout>
+
+      <Button *ngIf="peut('reserver')" [text]="l.t(d.devis ? 'srv.accepterReserver' : 'srv.reserver')" class="bouton" [isEnabled]="!envoi" (tap)="reserver()"></Button>
+      <Button *ngIf="peut('terminer')" [text]="l.t('srv.terminer')" class="bouton" [isEnabled]="!envoi" (tap)="terminer()"></Button>
+
+      <!-- Paiement du devis : SIMULATION (règle 18), annoncée avant et après -->
+      <StackLayout *ngIf="peut('payerSimulation')" class="carte">
+        <GridLayout columns="auto, *" class="simulation">
+          <Label col="0" text="&#xe0d5;" class="icone texte-ambre" style="font-size: 18"></Label>
+          <Label col="1" [text]="l.t('srv.simulation.bandeau')" textWrap="true" class="simulation-texte"></Label>
+        </GridLayout>
+        <Label *ngIf="paye" [text]="l.t('srv.simulation.paye').replace('{m}', prix)" textWrap="true" class="nom" style="margin-top: 10"></Label>
+        <Button *ngIf="!paye" [text]="l.t('srv.simulation.payer') + ' · ' + prix" class="bouton-secondaire" (tap)="payerSimulation()"></Button>
+      </StackLayout>
+
+      <!-- Notes d'intervention : privées, sur ce téléphone, utilisables sans réseau -->
+      <StackLayout class="carte">
+        <Label [text]="l.t('srv.notes')" class="nom" style="font-size: 15"></Label>
+        <Label [text]="l.t('srv.notes.aide')" textWrap="true" class="formation-meta"></Label>
+        <TextView class="champ champ-long" [hint]="l.t('srv.notes.ex')" [maxLength]="noteMax" [text]="mesNotes" (textChange)="changerNote($any($event).value)"></TextView>
+      </StackLayout>
+
+      <Label *ngIf="peut('annuler')" [text]="l.t('srv.annulerDemande')" class="formation-meta" horizontalAlignment="center" style="margin-top: 18; padding: 12" (tap)="annuler()"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

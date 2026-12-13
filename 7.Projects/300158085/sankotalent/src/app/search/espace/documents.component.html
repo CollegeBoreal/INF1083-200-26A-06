@@ -2,11 +2,11 @@
 <ScrollView>
   <StackLayout class="ecran">
     <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
-      <Label col="0" text="&#xf023;" class="icone" style="font-size: 16"></Label>
+      <Label col="0" text="&#xe10b;" class="icone" style="font-size: 16"></Label>
       <Label col="1" [text]="l.t('documents.prive')" textWrap="true" class="simulation-texte"></Label>
     </GridLayout>
 
-    <ActivityIndicator *ngIf="chargement || preparation" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement || preparation" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="preparation" [text]="l.t('documents.compression')" textWrap="true" class="formation-meta" horizontalAlignment="center"></Label>
     <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
@@ -50,7 +50,7 @@
         <Button col="2" [text]="l.t('documents.recommencer')" class="bouton-secondaire" (tap)="recommencer()"></Button>
       </GridLayout>
       <Button [text]="envoi ? l.t('documents.envoi') : l.t('documents.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="envoyer()"></Button>
-      <ActivityIndicator *ngIf="envoi" busy="true" color="#22E39A"></ActivityIndicator>
+      <ActivityIndicator *ngIf="envoi" busy="true"></ActivityIndicator>
     </StackLayout>
 
     <ng-container *ngIf="!chargement && !brouillon">

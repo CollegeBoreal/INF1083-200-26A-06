@@ -55,11 +55,12 @@
 }
 
 .tuile-verre {
-  width: 64;
-  height: 64;
-  margin-top: 12;
-  border-radius: 32;
-  background-color: rgba(255, 255, 255, 0.14);
+  width: 52;
+  height: 52;
+  margin-top: 10;
+  border-radius: 26;
+  /* Pastille bleue pleine : l'icône Lucide du domaine reste nette sur la photo */
+  background-color: #007FFF;
   border-width: 1;
   border-color: rgba(255, 255, 255, 0.28);
 }

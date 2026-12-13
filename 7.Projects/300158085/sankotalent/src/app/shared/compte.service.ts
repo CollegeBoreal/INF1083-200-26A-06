@@ -1,6 +1,10 @@
 import { Injectable, NgZone } from '@angular/core'
-import { Http, HttpResponse } from '@nativescript/core'
+import { ApplicationSettings, Http, HttpResponse } from '@nativescript/core'
 import { SecureStorage } from '@nativescript/secure-storage'
+import { CLE_PROFILS_VUS } from './profils-vus'
+
+// Dernières demandes de service lues (consultation hors ligne), effacées à la déconnexion
+export const CLE_DEMANDES_VUES = 'demandes.vues'
 
 // Clé publique « anon » de Supabase, fournie à la compilation (voir webpack.config.js).
 // Elle est faite pour être dans une application : les règles d'accès de la base la protègent.
@@ -28,7 +32,7 @@ export interface MonCompte {
   ville: string
   telephone: string
   roles: string[]
-  typeCompte: string // talent, apprenant, entreprise, formateur
+  typeCompte: string // talent, apprenant, entreprise, formateur, client (particulier, 0060)
   proprietaire: boolean // propriétaire de SANKOVEYA : seul à voir les finances
   completion: number
 }
@@ -42,6 +46,7 @@ const ERREURS: Record<string, string> = {
   weak_password: 'compte.erreur.motDePasse',
   over_request_rate_limit: 'compte.erreur.tropDeDemandes',
   over_email_send_rate_limit: 'compte.erreur.tropDeDemandes',
+  assistant_limite: 'sanko.limite', // fonction Edge « assistant » : limite de messages par minute (429, migration 0050)
 }
 
 export class ErreurCompte extends Error {
@@ -89,7 +94,7 @@ export class CompteService {
   // dateNaissance : « AAAA-MM-JJ » (candidats seulement ; migration 0023, protection des mineurs)
   async inscrire(email: string, motDePasse: string, prenom: string, nom: string, langue: string, typeCompte = 'talent', captcha = '', dateNaissance = '',
     entreprise?: { nom: string; ville: string; rccm: string; fonction: string }): Promise<void> {
-    const type = ['apprenant', 'talent', 'entreprise'].includes(typeCompte) ? typeCompte : 'talent'
+    const type = ['apprenant', 'talent', 'entreprise', 'client'].includes(typeCompte) ? typeCompte : 'talent'
     await this.appel('POST', '/auth/v1/signup', {
       ...this.securite(captcha),
       email: email.trim().toLowerCase(),
@@ -136,6 +141,9 @@ export class CompteService {
     const s = this.session
     this.session = null
     this.coffre.removeSync({ key: CLE_SESSION })
+    ApplicationSettings.remove(CLE_PROFILS_VUS) // fiches gardées pour la consultation hors ligne
+    ApplicationSettings.remove(CLE_DEMANDES_VUES)
+    ApplicationSettings.remove('talents.serveur.v1') // liste des talents reçue pour ce compte (0075)
     this.zone.run(() => (this.compte = null))
     if (s && s.expires_at > Date.now() / 1000) {
       try {
@@ -148,6 +156,11 @@ export class CompteService {
 
   async motDePasseOublie(email: string, captcha = ''): Promise<void> {
     await this.appel('POST', '/auth/v1/recover', { email: email.trim().toLowerCase(), ...this.securite(captcha) })
+  }
+
+  // Renvoie le courriel de confirmation d'une inscription (sans effet si l'adresse est déjà confirmée)
+  async renvoyerConfirmation(email: string, captcha = ''): Promise<void> {
+    await this.appel('POST', '/auth/v1/resend', { type: 'signup', email: email.trim().toLowerCase(), ...this.securite(captcha) })
   }
 
   // Jeton anti-robots (Turnstile) : vérifié par Supabase Auth auprès de Cloudflare
@@ -163,6 +176,18 @@ export class CompteService {
       return Number(l?.[0]?.value) || 0
     } catch {
       return 0
+    }
+  }
+
+  // Limites réglables par l'administration sans toucher au code (0061, platform_settings « limite_… ») ;
+  // la valeur par défaut sert si le réglage est absent ou illisible (le serveur applique de toute façon la vraie limite)
+  async limite(cle: 'limite_projets_portfolio' | 'limite_membres_entreprise' | 'limite_demandes_en_cours', defaut: number): Promise<number> {
+    try {
+      const l = await this.appel('GET', `/rest/v1/platform_settings?select=value&key=eq.${cle}`, null, true)
+      const v = Number(l?.[0]?.value)
+      return Number.isInteger(v) && v > 0 ? v : defaut
+    } catch {
+      return defaut
     }
   }
 
@@ -321,6 +346,12 @@ export class CompteService {
       destination,
     )
     return f.path
+  }
+
+  // Adresse temporaire (1 h) d'un fichier privé, pour l'afficher dans une Image
+  async urlSignee(espace: string, chemin: string): Promise<string> {
+    const r = await this.appel('POST', `/storage/v1/object/sign/${espace}/${chemin}`, { expiresIn: 3600 }, true)
+    return `${URL_SUPABASE}/storage/v1${r.signedURL}`
   }
 
   async supprimerFichier(espace: string, chemin: string): Promise<void> {

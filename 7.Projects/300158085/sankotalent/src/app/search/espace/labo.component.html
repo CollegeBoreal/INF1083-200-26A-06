@@ -2,7 +2,7 @@
 <GridLayout rows="auto, *, auto, auto">
   <!-- Consigne et chronomètre -->
   <StackLayout row="0" class="ecran" style="padding-bottom: 4">
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <ng-container *ngIf="lab">
       <GridLayout columns="*, auto" style="margin-top: 6">
@@ -48,8 +48,8 @@
     <Label col="0" [text]="invite" class="mono texte-accent" verticalAlignment="center" style="font-size: 12; margin-right: 6"></Label>
     <TextField #saisie col="1" class="champ mono" style="margin: 0; font-size: 14" [text]="ligne" (textChange)="ligne = $any($event).value"
                autocapitalizationType="none" autocorrect="false" returnKeyType="send" (returnPress)="valider()"></TextField>
-    <Label col="2" text="&#xf062;" class="icone" style="margin-left: 8" (tap)="precedente()"></Label>
-    <Label col="3" text="&#xf063;" class="icone" style="margin-left: 8" (tap)="suivante()"></Label>
+    <Label col="2" text="&#xe04a;" class="icone" style="margin-left: 8" (tap)="precedente()"></Label>
+    <Label col="3" text="&#xe042;" class="icone" style="margin-left: 8" (tap)="suivante()"></Label>
   </GridLayout>
   <StackLayout row="3" *ngIf="lab && !resultat && !indicatif" style="padding: 4 12 12 12">
     <Button [text]="envoi ? l.t('labo.envoi') : l.t('labo.soumettre')" class="bouton" [isEnabled]="!envoi" (tap)="soumettre()"></Button>

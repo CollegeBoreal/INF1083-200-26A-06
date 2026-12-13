@@ -1,5 +1,6 @@
-import { Component, NgZone } from '@angular/core'
-import { CoreTypes, isIOS, View } from '@nativescript/core'
+import { ChangeDetectionStrategy, Component, NgZone } from '@angular/core'
+import { ApplicationSettings, CoreTypes, isAndroid, isIOS, TabView, View } from '@nativescript/core'
+import { CLE_PRESENTATION, PAGES_PRESENTATION, pageSuivante } from './shared/presentation'
 import { DataService } from './shared/data.service'
 import { LangueService } from './shared/langue.service'
 import { NavigationService } from './shared/navigation.service'
@@ -7,25 +8,34 @@ import { MaintenanceService } from './shared/maintenance.service'
 import { EtatServiceService } from './shared/etat-service.service'
 import { OffresService } from './shared/offres.service'
 import { DELAI_ECONOMIE_MS, EconomieService } from './shared/economie.service'
+import { HorsLigneService } from './shared/hors-ligne.service'
+import { CompteService, ErreurCompte } from './shared/compte.service'
+import { AvisService } from './shared/avis.service'
+import { DECALAGE_KINSHASA, formatHeure } from './shared/formats'
 
-// Symboles SF Symbols d'Apple, les mêmes que dans les applications de l'iPhone
-const SF_SYMBOLS: Record<string, string> = {
-  accueil: 'house.fill',
-  talents: 'person.3.fill',
-  formations: 'graduationcap.fill',
-  profil: 'person.crop.circle.fill',
+// Icônes des onglets : Lucide (licence ISC, src/fonts/lucide.ttf), les mêmes sur iOS et Android.
+// Ni SF Symbols (licence Apple) ni images 3D : un seul jeu d'icônes au trait fin (design system SankoTalent).
+const ICONES: Record<string, string> = {
+  accueil: '\ue0f5', // house
+  talents: '\ue1a4', // users
+  formations: '\ue234', // graduation-cap
+  profil: '\ue461', // circle-user
 }
 
 declare const UIAccessibilityIsReduceMotionEnabled: () => boolean
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'ns-app',
   templateUrl: 'app.component.html',
 })
 export class AppComponent {
-  ios = isIOS
   ouverture = true
+  // Présentation au premier lancement, après l'écran d'ouverture
+  presentation = !ApplicationSettings.getBoolean(CLE_PRESENTATION, false)
+  pagePresentation = 0
+  pagesPresentation = PAGES_PRESENTATION
 
   constructor(
     public l: LangueService,
@@ -36,17 +46,67 @@ export class AppComponent {
     etat: EtatServiceService,
     offres: OffresService,
     economie: EconomieService,
+    public hl: HorsLigneService,
+    compte: CompteService,
+    avis: AvisService,
   ) {
     // Erreurs non interceptées : remontée anonyme pour la qualité de service (QUALITE_DE_SERVICE.md)
     etat.brancher()
     offres.actualiser()
     // Récupère la dernière liste de talents au démarrage ; en mode économie, seulement si elle date de plus de 6 h
     if (!economie.actif || !data.derniereMiseAJour || Date.now() - data.derniereMiseAJour > DELAI_ECONOMIE_MS) data.actualiser()
+    // File hors ligne : chaque type d'opération et la façon de l'envoyer, puis envoi de ce qui attend
+    // Sans session, on garde l'opération (erreur temporaire) au lieu de la perdre
+    hl.gerer('dossier', (d) => (compte.connecte ? compte.synchroniserDossier(d) : Promise.reject(new ErreurCompte('compte.erreur.session'))))
+    hl.gerer('suggestion', (d) => avis.suggerer(d.categorie, d.texte))
+    hl.synchroniser()
     maintenance.demarrer()
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   icone(onglet: string): string {
-    return isIOS ? 'sys://' + SF_SYMBOLS[onglet] : 'res://onglet_' + onglet
+    return 'font://' + ICONES[onglet]
+  }
+
+  // Les icônes des onglets sont dessinées avant que la feuille de style ne s'applique aux onglets :
+  // on leur donne la police Lucide au chargement de la barre, puis on les redessine.
+  iconesOnglets(args: any): void {
+    const barre = args.object as TabView
+    ;(barre as any)._iconsCache = {}
+    for (const item of barre.items || []) {
+      ;(item as any).iconFontFamily = 'lucide'
+      item.style.fontSize = 24
+      ;(item as any)._update?.()
+      // Android : la taille 24 sert à dessiner l'icône, mais s'appliquait aussi au texte de l'onglet
+      // (« Formations » coupé, « Mon profil » hors de l'écran). Texte remis à 12 sur la vue native seulement.
+      if (isAndroid) (item as any).nativeViewProtected?.setTextSize(12)
+    }
   }
 
   // Garde l'onglet en mémoire quand l'utilisateur touche la barre d'onglets
@@ -95,6 +155,17 @@ export class AppComponent {
     this.zone.run(() => (this.ouverture = false))
   }
 
+  suivantPresentation(): void {
+    const p = pageSuivante(this.pagePresentation)
+    if (p === null) return this.terminerPresentation()
+    this.pagePresentation = p
+  }
+
+  terminerPresentation(): void {
+    ApplicationSettings.setBoolean(CLE_PRESENTATION, true)
+    this.presentation = false
+  }
+
   // Écran de maintenance
   get messageMaintenance(): string {
     const m = this.l.base === 'fr' ? this.maintenance.messageFr : this.maintenance.messageEn
@@ -104,10 +175,8 @@ export class AppComponent {
   get retourMaintenance(): string {
     if (!this.maintenance.retour) return ''
     const d = new Date(this.maintenance.retour)
-    const opts: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' }
-    const loc = this.l.base === 'fr' ? 'fr-CA' : 'en-CA'
-    const kin = d.toLocaleTimeString(loc, { ...opts, timeZone: 'Africa/Kinshasa' })
-    const ici = d.toLocaleTimeString(loc, opts)
+    const kin = formatHeure(d, this.l.base, DECALAGE_KINSHASA)
+    const ici = formatHeure(d, this.l.base)
     return this.l.t('maintenance.retour').replace('{k}', kin).replace('{l}', ici)
   }
 

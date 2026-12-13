@@ -1,10 +1,12 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { LangueService } from '../../shared/langue.service'
 import { CarriereService } from '../../shared/carriere.service'
 import { apparaitre } from '../../shared/animations'
+import { formatDate } from '../../shared/formats'
 
 // Programme de stages : candidature, suivi du stagiaire (présences, allocations, rapports) et vue du mentor
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'MonStage',
   templateUrl: './mon-stage.component.html',
@@ -45,7 +47,7 @@ export class MonStageComponent implements OnInit {
   }
 
   date(iso: string): string {
-    return new Date(iso + 'T12:00:00').toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' })
+    return formatDate(new Date(iso + 'T12:00:00'), this.l.base, 'court')
   }
 
   private aujourdhui(): string {

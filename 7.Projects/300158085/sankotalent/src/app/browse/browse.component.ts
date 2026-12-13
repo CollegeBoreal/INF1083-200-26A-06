@@ -1,4 +1,4 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { Page } from '@nativescript/core'
 import { RouterExtensions } from '@nativescript/angular'
 import { CompteService } from '../shared/compte.service'
@@ -6,11 +6,12 @@ import { DataService } from '../shared/data.service'
 import { LangueService } from '../shared/langue.service'
 import { NavigationService } from '../shared/navigation.service'
 import { apparaitre, pulser, zoomer } from '../shared/animations'
-import { CATEGORIES, categorieDe } from '../shared/categories'
+import { CATEGORIES, categorieDe, iconeCategorie } from '../shared/categories'
 import { OffresService } from '../shared/offres.service'
 import { profilsDe } from '../shared/acces'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Browse',
   templateUrl: './browse.component.html',
@@ -25,6 +26,7 @@ export class BrowseComponent {
     return pleines.length ? pleines : CATEGORIES
   }
   floor = Math.floor
+  iconeCategorie = iconeCategorie
 
   get rangeesCategories(): string {
     return Array(Math.ceil(this.categories.length / 2)).fill('auto').join(', ')
@@ -102,38 +104,38 @@ export class BrowseComponent {
   private get tousRaccourcis(): { icone: string; cle: string; onglet: number; page?: string }[] {
     if (!this.cs.connecte) {
       return [
-        { icone: '\uf0c0', cle: 'raccourci.talents', onglet: 1 },
-        { icone: '\uf19d', cle: 'raccourci.formations', onglet: 2 },
-        { icone: '\uf007', cle: 'raccourci.connexion', onglet: 3 },
+        { icone: '\ue1a4', cle: 'raccourci.talents', onglet: 1 },
+        { icone: '\ue234', cle: 'raccourci.formations', onglet: 2 },
+        { icone: '\ue19f', cle: 'raccourci.connexion', onglet: 3 },
       ]
     }
     const p = profilsDe(this.cs.compte)
     if (p.has('proprietaire')) {
       return [
-        { icone: '\uf201', cle: 'raccourci.finances', onglet: 3, page: 'finances' },
-        { icone: '\uf0c0', cle: 'raccourci.trouver', onglet: 1 },
-        { icone: '\uf071', cle: 'raccourci.probleme', onglet: 3, page: 'incidents' },
+        { icone: '\ue2a5', cle: 'raccourci.finances', onglet: 3, page: 'finances' },
+        { icone: '\ue1a4', cle: 'raccourci.trouver', onglet: 1 },
+        { icone: '\ue193', cle: 'raccourci.probleme', onglet: 3, page: 'incidents' },
       ]
     }
     if (p.has('entreprise')) {
       return [
-        { icone: '\uf0a1', cle: 'raccourci.offres', onglet: 3, page: 'offres-entreprise' },
-        { icone: '\uf0ad', cle: 'raccourci.demandes', onglet: 3, page: 'demandes' },
-        { icone: '\uf005', cle: 'raccourci.abonnement', onglet: 3, page: 'abonnement' },
+        { icone: '\ue235', cle: 'raccourci.offres', onglet: 3, page: 'offres-entreprise' },
+        { icone: '\ue1b1', cle: 'raccourci.demandes', onglet: 3, page: 'demandes' },
+        { icone: '\ue176', cle: 'raccourci.abonnement', onglet: 3, page: 'abonnement' },
       ]
     }
     if (p.has('professionnel') || p.has('equipe')) {
       return [
-        { icone: '\uf0b1', cle: 'raccourci.monTravail', onglet: 3, page: 'mon-travail' },
-        { icone: '\uf3ed', cle: 'raccourci.examen', onglet: 3, page: 'examens' },
-        { icone: '\uf559', cle: 'raccourci.badges', onglet: 3, page: 'badges' },
+        { icone: '\ue062', cle: 'raccourci.monTravail', onglet: 3, page: 'mon-travail' },
+        { icone: '\ue1ff', cle: 'raccourci.examen', onglet: 3, page: 'examens' },
+        { icone: '\ue04f', cle: 'raccourci.badges', onglet: 3, page: 'badges' },
       ]
     }
     // Étudiant
     return [
-      { icone: '\uf19d', cle: 'raccourci.mesFormations', onglet: 3, page: 'portail' },
-      { icone: '\uf501', cle: 'raccourci.stage', onglet: 3, page: 'mon-stage' },
-      { icone: '\uf0b1', cle: 'raccourci.opportunites', onglet: 3, page: 'opportunites' },
+      { icone: '\ue234', cle: 'raccourci.mesFormations', onglet: 3, page: 'portail' },
+      { icone: '\ue54d', cle: 'raccourci.stage', onglet: 3, page: 'mon-stage' },
+      { icone: '\ue062', cle: 'raccourci.opportunites', onglet: 3, page: 'opportunites' },
     ]
   }
 

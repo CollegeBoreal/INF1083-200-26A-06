@@ -1,11 +1,13 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { LangueService } from '../../shared/langue.service'
 import { EtatService, EtatServiceService } from '../../shared/etat-service.service'
 import { apparaitre } from '../../shared/animations'
+import { formatDateHeure, formatNombre } from '../../shared/formats'
 
 // « État du service » : public, sans connexion. Montre l'état de chaque composant, la disponibilité
 // sur 90 jours, le délai de première réponse du support et les incidents récents.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'EtatServicePage',
   templateUrl: './etat-service.component.html',
@@ -22,6 +24,11 @@ export class EtatServiceComponent implements OnInit {
   ngOnInit(): void {
     this.charger()
   }
+  // Montant ou nombre dans la langue de l'app (sans Intl sur iOS : voir shared/formats.ts)
+  nombre(n: number, decimales = 2): string {
+    return formatNombre(Number(n) || 0, this.l.base, decimales)
+  }
+
 
   async charger(): Promise<void> {
     this.chargement = true
@@ -60,6 +67,6 @@ export class EtatServiceComponent implements OnInit {
   }
 
   date(iso: string): string {
-    return new Date(iso).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'medium', timeStyle: 'short' })
+    return formatDateHeure(new Date(iso), this.l.base, 'court')
   }
 }

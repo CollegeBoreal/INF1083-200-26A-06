@@ -1,0 +1,25 @@
+<ActionBar [title]="l.t('srv.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('srv.intro')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+    <WrapLayout style="margin-top: 12">
+      <GridLayout *ngFor="let c of cotes" class="puce" [class.active]="cote === c" (tap)="choisir(c)">
+        <Label [text]="l.t('srv.cote.' + c)" class="puce-texte"></Label>
+      </GridLayout>
+    </WrapLayout>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="sp.copieDu && !erreur" [text]="l.t('srv.copieHorsLigne').replace('{date}', sp.copieDu.slice(0, 16).replace('T', ' '))" textWrap="true"
+      class="carte texte-ambre" style="margin-top: 8"></Label>
+    <Label *ngIf="!chargement && !erreur && !liste.length" [text]="l.t('srv.vide.' + cote)" textWrap="true" class="etat-liste"></Label>
+    <GridLayout *ngFor="let d of liste; let i = index" columns="*, auto" class="carte" (tap)="ouvrir(d)" (loaded)="apparaitre($event, i)">
+      <StackLayout col="0">
+        <Label [text]="d.titre" textWrap="true" class="nom" style="font-size: 16"></Label>
+        <Label [text]="meta(d)" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="l.t('srv.statut.' + d.statut)" class="badge" horizontalAlignment="left" style="margin-top: 6"
+               [class.badge-vert]="d.statut === 'reservee' || d.statut === 'terminee' || d.statut === 'acceptee' || d.statut === 'devis_envoye'"></Label>
+      </StackLayout>
+      <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

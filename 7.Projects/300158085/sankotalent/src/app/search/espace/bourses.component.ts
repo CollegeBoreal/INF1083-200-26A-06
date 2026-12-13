@@ -1,14 +1,16 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
 import { CarriereService } from '../../shared/carriere.service'
 import { profilsDe } from '../../shared/acces'
 import { apparaitre, pulser } from '../../shared/animations'
+import { formatDate } from '../../shared/formats'
 
 // Bourses de formation (migration 0033) : une entreprise vérifiée finance des places, les candidats postulent,
 // l'entreprise choisit les lauréats, inscrits gratuitement à la prochaine session.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Bourses',
   templateUrl: './bourses.component.html',
@@ -60,7 +62,7 @@ export class BoursesComponent implements OnInit {
   }
 
   date(d: string): string {
-    return new Date(d + 'T12:00:00').toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' })
+    return formatDate(new Date(d + 'T12:00:00'), this.l.base, 'long')
   }
 
   get montant(): number {

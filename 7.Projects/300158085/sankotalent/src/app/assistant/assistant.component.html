@@ -1,8 +1,9 @@
 <ActionBar [title]="l.t('sanko.page')">
   <ActionItem ios.position="right" android.position="actionBar" [text]="l.t('sanko.recommencer')" (tap)="recommencer($event)"></ActionItem>
+  <ActionItem *ngIf="sanko.conversationId" ios.position="right" android.position="popup" [text]="l.t('sanko.supprimer')" (tap)="supprimer($event)"></ActionItem>
 </ActionBar>
 
-<GridLayout rows="*, auto, auto">
+<GridLayout rows="*, auto, auto, auto">
   <ScrollView row="0" #defilement>
     <StackLayout class="ecran" style="padding-bottom: 20">
       <!-- Présentation de Sanko -->
@@ -29,10 +30,18 @@
     </StackLayout>
   </ScrollView>
 
-  <GridLayout row="1" columns="*, 10, auto" class="sanko-saisie">
+  <!-- Passage à un humain avec tout l'historique (section 49.4) -->
+  <GridLayout row="1" columns="*, auto" class="sanko-saisie" style="padding-bottom: 0">
+    <Label col="0" *ngIf="sanko.transfert" [text]="l.t('sanko.humain.transfere').replace('{n}', sanko.transfert.numero)" textWrap="true"
+      class="formation-meta" verticalAlignment="center"></Label>
+    <Button col="1" [text]="l.t('sanko.humain.bouton')" class="bulle-action" [isEnabled]="!ecrit && !sanko.transfertEnCours"
+      (tap)="humain($event)"></Button>
+  </GridLayout>
+
+  <GridLayout row="2" columns="*, 10, auto" class="sanko-saisie">
     <TextField col="0" class="champ" style="margin: 0" [hint]="l.t('sanko.ecrire')" [text]="saisie" returnKeyType="send"
       (textChange)="saisie = $any($event).value" (returnPress)="envoyer()"></TextField>
-    <Button col="2" text="&#xf1d8;" class="icone sanko-envoyer" [isEnabled]="!ecrit" (tap)="envoyer()"></Button>
+    <Button col="2" text="&#xe152;" class="icone sanko-envoyer" [isEnabled]="!ecrit" (tap)="envoyer()"></Button>
   </GridLayout>
-  <Label row="2" [text]="l.t('sanko.avertissement')" textWrap="true" class="formation-meta sanko-pied"></Label>
+  <Label row="3" [text]="l.t('sanko.avertissement')" textWrap="true" class="formation-meta sanko-pied"></Label>
 </GridLayout>

@@ -3,7 +3,7 @@
   <StackLayout class="ecran">
     <!-- Carte de l'étudiant : son nom et son numéro -->
     <GridLayout *ngIf="cs.compte" columns="56, *" class="carte carte-recommandee" style="margin-top: 8">
-      <Label col="0" text="&#xf501;" class="icone pastille" verticalAlignment="center"></Label>
+      <Label col="0" text="&#xe54d;" class="icone pastille" verticalAlignment="center"></Label>
       <StackLayout col="1" style="margin-left: 12" verticalAlignment="center">
         <Label [text]="cs.compte.prenom + ' ' + cs.compte.nom" textWrap="true" class="nom"></Label>
         <Label [text]="cs.compte.publicId" class="formation-meta mono"></Label>
@@ -11,17 +11,33 @@
       </StackLayout>
     </GridLayout>
     <Label [text]="l.t('portail.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
-      <Label text="&#xf19d;" class="icone vide-icone"></Label>
+      <Label text="&#xe234;" class="icone vide-icone"></Label>
       <Label [text]="l.t('portail.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+
+    <!-- Sessions que j'anime (formateur) : gestion des cours, devoirs, annonces et absences (0053) -->
+    <StackLayout *ngIf="animees.length">
+      <Label [text]="l.t('classe.animees')" class="legende" style="margin-top: 12"></Label>
+      <GridLayout *ngFor="let s of animees" columns="auto, *, auto" class="carte" style="padding: 12 16 28 16" [nsRouterLink]="['../portail', s.session]">
+        <Label col="0" text="&#xe4ae;" class="icone" style="font-size: 18; margin-right: 12"></Label>
+        <StackLayout col="1">
+          <Label [text]="l.base === 'en' ? s.titre_en : s.titre_fr" textWrap="true" class="nom" style="font-size: 14"></Label>
+          <Label [text]="s.code + ' · ' + l.t('portail.mode.' + s.mode) + (s.ville ? ' · ' + s.ville : '')" class="formation-meta"></Label>
+          <Label *ngIf="s.justifications_a_traiter > 0" [text]="l.t('classe.aTraiter').replace('{n}', '' + s.justifications_a_traiter)" class="inscrit"></Label>
+        </StackLayout>
+        <Label col="2" text="&#xe06f;" class="icone chevron"></Label>
+      </GridLayout>
     </StackLayout>
 
     <StackLayout *ngFor="let i of liste; let k = index" class="carte" (loaded)="apparaitre($event, k)">
       <GridLayout columns="58, *">
-        <GridLayout col="0" class="formation-symbole fond-accent-doux">
+        <GridLayout col="0" class="formation-symbole fond-accent-doux" [class.formation-symbole-texte]="!symbole(i) && marque(i)">
           <Image *ngIf="symbole(i)" [src]="symbole(i)" class="formation-symbole-image" stretch="aspectFit"></Image>
+          <Label *ngIf="!symbole(i) && marque(i)" [text]="marque(i)" class="formation-marque"></Label>
+          <Label *ngIf="!symbole(i) && !marque(i)" [text]="icone(i)" class="icone formation-icone"></Label>
         </GridLayout>
         <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
           <Label [text]="l.tr(i.titre)" textWrap="true" class="nom"></Label>
@@ -51,6 +67,7 @@
         </GridLayout>
       </StackLayout>
 
+      <Button *ngIf="ouvrable(i)" [text]="l.t('classe.ouvrir')" class="bouton" style="margin-top: 12" [nsRouterLink]="['../portail', i.sessionId]"></Button>
       <Label *ngIf="annulable(i)" [text]="l.t('portail.annuler')" class="etat-liste hors-ligne" style="margin-top: 12" (tap)="annuler($event, i)"></Label>
     </StackLayout>
   </StackLayout>

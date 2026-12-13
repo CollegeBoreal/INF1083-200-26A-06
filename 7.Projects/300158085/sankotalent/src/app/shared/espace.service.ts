@@ -1,4 +1,5 @@
 import { Injectable, NgZone } from '@angular/core'
+import { EtatBadge, etatBadge } from './etat-badge'
 import { CompteService } from './compte.service'
 import type { Texte } from './langue.service'
 
@@ -16,6 +17,8 @@ export interface Notification {
   titreLocal?: string
   corpsLocal?: string
   langueLocale?: string
+  // Chemin dans l'application fourni par le serveur (ex. 'examens/ST-EXA-…'), s'il y en a un
+  lien?: string
 }
 
 export interface Badge {
@@ -24,6 +27,12 @@ export interface Badge {
   famille: string
   date: string
   jeton: string
+  numero: string // numéro public ST-BDG-… (export Open Badges 3.0)
+  etat: EtatBadge // serveur 0066 : un badge révoqué ou expiré n'a ni code ni export
+  expireLe: string | null
+  revoqueLe: string | null
+  motif: string | null
+  obtenuPar: string | null // serveur 0071 : « obtenu par la certification X »
 }
 
 export interface Ticket {
@@ -78,7 +87,7 @@ export class EspaceService {
 
   // ---- Notifications ----
   async notifications(): Promise<Notification[]> {
-    const l = await this.cs.lire('notifications?select=id,kind,title_fr,title_en,body_fr,body_en,title_local,body_local,langue_locale,created_at,read_at&order=created_at.desc&limit=50')
+    const l = await this.cs.lire('notifications?select=id,kind,title_fr,title_en,body_fr,body_en,title_local,body_local,langue_locale,link,created_at,read_at&order=created_at.desc&limit=50')
     const liste: Notification[] = (l || []).map((n: any) => ({
       id: n.id,
       type: n.kind,
@@ -89,6 +98,7 @@ export class EspaceService {
       titreLocal: n.title_local || undefined,
       corpsLocal: n.body_local || undefined,
       langueLocale: n.langue_locale || undefined,
+      lien: n.link || undefined,
     }))
     this.zone.run(() => (this.nonLues = liste.filter((n) => !n.lue).length))
     return liste
@@ -120,14 +130,41 @@ export class EspaceService {
 
   // ---- Badges ----
   async badges(): Promise<Badge[]> {
-    const l = await this.cs.lire('badge_awards?select=badge_key,awarded_at,verification_token,def:badge_definitions(name_fr,name_en,kind)&order=awarded_at.desc')
-    return (l || []).map((b: any) => ({
+    // Un badge révoqué quitte badge_awards (table badge_revocations, réservée à l'administration) :
+    // seule pro_profile le renvoie encore, avec revoque_le et motif (serveur 0066).
+    const [l, fiche] = await Promise.all([
+      this.cs.lire('badge_awards?select=badge_key,awarded_at,expires_at,verification_token,public_id,obtenu_par:evidence->>certification,def:badge_definitions(name_fr,name_en,kind)&order=awarded_at.desc'),
+      this.cs.rpc('pro_profile', { p_user: null }).catch(() => null),
+    ])
+    const actifs: Badge[] = (l || []).map((b: any) => ({
       cle: b.badge_key,
       nom: { fr: b.def?.name_fr || b.badge_key, en: b.def?.name_en || b.badge_key },
       famille: b.def?.kind || '',
       date: b.awarded_at,
       jeton: b.verification_token,
+      numero: b.public_id || '',
+      etat: etatBadge({ expire_le: b.expires_at }),
+      expireLe: b.expires_at || null,
+      revoqueLe: null,
+      motif: null,
+      obtenuPar: b.obtenu_par || null,
     }))
+    const revoques: Badge[] = (fiche?.badges || [])
+      .filter((b: any) => b.revoque_le)
+      .map((b: any) => ({
+        cle: b.cle,
+        nom: { fr: b.nom_fr || b.cle, en: b.nom_en || b.cle },
+        famille: '',
+        date: b.date,
+        jeton: '',
+        numero: '',
+        etat: 'revoque' as EtatBadge,
+        expireLe: b.expire_le || null,
+        revoqueLe: b.revoque_le,
+        motif: b.motif || null,
+        obtenuPar: b.obtenu_par || null,
+      }))
+    return [...actifs, ...revoques]
   }
 
   // Vérification publique : la même que celle qu'utiliserait un employeur

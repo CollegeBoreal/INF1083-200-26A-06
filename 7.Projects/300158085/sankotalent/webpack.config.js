@@ -9,6 +9,11 @@ module.exports = (env) => {
 	const config = webpack.resolveConfig();
 	const key = (process.env.SANKOTALENT_PUBLIC_KEY || "").trim();
 	// Serveur visé : la production par défaut, ou un projet de test (SANKOTALENT_URL=https://<ref>.supabase.co)
+	// Avec une clé, l'adresse doit être donnée explicitement : une clé du projet de test compilée sans adresse
+	// partait sur la production (401 « Invalid API key »). Voir docs/REPRISE_EXAMEN.md du site.
+	if (key && !(process.env.SANKOTALENT_URL || "").trim()) {
+		throw new Error("SANKOTALENT_URL est obligatoire quand SANKOTALENT_PUBLIC_KEY est fournie (ex. https://<identifiant>.supabase.co).");
+	}
 	const url = (process.env.SANKOTALENT_URL || "https://muzhtbiimtklfcjpcyqv.supabase.co").trim().replace(/\/+$/, "");
 	const ref = (url.match(/^https:\/\/([a-z0-9]{20})\.supabase\.co$/) || [])[1];
 	if (!ref) {

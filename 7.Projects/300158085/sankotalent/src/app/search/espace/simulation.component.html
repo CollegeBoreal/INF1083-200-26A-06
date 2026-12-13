@@ -12,7 +12,7 @@
         <Label [text]="l.t('sim.specialite')" class="etiquette"></Label>
         <GridLayout columns="*, auto" (tap)="choisirSpecialite()" style="margin-top: 6">
           <Label col="0" [text]="l.t('prog2.specialite.' + specialite)" class="nom"></Label>
-          <Label col="1" text="&#xf078;" class="icone"></Label>
+          <Label col="1" text="&#xe06d;" class="icone"></Label>
         </GridLayout>
 
         <Label [text]="l.t('sim.niveau')" class="etiquette" style="margin-top: 14"></Label>
@@ -72,7 +72,7 @@
       <Label *ngIf="horsTemps" [text]="l.t('sim.horsTemps')" textWrap="true" class="formation-meta texte-ambre"></Label>
       <TextView class="champ champ-long" [hint]="l.t('sim.votreReponse')" [text]="reponse" (textChange)="reponse = $any($event).value" maxLength="4000"></TextView>
       <Button [text]="l.t('sim.envoyer')" class="bouton" [isEnabled]="!occupe && !!reponse.trim()" (tap)="envoyer()"></Button>
-      <ActivityIndicator *ngIf="occupe" busy="true" color="#22E39A"></ActivityIndicator>
+      <ActivityIndicator *ngIf="occupe" busy="true"></ActivityIndicator>
       <Label [text]="l.t('sim.terminer')" class="formation-meta texte-accent" horizontalAlignment="center" style="margin-top: 12" (tap)="abandonner()"></Label>
     </ng-container>
 
@@ -84,7 +84,7 @@
       <StackLayout *ngIf="modeAuto && contexte" class="carte">
         <Label [text]="l.t('sim.auto.intro')" textWrap="true" class="texte"></Label>
         <GridLayout *ngFor="let p of contexte.points_cles; let i = index" columns="auto, *" style="margin-top: 10" (tap)="coches[i] = !coches[i]">
-          <Label col="0" [text]="coches[i] ? '&#xf14a;' : '&#xf0c8;'" class="icone" [class.texte-accent]="coches[i]"></Label>
+          <Label col="0" [text]="coches[i] ? '&#xe559;' : '&#xe167;'" class="icone" [class.texte-accent]="coches[i]"></Label>
           <Label col="1" [text]="p" textWrap="true" class="texte" style="margin-left: 10"></Label>
         </GridLayout>
         <Label [text]="l.t('sim.note').replace('{n}', '' + noteAuto)" class="prix" style="margin-top: 12"></Label>

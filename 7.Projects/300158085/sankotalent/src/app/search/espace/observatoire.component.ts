@@ -1,8 +1,9 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
 import { profilsDe } from '../../shared/acces'
+import { formatNombre } from '../../shared/formats'
 
 const SPECIALITES = ['reseau', 'securite', 'support', 'systemes', 'developpement', 'cloud', 'projets', 'videosurveillance', 'telephonie']
 const NIVEAUX = ['debutant', 'intermediaire', 'avance']
@@ -10,6 +11,7 @@ const NIVEAUX = ['debutant', 'intermediaire', 'avance']
 // Observatoire des compétences et des salaires TI (migration 0035) : rapport trimestriel agrégé et anonyme.
 // Partie publique pour tous ; rapport complet (par ville et par niveau) pour les entreprises vérifiées Pro ou Premium.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Observatoire',
   templateUrl: './observatoire.component.html',
@@ -87,7 +89,7 @@ export class ObservatoireComponent implements OnInit {
   }
 
   usd(n: number): string {
-    return Math.round(Number(n)).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA') + ' $'
+    return formatNombre(Math.round(Number(n)), this.l.base) + ' $'
   }
 
   async declarer(): Promise<void> {

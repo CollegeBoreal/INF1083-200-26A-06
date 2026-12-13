@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('accord.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
     <Label *ngIf="!chargement && !aAccepter.length" [text]="l.t('accord.aJour')" textWrap="true" class="etat-liste"></Label>
@@ -14,14 +14,14 @@
           <Label [text]="d.titre" textWrap="true" class="nom"></Label>
           <Label [text]="l.t('accord.version').replace('{v}', '' + d.version) + (d.signature_requise ? ' · ' + l.t('accord.signature') : '')" class="formation-meta"></Label>
         </StackLayout>
-        <Label col="1" [text]="ouvert === d.id ? '&#xf077;' : '&#xf078;'" class="icone chevron" verticalAlignment="center"></Label>
+        <Label col="1" [text]="ouvert === d.id ? '&#xe070;' : '&#xe06d;'" class="icone chevron" verticalAlignment="center"></Label>
       </GridLayout>
       <StackLayout *ngIf="ouvert === d.id">
         <ScrollView height="320" class="champ" style="margin-top: 10; padding: 10">
           <Label [text]="d.texte" textWrap="true" class="texte" style="font-size: 13"></Label>
         </ScrollView>
         <GridLayout columns="auto, *" style="margin-top: 12" (tap)="basculer(d)">
-          <Label col="0" [text]="coche[d.id] ? '&#xf14a;' : '&#xf0c8;'" class="icone texte-accent" style="font-size: 24" verticalAlignment="top"></Label>
+          <Label col="0" [text]="coche[d.id] ? '&#xe559;' : '&#xe167;'" class="icone texte-accent" style="font-size: 24" verticalAlignment="top"></Label>
           <Label col="1" [text]="l.t('accord.case')" textWrap="true" class="texte" style="margin-left: 10"></Label>
         </GridLayout>
         <ng-container *ngIf="d.signature_requise">

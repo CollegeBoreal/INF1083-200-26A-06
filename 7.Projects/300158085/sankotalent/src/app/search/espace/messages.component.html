@@ -1,0 +1,38 @@
+<ActionBar [title]="l.t('msg.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="fil && !chargement">
+      <StackLayout class="carte">
+        <Label [text]="fil.numero" class="formation-meta mono"></Label>
+        <Label [text]="fil.titre" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="fil.entreprise" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="fil.moi === 'administration'" [text]="l.t('msg.litige')" textWrap="true" class="formation-meta texte-ambre" style="margin-top: 6"></Label>
+        <Label *ngIf="!fil.peut_ecrire && fil.moi !== 'administration'" [text]="l.t('msg.lectureSeule')" textWrap="true" class="formation-meta" style="margin-top: 6"></Label>
+      </StackLayout>
+
+      <Label *ngIf="!fil.messages.length" [text]="l.t('msg.aucun')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+
+      <StackLayout *ngFor="let m of fil.messages" class="carte" [class.carte-recommandee]="!m.lu" [horizontalAlignment]="m.moi ? 'right' : 'left'" style="margin-top: 6">
+        <Label [text]="auteur(m) + ' · ' + date(m.date)" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="!m.masque" [text]="m.contenu" textWrap="true" class="texte"></Label>
+        <Label *ngIf="m.masque" [text]="l.t('msg.retire').replace('{motif}', l.t('msg.motif.' + m.masque_motif))" textWrap="true" class="formation-meta texte-ambre"></Label>
+        <Label *ngIf="m.piece_jointe" [text]="'📎 ' + m.piece_jointe.titre" textWrap="true" class="texte-accent" (tap)="ouvrirPiece(m)"></Label>
+        <Label *ngIf="!m.moi && !m.masque && fil.moi !== 'administration'" [text]="l.t('msg.signaler')" class="formation-meta" (tap)="signaler(m)"></Label>
+      </StackLayout>
+
+      <StackLayout *ngIf="fil.peut_ecrire" class="carte" style="margin-top: 12">
+        <TextView class="champ champ-long" [hint]="l.t('msg.ecrire')" [maxLength]="longueurMax" [text]="texte" (textChange)="texte = $any($event).value"></TextView>
+        <GridLayout *ngIf="piece" columns="*, auto">
+          <Label col="0" [text]="'📎 ' + piece.titre" textWrap="true" class="texte"></Label>
+          <Label col="1" [text]="l.t('msg.retirerPiece')" class="texte-accent" (tap)="retirerPiece()"></Label>
+        </GridLayout>
+        <Label [text]="l.t('msg.confidentialite')" textWrap="true" class="formation-meta"></Label>
+        <Button [text]="l.t('msg.joindre')" class="bouton-secondaire" (tap)="joindre()"></Button>
+        <Button [text]="l.t('msg.envoyer')" class="bouton" [isEnabled]="peutEnvoyer" (tap)="envoyer()"></Button>
+      </StackLayout>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

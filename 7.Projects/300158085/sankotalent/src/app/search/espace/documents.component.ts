@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Dialogs, ImageSource, path } from '@nativescript/core'
 import { isAvailable, requestPermissions, takePicture } from '@nativescript/camera'
 import { create, ImagePickerMediaType } from '@nativescript/imagepicker'
@@ -21,6 +21,7 @@ interface Brouillon {
 // « Mes documents » : CV, diplômes, certifications et vidéo de présentation, dans un espace privé.
 // On voit le fichier choisi, on peut recommencer, puis on l'envoie.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'MesDocuments',
   templateUrl: './documents.component.html',
@@ -69,7 +70,7 @@ export class DocumentsComponent implements OnInit {
   }
 
   icone(d: { mime: string; type: string }): string {
-    return d.type === 'video_presentation' ? '' : d.mime === 'application/pdf' ? '' : ''
+    return d.type === 'video_presentation' ? '' : d.mime === 'application/pdf' ? '' : ''
   }
 
   taille(octets: number): string {

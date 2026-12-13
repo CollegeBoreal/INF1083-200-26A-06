@@ -1,0 +1,133 @@
+<ActionBar [title]="titre"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <ng-container *ngIf="p && !chargement">
+      <!-- En-tête de la session -->
+      <StackLayout class="carte carte-recommandee" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
+        <Label [text]="titre" textWrap="true" class="titre" style="font-size: 20"></Label>
+        <Label [text]="date(p.session.debut) + ' → ' + date(p.session.fin) + ' · ' + l.t('portail.mode.' + p.session.mode) + (p.session.ville ? ' · ' + p.session.ville : '')" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="p.session.adresse" [text]="p.session.adresse" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="l.t(formateur ? 'classe.role.formateur' : 'classe.role.apprenant')" class="badge badge-vert" style="margin-top: 8" horizontalAlignment="left"></Label>
+        <Label *ngIf="!formateur && p.moyenne_pct !== null" [text]="l.t('classe.moyenne').replace('{m}', '' + p.moyenne_pct).replace('{s}', '' + p.seuil)" textWrap="true" class="formation-meta" style="margin-top: 6"
+               [class.texte-ambre]="p.moyenne_pct < p.seuil"></Label>
+      </StackLayout>
+
+      <!-- Cours annulés ou déplacés : en rouge, toujours visibles en haut -->
+      <StackLayout *ngFor="let c of p.changements" class="carte" style="margin-top: 8">
+        <Label [text]="l.t(c.type === 'annule' ? 'classe.coursAnnule' : 'classe.coursDeplace').replace('{d}', date(c.date))" textWrap="true" class="erreur nom" style="font-size: 15"></Label>
+        <Label *ngIf="c.type === 'deplace'" [text]="(c.nouvelle_date ? '→ ' + date(c.nouvelle_date) : '') + (c.nouvel_horaire ? ' · ' + c.nouvel_horaire : '') + (c.nouveau_lieu ? ' · ' + c.nouveau_lieu : '')" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="c.motif" textWrap="true" class="texte"></Label>
+        <Label *ngIf="c.lien" [text]="c.lien" class="formation-meta" style="text-decoration: underline" (tap)="ouvrirLien(c.lien)"></Label>
+      </StackLayout>
+
+      <!-- Onglets -->
+      <ScrollView orientation="horizontal" scrollBarIndicatorVisible="false" class="puces">
+        <StackLayout orientation="horizontal">
+          <GridLayout *ngFor="let o of onglets" class="puce" [class.active]="onglet === o" (tap)="choisir($event, o)">
+            <Label [text]="l.t('classe.onglet.' + o)" class="puce-texte"></Label>
+          </GridLayout>
+        </StackLayout>
+      </ScrollView>
+      <Label *ngIf="info" [text]="info" textWrap="true" class="formation-meta texte-vert" style="margin-top: 8"></Label>
+
+      <!-- Modules -->
+      <StackLayout *ngIf="onglet === 'modules'">
+        <Button *ngIf="formateur" [text]="l.t('classe.module.ajouter')" class="bouton-secondaire" (tap)="ajouterModule()"></Button>
+        <Label *ngIf="!p.modules.length" [text]="l.t('classe.vide.modules')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+        <StackLayout *ngFor="let m of p.modules; let i = index" class="carte" (loaded)="apparaitre($event, i + 1)">
+          <Label [text]="m.position + '. ' + m.titre + (m.visible ? '' : ' · ' + l.t('classe.masque'))" textWrap="true" class="nom" style="font-size: 15"></Label>
+          <Label *ngIf="m.description" [text]="m.description" textWrap="true" class="texte"></Label>
+          <Button *ngIf="m.lien" [text]="l.t('classe.ouvrirLien')" class="bouton-secondaire" (tap)="ouvrirLien(m.lien)"></Button>
+          <Button *ngIf="m.chemin" [text]="l.t('classe.ouvrirSupport')" class="bouton-secondaire" (tap)="ouvrirFichier(m.chemin)"></Button>
+        </StackLayout>
+      </StackLayout>
+
+      <!-- Devoirs, rendus et notes -->
+      <StackLayout *ngIf="onglet === 'devoirs'">
+        <Button *ngIf="formateur" [text]="l.t('classe.devoir.creer')" class="bouton-secondaire" (tap)="creerDevoir()"></Button>
+        <Label *ngIf="!p.devoirs.length" [text]="l.t('classe.vide.devoirs')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+        <StackLayout *ngFor="let d of p.devoirs; let i = index" class="carte" (loaded)="apparaitre($event, i + 1)">
+          <GridLayout columns="*, auto">
+            <Label col="0" [text]="d.titre" textWrap="true" class="nom" style="font-size: 15"></Label>
+            <Label col="1" *ngIf="!formateur" [text]="l.t('classe.etat.' + etat(d))" class="badge" verticalAlignment="top"
+                   [class.badge-vert]="etat(d) === 'corrige'" [class.badge-rouge]="etat(d) === 'en_retard'"></Label>
+          </GridLayout>
+          <Label [text]="l.t('classe.type.' + d.type) + ' · ' + l.t('classe.echeance') + ' ' + date(d.echeance) + ' · /' + (+d.note_max)" textWrap="true" class="formation-meta"></Label>
+          <Label *ngIf="d.consignes" [text]="d.consignes" textWrap="true" class="texte"></Label>
+          <!-- Mon rendu -->
+          <ng-container *ngIf="!formateur">
+            <Label *ngIf="d.mon_rendu?.statut === 'corrige'" [text]="l.t('classe.maNote') + ' ' + note(d.mon_rendu.note, d.note_max) + (d.mon_rendu.commentaire ? ' — ' + d.mon_rendu.commentaire : '')" textWrap="true" class="nom texte-vert" style="font-size: 14; margin-top: 6"></Label>
+            <Label *ngIf="d.mon_rendu" [text]="l.t('classe.renduLe') + ' ' + date(d.mon_rendu.rendu_le) + (d.mon_rendu.en_retard ? ' · ' + l.t('classe.enRetard') : '')" class="formation-meta"></Label>
+            <Button *ngIf="p.peut_rendre && d.mon_rendu?.statut !== 'corrige'" [text]="l.t(d.mon_rendu ? 'classe.remplacer' : 'classe.rendre')" class="bouton" (tap)="rendre(d)"></Button>
+          </ng-container>
+          <!-- Rendus des apprenants (formateur) -->
+          <ng-container *ngIf="formateur">
+            <Label [text]="l.t('classe.rendus').replace('{n}', '' + (d.rendus?.length || 0))" class="legende" style="margin-top: 8"></Label>
+            <GridLayout *ngFor="let r of d.rendus" columns="*, auto" style="margin-top: 6">
+              <StackLayout col="0">
+                <Label [text]="(r.nom || r.apprenant) + (r.en_retard ? ' · ' + l.t('classe.enRetard') : '')" textWrap="true" class="nom" style="font-size: 14"></Label>
+                <Label *ngIf="r.texte" [text]="r.texte" textWrap="true" class="texte"></Label>
+                <Label *ngIf="r.lien" [text]="r.lien" class="formation-meta" style="text-decoration: underline" (tap)="ouvrirLien(r.lien)"></Label>
+                <Label *ngIf="r.chemin" [text]="l.t('classe.ouvrirFichier')" class="formation-meta" style="text-decoration: underline" (tap)="ouvrirFichier(r.chemin)"></Label>
+              </StackLayout>
+              <Button col="1" [text]="r.statut === 'corrige' ? note(r.note, d.note_max) : l.t('classe.noter')" class="bouton-secondaire" style="margin: 0" (tap)="corriger(d, r)"></Button>
+            </GridLayout>
+          </ng-container>
+        </StackLayout>
+        <!-- Toutes mes notes (travaux, laboratoires, examens blancs, notes saisies à part) -->
+        <ng-container *ngIf="!formateur && p.notes?.length">
+          <Label [text]="l.t('classe.notes')" class="legende" style="margin-top: 22"></Label>
+          <GridLayout *ngFor="let g of p.notes" columns="*, auto" class="carte" style="padding: 10 14 26 14">
+            <Label col="0" [text]="g.item + (g.commentaire ? ' — ' + g.commentaire : '')" textWrap="true" class="texte"></Label>
+            <Label col="1" [text]="note(g.score, g.max)" class="nom mono"></Label>
+          </GridLayout>
+        </ng-container>
+      </StackLayout>
+
+      <!-- Annonces -->
+      <StackLayout *ngIf="onglet === 'annonces'">
+        <GridLayout *ngIf="formateur" columns="*, 8, *">
+          <Button col="0" [text]="l.t('classe.annonce.publier')" class="bouton-secondaire" (tap)="publierAnnonce()"></Button>
+          <Button col="2" [text]="l.t('classe.changement')" class="bouton-secondaire" (tap)="changerCours()"></Button>
+        </GridLayout>
+        <Label *ngIf="!p.annonces.length" [text]="l.t('classe.vide.annonces')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+        <StackLayout *ngFor="let a of p.annonces; let i = index" class="carte" (loaded)="apparaitre($event, i + 1)">
+          <Label [text]="a.titre" textWrap="true" class="nom" style="font-size: 15"></Label>
+          <Label [text]="date(a.le)" class="formation-meta"></Label>
+          <Label [text]="a.corps" textWrap="true" class="texte"></Label>
+        </StackLayout>
+      </StackLayout>
+
+      <!-- Absences : mes présences et justifications ; côté formateur, les justifications à décider -->
+      <StackLayout *ngIf="onglet === 'absences'">
+        <ng-container *ngIf="!formateur">
+          <Label [text]="l.t('classe.absences.note')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+          <Label *ngIf="!p.presences.length" [text]="l.t('classe.vide.presences')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+          <GridLayout *ngFor="let a of p.presences" columns="*, auto" class="carte" style="padding: 10 14 26 14">
+            <StackLayout col="0">
+              <Label [text]="date(a.date) + ' · ' + l.t(a.present ? 'classe.present' : 'classe.absent')" class="nom" style="font-size: 14" [class.erreur]="!a.present"></Label>
+              <Label *ngIf="a.demande" [text]="l.t('classe.justif.' + a.demande.statut) + (a.demande.decision_motif ? ' — ' + a.demande.decision_motif : '')" textWrap="true" class="formation-meta"></Label>
+            </StackLayout>
+            <Button col="1" *ngIf="!a.present && p.peut_rendre && (!a.demande || a.demande.statut === 'refusee')" [text]="l.t('classe.justifier')" class="bouton-secondaire" style="margin: 0" (tap)="justifier(a)"></Button>
+          </GridLayout>
+        </ng-container>
+        <ng-container *ngIf="formateur">
+          <Label *ngIf="!p.justifications?.length" [text]="l.t('classe.vide.justifications')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+          <StackLayout *ngFor="let j of p.justifications" class="carte">
+            <Label [text]="(j.nom || j.apprenant) + ' · ' + date(j.date)" textWrap="true" class="nom" style="font-size: 14"></Label>
+            <Label [text]="j.motif" textWrap="true" class="texte"></Label>
+            <Label *ngIf="j.chemin" [text]="l.t('classe.ouvrirFichier')" class="formation-meta" style="text-decoration: underline" (tap)="ouvrirFichier(j.chemin)"></Label>
+            <Label *ngIf="j.statut !== 'soumise'" [text]="l.t('classe.justif.' + j.statut) + (j.decision_motif ? ' — ' + j.decision_motif : '')" textWrap="true" class="formation-meta"></Label>
+            <GridLayout *ngIf="j.statut === 'soumise'" columns="*, 8, *" style="margin-top: 6">
+              <Button col="0" [text]="l.t('classe.accepter')" class="bouton" style="margin: 0" (tap)="decider(j, true)"></Button>
+              <Button col="2" [text]="l.t('classe.refuser')" class="bouton-secondaire" style="margin: 0" (tap)="decider(j, false)"></Button>
+            </GridLayout>
+          </StackLayout>
+        </ng-container>
+      </StackLayout>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

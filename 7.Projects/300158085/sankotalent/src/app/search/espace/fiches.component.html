@@ -2,41 +2,118 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('fiches.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+
+    <!-- Onglets : relevés émis, relevés hebdomadaires, fiches mensuelles (migration 0052) -->
+    <GridLayout columns="*, *, *" style="margin-top: 12">
+      <GridLayout *ngFor="let o of onglets; let c = index" [col]="c" class="puce" [class.active]="onglet === o" (tap)="choisirOnglet(o)">
+        <Label [text]="l.t('fiches.onglet.' + o)" class="puce-texte" horizontalAlignment="center"></Label>
+      </GridLayout>
+    </GridLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
-    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
-      <Label text="&#xf571;" class="icone vide-icone"></Label>
-      <Label [text]="l.t('fiches.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
-    </StackLayout>
-
-    <StackLayout *ngIf="liste.length" class="resultat" (loaded)="zoomer($event)">
-      <Label [text]="l.t('fiches.total')" class="resultat-invite"></Label>
-      <Label [text]="totalNet + ' USD'" class="resultat-chiffre" style="font-size: 40"></Label>
-      <Label [text]="liste.length + ' ' + l.t('fiches.nombre')" class="resultat-detail"></Label>
-    </StackLayout>
-
-    <StackLayout *ngFor="let f of liste; let i = index" class="carte" (loaded)="apparaitre($event, i)">
-      <GridLayout columns="*, auto" (tap)="basculer($event, f)">
-        <StackLayout col="0">
-          <Label [text]="l.t('fiches.type.' + f.type)" class="nom"></Label>
-          <Label [text]="f.publicId + ' · ' + date(f)" class="formation-meta"></Label>
-        </StackLayout>
-        <Label col="1" [text]="montant(f.net, f)" class="prix" verticalAlignment="center"></Label>
-      </GridLayout>
-
-      <StackLayout *ngIf="ouverte === f.id" style="margin-top: 12">
-        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.brut')" class="formation-meta"></Label><Label col="1" [text]="montant(f.brut, f)" class="valeur-recu"></Label></GridLayout>
-        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.commission')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(f.commission, f)" class="valeur-recu"></Label></GridLayout>
-        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.frais')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(f.frais, f)" class="valeur-recu"></Label></GridLayout>
-        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.net')" class="nom" style="font-size: 14"></Label><Label col="1" [text]="montant(f.net, f)" class="valeur-recu texte-accent"></Label></GridLayout>
-
-        <StackLayout class="qr-cadre" horizontalAlignment="center">
-          <Image *ngIf="qr" [src]="qr" width="170" height="170" stretch="aspectFit"></Image>
-        </StackLayout>
-        <Label [text]="l.t('fiches.qr')" textWrap="true" class="formation-meta" style="text-align: center"></Label>
-        <Button [text]="l.t('fiches.verifier')" class="bouton-secondaire" (tap)="verifier($event, f)"></Button>
+    <!-- 1. Relevés émis, avec leurs rectificatifs -->
+    <ng-container *ngIf="onglet === 'releves'">
+      <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+        <Label text="&#xe0cc;" class="icone vide-icone"></Label>
+        <Label [text]="l.t('fiches.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
       </StackLayout>
+
+      <StackLayout *ngIf="liste.length" class="resultat" (loaded)="zoomer($event)">
+        <Label [text]="l.t('fiches.total')" class="resultat-invite"></Label>
+        <Label [text]="totalNet + ' USD'" class="resultat-chiffre" style="font-size: 40"></Label>
+        <Label [text]="liste.length + ' ' + l.t('fiches.nombre')" class="resultat-detail"></Label>
+      </StackLayout>
+
+      <StackLayout *ngFor="let f of liste; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+        <GridLayout columns="*, auto" (tap)="basculer($event, f)">
+          <StackLayout col="0">
+            <Label [text]="l.t('fiches.type.' + f.type)" class="nom"></Label>
+            <Label [text]="f.publicId + ' · ' + date(f)" class="formation-meta"></Label>
+            <Label *ngIf="enVigueur(f)" [text]="l.t('fiches.annule').replace('{n}', chaine(f)[0].publicId)" textWrap="true" class="badge badge-rouge" horizontalAlignment="left"></Label>
+          </StackLayout>
+          <Label col="1" [text]="montant(netEnVigueur(f), f)" class="prix" verticalAlignment="center"></Label>
+        </GridLayout>
+
+        <StackLayout *ngIf="ouverte === f.id" style="margin-top: 12">
+          <!-- Montants du document d'origine (jamais modifié) -->
+          <Label *ngIf="enVigueur(f)" [text]="l.t('fiches.origine')" class="legende"></Label>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.brut')" class="formation-meta"></Label><Label col="1" [text]="montant(f.brut, f)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.commission')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(f.commission, f)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.frais')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(f.frais, f)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.net')" class="nom" style="font-size: 14"></Label><Label col="1" [text]="montant(f.net, f)" class="valeur-recu texte-accent"></Label></GridLayout>
+
+          <!-- Rectificatifs, du plus ancien au plus récent -->
+          <StackLayout *ngFor="let r of chaine(f)" class="carte" style="margin-top: 10">
+            <GridLayout columns="*, auto">
+              <StackLayout col="0">
+                <Label [text]="l.t('fiches.rectificatif') + ' ' + r.publicId" class="nom" style="font-size: 14"></Label>
+                <Label [text]="date(r)" class="formation-meta"></Label>
+              </StackLayout>
+              <Label col="1" [text]="remplacant(r) ? l.t('fiches.statut.annule') : l.t('fiches.statut.vigueur')" class="badge" verticalAlignment="top"
+                     [class.badge-vert]="!remplacant(r)" [class.badge-rouge]="!!remplacant(r)"></Label>
+            </GridLayout>
+            <Label [text]="l.t('fiches.motif') + ' ' + r.motif" textWrap="true" class="formation-meta"></Label>
+            <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.brut')" class="formation-meta"></Label><Label col="1" [text]="montant(r.brut, r)" class="valeur-recu"></Label></GridLayout>
+            <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.commission')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(r.commission, r)" class="valeur-recu"></Label></GridLayout>
+            <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.frais')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(r.frais, r)" class="valeur-recu"></Label></GridLayout>
+            <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.net')" class="nom" style="font-size: 14"></Label><Label col="1" [text]="montant(r.net, r)" class="valeur-recu texte-accent"></Label></GridLayout>
+          </StackLayout>
+
+          <StackLayout class="qr-cadre" horizontalAlignment="center">
+            <Image *ngIf="qr" [src]="qr" width="170" height="170" stretch="aspectFit"></Image>
+          </StackLayout>
+          <Label [text]="enVigueur(f) ? l.t('fiches.qr.rectificatif') : l.t('fiches.qr')" textWrap="true" class="formation-meta" style="text-align: center"></Label>
+          <Button [text]="l.t('fiches.verifier')" class="bouton-secondaire" (tap)="verifier($event, f)"></Button>
+        </StackLayout>
+      </StackLayout>
+    </ng-container>
+
+    <!-- 2. Relevés hebdomadaires et fiches mensuelles (calculés, à titre informatif) -->
+    <ng-container *ngIf="onglet !== 'releves' && !chargement && courantes">
+      <GridLayout columns="auto, *" class="simulation" style="margin-top: 12">
+        <Label col="0" text="&#xe0f9;" class="icone" style="font-size: 16"></Label>
+        <Label col="1" [text]="l.t('fiches.periode.mention')" textWrap="true" class="simulation-texte"></Label>
+      </GridLayout>
+      <StackLayout *ngIf="!courantes.length" class="carte vide">
+        <Label [text]="l.t('fiches.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+      </StackLayout>
+      <StackLayout *ngFor="let p of courantes; let i = index" class="carte" (loaded)="apparaitre($event, i)">
+        <GridLayout columns="*, auto" (tap)="basculerPeriode($event, p)">
+          <StackLayout col="0">
+            <Label [text]="libelle(p)" class="nom"></Label>
+            <Label [text]="p.debut + ' → ' + p.fin + ' · ' + p.documents + ' ' + l.t('fiches.nombre')" textWrap="true" class="formation-meta"></Label>
+            <Label *ngIf="p.rectifies" [text]="l.t('fiches.periode.rectifies').replace('{n}', '' + p.rectifies)" class="formation-meta"></Label>
+          </StackLayout>
+          <Label col="1" [text]="montant(p.net, p)" class="prix" verticalAlignment="center"></Label>
+        </GridLayout>
+        <StackLayout *ngIf="ouverte === p.periode + '|' + p.devise" style="margin-top: 12">
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.brut')" class="formation-meta"></Label><Label col="1" [text]="montant(p.brut, p)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.commission')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(p.commission, p)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.frais')" class="formation-meta"></Label><Label col="1" [text]="'− ' + montant(p.frais, p)" class="valeur-recu"></Label></GridLayout>
+          <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('fiches.net')" class="nom" style="font-size: 14"></Label><Label col="1" [text]="montant(p.net, p)" class="valeur-recu texte-accent"></Label></GridLayout>
+          <GridLayout *ngFor="let d of p.detail" columns="*, auto" class="ligne-recu">
+            <Label col="0" [text]="d.document + (d.rectifie ? ' (' + l.t('fiches.rectificatif') + ')' : '') + ' · ' + d.date.replace('T', ' ')" textWrap="true" class="formation-meta"></Label>
+            <Label col="1" [text]="montant(d.net, p)" class="valeur-recu"></Label>
+          </GridLayout>
+          <Label [text]="l.t('fiches.periode.fuseau')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+        </StackLayout>
+      </StackLayout>
+    </ng-container>
+
+    <!-- 3. Journal des consultations de mes documents (moi et l'administration) -->
+    <Button *ngIf="!chargement" [text]="journalOuvert ? l.t('fiches.journal.masquer') : l.t('fiches.journal')" class="bouton-secondaire" style="margin-top: 18" (tap)="basculerJournal()"></Button>
+    <StackLayout *ngIf="journalOuvert" class="carte">
+      <Label [text]="l.t('fiches.journal.intro')" textWrap="true" class="formation-meta"></Label>
+      <Label *ngIf="!journal.length" [text]="l.t('fiches.journal.vide')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <GridLayout *ngFor="let a of journal" columns="*, auto" class="ligne-recu">
+        <StackLayout col="0">
+          <Label [text]="a.reference + ' · ' + l.t('fiches.journal.' + a.action)" textWrap="true" class="formation-meta"></Label>
+          <Label [text]="dateHeure(a)" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" [text]="l.t('fiches.journal.role.' + a.role)" class="badge" verticalAlignment="center" [class.badge-rouge]="a.role === 'administration'"></Label>
+      </GridLayout>
     </StackLayout>
   </StackLayout>
 </ScrollView>

@@ -1,4 +1,4 @@
-import { Component, NgZone, NO_ERRORS_SCHEMA, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, NO_ERRORS_SCHEMA, OnInit } from '@angular/core'
 import { NativeScriptCommonModule, RouterExtensions } from '@nativescript/angular'
 import { LangueService } from '../../shared/langue.service'
 import { NavigationService } from '../../shared/navigation.service'
@@ -9,6 +9,7 @@ import { apparaitre, pulser } from '../../shared/animations'
 // Offres en cours : promotions lancées par l'équipe ou par le moteur automatique, et codes personnels.
 // Composant autonome : ouvert depuis l'accueil (bandeau) et depuis Mon espace.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [NativeScriptCommonModule],
   schemas: [NO_ERRORS_SCHEMA],

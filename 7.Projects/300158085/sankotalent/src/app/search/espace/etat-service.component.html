@@ -1,13 +1,13 @@
 <ActionBar [title]="l.t('espace.etat')"></ActionBar>
 <ScrollView>
   <StackLayout class="ecran">
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <ng-container *ngIf="etat && !chargement">
       <!-- État global -->
       <StackLayout class="resultat" [class.resultat-echec]="global !== 'operationnel'" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
-        <Label [text]="global === 'operationnel' ? '&#xf058;' : '&#xf071;'" class="icone resultat-statut" style="font-size: 36" horizontalAlignment="left"></Label>
+        <Label [text]="global === 'operationnel' ? '&#xe226;' : '&#xe193;'" class="icone resultat-statut" style="font-size: 36" horizontalAlignment="left"></Label>
         <Label [text]="l.t('etat.global.' + global)" textWrap="true" class="resultat-statut" style="margin-top: 8; font-size: 20"></Label>
         <Label [text]="l.t('etat.miseAJour')" textWrap="true" class="resultat-detail"></Label>
       </StackLayout>
@@ -24,7 +24,7 @@
       <!-- Disponibilité 90 jours -->
       <Label [text]="l.t('etat.dispo90')" class="legende" style="margin-top: 22"></Label>
       <StackLayout class="carte">
-        <Label [text]="etat.disponibilite90 === null ? l.t('etat.dispo.aucune') : etat.disponibilite90.toFixed(2) + ' %'" class="prix-xl"></Label>
+        <Label [text]="etat.disponibilite90 === null ? l.t('etat.dispo.aucune') : nombre(etat.disponibilite90) + ' %'" class="prix-xl"></Label>
         <FlexboxLayout flexDirection="row" style="margin-top: 10; height: 28">
           <StackLayout *ngFor="let b of barres" flexGrow="1" [class]="b.classe"></StackLayout>
         </FlexboxLayout>
@@ -41,7 +41,7 @@
           <Label [text]="l.t('etat.support')" textWrap="true" class="legende"></Label>
         </StackLayout>
         <StackLayout col="1" class="carte mini-stat" style="margin-left: 6">
-          <Label [text]="etat.satisfaction === null ? '—' : etat.satisfaction.toFixed(1) + ' / 5'" class="mini-stat-chiffre"></Label>
+          <Label [text]="etat.satisfaction === null ? '—' : nombre(etat.satisfaction, 1) + ' / 5'" class="mini-stat-chiffre"></Label>
           <Label [text]="l.t('etat.satisfaction').replace('{n}', '' + etat.avis)" textWrap="true" class="legende"></Label>
         </StackLayout>
       </GridLayout>

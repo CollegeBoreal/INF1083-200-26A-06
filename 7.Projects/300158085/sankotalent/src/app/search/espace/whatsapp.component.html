@@ -1,0 +1,44 @@
+<ActionBar [title]="l.t('wa.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <!-- Règle 18 : la simulation est toujours annoncée -->
+    <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
+      <Label col="0" text="&#xe0d5;" class="icone texte-ambre" style="font-size: 18"></Label>
+      <Label col="1" [text]="l.t('wa.simulation')" textWrap="true" class="simulation-texte"></Label>
+    </GridLayout>
+
+    <StackLayout class="carte" style="margin-top: 16">
+      <Label [text]="l.t('wa.numero')" class="nom"></Label>
+      <Label [text]="l.t('wa.numero.texte')" textWrap="true" class="formation-meta"></Label>
+      <TextField class="champ" keyboardType="phone" [hint]="l.t('inscription.telephone.ex')" maxLength="20" [text]="saisie"
+        (textChange)="saisie = $any($event).value"></TextField>
+      <Button [text]="l.t('wa.enregistrerNumero')" class="bouton-secondaire" (tap)="enregistrerNumero($event)"></Button>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label [text]="l.t('wa.consentement')" class="nom"></Label>
+      <Label [text]="l.t('wa.consentement.texte')" textWrap="true" class="formation-meta"></Label>
+      <Button [text]="l.t(reglages.consentement ? 'wa.desactiver' : 'wa.activer')" [class]="reglages.consentement ? 'bouton-secondaire' : 'bouton'"
+        (tap)="basculerConsentement($event)"></Button>
+    </StackLayout>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Label *ngIf="info" [text]="info" textWrap="true" class="formation-meta"></Label>
+
+    <ng-container *ngIf="reglages.consentement">
+      <Label [text]="l.t('wa.alertes')" class="legende" style="margin-top: 24"></Label>
+      <WrapLayout>
+        <GridLayout *ngFor="let e of evenements" class="puce" [class.active]="actif(e)" (tap)="basculer($event, e)">
+          <Label [text]="l.t('wa.evenement.' + e)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+
+      <Label [text]="l.t('wa.apercu')" class="legende" style="margin-top: 24"></Label>
+      <Label [text]="l.t('wa.apercu.texte').replace('{numero}', masque)" textWrap="true" class="formation-meta"></Label>
+      <StackLayout *ngFor="let a of apercus; let i = index" class="bulle-wa" (loaded)="apparaitre($event, i)">
+        <Label [text]="l.t('wa.exemple') + ' · ' + l.t('wa.evenement.' + a.evenement)" class="bulle-wa-titre"></Label>
+        <Label [text]="a.texte" textWrap="true" class="bulle-wa-texte"></Label>
+      </StackLayout>
+      <Label *ngIf="!apercus.length" [text]="l.t('wa.aucuneAlerte')" textWrap="true" class="formation-meta"></Label>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

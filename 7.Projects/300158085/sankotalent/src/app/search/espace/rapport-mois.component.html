@@ -1,0 +1,42 @@
+<ActionBar [title]="l.t('espace.rapportMois')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t(cs.estAdmin ? 'rapportMois.introAdmin' : 'rapportMois.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+
+    <!-- Choix du mois -->
+    <GridLayout columns="44, *, 44" class="carte" style="margin-top: 12">
+      <Label col="0" text="‹" class="texte-accent" style="font-size: 28; text-align: center" (tap)="changerMois(-1)" [accessibilityLabel]="l.t('rapportMois.precedent')"></Label>
+      <Label col="1" [text]="titreMois" class="nom" style="text-align: center" verticalAlignment="center"></Label>
+      <Label col="2" text="›" class="texte-accent" style="font-size: 28; text-align: center" [opacity]="peutAvancer ? 1 : 0.3" (tap)="changerMois(1)" [accessibilityLabel]="l.t('rapportMois.suivant')"></Label>
+    </GridLayout>
+
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <StackLayout *ngIf="r && !chargement">
+      <Label *ngIf="r.entreprise" [text]="r.entreprise" class="legende" style="margin-top: 16"></Label>
+      <GridLayout columns="*, *" style="margin-top: 12">
+        <StackLayout col="0" class="carte mini-stat" style="margin-right: 6">
+          <Label [text]="nombre(r.missionsPubliees)" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('rapportMois.publiees')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="1" class="carte mini-stat" style="margin-left: 6">
+          <Label [text]="nombre(r.candidatures)" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('rapportMois.candidatures')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+      <GridLayout columns="*, *" style="margin-top: 12">
+        <StackLayout col="0" class="carte mini-stat" style="margin-right: 6">
+          <Label [text]="nombre(r.missionsTerminees)" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('rapportMois.terminees')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+        <StackLayout col="1" class="carte mini-stat" style="margin-left: 6">
+          <Label [text]="depense(r.depensesUsd, 'USD')" textWrap="true" class="mini-stat-chiffre"></Label>
+          <Label [text]="depense(r.depensesCdf, 'CDF')" textWrap="true" class="mini-stat-chiffre"></Label>
+          <Label [text]="l.t('rapportMois.depenses')" textWrap="true" class="legende"></Label>
+        </StackLayout>
+      </GridLayout>
+      <Label [text]="l.t('rapportMois.note')" textWrap="true" class="formation-meta" style="margin-top: 12"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

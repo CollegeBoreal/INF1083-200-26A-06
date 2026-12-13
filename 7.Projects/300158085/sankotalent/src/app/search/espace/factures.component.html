@@ -1,0 +1,21 @@
+<ActionBar [title]="l.t('espace.factures')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('factures.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
+      <Label text="&#xe0cc;" class="icone vide-icone"></Label>
+      <Label [text]="l.t('factures.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+    <GridLayout *ngFor="let f of liste; let i = index" columns="44, *, auto" class="carte" [nsRouterLink]="['../facture', f.numero]" (loaded)="apparaitre($event, i)">
+      <Label col="0" text="&#xe0cc;" class="icone pastille cyan" verticalAlignment="center"></Label>
+      <StackLayout col="1" style="margin-left: 12">
+        <Label [text]="f.titreMission || f.mission" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label [text]="f.numero + ' · ' + date(f)" class="formation-meta mono"></Label>
+        <Label [text]="l.t('factures.statut.' + statut(f))" class="badge" style="margin-top: 6" [class.badge-vert]="statut(f) === 'emise'"></Label>
+      </StackLayout>
+      <Label col="2" [text]="montant(f)" class="prix" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

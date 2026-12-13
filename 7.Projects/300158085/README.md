@@ -116,4 +116,4 @@ Les étapes complètes, le mode connecté au serveur de test et la liste des tes
 | 1.3 | Onglet Formations, thème sombre |
 | 1.4 à 1.6 | Comptes utilisateurs et connexion au serveur |
 | 1.7 à 1.8 | Thèmes clair et sombre, écran d'ouverture animé, Mon espace selon le profil |
-| 1.9 | Nouvelle icône, fonds du patrimoine congolais, espace entreprise, guide de test |
+| 1.9 | Nouvelle icône, fonds du patrimoine congolais, espace entreprise, écran « Nouveautés », guide de test |

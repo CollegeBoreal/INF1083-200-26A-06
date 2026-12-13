@@ -10,7 +10,7 @@
         <Label [text]="l.t('profil.titre')" class="titre-xl"></Label>
       </StackLayout>
       <GridLayout col="1" columns="auto, auto" class="langue" (tap)="changerLangue($event)">
-        <Label col="0" text="&#xf0ac;" class="icone langue-icone"></Label>
+        <Label col="0" text="&#xe0e8;" class="icone langue-icone"></Label>
         <Label col="1" [text]="l.autre" class="langue-texte"></Label>
       </GridLayout>
     </GridLayout>
@@ -21,7 +21,7 @@
     <!-- Connecté -->
     <StackLayout *ngIf="cs.connecte && cs.compte" class="carte" (loaded)="apparaitre($event, 0)">
       <GridLayout columns="auto, *">
-        <Label col="0" text="&#xf2c2;" class="icone pastille cyan"></Label>
+        <Label col="0" text="&#xe617;" class="icone pastille cyan"></Label>
         <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
           <Label [text]="cs.compte.prenom + ' ' + cs.compte.nom" class="nom"></Label>
           <Label [text]="cs.compte.publicId" class="invite" style="margin-top: 2"></Label>
@@ -41,18 +41,18 @@
     <ng-container *ngIf="cs.connecte && cs.compte">
       <!-- Protection des mineurs : date de naissance ou accord parental attendu -->
       <GridLayout *ngIf="bandeauMineur" columns="auto, *, auto" class="carte carte-recommandee" style="margin-top: 16" [nsRouterLink]="['../mineur']">
-        <Label col="0" text="&#xf4c4;" class="icone texte-accent" verticalAlignment="center" style="font-size: 20"></Label>
+        <Label col="0" text="&#xe647;" class="icone texte-accent" verticalAlignment="center" style="font-size: 20"></Label>
         <Label col="1" [text]="l.t(bandeauMineur)" textWrap="true" class="texte" style="margin-left: 10" verticalAlignment="center"></Label>
-        <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+        <Label col="2" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
       </GridLayout>
       <!-- Accords et contrats à accepter -->
       <GridLayout *ngIf="accordsManquants" columns="auto, *, auto" class="carte carte-recommandee" style="margin-top: 16" [nsRouterLink]="['../accords']">
-        <Label col="0" text="&#xf56c;" class="icone texte-accent" verticalAlignment="center" style="font-size: 20"></Label>
+        <Label col="0" text="&#xe320;" class="icone texte-accent" verticalAlignment="center" style="font-size: 20"></Label>
         <Label col="1" [text]="l.t('accord.bandeau').replace('{n}', '' + accordsManquants)" textWrap="true" class="texte" style="margin-left: 10" verticalAlignment="center"></Label>
-        <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+        <Label col="2" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
       </GridLayout>
       <StackLayout *ngFor="let g of groupesEspace; let k = index">
-        <Label [text]="l.t(g.titre)" class="legende" style="margin-top: 24"></Label>
+        <Label [text]="l.t(g.titre)" class="legende flottant" style="margin-top: 24"></Label>
         <StackLayout class="carte espace" (loaded)="apparaitre($event, k + 1)">
           <GridLayout *ngFor="let e of g.entrees; let last = last" columns="40, *, auto, auto" class="espace-ligne" [class.derniere]="last"
             [nsRouterLink]="['../' + e.route]">
@@ -62,7 +62,7 @@
               <Label [text]="l.t(e.texte)" textWrap="true" class="formation-meta" style="margin-top: 1"></Label>
             </StackLayout>
             <Label *ngIf="e.route === 'notifications' && es.nonLues" col="2" [text]="'' + es.nonLues" class="compteur" verticalAlignment="center"></Label>
-            <Label col="3" text="&#xf054;" class="icone chevron" verticalAlignment="center" style="margin-left: 8"></Label>
+            <Label col="3" text="&#xe06f;" class="icone chevron" verticalAlignment="center" style="margin-left: 8"></Label>
           </GridLayout>
         </StackLayout>
       </StackLayout>
@@ -75,8 +75,8 @@
 
       <ng-container *ngIf="modeInscription">
       <Label [text]="l.t('inscription.type')" class="etiquette"></Label>
-      <GridLayout columns="*, 8, *, 8, *" style="margin-top: 8">
-        <StackLayout *ngFor="let t of typesCompte; let i = index" [col]="i * 2" class="raccourci" [class.raccourci-actif]="typeCompte === t.code" (tap)="typeCompte = t.code">
+      <GridLayout columns="*, 8, *" rows="auto, 8, auto" style="margin-top: 8">
+        <StackLayout *ngFor="let t of typesCompte; let i = index" [col]="(i % 2) * 2" [row]="(i - (i % 2))" class="raccourci" [class.raccourci-actif]="typeCompte === t.code" (tap)="typeCompte = t.code">
           <Label [text]="t.icone" class="icone raccourci-icone"></Label>
           <Label [text]="l.t(t.cle)" textWrap="true" class="raccourci-texte"></Label>
         </StackLayout>
@@ -134,7 +134,7 @@
 
       <!-- Accord à l'inscription (migration 0038) : la case doit être cochée ; l'acceptation formelle, avec preuve, suit dans Mes accords -->
       <GridLayout *ngIf="modeInscription" columns="auto, *" style="margin-top: 14" (tap)="accordInscription = !accordInscription">
-        <Label col="0" [text]="accordInscription ? '&#xf14a;' : '&#xf0c8;'" class="icone texte-accent" style="font-size: 24" verticalAlignment="top"></Label>
+        <Label col="0" [text]="accordInscription ? '&#xe559;' : '&#xe167;'" class="icone texte-accent" style="font-size: 24" verticalAlignment="top"></Label>
         <Label col="1" [text]="l.t('accord.inscription')" textWrap="true" class="texte" style="margin-left: 10"></Label>
       </GridLayout>
 
@@ -149,6 +149,8 @@
       <Button [text]="l.t(modeInscription ? 'compte.creer' : 'compte.seConnecter')" [isEnabled]="!cs.enCours" class="bouton" (tap)="valider($event)"></Button>
       <Button *ngIf="linkedinActif" [text]="l.t('compte.linkedin')" class="bouton-secondaire" (tap)="avecLinkedIn($event)"></Button>
       <Button [text]="l.t(modeInscription ? 'compte.dejaInscrit' : 'compte.pasDeCompte')" class="bouton-secondaire" (tap)="basculerMode($event)"></Button>
+      <Label *ngIf="courrielAConfirmer && !modeInscription" [text]="l.t('compte.renvoyer').replace('{courriel}', courrielAConfirmer)" textWrap="true"
+        class="etat-liste" horizontalAlignment="center" style="margin-top: 12" (tap)="renvoyerConfirmation()"></Label>
       <Label *ngIf="!modeInscription" [text]="l.t('compte.oublie')" class="etat-liste" horizontalAlignment="center" style="margin-top: 12" (tap)="oublie()"></Label>
     </StackLayout>
 
@@ -157,10 +159,10 @@
     <!-- Profil sur le téléphone : affiché une fois connecté (synchronisé avec le serveur),
          ou quand l'application tourne sans serveur. Sans compte, la connexion est le seul chemin. -->
     <ng-container *ngIf="cs.connecte || !cs.disponible">
-    <StackLayout class="carte" style="padding: 24" (loaded)="apparaitre($event, 1)">
+    <StackLayout class="carte" style="padding: 24 24 32 24" (loaded)="apparaitre($event, 1)">
       <Image *ngIf="photo" [src]="photo" width="110" height="110" stretch="aspectFill" horizontalAlignment="center" (loaded)="zoomer($event)"
         style="border-radius: 55; clip-path: circle(50% at 50% 50%); border-width: 3; border-color: var(--accent)"></Image>
-      <Label *ngIf="!photo" text="&#xf007;" class="avatar avatar-xl avatar-icone" horizontalAlignment="center"></Label>
+      <Label *ngIf="!photo" text="&#xe19f;" class="avatar avatar-xl avatar-icone" horizontalAlignment="center"></Label>
       <GridLayout columns="*, 10, *">
         <Button col="0" [text]="l.t('profil.camera')" class="bouton-secondaire" (tap)="prendrePhoto($event)"></Button>
         <Button col="2" [text]="l.t('profil.galerie')" class="bouton-secondaire" (tap)="choisirPhoto($event)"></Button>
@@ -182,7 +184,7 @@
     <Label [text]="l.t('profil.position')" class="legende" style="margin-top: 24"></Label>
     <StackLayout class="carte" (loaded)="apparaitre($event, 2)">
       <GridLayout columns="30, *">
-        <Label col="0" text="&#xf3c5;" class="icone"></Label>
+        <Label col="0" text="&#xe111;" class="icone"></Label>
         <Label col="1" [text]="position" textWrap="true" class="texte"></Label>
       </GridLayout>
       <Button [text]="l.t('profil.detecter')" class="bouton-secondaire" (tap)="detecterPosition($event)"></Button>
@@ -192,14 +194,47 @@
     <Button [text]="l.t(cs.connecte ? 'compte.enregistrerSync' : 'profil.enregistrer')" class="bouton" (tap)="enregistrer($event)"></Button>
     </ng-container>
 
+    <!-- Synchronisation hors ligne : visible seulement sans réseau ou quand des envois attendent -->
+    <StackLayout *ngIf="!hl.enLigne || hl.file.length" class="carte" style="margin-top: 24">
+      <GridLayout columns="30, *">
+        <Label col="0" [text]="hl.enLigne ? '&#xe091;' : '&#xe08d;'" class="icone" verticalAlignment="top"></Label>
+        <StackLayout col="1">
+          <Label [text]="l.t(hl.enLigne ? 'hl.titre' : 'hl.horsLigne')" class="nom" style="font-size: 15"></Label>
+          <Label [text]="hl.attente.length ? l.t('hl.attente').replace('{n}', '' + hl.attente.length) : l.t('hl.rien')" textWrap="true" class="formation-meta"></Label>
+          <Label *ngIf="!hl.enLigne" [text]="l.t('hl.explication')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+      </GridLayout>
+      <GridLayout *ngFor="let o of hl.echecs" columns="30, *, auto" style="margin-top: 12">
+        <Label col="0" text="&#xe193;" class="icone texte-ambre" verticalAlignment="top"></Label>
+        <StackLayout col="1">
+          <Label [text]="l.t('hl.type.' + o.type)" class="nom" style="font-size: 15"></Label>
+          <Label [text]="l.t('hl.echec').replace('{erreur}', l.t(o.erreur) || o.erreur)" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Button col="2" [text]="l.t('hl.retirer')" class="bouton-secondaire" style="margin-top: 0" (tap)="hl.retirer(o.id)"></Button>
+      </GridLayout>
+      <Button *ngIf="hl.enLigne && hl.attente.length" [text]="l.t(hl.envoiEnCours ? 'hl.envoi' : 'hl.envoyer')" [isEnabled]="!hl.envoiEnCours"
+        class="bouton-secondaire" (tap)="hl.synchroniser()"></Button>
+    </StackLayout>
+
     <!-- Économie de données : réglage visible avec ou sans compte -->
     <GridLayout columns="30, *, auto" class="carte" style="margin-top: 24" (tap)="choisirEconomie($event)">
-      <Label col="0" text="&#xf1eb;" class="icone" verticalAlignment="center"></Label>
+      <Label col="0" text="&#xe1ae;" class="icone" verticalAlignment="center"></Label>
       <StackLayout col="1">
         <Label [text]="l.t('eco.titre')" class="nom" style="font-size: 15"></Label>
         <Label [text]="l.t('eco.mode.' + eco.mode) + (eco.actif ? ' · ' + l.t('eco.actif') : '')" textWrap="true" class="formation-meta"></Label>
       </StackLayout>
-      <Label col="2" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      <Label col="2" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+
+    <!-- Nouveautés : visible avec ou sans compte ; pastille tant que la version installée n'a pas été consultée -->
+    <GridLayout columns="30, *, auto, auto" class="carte" style="margin-top: 12" [nsRouterLink]="['../nouveautes']">
+      <Label col="0" text="&#xe1c2;" class="icone" verticalAlignment="center"></Label>
+      <StackLayout col="1">
+        <Label [text]="l.t('nouveautes.titre')" class="nom" style="font-size: 15"></Label>
+        <Label [text]="'Version ' + versionApp" class="formation-meta"></Label>
+      </StackLayout>
+      <Label col="2" *ngIf="nouveautesNonVues()" [text]="l.t('nouveautes.nouveau')" class="badge" verticalAlignment="center" style="margin-right: 8"></Label>
+      <Label col="3" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
     </GridLayout>
 
     <!-- Droit d'auteur -->

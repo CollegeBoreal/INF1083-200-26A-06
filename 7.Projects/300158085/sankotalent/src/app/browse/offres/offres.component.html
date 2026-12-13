@@ -2,10 +2,10 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label [text]="l.t('offres.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
 
     <StackLayout *ngIf="!chargement && !os.nombre" class="carte vide">
-      <Label text="&#xf02b;" class="icone vide-icone"></Label>
+      <Label text="&#xe17f;" class="icone vide-icone"></Label>
       <Label [text]="l.t('offres.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
     </StackLayout>
 

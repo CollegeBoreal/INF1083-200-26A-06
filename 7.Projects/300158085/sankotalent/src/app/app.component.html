@@ -1,7 +1,6 @@
 <GridLayout>
-  <!-- iOS : symboles SF Symbols natifs d'Apple (style Cupertino), teintés quand l'onglet est actif.
-       Android : les symboles 3D de res://. Voir icone() dans app.component.ts -->
-  <TabView androidTabsPosition="bottom" [iosIconRenderingMode]="ios ? 'alwaysTemplate' : 'alwaysOriginal'"
+  <!-- Icônes Lucide au trait fin, teintées en accent quand l'onglet est actif. Voir icone() dans app.component.ts -->
+  <TabView androidTabsPosition="bottom" iosIconRenderingMode="alwaysTemplate" (loaded)="iconesOnglets($event)"
     [selectedIndex]="nav.onglet" (selectedIndexChanged)="ongletChange($event)">
     <GridLayout *tabItem="{ title: l.t('onglet.accueil'), iconSource: icone('accueil') }">
       <page-router-outlet name="browseTab"></page-router-outlet>
@@ -20,6 +19,10 @@
     </GridLayout>
   </TabView>
 
+  <!-- Hors ligne : bandeau commun à toute l'app (HorsLigneService) -->
+  <Label *ngIf="!hl.enLigne && !ouverture && !presentation" [text]="l.t('hl.bandeau')" textWrap="true"
+    class="bandeau-hors-ligne" verticalAlignment="bottom" horizontalAlignment="center" isUserInteractionEnabled="false"></Label>
+
   <!-- Maintenance en cours (activée depuis le serveur) -->
   <GridLayout *ngIf="maintenance.active" rows="*, auto, auto, auto, auto, *, auto" class="maintenance">
     <Image row="1" src="~/assets/ouverture/logo-trace.png" width="170" height="170" class="maintenance-logo"></Image>
@@ -31,6 +34,17 @@
       <Label text="support@sankoveya.com" class="maintenance-retour"></Label>
     </StackLayout>
     <Label row="6" [text]="l.t('maintenance.copyright')" class="maintenance-copyright"></Label>
+  </GridLayout>
+
+  <!-- Présentation au premier lancement : trois pages, une seule fois -->
+  <GridLayout *ngIf="presentation && !ouverture && !maintenance.active" rows="auto, *, auto, auto, auto, auto, *, auto" class="presentation">
+    <Label row="0" [text]="l.t('presentation.passer')" class="presentation-passer" horizontalAlignment="right" (tap)="terminerPresentation()"></Label>
+    <Image row="2" src="~/assets/ouverture/logo-trace.png" width="120" height="120"></Image>
+    <Label row="3" [text]="l.t('presentation.' + pagesPresentation[pagePresentation] + '.titre')" textWrap="true" class="presentation-titre"></Label>
+    <Label row="4" [text]="l.t('presentation.' + pagesPresentation[pagePresentation] + '.texte')" textWrap="true" class="presentation-texte"></Label>
+    <Label row="5" [text]="(pagePresentation + 1) + ' / ' + pagesPresentation.length" class="presentation-page"></Label>
+    <Button row="7" [text]="l.t(pagePresentation + 1 < pagesPresentation.length ? 'presentation.suivant' : 'presentation.commencer')"
+      class="bouton presentation-bouton" (tap)="suivantPresentation()"></Button>
   </GridLayout>
 
   <!-- Écran d'ouverture : S chromé traversé par l'okapi, puis le slogan -->

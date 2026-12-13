@@ -1,10 +1,12 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { LangueService } from '../../shared/langue.service'
 import { CarriereService } from '../../shared/carriere.service'
 import { apparaitre } from '../../shared/animations'
+import { formatDate } from '../../shared/formats'
 
 // Opportunités : emplois, stages et missions courtes publiés par des entreprises vérifiées
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Opportunites',
   templateUrl: './opportunites.component.html',
@@ -69,7 +71,7 @@ export class OpportunitesComponent implements OnInit {
   }
 
   date(iso: string): string {
-    return new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short' })
+    return formatDate(new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')), this.l.base, 'jourMois')
   }
 
   basculer(o: any): void {

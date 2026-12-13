@@ -1,0 +1,38 @@
+<ActionBar [title]="l.t('interv.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <StackLayout *ngIf="charge">
+      <Label [text]="titreJalon" textWrap="true" class="nom" style="margin-top: 8"></Label>
+      <Label [text]="l.t(modifiable ? 'interv.aide' : 'interv.fige')" textWrap="true" class="sous-titre"></Label>
+
+      <!-- Travail effectué -->
+      <Label [text]="l.t('interv.travail')" class="legende" style="margin-top: 18"></Label>
+      <TextView class="champ" [hint]="l.t('interv.travail.aide')" [maxLength]="TRAVAIL_MAX" [editable]="modifiable" [text]="travail" (textChange)="travail = $any($event).value"></TextView>
+
+      <!-- Pièces utilisées -->
+      <Label [text]="l.t('interv.pieces')" class="legende" style="margin-top: 18"></Label>
+      <GridLayout *ngFor="let p of pieces; let i = index" columns="*, 70, 44">
+        <TextField col="0" class="champ" [hint]="l.t('interv.piece.designation')" [editable]="modifiable" [text]="p.designation" (textChange)="p.designation = $any($event).value"></TextField>
+        <TextField col="1" class="champ" keyboardType="number" [hint]="l.t('interv.piece.quantite')" [editable]="modifiable" [text]="p.quantite" (textChange)="p.quantite = $any($event).value" style="margin-left: 6"></TextField>
+        <Label col="2" *ngIf="modifiable" text="&#xe18e;" class="icone" verticalAlignment="center" style="text-align: center" (tap)="retirerPiece(i)" [accessibilityLabel]="l.t('interv.piece.retirer')"></Label>
+      </GridLayout>
+      <Label *ngIf="!pieces.length && !modifiable" [text]="l.t('interv.pieces.aucune')" class="formation-meta"></Label>
+      <Label *ngIf="modifiable" [text]="'+ ' + l.t('interv.piece.ajouter')" class="texte-accent" style="margin-top: 8" (tap)="ajouterPiece()"></Label>
+
+      <!-- Photos -->
+      <Label [text]="l.t('interv.photos').replace('{n}', '' + photos.length).replace('{max}', '' + PHOTOS_MAX)" class="legende" style="margin-top: 18"></Label>
+      <WrapLayout>
+        <GridLayout *ngFor="let p of photos; let i = index" rows="96" columns="96" style="margin: 0 8 8 0">
+          <Image [src]="p.apercu" stretch="aspectFill" class="image-projet" style="height: 96; width: 96"></Image>
+          <Label *ngIf="modifiable" text="&#xe18e;" class="icone" horizontalAlignment="right" verticalAlignment="top" style="background-color: rgba(0,0,0,0.45); color: white; border-radius: 14; width: 28; height: 28; text-align: center" (tap)="retirerPhoto(i)" [accessibilityLabel]="l.t('interv.photo.retirer')"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <Label *ngIf="modifiable && photos.length < PHOTOS_MAX" [text]="'+ ' + l.t('interv.photo.ajouter')" class="texte-accent" (tap)="ajouterPhoto()"></Label>
+
+      <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+      <Button *ngIf="modifiable" [text]="l.t(dejaEnvoye ? 'interv.mettreAJour' : 'interv.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="envoyer()" style="margin-top: 20"></Button>
+    </StackLayout>
+    <Label *ngIf="erreur && !charge && !chargement" [text]="erreur" textWrap="true" class="erreur"></Label>
+  </StackLayout>
+</ScrollView>

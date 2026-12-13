@@ -3,7 +3,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <StackLayout class="examen-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
-      <Label text="&#xf3ed;" class="icone entete-icone"></Label>
+      <Label text="&#xe1ff;" class="icone entete-icone"></Label>
       <Label [text]="l.t('examen.titre')" class="examen-entete-titre" style="margin-top: 10"></Label>
       <Label [text]="l.t('examen.texte')" textWrap="true" class="examen-entete-texte"></Label>
       <!-- Tests de certification gratuits (sections 40.1 et 42, P2) -->
@@ -11,20 +11,33 @@
     </StackLayout>
 
     <Label *ngIf="!cs.connecte" [text]="l.t('examen.connexionRequise')" textWrap="true" class="erreur"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <Label *ngIf="lignes.length" [text]="l.t('examen.liste')" class="legende" style="margin-top: 24"></Label>
 
-    <StackLayout *ngFor="let ligne of lignes; let i = index" class="carte" [class.carte-recommandee]="ligne.recommande"
+    <!-- Filtre par niveau : débutant, intermédiaire, avancé -->
+    <ScrollView *ngIf="niveauxPresents.length > 1" orientation="horizontal" scrollBarIndicatorVisible="false" class="puces">
+      <StackLayout orientation="horizontal">
+        <GridLayout class="puce" [class.active]="niveau === null" (tap)="choisirNiveau($event, null)">
+          <Label [text]="l.t('formations.toutes')" class="puce-texte"></Label>
+        </GridLayout>
+        <GridLayout *ngFor="let n of niveauxPresents" class="puce" [class.active]="niveau === n" (tap)="choisirNiveau($event, n)">
+          <Label [text]="l.t('niveau.' + n)" class="puce-texte"></Label>
+        </GridLayout>
+      </StackLayout>
+    </ScrollView>
+
+    <StackLayout *ngFor="let ligne of lignesAffichees; let i = index" class="carte" [class.carte-recommandee]="ligne.recommande"
       (loaded)="apparaitre($event, i + 1)">
       <Label *ngIf="ligne.recommande" [text]="l.t('examen.recommande')" class="badge badge-vert" style="margin-top: 0; margin-bottom: 10"></Label>
       <GridLayout columns="58, *">
         <GridLayout col="0" class="formation-symbole" [backgroundColor]="ligne.couleur + '26'">
-          <Image *ngIf="ligne.image" [src]="ligne.image" class="formation-symbole-image" stretch="aspectFit"></Image>
+          <Label [text]="ligne.icone" [color]="ligne.couleur" class="icone formation-icone"></Label>
         </GridLayout>
         <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
           <Label [text]="titre(ligne)" textWrap="true" class="nom"></Label>
+          <Label [text]="l.t('niveau.' + ligne.examen.niveau)" class="badge"></Label>
           <Label [text]="details(ligne.examen)" class="formation-meta"></Label>
           <Label [text]="ligne.examen.publicId" class="formation-meta"></Label>
         </StackLayout>

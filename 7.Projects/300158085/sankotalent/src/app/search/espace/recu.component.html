@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
-    <ActivityIndicator *ngIf="!recu && !erreur" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="!recu && !erreur" busy="true" style="margin-top: 30"></ActivityIndicator>
 
     <!-- Le reçu, sur fond clair comme un document papier -->
     <StackLayout *ngIf="recu" class="recu-papier" (loaded)="zoomer($event)">

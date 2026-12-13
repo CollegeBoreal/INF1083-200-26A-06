@@ -1,4 +1,4 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { ApplicationSettings, Dialogs } from '@nativescript/core'
 import { RouterExtensions } from '@nativescript/angular'
 import { LangueService } from '../../shared/langue.service'
@@ -9,6 +9,7 @@ import { VILLES } from '../../shared/villes'
 import { apparaitre, pulser } from '../../shared/animations'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Formateur',
   templateUrl: './formateur.component.html',

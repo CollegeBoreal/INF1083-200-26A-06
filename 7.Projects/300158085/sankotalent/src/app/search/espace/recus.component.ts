@@ -1,10 +1,12 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { LangueService } from '../../shared/langue.service'
 import { Recu, RecusService } from '../../shared/recus.service'
 import { apparaitre } from '../../shared/animations'
+import { formatDate, formatNombre } from '../../shared/formats'
 
 // Liste de mes reçus normalisés
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Recus',
   templateUrl: './recus.component.html',
@@ -28,7 +30,12 @@ export class RecusComponent implements OnInit {
     }
   }
 
+  // Montant ou nombre dans la langue de l'app (sans Intl sur iOS : voir shared/formats.ts)
+  nombre(n: number, decimales = 2): string {
+    return formatNombre(Number(n) || 0, this.l.base, decimales)
+  }
+
   date(r: Recu): string {
-    return new Date(r.date).toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'short', year: 'numeric' })
+    return formatDate(new Date(r.date), this.l.base, 'court')
   }
 }

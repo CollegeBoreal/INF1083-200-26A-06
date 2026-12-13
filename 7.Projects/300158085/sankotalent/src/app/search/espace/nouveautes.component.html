@@ -1,0 +1,13 @@
+<ActionBar [title]="l.t('nouveautes.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('nouveautes.installee') + ' ' + actuelle" class="legende" style="margin-top: 8"></Label>
+    <StackLayout *ngFor="let v of versions; let i = index" class="carte" [class.carte-recommandee]="v.version === actuelle" style="margin-top: 12" (loaded)="apparaitre($event, i)">
+      <GridLayout columns="*, auto">
+        <Label col="0" [text]="'Version ' + v.version" class="nom"></Label>
+        <Label col="1" [text]="v.date" class="formation-meta" verticalAlignment="center"></Label>
+      </GridLayout>
+      <Label *ngFor="let p of points(v)" [text]="'•  ' + p" textWrap="true" class="texte" style="margin-top: 6"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

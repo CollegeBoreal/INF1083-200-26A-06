@@ -1,12 +1,14 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
+import { formatDateHeure } from '../../shared/formats'
 
 // Contrat de mission et accord de confidentialité (migration 0031). Chaque partie lit le texte et l'accepte ;
 // le serveur enregistre la date, l'heure et l'empreinte du texte exact qui a été affiché.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Contrat',
   templateUrl: './contrat.component.html',
@@ -44,7 +46,7 @@ export class ContratComponent implements OnInit {
   }
 
   date(iso: string): string {
-    return new Date(iso).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'medium', timeStyle: 'short' })
+    return formatDateHeure(new Date(iso), this.l.base, 'court')
   }
 
   async accepter(): Promise<void> {

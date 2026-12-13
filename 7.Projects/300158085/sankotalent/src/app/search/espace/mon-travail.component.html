@@ -1,7 +1,7 @@
 <ActionBar [title]="l.t('espace.monTravail')"></ActionBar>
 <ScrollView>
   <StackLayout class="ecran">
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <ng-container *ngIf="t && !chargement">
@@ -15,7 +15,7 @@
       <StackLayout *ngFor="let p of garde?.propositions" class="carte carte-recommandee" style="margin-top: 12">
         <Label [text]="'⚡ ' + l.t('garde.proposition')" class="texte-ambre nom" style="font-size: 15"></Label>
         <Label [text]="p.titre" textWrap="true" class="nom"></Label>
-        <Label [text]="p.numero + ' · ' + p.ville + (p.montant_usd ? ' · ' + usd(p.montant_usd) : '')" textWrap="true" class="formation-meta"></Label>
+        <Label [text]="p.numero + ' · ' + p.ville + (p.montant_usd ? ' · ' + montantMission(p.montant_usd, p.devise) : '')" textWrap="true" class="formation-meta"></Label>
         <Label [text]="p.description" textWrap="true" class="texte" style="margin-top: 4"></Label>
         <Label [text]="l.t('garde.avant').replace('{h}', heure(p.expire))" class="formation-meta texte-ambre" style="margin-top: 4"></Label>
         <GridLayout columns="*, 8, *" style="margin-top: 8">
@@ -57,7 +57,16 @@
           <Label [text]="l.t(m.signe ? 'contrat.signeCourt' : 'contrat.aAccepter')" class="nom" style="font-size: 15"></Label>
           <Label [text]="m.public_id + ' · ' + m.title" textWrap="true" class="formation-meta"></Label>
         </StackLayout>
-        <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+        <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
+      </GridLayout>
+
+      <!-- Rapport d'intervention d'un jalon en cours ou livré (0073) -->
+      <GridLayout *ngFor="let r of aRapporter" columns="*, auto" class="carte" [nsRouterLink]="['../rapport-intervention', r.mission, r.jalon]">
+        <StackLayout col="0">
+          <Label [text]="l.t('interv.titre')" class="nom" style="font-size: 15"></Label>
+          <Label [text]="r.public_id + ' · ' + r.title" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
       </GridLayout>
 
       <!-- Évaluer l'entreprise après une mission validée -->
@@ -67,7 +76,7 @@
           <Label [text]="l.t('avis.bouton.entreprise')" class="nom" style="font-size: 15"></Label>
           <Label [text]="m.public_id + ' · ' + m.title" textWrap="true" class="formation-meta"></Label>
         </StackLayout>
-        <Label col="1" text="&#xf005;" class="icone" verticalAlignment="center"></Label>
+        <Label col="1" text="&#xe176;" class="icone" verticalAlignment="center"></Label>
       </GridLayout>
 
       <!-- Liste de garde : techniciens vérifiés, par ville et par spécialité -->
@@ -110,6 +119,41 @@
           <Button [text]="l.t('examen.annuler')" class="bouton-secondaire" (tap)="nouvelleGarde = null"></Button>
         </StackLayout>
       </ng-container>
+
+      <!-- Mes indicateurs (section 53, migration 0051) : visibles par moi et l'administration seulement -->
+      <Label [text]="l.t('travail.indicateurs')" class="legende" style="margin-top: 22"></Label>
+      <StackLayout class="carte">
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.tauxReussite')" class="texte"></Label><Label col="1" [text]="pct(t.missions_detail?.taux_reussite)" class="prix"></Label></GridLayout>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.aTemps')" textWrap="true" class="texte"></Label><Label col="1" [text]="pct(t.delais?.pourcentage_a_temps)" class="prix"></Label></GridLayout>
+        <Label [text]="l.t('travail.aTemps.detail').replace('{a}', '' + (t.delais?.a_temps || 0)).replace('{n}', '' + (t.delais?.jalons_avec_echeance || 0)).replace('{x}', '' + (t.delais?.exclus || 0))" textWrap="true" class="formation-meta"></Label>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.reactivite')" textWrap="true" class="texte"></Label><Label col="1" [text]="minutes(t.reactivite?.delai_moyen_urgences_min)" class="prix"></Label></GridLayout>
+        <Label [text]="l.t('travail.reactivite.detail').replace('{r}', '' + (t.reactivite?.urgences_repondues || 0)).replace('{e}', '' + (t.reactivite?.urgences_expirees || 0))" textWrap="true" class="formation-meta"></Label>
+        <GridLayout columns="*, auto" class="ligne-recu"><Label col="0" [text]="l.t('travail.reactiviteMessages')" textWrap="true" class="texte"></Label><Label col="1" [text]="minutes(t.reactivite?.messages)" class="prix"></Label></GridLayout>
+        <Label [text]="l.t('travail.reactiviteMessages.detail')" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+      <StackLayout class="carte">
+        <Label [text]="l.t('travail.notesCriteres').replace('{n}', '' + (t.notes_criteres?.nombre_avis || 0))" class="nom" style="font-size: 15"></Label>
+        <GridLayout *ngFor="let c of criteres" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="l.t('avis.critere.' + c)" class="texte"></Label><Label col="1" [text]="note(t.notes_criteres?.[c])" class="prix"></Label>
+        </GridLayout>
+      </StackLayout>
+      <StackLayout *ngIf="t.prochains_badges?.length" class="carte">
+        <Label [text]="l.t('travail.prochainsBadges')" class="nom" style="font-size: 15"></Label>
+        <GridLayout *ngFor="let b of t.prochains_badges" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="nomBadge(b)" textWrap="true" class="texte"></Label><Label col="1" [text]="b.actuel + ' / ' + b.objectif" class="prix"></Label>
+        </GridLayout>
+      </StackLayout>
+      <Label [text]="l.t('travail.equite')" textWrap="true" class="formation-meta"></Label>
+      <!-- Retards causés par le client ou une panne : exclus du calcul après vérification -->
+      <GridLayout *ngFor="let j of jalonsEnRetard" columns="*, auto" class="carte" (tap)="signalerRetard($event, j)">
+        <StackLayout col="0">
+          <Label [text]="l.t('travail.retard.signaler')" class="nom" style="font-size: 15"></Label>
+          <Label [text]="j.mission + ' · ' + j.title + ' · ' + date(j.echeance)" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" text="&#xe193;" class="icone" verticalAlignment="center"></Label>
+      </GridLayout>
+      <Label *ngIf="t.contestations?.ouvertes > 0 || t.retards_signales?.en_attente > 0" [text]="l.t('travail.enExamen').replace('{c}', '' + (t.contestations?.ouvertes || 0)).replace('{r}', '' + (t.retards_signales?.en_attente || 0))" textWrap="true" class="texte-accent"></Label>
+      <Button [text]="l.t('travail.contester')" class="bouton-secondaire" (tap)="contester($event)"></Button>
 
       <!-- Gains -->
       <Label [text]="l.t('travail.gains')" class="legende" style="margin-top: 22"></Label>

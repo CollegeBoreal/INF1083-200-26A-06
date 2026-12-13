@@ -1,14 +1,16 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { EtapeIncident, Incident, IncidentsService } from '../../shared/incidents.service'
 import { apparaitre, pulser } from '../../shared/animations'
+import { formatDateHeure } from '../../shared/formats'
 
 const ORDRE = ['declare', 'pris_en_charge', 'en_enquete', 'resolu', 'ferme']
 
 // Suivi d'un incident : frise des étapes, échanges, réouverture, fermeture
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'IncidentDetail',
   templateUrl: './incident.component.html',
@@ -50,7 +52,7 @@ export class IncidentComponent implements OnInit {
   }
 
   date(d: string): string {
-    return new Date(d).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'medium', timeStyle: 'short' })
+    return formatDateHeure(new Date(d), this.l.base, 'court')
   }
 
   get ouvert(): boolean {

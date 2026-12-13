@@ -2,17 +2,50 @@
 <ScrollView>
   <StackLayout class="ecran">
     <StackLayout class="examen-entete assistance-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
-      <Label text="&#xf590;" class="icone entete-icone"></Label>
+      <Label text="&#xe5bd;" class="icone entete-icone"></Label>
       <Label [text]="l.t('ticket.titre')" class="formateur-titre" style="margin-top: 10"></Label>
       <Label [text]="l.t('ticket.texte')" textWrap="true" class="formateur-texte"></Label>
     </StackLayout>
 
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+
+    <!-- Votre avis sur SankoTalent (section 43, migration 0051) -->
+    <StackLayout *ngIf="!chargement" class="carte" style="margin-top: 16">
+      <Label [text]="l.t('nps.titre')" class="nom"></Label>
+      <ng-container *ngIf="nps?.peut_repondre">
+        <Label [text]="l.t('nps.question')" textWrap="true" class="texte"></Label>
+        <WrapLayout style="margin-top: 8">
+          <GridLayout *ngFor="let n of notesNps" class="puce" [class.active]="noteNps === n" (tap)="noteNps = n">
+            <Label [text]="'' + n" class="puce-texte"></Label>
+          </GridLayout>
+        </WrapLayout>
+        <Label [text]="l.t('nps.echelle')" textWrap="true" class="formation-meta"></Label>
+        <TextView class="champ" [hint]="l.t('nps.commentaire')" maxLength="1000" [text]="commentaireNps" (textChange)="commentaireNps = $any($event).value"></TextView>
+        <Button [text]="l.t('nps.envoyer')" class="bouton-secondaire" (tap)="envoyerNps($event)"></Button>
+      </ng-container>
+      <Label *ngIf="nps && !nps.peut_repondre" [text]="l.t('nps.dejaRepondu')" textWrap="true" class="formation-meta"></Label>
+
+      <Label [text]="l.t('suggestion.titre')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let c of categoriesSuggestion" class="puce" [class.active]="categorieSuggestion === c" (tap)="categorieSuggestion = c">
+          <Label [text]="l.t('suggestion.cat.' + c)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <TextView class="champ champ-long" [hint]="l.t('suggestion.texte')" maxLength="1000" [text]="suggestion" (textChange)="suggestion = $any($event).value"></TextView>
+      <Button [text]="l.t('suggestion.envoyer')" class="bouton-secondaire" (tap)="envoyerSuggestion($event)"></Button>
+      <Label *ngIf="infoAvis" [text]="infoAvis" textWrap="true" class="etat-liste"></Label>
+      <Label *ngIf="erreurAvis" [text]="erreurAvis" textWrap="true" class="erreur"></Label>
+      <StackLayout *ngFor="let s of suggestions" class="ligne-recu">
+        <Label [text]="s.body" textWrap="true" class="texte"></Label>
+        <Label [text]="l.t('suggestion.statut.' + s.statut) + (s.reponse ? ' · ' + s.reponse : '')" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+    </StackLayout>
 
     <!-- Nouveau ticket -->
     <Button *ngIf="!nouveau && !chargement" [text]="l.t('ticket.nouveau')" class="bouton" (tap)="nouveau = true"></Button>
     <StackLayout *ngIf="nouveau" class="carte" style="margin-top: 16">
       <Label [text]="l.t('ticket.nouveau')" class="nom"></Label>
+      <Label *ngIf="infoBrouillon" [text]="infoBrouillon" textWrap="true" class="formation-meta"></Label>
       <Label [text]="l.t('ticket.categorie')" class="etiquette"></Label>
       <WrapLayout style="margin-top: 8">
         <GridLayout *ngFor="let c of categories" class="puce" [class.active]="categorie === c" (tap)="choisir($event, c)">
@@ -21,9 +54,9 @@
       </WrapLayout>
       <Label *ngIf="categorie === 'securite'" [text]="l.t('ticket.securite')" textWrap="true" class="etat-liste hors-ligne"></Label>
       <Label [text]="l.t('ticket.sujet')" class="etiquette"></Label>
-      <TextField class="champ" maxLength="200" [text]="sujet" (textChange)="sujet = $any($event).value"></TextField>
+      <TextField class="champ" maxLength="200" [text]="sujet" (textChange)="sujet = $any($event).value; garderTicket()"></TextField>
       <Label [text]="l.t('ticket.message')" class="etiquette"></Label>
-      <TextView class="champ champ-long" [text]="message" (textChange)="message = $any($event).value"></TextView>
+      <TextView class="champ champ-long" [text]="message" (textChange)="message = $any($event).value; garderTicket()"></TextView>
       <Label [text]="l.t('ticket.prudence')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
       <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
       <Button [text]="l.t('ticket.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="envoyer($event)"></Button>
@@ -42,7 +75,7 @@
             [class.badge-rouge]="t.gravite === 'critique'"></Label>
         </WrapLayout>
       </StackLayout>
-      <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+      <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
     </GridLayout>
   </StackLayout>
 </ScrollView>

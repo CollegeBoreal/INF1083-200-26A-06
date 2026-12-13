@@ -2,12 +2,12 @@
 <ScrollView>
   <StackLayout class="ecran">
     <StackLayout class="examen-entete" style="margin-top: 8" (loaded)="apparaitre($event, 0)">
-      <Label text="&#xf005;" class="icone entete-icone"></Label>
+      <Label text="&#xe176;" class="icone entete-icone"></Label>
       <Label [text]="l.t('abonnement.titre')" class="formateur-titre" style="margin-top: 10"></Label>
       <Label [text]="l.t('abonnement.texte')" textWrap="true" class="formateur-texte"></Label>
     </StackLayout>
 
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
@@ -24,7 +24,7 @@
       <Label *ngIf="abo.statut === 'essai'" [text]="l.t('abonnement.essaiFin').replace('{date}', date(abo.essaiFin))" textWrap="true" class="texte" style="margin-top: 8"></Label>
       <Label *ngIf="abo.periodeFin && abo.statut !== 'essai'" [text]="(abo.resiliation ? l.t('abonnement.finLe') : l.t('abonnement.renouvelleLe')).replace('{date}', date(abo.periodeFin))" textWrap="true" class="texte" style="margin-top: 8"></Label>
       <Label *ngIf="abo.planSuivant" [text]="l.t('abonnement.planSuivant').replace('{plan}', nomFormule(abo.planSuivant))" textWrap="true" class="formation-meta"></Label>
-      <Label *ngIf="abo.credits > 0" [text]="l.t('abonnement.credits').replace('{montant}', abo.credits.toFixed(2))" textWrap="true" class="texte-accent" style="margin-top: 6"></Label>
+      <Label *ngIf="abo.credits > 0" [text]="l.t('abonnement.credits').replace('{montant}', nombre(abo.credits))" textWrap="true" class="texte-accent" style="margin-top: 6"></Label>
       <GridLayout *ngIf="abo.usage" columns="*, *" style="margin-top: 10">
         <StackLayout col="0" class="mini-stat">
           <Label [text]="'' + abo.usage.interventions" class="mini-stat-chiffre"></Label>
@@ -42,9 +42,9 @@
       <Label [text]="l.t('abonnement.periodeAPayer')" class="nom"></Label>
       <GridLayout columns="*, auto" style="margin-top: 8">
         <Label col="0" [text]="l.t('abonnement.montant')" class="texte"></Label>
-        <Label col="1" [text]="(apercu?.final ?? abo.aPayer.montant).toFixed(2) + ' USD'" class="prix"></Label>
+        <Label col="1" [text]="nombre(apercu?.final ?? abo.aPayer.montant) + ' USD'" class="prix"></Label>
       </GridLayout>
-      <Label *ngIf="apercu && apercu.remise > 0" [text]="l.t('promo.remise').replace('{pct}', '' + apercu.remise_pct).replace('{montant}', apercu.remise.toFixed(2)) + ' (' + apercu.prix.toFixed(2) + ' USD)'" textWrap="true" class="texte-accent"></Label>
+      <Label *ngIf="apercu && apercu.remise > 0" [text]="l.t('promo.remise').replace('{pct}', '' + apercu.remise_pct).replace('{montant}', nombre(apercu.remise)) + ' (' + nombre(apercu.prix) + ' USD)'" textWrap="true" class="texte-accent"></Label>
 
       <Label [text]="l.t('promo.code')" class="etiquette"></Label>
       <GridLayout columns="*, auto">

@@ -1,4 +1,6 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
+import { ActivatedRoute } from '@angular/router'
+import { RouterExtensions } from '@nativescript/angular'
 import { Page, View } from '@nativescript/core'
 import { DataService, DataItem } from '../shared/data.service'
 import { LangueService } from '../shared/langue.service'
@@ -8,6 +10,7 @@ import { categorieDe, categorieParCle } from '../shared/categories'
 import { EconomieService } from '../shared/economie.service'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Home',
   templateUrl: './home.component.html',
@@ -15,7 +18,8 @@ import { EconomieService } from '../shared/economie.service'
 export class HomeComponent {
   apparaitre = apparaitre
 
-  constructor(public data: DataService, public l: LangueService, public nav: NavigationService, public eco: EconomieService, page: Page) {
+  constructor(public data: DataService, public l: LangueService, public nav: NavigationService, public eco: EconomieService, page: Page,
+    private router: RouterExtensions, private route: ActivatedRoute) {
     page.actionBarHidden = true
   }
 
@@ -43,11 +47,31 @@ export class HomeComponent {
 
   // Texte sous le titre : date de mise à jour ou état de la liste
   get etat(): string {
+    // Liste intégrée = profils fictifs : marquée « démonstration » (décision de Kevin du 13 déc.), en ligne ou non
     if (this.data.derniereMiseAJour === null) {
-      return this.data.horsLigne ? this.l.t('talents.horsLigne') : this.l.t('talents.integree')
+      return this.data.horsLigne ? `${this.l.t('talents.horsLigneCourt')} · ${this.l.t('talents.integree')}` : this.l.t('talents.integree')
     }
     const texte = `${this.l.t('talents.maj')} ${this.l.ilYa(this.data.derniereMiseAJour)}`
     return this.data.horsLigne ? `${this.l.t('talents.horsLigne')} · ${texte}` : texte
+  }
+
+  // Profil du serveur : fiche complète (pro_profile) dans Mon profil ; profil de démonstration : fiche intégrée
+  ouvrir(args: any, item: DataItem): void {
+    pulser(args.object)
+    if (item.uuid) {
+      this.nav.onglet = 3
+      setTimeout(() => this.router.navigate([{ outlets: { searchTab: ['search', 'profil-pro', item.uuid] } }]), 250)
+    } else {
+      this.router.navigate(['../item', item.id], { relativeTo: this.route })
+    }
+  }
+
+  // Badges valides d'un profil du serveur, dans la langue choisie (deux au plus sur la carte)
+  badges(item: DataItem): string {
+    const b = item.badges || []
+    if (!b.length) return ''
+    const noms = b.slice(0, 2).map((x) => this.l.tr(x)).join(' · ')
+    return b.length > 2 ? `${noms} +${b.length - 2}` : noms
   }
 
   initiales(nom: string): string {

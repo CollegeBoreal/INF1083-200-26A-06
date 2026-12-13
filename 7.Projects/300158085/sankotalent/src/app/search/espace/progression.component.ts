@@ -1,16 +1,24 @@
-import { Component, NgZone, OnInit } from '@angular/core'
-import { Dialogs, Utils } from '@nativescript/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
+import { Dialogs, Page, Utils } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
 import { NavigationService } from '../../shared/navigation.service'
 import { apparaitre } from '../../shared/animations'
 import { anneau, courbe, preparerWebView, radar } from '../../shared/graphiques'
+import { ActivatedRoute } from '@angular/router'
+import { RouterExtensions } from '@nativescript/angular'
+import { Examen, ExamensService } from '../../shared/examens.service'
+import { formatDate } from '../../shared/formats'
+
+// Rang des niveaux, identique à public.niveau_rang côté serveur
+const RANGS: Record<string, number> = { debutant: 1, intermediaire: 2, avance: 3, expert: 4 }
 
 const OBJECTIFS = ['ccna', 'security_plus', 'az_900', 'az_104', 'linux_essentials', 'scrum_master', 'admin_reseau', 'admin_systemes',
   'analyste_soc', 'dev_web', 'technicien_support', 'installateur_video', 'technicien_voip', 'chef_projet_ti']
 
 // Centre de progression : diagnostic, parcours recommandé, suivi et objectifs (migration 0017)
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Progression',
   templateUrl: './progression.component.html',
@@ -29,8 +37,45 @@ export class ProgressionComponent implements OnInit {
   erreur = ''
   nouvelObjectif: string | null = null
   mois = 3
+  // Prochain examen à passer dans chaque spécialité suivie
+  prochains: { specialite: string; examen: Examen; valide: number }[] = []
 
-  constructor(public l: LangueService, private cs: CompteService, private nav: NavigationService, private zone: NgZone) {}
+  constructor(
+    public l: LangueService,
+    private cs: CompteService,
+    private nav: NavigationService,
+    private zone: NgZone,
+    private es: ExamensService,
+    private router: RouterExtensions,
+    private route: ActivatedRoute,
+    page: Page,
+  ) {
+    // Recharge à chaque retour sur l'écran : après un examen, le niveau validé a changé
+    page.on('navigatedTo', () => {
+      if (!this.chargement) this.charger()
+    })
+  }
+
+  // Spécialités suivies : niveau validé ou visé, ou la spécialité du dossier ; examen du niveau juste au-dessus du validé
+  private calculerProchains(t: any, examens: Examen[]): { specialite: string; examen: Examen; valide: number }[] {
+    const suivies = (t?.radar || []).filter((b: any) => b.valide > 0 || b.vise > 0 || b.specialite === t?.specialite)
+    const out: { specialite: string; examen: Examen; valide: number }[] = []
+    for (const b of suivies) {
+      const examen = examens
+        .filter((e) => e.specialite === b.specialite && (RANGS[e.niveau] || 0) > b.valide)
+        .sort((x, y) => (RANGS[x.niveau] || 0) - (RANGS[y.niveau] || 0))[0]
+      if (examen) out.push({ specialite: b.specialite, examen, valide: b.valide })
+    }
+    return out
+  }
+
+  niveauDe(rang: number): string {
+    return Object.keys(RANGS).find((k) => RANGS[k] === rang) || 'debutant'
+  }
+
+  ouvrirExamen(niveau: string): void {
+    this.router.navigate(['../examens'], { relativeTo: this.route, queryParams: { niveau } })
+  }
 
   ngOnInit(): void {
     this.charger()
@@ -44,6 +89,7 @@ export class ProgressionComponent implements OnInit {
         this.cs.rpc('candidate_dashboard').catch(() => null),
         this.cs.rpc('my_exam_history').catch(() => []),
       ])
+      const examens = t ? await this.es.examens().catch(() => [] as Examen[]) : []
       this.zone.run(() => {
         this.plan = p
         this.tableau = t
@@ -56,6 +102,7 @@ export class ProgressionComponent implements OnInit {
           )
         }
         this.courbes = this.preparerCourbes(h || [])
+        this.prochains = this.calculerProchains(t, examens)
         this.erreur = ''
       })
     } catch (e: any) {
@@ -135,7 +182,7 @@ export class ProgressionComponent implements OnInit {
   }
 
   date(iso: string): string {
-    return new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' })
+    return formatDate(new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')), this.l.base, 'long')
   }
 
   get termines(): number {

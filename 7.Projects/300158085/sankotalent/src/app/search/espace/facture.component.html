@@ -1,0 +1,82 @@
+<ActionBar [title]="f?.numero || l.t('espace.factures')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <ActivityIndicator *ngIf="!f && !erreur" busy="true" style="margin-top: 30"></ActivityIndicator>
+
+    <!-- La facture, sur fond clair comme un document papier, dans la langue de l'entreprise cliente -->
+    <StackLayout #papier *ngIf="f" class="recu-papier" (loaded)="zoomer($event)">
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="valeur(f.vendeur.nom_officiel)" textWrap="true" class="recu-vendeur"></Label>
+          <Label [text]="valeur(f.vendeur.adresse)" textWrap="true" class="recu-petit"></Label>
+          <Label *ngIf="f.vendeur.telephone" [text]="f.vendeur.telephone" class="recu-petit"></Label>
+          <Label *ngIf="f.vendeur.courriel" [text]="f.vendeur.courriel" class="recu-petit"></Label>
+        </StackLayout>
+        <Label col="1" [text]="d(f.statut === 'annulee' ? 'factures.titre.annulee' : 'factures.titre')" textWrap="true" class="recu-titre" textAlignment="right"></Label>
+      </GridLayout>
+
+      <GridLayout columns="*, *" class="recu-bloc">
+        <StackLayout col="0">
+          <Label [text]="'NIF : ' + valeur(f.vendeur.nif)" class="recu-petit"></Label>
+          <Label [text]="'RCCM : ' + valeur(f.vendeur.rccm)" class="recu-petit"></Label>
+          <Label [text]="'ID. NAT. : ' + valeur(f.vendeur.id_nat)" class="recu-petit"></Label>
+        </StackLayout>
+        <StackLayout col="1">
+          <Label [text]="d('factures.numero') + ' ' + f.numero" textWrap="true" class="recu-petit recu-gras" textAlignment="right"></Label>
+          <Label [text]="date(f.emiseLe)" textWrap="true" class="recu-petit" textAlignment="right"></Label>
+          <Label [text]="d('factures.mission') + ' ' + f.mission" textWrap="true" class="recu-petit" textAlignment="right"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <StackLayout class="recu-bloc">
+        <Label [text]="d('factures.client')" class="recu-etiquette"></Label>
+        <Label [text]="valeur(f.client.nom)" textWrap="true" class="recu-texte recu-gras"></Label>
+        <Label *ngIf="f.client.numero" [text]="f.client.numero" class="recu-petit"></Label>
+        <Label *ngIf="f.client.rccm" [text]="'RCCM : ' + f.client.rccm" class="recu-petit"></Label>
+        <Label *ngIf="f.client.id_nat" [text]="'ID. NAT. : ' + f.client.id_nat" class="recu-petit"></Label>
+        <Label *ngIf="f.client.ville" [text]="f.client.ville + (f.client.province && f.client.province !== f.client.ville ? ', ' + f.client.province : '')" class="recu-petit"></Label>
+      </StackLayout>
+
+      <Label *ngIf="f.titreMission" [text]="f.titreMission" textWrap="true" class="recu-texte recu-gras" style="margin-top: 12"></Label>
+      <GridLayout columns="*, auto" class="recu-entete-lignes">
+        <Label col="0" [text]="d('factures.designation')" class="recu-etiquette"></Label>
+        <Label col="1" [text]="d('factures.montant')" class="recu-etiquette" textAlignment="right"></Label>
+      </GridLayout>
+      <GridLayout *ngFor="let x of f.lignes" columns="*, auto" class="recu-ligne">
+        <Label col="0" [text]="x.designation" textWrap="true" class="recu-texte"></Label>
+        <Label col="1" [text]="montant(x.montant)" class="recu-texte" textAlignment="right"></Label>
+      </GridLayout>
+
+      <GridLayout columns="*, auto" class="recu-total"><Label col="0" [text]="d('factures.ht')" class="recu-texte"></Label><Label col="1" [text]="montant(f.ht)" class="recu-texte"></Label></GridLayout>
+      <GridLayout columns="*, auto" class="recu-total"><Label col="0" [text]="d('factures.taxe').replace('{t}', '' + f.tauxTaxe)" class="recu-texte"></Label><Label col="1" [text]="montant(f.taxe)" class="recu-texte"></Label></GridLayout>
+      <GridLayout columns="*, auto" class="recu-total recu-ttc"><Label col="0" [text]="d('factures.ttc')" class="recu-texte recu-gras"></Label><Label col="1" [text]="montant(f.ttc)" class="recu-texte recu-gras"></Label></GridLayout>
+
+      <StackLayout *ngIf="f.noteCredit" class="recu-bloc">
+        <Label [text]="d('factures.noteCredit') + ' ' + f.noteCredit.numero" textWrap="true" class="recu-texte recu-gras"></Label>
+        <Label [text]="date(f.noteCredit.emiseLe) + ' · ' + montant(f.noteCredit.ttc)" class="recu-petit"></Label>
+        <Label [text]="f.noteCredit.raison" textWrap="true" class="recu-petit"></Label>
+      </StackLayout>
+
+      <!-- Paiements : toujours simulés (règle 18) -->
+      <Label [text]="d('factures.simulation')" textWrap="true" class="recu-mention recu-mention-simulation"></Label>
+    </StackLayout>
+
+    <Button *ngIf="f" [text]="l.t('factures.pdf')" class="bouton" style="margin-top: 14" (tap)="telechargerPdf()"></Button>
+
+    <!-- Identité légale du vendeur à compléter (SANKOVEYA pas encore enregistrée) -->
+    <Label *ngIf="f?.vendeurIncomplet" [text]="l.t('factures.vendeurIncomplet')" textWrap="true" class="formation-meta texte-ambre" style="margin-top: 10"></Label>
+
+    <!-- Annulation : seulement une demande ; l'administration décide et émet la note de crédit -->
+    <StackLayout *ngIf="f" class="carte" style="margin-top: 16; margin-bottom: 24">
+      <Label [text]="l.t('factures.statut.' + statut)" class="badge" horizontalAlignment="left" [class.badge-vert]="statut === 'emise'"></Label>
+      <Label *ngIf="f.demande" [text]="l.t('factures.demande.' + f.demande.statut).replace('{r}', f.demande.raison)" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+      <StackLayout *ngIf="peutDemander">
+        <Label [text]="l.t('factures.annuler.aide')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+        <TextView class="champ" [hint]="l.t('factures.annuler.raison')" [maxLength]="RAISON_MAX" [text]="raison" (textChange)="raison = $any($event).value"></TextView>
+        <Label *ngIf="erreurRaison" [text]="erreurRaison" textWrap="true" class="erreur"></Label>
+        <Button [text]="l.t('factures.annuler')" class="bouton-secondaire" [isEnabled]="!envoi" (tap)="demanderAnnulation()"></Button>
+      </StackLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

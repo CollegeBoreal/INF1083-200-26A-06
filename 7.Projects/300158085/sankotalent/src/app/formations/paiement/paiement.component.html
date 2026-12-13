@@ -3,11 +3,11 @@
   <StackLayout class="ecran">
     <!-- Bandeau : rien de réel ne se passe -->
     <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
-      <Label col="0" text="&#xf0c3;" class="icone texte-ambre" style="font-size: 18"></Label>
+      <Label col="0" text="&#xe0d5;" class="icone texte-ambre" style="font-size: 18"></Label>
       <Label col="1" [text]="l.t('paiement.simulation')" textWrap="true" class="simulation-texte"></Label>
     </GridLayout>
 
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <!-- Avant le paiement -->
@@ -19,7 +19,7 @@
           <Label col="0" [text]="l.t('paiement.total')" class="etiquette" style="margin-top: 0" verticalAlignment="center"></Label>
           <Label col="1" [text]="prix" class="prix prix-xl"></Label>
         </GridLayout>
-        <Label *ngIf="remisePct > 0" [text]="l.t('promo.remise').replace('{pct}', '' + remisePct).replace('{montant}', (prixInitial - montant).toFixed(2)) + ' (' + prixInitial + ' USD)'" textWrap="true" class="texte-accent"></Label>
+        <Label *ngIf="remisePct > 0" [text]="l.t('promo.remise').replace('{pct}', '' + remisePct).replace('{montant}', nombre(prixInitial - montant)) + ' (' + nombre(prixInitial) + ' USD)'" textWrap="true" class="texte-accent"></Label>
       </StackLayout>
 
       <Label [text]="l.t('promo.code')" class="legende" style="margin-top: 22"></Label>
@@ -35,30 +35,34 @@
           <Button col="0" text="USD" [class]="devise === 'USD' ? 'bouton' : 'bouton-secondaire'" style="margin: 0 4 0 0" (tap)="choisirDevise($event, 'USD')"></Button>
           <Button col="1" text="CDF" [class]="devise === 'CDF' ? 'bouton' : 'bouton-secondaire'" style="margin: 0 0 0 4" (tap)="choisirDevise($event, 'CDF')"></Button>
         </GridLayout>
-        <Label *ngIf="devise === 'CDF'" [text]="l.t('paiement.devise.taux').replace('{taux}', taux.toLocaleString('fr-FR'))" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="devise === 'CDF'" [text]="l.t('paiement.devise.taux').replace('{taux}', tauxTexte)" textWrap="true" class="formation-meta"></Label>
       </ng-container>
 
       <Label [text]="l.t('paiement.moyen')" class="legende" style="margin-top: 22"></Label>
       <GridLayout *ngFor="let m of moyens; let i = index" columns="44, *, 28" class="option" [class.option-choisie]="moyen === m"
         (tap)="choisir($event, m)" (loaded)="apparaitre($event, i + 1)">
-        <Label col="0" [text]="m === 'mobile_money' ? '&#xf3cd;' : m === 'carte' ? '&#xf09d;' : '&#xf19c;'" class="icone pastille cyan"></Label>
+        <Label col="0" [text]="m === 'mobile_money' ? '&#xe163;' : m === 'carte' ? '&#xe0aa;' : '&#xe23a;'" class="icone pastille cyan"></Label>
         <StackLayout col="1" style="margin-left: 10" verticalAlignment="center">
           <Label [text]="l.t('paiement.moyen.' + m)" class="nom" style="font-size: 15"></Label>
           <Label [text]="l.t('paiement.moyen.' + m + '.texte')" textWrap="true" class="formation-meta"></Label>
         </StackLayout>
-        <Label col="2" class="icone option-case" [class.cochee]="moyen === m" [text]="moyen === m ? '&#xf00c;' : ''" verticalAlignment="center"></Label>
+        <Label col="2" class="icone option-case" [class.cochee]="moyen === m" [text]="moyen === m ? '&#xe06c;' : ''" verticalAlignment="center"></Label>
       </GridLayout>
       <Label [text]="l.t('paiement.aucuneDonnee')" textWrap="true" class="formation-meta" style="margin-top: 10"></Label>
+      <GridLayout columns="auto, *" class="carte" style="margin-top: 12">
+        <Label col="0" text="&#xe1ff;" class="icone texte-accent" style="font-size: 18" verticalAlignment="top"></Label>
+        <Label col="1" [text]="l.t('paiement.especes')" textWrap="true" class="formation-meta" style="margin-left: 10; margin-top: 0"></Label>
+      </GridLayout>
 
       <Button [text]="traitement ? l.t('paiement.traitement') : l.t('paiement.payer') + ' ' + prix" class="bouton" [isEnabled]="!traitement"
         (tap)="payer($event)"></Button>
-      <ActivityIndicator *ngIf="traitement" busy="true" color="#22E39A" style="margin-top: 12"></ActivityIndicator>
+      <ActivityIndicator *ngIf="traitement" busy="true" style="margin-top: 12"></ActivityIndicator>
     </ng-container>
 
     <!-- Reçu -->
     <ng-container *ngIf="recu">
       <StackLayout class="resultat" (loaded)="zoomer($event)">
-        <Label text="&#xf058;" class="icone resultat-statut" style="font-size: 40" horizontalAlignment="left"></Label>
+        <Label text="&#xe226;" class="icone resultat-statut" style="font-size: 40" horizontalAlignment="left"></Label>
         <Label [text]="l.t('paiement.confirmee')" class="resultat-statut" style="margin-top: 8"></Label>
         <Label [text]="recu.montant + ' ' + recu.devise" class="resultat-chiffre" style="font-size: 44"></Label>
         <Label [text]="titre" textWrap="true" class="resultat-detail"></Label>

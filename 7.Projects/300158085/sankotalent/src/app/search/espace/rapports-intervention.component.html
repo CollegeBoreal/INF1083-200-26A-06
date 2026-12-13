@@ -1,0 +1,27 @@
+<ActionBar [title]="l.t('interv.liste')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('interv.liste.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <StackLayout *ngIf="!chargement && !rapports.length && !erreur" class="carte vide">
+      <Label [text]="l.t('interv.liste.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
+    </StackLayout>
+    <StackLayout *ngFor="let r of rapports" class="carte">
+      <Label [text]="l.t('interv.jalon').replace('{n}', '' + r.jalon) + ' · ' + r.titreJalon" textWrap="true" class="nom" style="font-size: 16"></Label>
+      <Label [text]="r.auteur + ' · ' + date(r)" class="formation-meta mono"></Label>
+      <Label [text]="l.t('interv.travail')" class="legende" style="margin-top: 12"></Label>
+      <Label [text]="r.travail" textWrap="true" class="texte"></Label>
+      <ng-container *ngIf="r.pieces.length">
+        <Label [text]="l.t('interv.pieces')" class="legende" style="margin-top: 12"></Label>
+        <GridLayout *ngFor="let p of r.pieces" columns="*, auto" class="ligne-recu">
+          <Label col="0" [text]="p.designation" textWrap="true" class="texte"></Label>
+          <Label col="1" [text]="'× ' + quantite(p.quantite)" class="texte"></Label>
+        </GridLayout>
+      </ng-container>
+      <WrapLayout *ngIf="r.photos.length" style="margin-top: 12">
+        <Image *ngFor="let c of r.photos" [src]="photos[c]" stretch="aspectFill" class="image-projet" style="height: 96; width: 96; margin: 0 8 8 0"></Image>
+      </WrapLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

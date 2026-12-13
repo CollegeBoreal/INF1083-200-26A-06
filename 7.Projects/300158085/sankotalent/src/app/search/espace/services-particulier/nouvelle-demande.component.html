@@ -1,0 +1,49 @@
+<ActionBar [title]="l.t('srv.nouvelle')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label *ngIf="nom" [text]="l.t('srv.pour').replace('{n}', nom)" textWrap="true" class="titre" style="font-size: 20; margin-top: 8"></Label>
+    <Label [text]="l.t('srv.nouvelle.texte')" textWrap="true" class="formation-meta"></Label>
+
+    <StackLayout class="carte" style="margin-top: 12">
+      <Label [text]="l.t('srv.f.titre')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="150" [hint]="l.t('srv.f.titre.ex')" [text]="titre" (textChange)="titre = $any($event).value"></TextField>
+      <Label [text]="l.t('srv.f.description')" class="etiquette"></Label>
+      <TextView class="champ champ-long" maxLength="4000" [hint]="l.t('srv.f.description.ex')" [text]="description" (textChange)="description = $any($event).value"></TextView>
+      <Label [text]="l.t('srv.f.ville')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="80" [text]="ville" (textChange)="ville = $any($event).value"></TextField>
+      <Label [text]="l.t('srv.f.adresse')" class="etiquette"></Label>
+      <TextField class="champ" maxLength="300" [hint]="l.t('srv.f.adresse.ex')" [text]="adresse" (textChange)="adresse = $any($event).value"></TextField>
+      <Label [text]="l.t('srv.adresseProtegee')" textWrap="true" class="formation-meta"></Label>
+
+      <Label [text]="l.t('srv.f.urgence')" class="etiquette"></Label>
+      <WrapLayout style="margin-top: 8">
+        <GridLayout *ngFor="let u of urgences" class="puce" [class.active]="urgence === u" (tap)="urgence = u">
+          <Label [text]="l.t('srv.urgence.' + u)" class="puce-texte"></Label>
+        </GridLayout>
+      </WrapLayout>
+      <Label [text]="l.t('srv.f.creneau')" class="etiquette"></Label>
+      <TextField class="champ" keyboardType="datetime" [hint]="l.t('srv.date.ex')" [text]="creneau" (textChange)="creneau = $any($event).value"></TextField>
+
+      <GridLayout columns="*, auto" style="margin-top: 14">
+        <StackLayout col="0">
+          <Label [text]="l.t('srv.f.devis')" class="nom"></Label>
+          <Label [text]="l.t('srv.f.devis.texte')" textWrap="true" class="formation-meta"></Label>
+        </StackLayout>
+        <Switch col="1" [checked]="devis" (checkedChange)="devis = $any($event).value"></Switch>
+      </GridLayout>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label [text]="l.t('srv.f.photos')" class="nom"></Label>
+      <GridLayout *ngFor="let p of photos; let i = index" columns="*, auto" style="margin-top: 8">
+        <Image col="0" [src]="p" class="image-projet" stretch="aspectFill"></Image>
+        <Label col="1" text="&#xe18e;" class="icone" verticalAlignment="top" style="margin-left: 8" (tap)="retirerPhoto(i)"></Label>
+      </GridLayout>
+      <Button *ngIf="photos.length < photosMax" [text]="l.t('srv.f.ajouterPhotos')" class="bouton-secondaire" (tap)="ajouterPhotos()"></Button>
+    </StackLayout>
+
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+    <Button [text]="l.t('srv.envoyer')" class="bouton" [isEnabled]="!envoi" (tap)="envoyer()"></Button>
+    <Label [text]="l.t('srv.sansPaiement')" textWrap="true" class="formation-meta" style="margin-top: 8"></Label>
+  </StackLayout>
+</ScrollView>

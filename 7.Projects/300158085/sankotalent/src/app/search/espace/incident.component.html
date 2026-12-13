@@ -2,7 +2,7 @@
 <ScrollView>
   <StackLayout class="ecran">
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
-    <ActivityIndicator *ngIf="!incident && !erreur" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="!incident && !erreur" busy="true" style="margin-top: 30"></ActivityIndicator>
 
     <ng-container *ngIf="incident">
       <StackLayout class="carte" (loaded)="apparaitre($event, 0)">
@@ -22,7 +22,7 @@
       <StackLayout class="carte">
         <GridLayout *ngFor="let s of ordre; let last = last" columns="28, *" style="margin-bottom: 4">
           <StackLayout col="0" horizontalAlignment="center">
-            <Label class="frise-point" [class.frise-atteinte]="atteinte(s)" [text]="atteinte(s) ? '&#xf00c;' : ''"></Label>
+            <Label class="frise-point" [class.frise-atteinte]="atteinte(s)" [text]="atteinte(s) ? '&#xe06c;' : ''"></Label>
             <StackLayout *ngIf="!last" class="frise-trait" [class.frise-atteinte]="atteinte(s)"></StackLayout>
           </StackLayout>
           <Label col="1" [text]="l.t('incident.statut.' + s)" class="option-texte" [class.texte-ambre]="incident.statut === s"></Label>
@@ -51,7 +51,7 @@
       <StackLayout *ngIf="incident.statut === 'resolu'" class="carte">
         <Label [text]="l.t('incident.noter')" textWrap="true" class="nom"></Label>
         <GridLayout columns="*, *, *, *, *" style="margin-top: 10">
-          <Label *ngFor="let e of etoiles; let i = index" [col]="i" text="&#xf005;" class="icone etoile" (tap)="noter($event, e)"></Label>
+          <Label *ngFor="let e of etoiles; let i = index" [col]="i" text="&#xe176;" class="icone etoile" (tap)="noter($event, e)"></Label>
         </GridLayout>
         <Label *ngIf="incident.reouvertures < 2" [text]="l.t('incident.rouvrir.lien')" class="etat-liste hors-ligne" style="margin-top: 14" (tap)="rouvrir($event)"></Label>
       </StackLayout>

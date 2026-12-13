@@ -3,9 +3,11 @@
 <ScrollView>
   <StackLayout class="ecran" *ngIf="f">
     <!-- En-tête de la formation -->
-    <StackLayout class="carte" style="padding: 22">
-      <GridLayout class="formation-symbole formation-symbole-xl" [backgroundColor]="fond" horizontalAlignment="left" (loaded)="zoomer($event, 50)">
-        <Image [src]="symbole(f)" stretch="aspectFit" class="formation-symbole-image"></Image>
+    <StackLayout class="carte" style="padding: 22 22 32 22">
+      <GridLayout class="formation-symbole formation-symbole-xl" [class.formation-symbole-texte]="!symbole(f) && marque(f)" [backgroundColor]="fond" horizontalAlignment="left" (loaded)="zoomer($event, 50)">
+        <Image *ngIf="symbole(f)" [src]="symbole(f)" stretch="aspectFit" class="formation-symbole-image"></Image>
+        <Label *ngIf="!symbole(f) && marque(f)" [text]="marque(f)" class="formation-marque formation-marque-xl"></Label>
+        <Label *ngIf="!symbole(f) && !marque(f)" [text]="icone(f)" [color]="couleur" class="icone formation-icone formation-icone-xl"></Label>
       </GridLayout>
       <Label [text]="l.tr(f.titre)" textWrap="true" class="titre" style="margin-top: 14" (loaded)="apparaitre($event, 1)"></Label>
       <WrapLayout style="margin-top: 8">
@@ -18,17 +20,17 @@
 
     <StackLayout class="carte" (loaded)="apparaitre($event, 2)">
       <GridLayout columns="30, auto, *">
-        <Label col="0" text="&#xf017;" class="icone"></Label>
+        <Label col="0" text="&#xe087;" class="icone"></Label>
         <Label col="1" [text]="l.t('inscription.duree')" class="etiquette" style="margin-top: 0"></Label>
         <Label col="2" [text]="f.semaines + ' ' + l.t('formations.semaines')" class="texte" textAlignment="right"></Label>
       </GridLayout>
       <GridLayout columns="30, auto, *" style="margin-top: 12">
-        <Label col="0" text="&#xf201;" class="icone"></Label>
+        <Label col="0" text="&#xe2a5;" class="icone"></Label>
         <Label col="1" [text]="l.t('inscription.niveau')" class="etiquette" style="margin-top: 0"></Label>
         <Label col="2" [text]="l.t('niveau.' + f.niveau)" class="texte" textAlignment="right"></Label>
       </GridLayout>
       <GridLayout columns="30, auto, *" style="margin-top: 12">
-        <Label col="0" text="&#xf3c5;" class="icone"></Label>
+        <Label col="0" text="&#xe111;" class="icone"></Label>
         <Label col="1" [text]="l.t('inscription.format')" class="etiquette" style="margin-top: 0"></Label>
         <Label col="2" [text]="l.tr(f.format)" textWrap="true" class="texte" textAlignment="right" style="margin-left: 10"></Label>
       </GridLayout>
@@ -65,7 +67,7 @@
         <Label [text]="l.t('paiement.session')" class="etiquette" style="margin-top: 0"></Label>
         <GridLayout *ngFor="let s of offre.sessions; let i = index" columns="28, *" class="option" [class.option-choisie]="sessionChoisie === i"
           (tap)="choisirSession($event, i)">
-          <Label col="0" class="icone option-case" [class.cochee]="sessionChoisie === i" [text]="sessionChoisie === i ? '&#xf00c;' : ''" verticalAlignment="top"></Label>
+          <Label col="0" class="icone option-case" [class.cochee]="sessionChoisie === i" [text]="sessionChoisie === i ? '&#xe06c;' : ''" verticalAlignment="top"></Label>
           <StackLayout col="1">
             <Label [text]="dateSession(i)" class="option-texte"></Label>
             <Label [text]="lieuSession(i)" class="formation-meta" style="margin-left: 6"></Label>

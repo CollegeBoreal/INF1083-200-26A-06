@@ -5,9 +5,9 @@ import { isIOS } from '@nativescript/core'
 // clair ou sombre du téléphone, et chaque valeur est aussi écrite en texte (jamais la couleur seule).
 
 const STYLE = `<style>
-  html,body{margin:0;padding:0;background:transparent;font-family:-apple-system,Inter,sans-serif}
-  :root{--texte:#0F172A;--doux:#64748B;--trait:rgba(100,116,139,.28);--accent:#0E9F6E;--vise:#F59E0B}
-  @media (prefers-color-scheme: dark){:root{--texte:#E5E7EB;--doux:#94A3B8;--trait:rgba(148,163,184,.25);--accent:#34D399}}
+  html,body{margin:0;padding:0;background:transparent;font-family:-apple-system,system-ui,Roboto,sans-serif}
+  :root{--texte:#000000;--doux:#6C6C70;--trait:rgba(60,60,67,.18);--accent:#007FFF;--vise:#C93400}
+  @media (prefers-color-scheme: dark){:root{--texte:#FFFFFF;--doux:#98989F;--trait:rgba(235,235,245,.18);--accent:#3399FF;--vise:#FF9F0A}}
   svg{display:block;width:100%;height:auto}
   @media (prefers-reduced-motion: no-preference){.anime{animation:entre .35s ease-out}}
   @keyframes entre{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}

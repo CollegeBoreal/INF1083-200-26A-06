@@ -7,12 +7,12 @@
         <Label [text]="l.t('opp.type.' + (t || 'tous'))" class="puce-texte"></Label>
       </GridLayout>
     </WrapLayout>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <Label *ngIf="info" [text]="info" textWrap="true" class="etat-liste"></Label>
 
     <StackLayout *ngIf="!chargement && !liste.length" class="carte vide">
-      <Label text="&#xf0b1;" class="icone vide-icone"></Label>
+      <Label text="&#xe062;" class="icone vide-icone"></Label>
       <Label [text]="l.t('opp.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
     </StackLayout>
 

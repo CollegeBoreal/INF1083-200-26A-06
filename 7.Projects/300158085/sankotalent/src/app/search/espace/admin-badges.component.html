@@ -1,0 +1,48 @@
+<ActionBar [title]="l.t('espace.adminBadges')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <Label [text]="l.t('adminBadges.intro')" textWrap="true" class="sous-titre" style="margin-top: 8"></Label>
+
+    <StackLayout class="carte">
+      <Label [text]="l.t('adminBadges.numero')" class="legende"></Label>
+      <TextField class="champ mono" hint="ST-BDG-2026-000001-7" autocapitalizationType="allCharacters" autocorrect="false" returnKeyType="search"
+                 [text]="numero" (textChange)="numero = $any($event).value" (returnPress)="chercher()"></TextField>
+      <Button [text]="l.t('adminBadges.chercher')" class="bouton-secondaire" [isEnabled]="!recherche" (tap)="chercher()"></Button>
+    </StackLayout>
+    <ActivityIndicator *ngIf="recherche" busy="true" style="margin-top: 16"></ActivityIndicator>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- Badge actif : il peut être retiré -->
+    <StackLayout *ngIf="cherche && badge && !recherche" class="carte">
+      <Label [text]="badge.nom" textWrap="true" class="nom"></Label>
+      <Label [text]="cherche" class="formation-meta mono"></Label>
+      <Label [text]="l.t('badges.obtenu') + ' ' + jour(badge.obtenuLe)" class="formation-meta"></Label>
+      <Label *ngIf="badge.expireLe" [text]="l.t('badges.valideJusqua').replace('{d}', jour(badge.expireLe))" class="formation-meta"></Label>
+      <Label [text]="l.t('adminBadges.motif')" class="legende" style="margin-top: 14"></Label>
+      <Label [text]="l.t(cleMotif(motif)) + '  ▾'" class="champ" (tap)="choisirMotif()"></Label>
+      <TextView class="champ" [hint]="l.t('adminBadges.note')" [maxLength]="NOTE_MAX" [text]="note" (textChange)="note = $any($event).value"></TextView>
+      <Label *ngIf="erreurNote" [text]="erreurNote" textWrap="true" class="erreur"></Label>
+      <Button [text]="l.t('adminBadges.retirer')" class="bouton" [isEnabled]="!envoi" (tap)="retirer()"></Button>
+    </StackLayout>
+
+    <!-- Badge retiré : il peut être rétabli -->
+    <StackLayout *ngIf="cherche && !badge && revocationActive && !recherche" class="carte">
+      <Label [text]="cherche" class="formation-meta mono"></Label>
+      <Label [text]="l.t('badges.revoque').replace('{d}', jour(revocationActive.revoqueLe)) + ' · ' + l.t(cleMotif(revocationActive.motif))" textWrap="true" class="formation-meta texte-ambre" style="font-weight: 600"></Label>
+      <TextView class="champ" [hint]="l.t('adminBadges.noteRetablir')" [maxLength]="NOTE_MAX" [text]="note" (textChange)="note = $any($event).value"></TextView>
+      <Label *ngIf="erreurNote" [text]="erreurNote" textWrap="true" class="erreur"></Label>
+      <Button [text]="l.t('adminBadges.retablir')" class="bouton" [isEnabled]="!envoi" (tap)="retablir()"></Button>
+    </StackLayout>
+
+    <!-- Historique des retraits et rétablissements de ce badge -->
+    <StackLayout *ngIf="cherche && historique.length && !recherche" style="margin-top: 18; margin-bottom: 24">
+      <Label [text]="l.t('adminBadges.historique')" class="legende"></Label>
+      <StackLayout *ngFor="let h of historique" class="carte">
+        <Label [text]="l.t('badges.revoque').replace('{d}', jour(h.revoqueLe)) + ' · ' + l.t(cleMotif(h.motif))" textWrap="true" class="nom" style="font-size: 15"></Label>
+        <Label *ngIf="h.note" [text]="h.note" textWrap="true" class="formation-meta"></Label>
+        <Label *ngIf="h.retabliLe" [text]="l.t('adminBadges.retabliLe').replace('{d}', jour(h.retabliLe))" class="formation-meta texte-vert" style="margin-top: 6"></Label>
+        <Label *ngIf="h.noteRetablissement" [text]="h.noteRetablissement" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

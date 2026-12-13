@@ -1,7 +1,7 @@
 <ActionBar [title]="l.t('contrat.titre')"></ActionBar>
 <ScrollView>
   <StackLayout class="ecran">
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <ng-container *ngIf="k && !chargement">
@@ -20,6 +20,8 @@
       </StackLayout>
 
       <Button *ngIf="!dejaAccepte" [text]="l.t('contrat.accepter')" class="bouton" [isEnabled]="!envoi" (tap)="accepter()"></Button>
+      <!-- Messagerie de la mission (0054) -->
+      <Button [text]="l.t('msg.ouvrir')" class="bouton-secondaire" [nsRouterLink]="['../messages', demande]"></Button>
     </ng-container>
   </StackLayout>
 </ScrollView>

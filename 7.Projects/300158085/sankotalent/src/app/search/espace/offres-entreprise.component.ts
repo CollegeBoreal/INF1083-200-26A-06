@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Dialogs, File, path } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CarriereService } from '../../shared/carriere.service'
@@ -6,9 +6,11 @@ import { CompteService } from '../../shared/compte.service'
 import { dossierTemporaire, ouvrirFichier } from '../../shared/fichiers'
 import { apparaitre } from '../../shared/animations'
 import { EconomieService } from '../../shared/economie.service'
+import { lienFicheTalent } from '../../shared/acces'
 
 // Entreprise : publier des offres (emploi, stage, mission courte) et suivre les candidats
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'OffresEntreprise',
   templateUrl: './offres-entreprise.component.html',
@@ -35,6 +37,15 @@ export class OffresEntrepriseComponent implements OnInit {
   modes = ['presentiel', 'hybride', 'distance']
   ent = { name: '', rccm: '', id_nat: '', city: 'Kinshasa', province: 'Kinshasa' }
   f = { company_id: '', type: 'emploi', titre: '', description: '', ville: 'Kinshasa', mode_travail: 'presentiel', remuneration: '', salaireMin: '', salaireMax: '', jours: '30' }
+
+  // Fiche complète du talent (profil-pro/:id) ; null si le serveur n'a pas renvoyé l'uuid du profil
+  // (tableau mémorisé par identifiant : la détection des changements reçoit toujours le même objet)
+  private liens = new Map<string, string[] | null>()
+  fiche(x: any): string[] | null {
+    const id = String(x?.candidat || '')
+    if (!this.liens.has(id)) this.liens.set(id, lienFicheTalent(x?.candidat))
+    return this.liens.get(id) ?? null
+  }
 
   constructor(public l: LangueService, private cs: CarriereService, private compte: CompteService, private zone: NgZone, private eco: EconomieService) {}
 

@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CarriereService } from '../../shared/carriere.service'
@@ -7,6 +7,7 @@ import { MOYENS_PAIEMENT } from '../../shared/paiements.service'
 import { VILLES } from '../../shared/villes'
 import { apparaitre, pulser } from '../../shared/animations'
 import { AvisService } from '../../shared/avis.service'
+import { montantDevise } from '../../shared/formats'
 
 const SPECIALITES = ['reseau', 'securite', 'support', 'systemes', 'developpement', 'cloud', 'projets', 'videosurveillance', 'telephonie']
 const ETAPES = ['soumise', 'devis_envoye', 'devis_accepte', 'en_cours', 'livree', 'validee']
@@ -15,6 +16,7 @@ const ETAPES = ['soumise', 'devis_envoye', 'devis_accepte', 'en_cours', 'livree'
 // (sections 33, 37 et 41.2). Les fonds restent réservés jusqu'à la validation ; le versement au professionnel
 // est préparé et approuvé par deux personnes de l'équipe (quatre yeux).
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'DemandesEntreprise',
   templateUrl: './demandes-entreprise.component.html',
@@ -31,7 +33,8 @@ export class DemandesEntrepriseComponent implements OnInit {
   erreur = ''
   info = ''
   formulaire = false
-  f = { specialization: 'reseau', urgency: 'projet', city: 'Kinshasa', title: '', description: '' }
+  // devise : choisie à la publication et gardée sans conversion (décision de Kevin ; serveur 0069-0070)
+  f = { specialization: 'reseau', urgency: 'projet', city: 'Kinshasa', title: '', description: '', devise: 'USD' }
   // Où sont les talents vérifiés de la spécialité choisie (migration 0030)
   specialiteCarte = 'reseau'
   provinces: { province: string; talents: number }[] = []
@@ -52,7 +55,7 @@ export class DemandesEntrepriseComponent implements OnInit {
     try {
       const e = await this.cs.mesEntreprises()
       const d = await this.compte.lire(
-        'service_requests?select=id,public_id,title,specialization,urgency,city,status,created_at,assigned_to,' +
+        'service_requests?select=id,public_id,title,specialization,urgency,city,status,created_at,assigned_to,devise,' +
           'milestones(id,position,title,amount_usd,status)&order=created_at.desc&limit=30',
       )
       const evaluees = await this.avis.dejaEvaluees('entreprise_vers_professionnel')
@@ -95,8 +98,9 @@ export class DemandesEntrepriseComponent implements OnInit {
     return d.milestones.filter((m: any) => !statuts || statuts.includes(m.status)).reduce((s: number, m: any) => s + Number(m.amount_usd), 0)
   }
 
-  usd(n: number): string {
-    return n.toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD'
+  // Montant dans la monnaie de la mission
+  montant(d: any, n: number): string {
+    return montantDevise(n, d?.devise, this.l.base)
   }
 
   async creer(): Promise<void> {
@@ -111,11 +115,11 @@ export class DemandesEntrepriseComponent implements OnInit {
     try {
       await this.compte.ecrire('POST', 'service_requests', {
         company_id: entreprise.id, specialization: f.specialization, urgency: f.urgency, city: f.city,
-        title: f.title.trim(), description: f.description.trim(),
+        title: f.title.trim(), description: f.description.trim(), devise: f.devise,
       })
       this.zone.run(() => {
         this.formulaire = false
-        this.f = { specialization: 'reseau', urgency: 'projet', city: 'Kinshasa', title: '', description: '' }
+        this.f = { specialization: 'reseau', urgency: 'projet', city: 'Kinshasa', title: '', description: '', devise: 'USD' }
         this.info = this.l.t('dem.envoyee')
       })
       await this.charger()
@@ -129,7 +133,7 @@ export class DemandesEntrepriseComponent implements OnInit {
   async accepter(args: any, d: any): Promise<void> {
     pulser(args.object)
     const ok = await Dialogs.confirm({
-      message: this.l.t('dem.accepter.confirmer').replace('{total}', this.usd(this.total(d))),
+      message: this.l.t('dem.accepter.confirmer').replace('{total}', this.montant(d, this.total(d))),
       okButtonText: this.l.t('dem.accepter'),
       cancelButtonText: this.l.t('examen.annuler'),
     })
@@ -137,10 +141,10 @@ export class DemandesEntrepriseComponent implements OnInit {
   }
 
   // Paiement d'un jalon (simulation) : les fonds sont réservés, pas encore versés au professionnel
-  async payer(args: any, m: any): Promise<void> {
+  async payer(args: any, d: any, m: any): Promise<void> {
     pulser(args.object)
     const choix = await Dialogs.action({
-      title: this.l.t('dem.payer') + ' · ' + this.usd(Number(m.amount_usd)),
+      title: this.l.t('dem.payer') + ' · ' + this.montant(d, Number(m.amount_usd)),
       message: this.l.t('dem.payer.texte'),
       cancelButtonText: this.l.t('examen.annuler'),
       actions: MOYENS_PAIEMENT.map((x) => this.l.t('paiement.moyen.' + x)),
@@ -148,7 +152,7 @@ export class DemandesEntrepriseComponent implements OnInit {
     const moyen = MOYENS_PAIEMENT.find((x) => this.l.t('paiement.moyen.' + x) === choix)
     if (!moyen) return
     await this.agir(async () => {
-      const id = await this.compte.rpc('create_payment', { p_milestone: m.id, p_enrollment: null, p_method: moyen, p_currency: 'USD', p_idempotency: `app-jalon-${m.id}` })
+      const id = await this.compte.rpc('create_payment', { p_milestone: m.id, p_enrollment: null, p_method: moyen, p_currency: d.devise || 'USD', p_idempotency: `app-jalon-${m.id}` })
       await this.compte.rpc('pay_with_simulated_provider', { p_payment: id })
     })
   }

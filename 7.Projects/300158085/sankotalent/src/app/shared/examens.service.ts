@@ -79,6 +79,13 @@ export const TYPES_FERMES = ['choix_unique', 'choix_multiple', 'vrai_faux']
 // Incidents qu'une application mobile peut constater elle-même
 export type Incident = 'perte_focus' | 'deconnexion' | 'probleme_technique_signale'
 
+export interface EtatExamen {
+  etat: 'en_cours' | 'termine' | 'disponible' | 'epuise' | 'ferme'
+  tentative?: string
+  seconds_left?: number
+  prochaine_tentative?: string
+}
+
 @Injectable({ providedIn: 'root' })
 export class ExamensService {
   constructor(private cs: CompteService) {}
@@ -119,6 +126,13 @@ export class ExamensService {
   }
 
   // Démarre une tentative et renvoie son identifiant
+  // État de mon examen (serveur, migration 0056, docs/REPRISE_EXAMEN.md du site) : tentative en cours à reprendre,
+  // examen terminé, disponible, épuisé ou fermé. Lu avant « Commencer » pour ne jamais rouvrir le dialogue des règles
+  // sur une tentative déjà en cours.
+  etat(examenId: string): Promise<EtatExamen> {
+    return this.cs.rpc('mon_etat_examen', { p_exam: examenId })
+  }
+
   demarrer(examenId: string): Promise<string> {
     return this.cs.rpc('start_attempt', { p_exam: examenId })
   }
@@ -171,6 +185,12 @@ export class ExamensService {
       // Le serveur a peut-être déjà remis la copie à la fin du temps : ce n'est pas une erreur
       if (!(e instanceof ErreurCompte && e.detail.startsWith('Tentative déjà soumise'))) throw e
     }
+  }
+
+  // Examen d'une de mes tentatives (lecture limitée à mes propres tentatives par le serveur)
+  async examenDeTentative(tentativeId: string): Promise<string> {
+    const l = await this.cs.lire(`exam_attempts?select=exam_id&id=eq.${encodeURIComponent(tentativeId)}`)
+    return l?.[0]?.exam_id || ''
   }
 
   async resultat(tentativeId: string): Promise<Resultat> {

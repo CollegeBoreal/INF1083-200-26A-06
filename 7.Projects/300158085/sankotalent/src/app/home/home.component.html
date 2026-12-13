@@ -9,9 +9,9 @@
         <Label text="~/sankotalent $ ls talents" class="invite"></Label>
         <Label [text]="l.t('talents.titre')" class="titre-xl"></Label>
       </StackLayout>
-      <Label col="1" text="&#xf021;" class="icone actualiser" (tap)="actualiser($event)"></Label>
+      <Label col="1" text="&#xe145;" class="icone actualiser" (tap)="actualiser($event)"></Label>
       <GridLayout col="2" columns="auto, auto" class="langue" (tap)="changerLangue($event)">
-        <Label col="0" text="&#xf0ac;" class="icone langue-icone"></Label>
+        <Label col="0" text="&#xe0e8;" class="icone langue-icone"></Label>
         <Label col="1" [text]="l.autre" class="langue-texte"></Label>
       </GridLayout>
     </GridLayout>
@@ -24,19 +24,21 @@
     </GridLayout>
     <GridLayout *ngIf="nav.filtre" columns="auto, auto" class="filtre" (tap)="retirerFiltre($event)">
       <Label col="0" [text]="l.t('talents.filtre') + ' : ' + nomFiltre" class="filtre-texte"></Label>
-      <Label col="1" text="&#xf00d;" class="icone filtre-fermer"></Label>
+      <Label col="1" text="&#xe1b2;" class="icone filtre-fermer"></Label>
     </GridLayout>
     <Label *ngIf="nav.filtre && items.length === 0" [text]="l.t('talents.aucun')" textWrap="true" class="sous-titre" style="margin-top: 16"></Label>
+    <Label *ngIf="!nav.filtre && items.length === 0" [text]="l.t('talents.aucunVisible')" textWrap="true" class="sous-titre" style="margin-top: 16"></Label>
 
     <GridLayout *ngFor="let item of items; let i = index" columns="50, *, auto" class="carte"
-      [nsRouterLink]="['../item', item.id]" (loaded)="apparaitre($event, i)">
+      (tap)="ouvrir($event, item)" (loaded)="apparaitre($event, i)">
       <Label col="0" [text]="initiales(item.name)" class="avatar"></Label>
       <StackLayout col="1" style="margin-left: 14" verticalAlignment="center">
         <Label [text]="item.name" class="nom"></Label>
         <Label [text]="l.tr(item.specialite)" class="badge"></Label>
         <Label [text]="item.ville" class="sous-titre" style="font-size: 13; margin-top: 4"></Label>
+        <Label *ngIf="badges(item)" [text]="'✓ ' + badges(item)" textWrap="true" class="sous-titre" style="font-size: 13; margin-top: 2"></Label>
       </StackLayout>
-      <Label col="2" text="&#xf054;" class="icone chevron"></Label>
+      <Label col="2" text="&#xe06f;" class="icone chevron"></Label>
     </GridLayout>
   </StackLayout>
 </ScrollView>

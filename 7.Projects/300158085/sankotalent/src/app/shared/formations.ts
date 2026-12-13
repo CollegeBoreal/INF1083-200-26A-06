@@ -1,4 +1,5 @@
 import { Texte } from './langue.service'
+import { iconeCategorie } from './categories'
 
 export interface Formation {
   id: number
@@ -12,30 +13,39 @@ export interface Formation {
   modules: Texte[]
 }
 
-// Couleur d'accent de chaque domaine : l'application n'est plus seulement bleue
+// Couleur de chaque domaine : même teinte qu'avant, ton plus soutenu pour rester lisible sur blanc et sur noir
+// (refonte du 12 décembre 2026 ; les anciennes valeurs néon sont dans la sauvegarde etape-0)
 export const COULEURS: Record<string, string> = {
-  reseau: '#22D3EE',
-  securite: '#22E39A',
-  support: '#FBBF24',
-  systemes: '#A78BFA',
-  developpement: '#F472B6',
-  cloud: '#60A5FA',
-  projets: '#FB923C',
+  reseau: '#0A84C6',
+  securite: '#1E9E57',
+  support: '#C77700',
+  systemes: '#8E5CE6',
+  developpement: '#D6337A',
+  cloud: '#2F7FE0',
+  projets: '#E0661A',
   videosurveillance: '#0E9F6E',
   telephonie: '#0E9F6E',
 }
 
-// Symbole 3D de chaque formation (src/assets/formations/), à la place du sigle
-const SYMBOLES: Record<string, string> = {
-  CCNA: 'ccna', 'SEC+': 'secplus', LNX: 'linux', WIN: 'windows',
-  'A+': 'aplus', NS: 'nativescript', PY: 'python', AZ: 'azure',
-  VID: '../categories/videosurveillance', VOIP: '../categories/telephonie',
+// Symbole de chaque formation (refonte du 12 décembre 2026, voir assets/logos/SOURCES.md) :
+// - vrai logo officiel quand la marque le permet (Linux, Python, NativeScript) ;
+// - nom de la marque en pastille pour Cisco, CompTIA et Microsoft, dont les logos sont réservés ;
+// - sinon l'icône Lucide du domaine.
+// Les anciennes images 3D restent dans assets/formations et assets/categories, en sauvegarde.
+const LOGOS: Record<string, string> = { LNX: 'linux', NS: 'nativescript', PY: 'python' }
+const MARQUES: Record<string, string> = { CCNA: 'Cisco', 'SEC+': 'CompTIA', 'A+': 'CompTIA', WIN: 'Microsoft', AZ: 'Microsoft' }
+
+export function symboleFormation(f: Pick<Formation, 'code'>): string {
+  const nom = LOGOS[(f.code || '').toUpperCase()]
+  return nom ? `~/assets/logos/${nom}.png` : ''
 }
 
-// Une formation ajoutée en ligne sans symbole prend l'illustration de son domaine
-export function symboleFormation(f: Formation): string {
-  const nom = SYMBOLES[(f.code || '').toUpperCase()]
-  return nom ? `~/assets/formations/${nom}.png` : `~/assets/categories/${f.categorie}.png`
+export function marqueFormation(f: Pick<Formation, 'code'>): string {
+  return MARQUES[(f.code || '').toUpperCase()] || ''
+}
+
+export function iconeFormation(f: Pick<Formation, 'categorie'>): string {
+  return iconeCategorie(f.categorie)
 }
 
 // Catalogue intégré à l'application. Il est remplacé par formations.json

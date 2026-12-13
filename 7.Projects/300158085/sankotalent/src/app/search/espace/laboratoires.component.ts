@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 import { Page } from '@nativescript/core'
@@ -8,6 +8,7 @@ import { apparaitre } from '../../shared/animations'
 
 // Liste des laboratoires pratiques (migration 0021) avec mon meilleur résultat
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Laboratoires',
   templateUrl: './laboratoires.component.html',

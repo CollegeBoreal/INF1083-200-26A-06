@@ -1,4 +1,4 @@
-import { Component, NgZone, OnDestroy, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnDestroy, OnInit } from '@angular/core'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
@@ -13,6 +13,7 @@ type Etape = 'choix' | 'question' | 'correction' | 'bilan'
 // Correction par l'assistant (fonction Edge « entretien-ia ») ou, s'il n'est pas disponible,
 // auto-évaluation guidée par la grille des points clés. Rien n'est visible des entreprises.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Simulation',
   templateUrl: './simulation.component.html',

@@ -1,18 +1,21 @@
-import { URL_SUPABASE } from './compte.service'
+import { URL_SUPABASE, CompteService, ErreurCompte } from './compte.service'
 import { Injectable, NgZone } from '@angular/core'
 import { ApplicationSettings, Http } from '@nativescript/core'
 import { Texte } from './langue.service'
 
-import { appliquerSpecialites } from './categories'
+import { appliquerSpecialites, categorieParCle } from './categories'
+import { lireTalentsServeur } from './talents-serveur'
 
 declare const SANKOTALENT_CLE_PUBLIQUE: string
 const URL_SPECIALITES = `${URL_SUPABASE}/rest/v1/specializations?select=key,name_fr,name_en&order=sort_order.asc`
 const CACHE_SPECIALITES = 'sankotalent.specialites.v1'
 
-// Liste publiée sur GitHub : la modifier met l'application à jour sans nouvelle version
-const URL_TALENTS = 'https://raw.githubusercontent.com/kevinmayele/sankotalent-data/main/talents.json'
-const CLE_CACHE = 'talents.cache'
-const CLE_DATE = 'talents.date'
+// Liste des talents : fonction talents_visibles du serveur (0075), personnes connectées seulement.
+// Le fichier talents.json de GitHub a été retiré (5 déc.) : son ancien cache est effacé.
+const ANCIEN_CACHE = ['talents.cache', 'talents.date']
+// Dernière liste reçue, gardée pour le hors connexion, liée au compte qui l'a reçue
+const CLE_CACHE = 'talents.serveur.v1'
+const LIMITE = 100
 
 export interface DataItem {
   id: number
@@ -23,6 +26,9 @@ export interface DataItem {
   email: string
   description: Texte
   categorie?: string
+  // Profils du serveur : uuid pour ouvrir la fiche complète (pro_profile), badges valides
+  uuid?: string
+  badges?: Texte[]
 }
 
 @Injectable({
@@ -106,32 +112,52 @@ export class DataService {
   )
 
   private items: Array<DataItem>
+  // Compte (courriel) à qui appartient la liste du serveur affichée ; null = liste démonstration
+  private proprietaire: string = null
+  // Compte pour lequel un chargement automatique a déjà été tenté (pas de boucle si le serveur refuse)
+  private tentePour: string = null
 
-  // Date de la dernière actualisation réussie (null = liste intégrée)
+  // Date de la dernière actualisation réussie (null = liste démonstration)
   derniereMiseAJour: number = null
   enCours = false
   horsLigne = false
 
-  constructor(private zone: NgZone) {
+  constructor(private zone: NgZone, private cs: CompteService) {
     try {
       appliquerSpecialites(JSON.parse(ApplicationSettings.getString(CACHE_SPECIALITES, 'null')))
     } catch {
       // Le catalogue intégré reste disponible si le cache est illisible.
     }
     void this.chargerSpecialites()
+    ANCIEN_CACHE.forEach((k) => ApplicationSettings.remove(k))
     this.items = this.listeIntegree
-    const cache = ApplicationSettings.getString(CLE_CACHE, '')
-    if (cache) {
-      try {
-        const talents = JSON.parse(cache)
-        if (this.estValide(talents)) {
-          this.items = talents
-          this.derniereMiseAJour = ApplicationSettings.getNumber(CLE_DATE, null)
-        }
-      } catch (erreur) {
-        // Cache illisible : on garde la liste intégrée
+    this.lireCache()
+  }
+
+  // Liste gardée du même compte : affichée tout de suite, puis actualisée
+  private lireCache(): void {
+    if (!this.cs.connecte) return
+    try {
+      const c = JSON.parse(ApplicationSettings.getString(CLE_CACHE, 'null'))
+      const talents = c && c.compte === this.cs.email ? lireTalentsServeur(c.lignes, (cle) => categorieParCle(cle)?.nom || null) : null
+      if (talents) {
+        this.items = talents
+        this.proprietaire = c.compte
+        this.derniereMiseAJour = c.date
       }
+    } catch {
+      // Cache illisible : liste démonstration
     }
+  }
+
+  // Revient à la liste démonstration (visiteur, ou après une déconnexion) et efface la liste du compte
+  private demonstration(): void {
+    ApplicationSettings.remove(CLE_CACHE)
+    this.items = this.listeIntegree
+    this.proprietaire = null
+    this.tentePour = null
+    this.derniereMiseAJour = null
+    this.horsLigne = false
   }
 
   private async chargerSpecialites(): Promise<void> {
@@ -151,7 +177,16 @@ export class DataService {
     }
   }
 
+  // Visiteur : liste démonstration (décision de Kevin « Liste démonstration »). Personne connectée :
+  // liste du serveur ; elle se charge d'elle-même à la connexion ou au changement de compte.
   getItems(): Array<DataItem> {
+    const compte = this.cs.connecte ? this.cs.email : null
+    if (!compte && this.proprietaire) this.demonstration()
+    else if (compte && compte !== this.proprietaire && compte !== this.tentePour && !this.enCours) {
+      if (this.proprietaire) this.demonstration()
+      this.tentePour = compte
+      void this.actualiser()
+    }
     return this.items
   }
 
@@ -159,39 +194,45 @@ export class DataService {
     return this.items.filter((item) => item.id === id)[0]
   }
 
-  // Télécharge la liste en ligne ; en cas d'échec, la liste actuelle est conservée
+  // Lit la liste sur le serveur ; en cas d'échec, la liste actuelle est conservée.
+  // « Hors connexion » seulement quand le réseau manque : un refus du serveur (entreprise non vérifiée,
+  // accords à signer) n'est pas une coupure.
   async actualiser(): Promise<boolean> {
     if (this.enCours) return false
+    if (!this.cs.connecte) {
+      this.zone.run(() => this.demonstration())
+      return false
+    }
+    const compte = this.cs.email
     this.zone.run(() => (this.enCours = true))
+    let lignes: unknown
     try {
-      const donnees: any = await Http.getJSON(`${URL_TALENTS}?t=${Date.now()}`)
-      const talents = donnees?.talents
-      if (!this.estValide(talents)) throw new Error('Format de données invalide')
-      const maintenant = Date.now()
-      ApplicationSettings.setString(CLE_CACHE, JSON.stringify(talents))
-      ApplicationSettings.setNumber(CLE_DATE, maintenant)
+      lignes = await this.cs.rpc('talents_visibles', { p_specialite: null, p_limite: LIMITE })
+    } catch (e) {
       this.zone.run(() => {
-        this.items = talents
-        this.derniereMiseAJour = maintenant
-        this.horsLigne = false
-        this.enCours = false
-      })
-      return true
-    } catch (erreur) {
-      this.zone.run(() => {
-        this.horsLigne = true
+        this.horsLigne = e instanceof ErreurCompte && e.cle === 'compte.erreur.reseau'
         this.enCours = false
       })
       return false
     }
-  }
-
-  // Vérifie qu'une liste reçue a la forme attendue avant de l'utiliser
-  private estValide(talents: any): boolean {
-    return (
-      Array.isArray(talents) &&
-      talents.length > 0 &&
-      talents.every((t) => typeof t.id === 'number' && t.name && t.specialite?.fr && t.specialite?.en && t.description?.fr)
-    )
+    const talents = lireTalentsServeur(lignes, (cle) => categorieParCle(cle)?.nom || null)
+    // Réponse illisible, ou compte changé pendant le chargement : rien n'est remplacé
+    if (!talents || !this.cs.connecte || this.cs.email !== compte) {
+      this.zone.run(() => {
+        this.horsLigne = false
+        this.enCours = false
+      })
+      return false
+    }
+    const maintenant = Date.now()
+    ApplicationSettings.setString(CLE_CACHE, JSON.stringify({ compte, date: maintenant, lignes }))
+    this.zone.run(() => {
+      this.items = talents
+      this.proprietaire = compte
+      this.derniereMiseAJour = maintenant
+      this.horsLigne = false
+      this.enCours = false
+    })
+    return true
   }
 }

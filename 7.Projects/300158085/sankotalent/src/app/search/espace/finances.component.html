@@ -2,11 +2,11 @@
 <ScrollView>
   <StackLayout class="ecran">
     <GridLayout columns="auto, *" class="simulation" style="margin-top: 8">
-      <Label col="0" text="&#xf023;" class="icone texte-ambre" style="font-size: 16"></Label>
+      <Label col="0" text="&#xe10b;" class="icone texte-ambre" style="font-size: 16"></Label>
       <Label col="1" [text]="l.t('finances.prive')" textWrap="true" class="simulation-texte"></Label>
     </GridLayout>
 
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
     <ng-container *ngIf="f && !chargement">

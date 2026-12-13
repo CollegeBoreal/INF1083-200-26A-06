@@ -1,7 +1,7 @@
 <ActionBar [title]="l.t('copie.titre')"></ActionBar>
 <ScrollView>
   <StackLayout class="ecran">
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 20"></ActivityIndicator>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 20"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <ng-container *ngIf="c">
       <Label [text]="l.base === 'fr' ? c.examen_fr : c.examen_en" textWrap="true" class="nom" style="margin-top: 8"></Label>

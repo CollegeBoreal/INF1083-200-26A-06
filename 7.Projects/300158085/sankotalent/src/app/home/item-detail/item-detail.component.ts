@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { Dialogs } from '@nativescript/core'
 import { available, compose } from '@nativescript/email'
@@ -10,6 +10,7 @@ import { ouvrirCarteLieu } from '../../shared/carte'
 import { EconomieService } from '../../shared/economie.service'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'ItemDetail',
   templateUrl: './item-detail.component.html',

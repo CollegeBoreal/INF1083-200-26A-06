@@ -1,0 +1,55 @@
+<ActionBar [title]="l.t('equipe.titre')"></ActionBar>
+<ScrollView>
+  <StackLayout class="ecran">
+    <ActivityIndicator *ngIf="chargement && !equipes.length && !recues.length" busy="true" style="margin-top: 30"></ActivityIndicator>
+    <Label *ngIf="message" [text]="message" textWrap="true" class="etat-liste" style="margin-top: 12"></Label>
+    <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
+
+    <!-- Invitations reçues -->
+    <ng-container *ngIf="recues.length">
+      <Label [text]="l.t('equipe.recues')" class="legende" style="margin-top: 16"></Label>
+      <StackLayout *ngFor="let i of recues; let k = index" class="carte carte-recommandee" (loaded)="apparaitre($event, k)">
+        <Label [text]="i.entreprise" textWrap="true" class="nom" style="font-size: 17"></Label>
+        <Label [text]="i.entreprise_numero + (i.verification === 'verifiee' ? ' · ' + l.t('equipe.verifiee') : '')" class="formation-meta mono"></Label>
+        <Label [text]="l.t('equipe.invitePar').replace('{n}', i.invite_par || '—') + (i.fonction ? ' · ' + i.fonction : '')" textWrap="true" class="texte"></Label>
+        <Label [text]="l.t('equipe.expireDans').replace('{n}', '' + jours(i.expire_le))" class="formation-meta"></Label>
+        <GridLayout columns="*, *" style="margin-top: 8">
+          <Button col="0" [text]="l.t('equipe.refuser')" class="bouton-secondaire" style="margin-right: 4" [isEnabled]="!envoi" (tap)="repondre(i, false)"></Button>
+          <Button col="1" [text]="l.t('equipe.rejoindre')" class="bouton" style="margin-left: 4" [isEnabled]="!envoi" (tap)="repondre(i, true)"></Button>
+        </GridLayout>
+      </StackLayout>
+    </ng-container>
+
+    <Label *ngIf="!chargement && !erreur && !equipes.length && !recues.length" [text]="l.t('equipe.vide')" textWrap="true" class="etat-liste"></Label>
+
+    <!-- Mes entreprises -->
+    <ng-container *ngFor="let e of equipes">
+      <Label [text]="e.nom" class="legende" style="margin-top: 22"></Label>
+      <GridLayout *ngFor="let m of e.membres" columns="*, auto" class="carte">
+        <StackLayout col="0">
+          <Label [text]="nom(m) + (m.moi ? ' (' + l.t('equipe.moi') + ')' : '')" textWrap="true" class="nom" style="font-size: 16"></Label>
+          <Label [text]="(m.proprietaire ? l.t('equipe.proprietaire') : l.t('equipe.membre')) + (m.fonction ? ' · ' + m.fonction : '')" class="formation-meta"></Label>
+        </StackLayout>
+        <Label col="1" *ngIf="action(m, e)" [text]="l.t(action(m, e) === 'quitter' ? 'equipe.quitter' : 'equipe.retirer')" class="texte-accent" verticalAlignment="center" (tap)="retirer(m, e)"></Label>
+      </GridLayout>
+
+      <ng-container *ngIf="e.proprietaire">
+        <GridLayout *ngFor="let i of e.invitations" columns="*, auto" class="carte">
+          <StackLayout col="0">
+            <Label [text]="i.email" textWrap="true" class="nom" style="font-size: 15"></Label>
+            <Label [text]="l.t('equipe.enAttente') + (i.fonction ? ' · ' + i.fonction : '') + ' · ' + l.t('equipe.expireDans').replace('{n}', '' + jours(i.expire_le))" textWrap="true" class="formation-meta"></Label>
+          </StackLayout>
+          <Label col="1" [text]="l.t('examen.annuler')" class="texte-accent" verticalAlignment="center" (tap)="annulerInvitation(i.id)"></Label>
+        </GridLayout>
+
+        <StackLayout class="carte">
+          <Label [text]="l.t('equipe.inviter')" class="nom"></Label>
+          <Label [text]="l.t('equipe.inviter.texte').replace('{n}', '' + places(e))" textWrap="true" class="formation-meta"></Label>
+          <TextField class="champ" keyboardType="email" autocapitalizationType="none" autocorrect="false" maxLength="254" [hint]="l.t('equipe.courriel')" [text]="courriel[e.id] || ''" (textChange)="courriel[e.id] = $any($event).value"></TextField>
+          <TextField class="champ" maxLength="80" [hint]="l.t('equipe.fonction')" [text]="fonction[e.id] || ''" (textChange)="fonction[e.id] = $any($event).value"></TextField>
+          <Button [text]="l.t('equipe.envoyer')" class="bouton" [isEnabled]="!envoi && places(e) > 0" (tap)="inviter(e)"></Button>
+        </StackLayout>
+      </ng-container>
+    </ng-container>
+  </StackLayout>
+</ScrollView>

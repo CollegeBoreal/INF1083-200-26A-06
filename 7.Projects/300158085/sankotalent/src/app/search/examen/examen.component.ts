@@ -1,4 +1,4 @@
-import { Component, NgZone, OnDestroy, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnDestroy, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { Application, Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
@@ -8,6 +8,7 @@ import { apparaitre, pulser } from '../../shared/animations'
 type EtatSauvegarde = '' | 'enCours' | 'ok' | 'echec'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Examen',
   templateUrl: './examen.component.html',
@@ -102,6 +103,11 @@ export class ExamenComponent implements OnInit, OnDestroy {
   async charger(): Promise<void> {
     try {
       const s = await this.es.session(this.id)
+      console.info('[Examen] Session reçue', JSON.stringify({
+        termine: s.termine,
+        questions: s.questions.length,
+        secondes: s.secondes,
+      }))
       if (s.termine) return this.versResultat()
       this.zone.run(() => {
         this.publicId = s.publicId

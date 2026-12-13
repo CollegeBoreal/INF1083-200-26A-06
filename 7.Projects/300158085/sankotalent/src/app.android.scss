@@ -3,5 +3,9 @@
 
 // Place any CSS rules you want to apply only on Android here
 
-// Barre d'onglets Android : fond sombre de l'application
-TabView { tab-background-color: #0B1424; }
+// Barre d'onglets Android : fond surface du thème (blanc en clair, #1C1C1E en sombre)
+.ns-root TabView, .ns-light TabView { tab-background-color: #FFFFFF; }
+.ns-dark TabView { tab-background-color: #1C1C1E; }
+
+// Boutons transparents (secondaires) : sans l'ombre Material d'Android, qui dessinait un cadre gris autour
+.bouton-secondaire, .formateur-bouton { android-elevation: 0; android-dynamic-elevation-offset: 0; }

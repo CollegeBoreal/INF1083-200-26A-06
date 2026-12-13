@@ -1,3 +1,4 @@
+import { VERSION_APP } from './version'
 import { Injectable } from '@angular/core'
 import { Application, Device } from '@nativescript/core'
 import { CompteService } from './compte.service'
@@ -63,7 +64,7 @@ export class EtatServiceService {
         p_ecran: String(ecran).slice(0, 80),
         p_message: String(e?.message || e || 'inconnue').slice(0, 300),
         p_pile: String(e?.stack || '').slice(0, 2000),
-        p_version: `1.7.0 (${Device.os} ${Device.osVersion})`.slice(0, 20),
+        p_version: `${VERSION_APP} (${Device.os} ${Device.osVersion})`.slice(0, 20),
         p_plateforme: Device.os.toLowerCase() === 'ios' ? 'ios' : 'android',
       })
       .catch(() => undefined)

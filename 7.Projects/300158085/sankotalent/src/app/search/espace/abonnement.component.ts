@@ -1,12 +1,14 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Dialogs } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
 import { AbonnementService, Formule, MonAbonnement } from '../../shared/abonnement.service'
 import { apparaitre } from '../../shared/animations'
+import { formatDate, formatNombre } from '../../shared/formats'
 
 // « Mon abonnement » : comparateur Basic / Pro / Premium, souscription, paiement, changement, résiliation
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Abonnement',
   templateUrl: './abonnement.component.html',
@@ -30,6 +32,11 @@ export class AbonnementComponent implements OnInit {
   ngOnInit(): void {
     this.charger()
   }
+  // Montant ou nombre dans la langue de l'app (sans Intl sur iOS : voir shared/formats.ts)
+  nombre(n: number, decimales = 2): string {
+    return formatNombre(Number(n) || 0, this.l.base, decimales)
+  }
+
 
   async charger(): Promise<void> {
     this.chargement = true
@@ -59,7 +66,7 @@ export class AbonnementComponent implements OnInit {
 
   date(iso: string | null): string {
     if (!iso) return ''
-    return new Date(iso).toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' })
+    return formatDate(new Date(iso), this.l.base, 'long')
   }
 
   estActuelle(f: Formule): boolean {
@@ -98,7 +105,7 @@ export class AbonnementComponent implements OnInit {
               r.effet === 'prochain_cycle'
                 ? this.l.t('abonnement.baisse').replace('{date}', this.date(r.date || null))
                 : r.montant
-                  ? this.l.t('abonnement.hausse').replace('{montant}', Number(r.montant).toFixed(2))
+                  ? this.l.t('abonnement.hausse').replace('{montant}', formatNombre(Number(r.montant), this.l.base, 2))
                   : this.l.t('abonnement.change')),
         )
       }

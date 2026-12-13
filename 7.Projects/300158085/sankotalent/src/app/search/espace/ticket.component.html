@@ -29,7 +29,7 @@
     <StackLayout *ngIf="ticket?.statut === 'resolu'" class="carte">
       <Label [text]="l.t('ticket.noter')" textWrap="true" class="nom"></Label>
       <GridLayout columns="*, *, *, *, *" style="margin-top: 10">
-        <Label *ngFor="let e of etoiles; let i = index" [col]="i" text="&#xf005;" class="icone etoile" (tap)="noter($event, e)"></Label>
+        <Label *ngFor="let e of etoiles; let i = index" [col]="i" text="&#xe176;" class="icone etoile" (tap)="noter($event, e)"></Label>
       </GridLayout>
     </StackLayout>
     <Label *ngIf="ticket?.statut === 'ferme'" [text]="l.t('ticket.merci') + ' ' + (ticket.satisfaction || '') + ' / 5'" class="etat-liste" style="margin-top: 12"></Label>

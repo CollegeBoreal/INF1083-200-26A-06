@@ -1,13 +1,14 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { Page } from '@nativescript/core'
 import { LangueService } from '../shared/langue.service'
 import { FormationsService } from '../shared/formations.service'
 import { CompteService } from '../shared/compte.service'
-import { Formation, COULEURS, symboleFormation } from '../shared/formations'
+import { Formation, COULEURS, symboleFormation, marqueFormation, iconeFormation } from '../shared/formations'
 import { CATEGORIES, categorieParCle } from '../shared/categories'
 import { apparaitre, pulser } from '../shared/animations'
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Formations',
   templateUrl: './formations.component.html',
@@ -15,6 +16,8 @@ import { apparaitre, pulser } from '../shared/animations'
 export class FormationsComponent {
   apparaitre = apparaitre
   symbole = symboleFormation
+  marque = marqueFormation
+  icone = iconeFormation
   categories = CATEGORIES
   domaine: string = null // null = toutes les formations
 
@@ -39,7 +42,7 @@ export class FormationsComponent {
   }
 
   couleur(f: Formation): string {
-    return COULEURS[f.categorie] || '#22E39A'
+    return COULEURS[f.categorie] || '#007FFF'
   }
 
   // Même couleur, très transparente, pour le fond de la pastille

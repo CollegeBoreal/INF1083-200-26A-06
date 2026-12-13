@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
@@ -6,6 +6,7 @@ import { CompteService } from '../../shared/compte.service'
 // « Revoir un test » (migration 0034) : l'entreprise revoit la copie qu'un candidat lui a partagée.
 // Le serveur ne renvoie ni les bonnes réponses, ni les commentaires d'évaluateur, ni les données de surveillance.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Copie',
   templateUrl: './copie.component.html',

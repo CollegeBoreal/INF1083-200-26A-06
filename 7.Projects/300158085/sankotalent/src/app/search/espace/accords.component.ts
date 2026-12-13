@@ -1,13 +1,15 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { Device, isIOS } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
 import { sha256Hex } from '../../shared/empreinte'
+import { formatDateHeure } from '../../shared/formats'
 
 // Accords et contrats électroniques (migration 0038). Chaque document qui concerne la personne s'affiche en entier ;
 // elle coche « J'ai lu et j'accepte » et, pour un contrat, tape son nom complet comme signature. Le serveur garde la
 // preuve : numéro ST-ACC, date et heure, empreinte SHA-256 du texte exact affiché, plateforme.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Accords',
   templateUrl: './accords.component.html',
@@ -86,7 +88,7 @@ export class AccordsComponent implements OnInit {
   }
 
   date(iso: string): string {
-    return new Date(iso).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'long', timeStyle: 'short' })
+    return formatDateHeure(new Date(iso), this.l.base, 'long')
   }
 
   court(empreinte: string): string {

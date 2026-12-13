@@ -1,12 +1,12 @@
 <StackLayout>
-  <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+  <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
   <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
 
   <Button *ngIf="erreur && !chargement" class="bouton-secondaire" [text]="l.t('maintenance.reessayer')" (tap)="charger()"></Button>
 
   <!-- Correction humaine en attente (questions ouvertes) -->
-  <StackLayout *ngIf="enCorrection" class="carte" style="padding: 24" (loaded)="apparaitre($event, 0)">
-    <Label text="&#xf252;" class="icone texte-ambre" style="font-size: 34" horizontalAlignment="center"></Label>
+  <StackLayout *ngIf="enCorrection" class="carte" style="padding: 24 24 32 24" (loaded)="apparaitre($event, 0)">
+    <Label text="&#xe296;" class="icone texte-ambre" style="font-size: 34" horizontalAlignment="center"></Label>
     <Label [text]="l.t('resultat.enCorrection')" class="nom" horizontalAlignment="center" style="margin-top: 12"></Label>
     <Button *ngIf="!erreur" class="bouton-secondaire" [isEnabled]="!chargement" [text]="l.t('etat.actualiser')" (tap)="charger()"></Button>
     <Label [text]="l.t('resultat.enCorrection.texte')" textWrap="true" class="sous-titre" style="text-align: center; margin-top: 6"></Label>
@@ -48,7 +48,7 @@
           <Label [text]="l.t('resultat.formationSankoTalent')" class="formation-meta"></Label>
           <Label [text]="l.tr(formationConseillee.titre)" textWrap="true" class="nom"></Label>
         </StackLayout>
-        <Label col="1" text="&#xf054;" class="icone chevron" verticalAlignment="center"></Label>
+        <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
       </GridLayout>
       <GridLayout *ngFor="let c of resultat.conseils" columns="*, auto" class="carte" (tap)="ouvrirLien(c.url)">
         <StackLayout col="0">
@@ -56,11 +56,21 @@
           <Label [text]="l.base === 'fr' ? c.titre_fr : c.titre_en" textWrap="true" class="nom" style="font-size: 15"></Label>
           <Label [text]="l.t('resultat.couvre') + ' ' + c.themes.join(', ')" textWrap="true" class="formation-meta"></Label>
         </StackLayout>
-        <Label col="1" text="&#xf35d;" class="icone chevron" verticalAlignment="center"></Label>
+        <Label col="1" text="&#xe0b9;" class="icone chevron" verticalAlignment="center"></Label>
       </GridLayout>
     </ng-container>
 
     <Label *ngIf="resultat.reussi" [text]="l.t('resultat.badge')" textWrap="true" class="etat-liste" style="margin-top: 14"></Label>
+
+    <!-- Réussi : proposer le niveau suivant de la même spécialité -->
+    <GridLayout *ngIf="resultat.reussi && suivant" columns="*, auto" class="carte carte-recommandee" style="margin-top: 14" (tap)="ouvrirSuivant($event)">
+      <StackLayout col="0">
+        <Label [text]="l.t('resultat.niveauSuivant')" class="formation-meta"></Label>
+        <Label [text]="l.tr(suivant.titre)" textWrap="true" class="nom"></Label>
+        <Label [text]="l.t('niveau.' + suivant.niveau)" class="badge"></Label>
+      </StackLayout>
+      <Label col="1" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
   </ng-container>
 
   <!-- Score masqué par l'organisateur -->

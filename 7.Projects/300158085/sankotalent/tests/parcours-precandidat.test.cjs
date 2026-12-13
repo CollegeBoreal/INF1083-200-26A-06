@@ -10,7 +10,7 @@ function charger(fichier, deps = {}) {
     module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, experimentalDecorators: true,
   }}).outputText
   const exports = {}
-  const core = { Component: () => c => c, Input: () => () => {} }
+  const core = { ChangeDetectionStrategy: { OnPush: 0, Eager: 1 }, Component: () => c => c, Input: () => () => {} }
   Function('require','exports',code)(id => id === '@angular/core' ? core : (deps[id] || {}), exports)
   return exports
 }
@@ -70,7 +70,7 @@ test('navigation annulée après création : reprise sans nouvelle tentative', a
   let n = 0
   const {page,visites,creations} = liste(async()=>true,async()=>++n>1)
   await page.ouvrir(appui,ligne)
-  assert.equal(page.erreur,'navigation')
+  assert.equal(page.erreur,'examen.erreur.navigation')
   assert.equal(page.action(ligne),'examen.reprendre')
   await page.ouvrir(appui,ligne)
   assert.deepEqual(creations,['exam'])
@@ -128,4 +128,16 @@ test('seuil fixé à zéro : un thème à zéro n’est pas sous le seuil',()=>{
   const page=resultat(()=>assert.fail())
   page.resultat={statut:'corrigee',seuil:0}
   assert.equal(page.aRevoir({points:0,max:10}),false)
+})
+
+test('un retour sur la liste avant sa synchronisation reprend la tentative créée', async () => {
+  const { page, visites, creations } = liste(async () => true)
+  await page.ouvrir(appui, ligne)
+  assert.equal(page.action(ligne), 'examen.reprendre')
+  await page.ouvrir(appui, ligne)
+  assert.deepEqual(creations, ['exam'])
+  assert.deepEqual(visites, [
+    ['../examen', 'tentative'],
+    ['../examen', 'tentative'],
+  ])
 })

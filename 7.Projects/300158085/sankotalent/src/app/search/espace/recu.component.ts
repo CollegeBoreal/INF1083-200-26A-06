@@ -1,12 +1,14 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { Dialogs, ImageSource, Utils } from '@nativescript/core'
 import { LangueService } from '../../shared/langue.service'
 import { Recu, RecusService } from '../../shared/recus.service'
 import { pulser, zoomer } from '../../shared/animations'
+import { formatDateHeure, formatNombre } from '../../shared/formats'
 
 // Reçu normalisé : présentation inspirée de la facture normalisée de la RD Congo
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'RecuNormalise',
   templateUrl: './recu.component.html',
@@ -35,11 +37,11 @@ export class RecuComponent implements OnInit {
   }
 
   montant(n: number): string {
-    return `${n.toFixed(2)} ${this.recu.devise}`
+    return `${formatNombre(n, this.l.base, 2)} ${this.recu.devise}`
   }
 
   date(): string {
-    return new Date(this.recu.date).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { dateStyle: 'long', timeStyle: 'short' } as any)
+    return formatDateHeure(new Date(this.recu.date), this.l.base, 'long')
   }
 
   valeur(v: string): string {

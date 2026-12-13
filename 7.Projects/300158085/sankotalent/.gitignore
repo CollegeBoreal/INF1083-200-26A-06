@@ -26,3 +26,9 @@ typings/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Secrets (ne jamais versionner)
+.env
+.env.*
+*.pem
+*.key

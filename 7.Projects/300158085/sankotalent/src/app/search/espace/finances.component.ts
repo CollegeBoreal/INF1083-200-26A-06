@@ -1,7 +1,8 @@
-import { Component, NgZone, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, NgZone, OnInit } from '@angular/core'
 import { LangueService } from '../../shared/langue.service'
 import { CompteService } from '../../shared/compte.service'
 import { apparaitre } from '../../shared/animations'
+import { formatDate, formatNombre } from '../../shared/formats'
 
 interface Mois {
   mois: string
@@ -20,6 +21,7 @@ interface Mois {
 // Finances de SANKOVEYA : réservé au propriétaire. Le serveur refuse toute autre personne,
 // administrateurs compris (fonction finance_overview, migration 0013).
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'Finances',
   templateUrl: './finances.component.html',
@@ -82,12 +84,12 @@ export class FinancesComponent implements OnInit {
 
   usd(n: unknown): string {
     const v = Number(n || 0)
-    return (v < 0 ? '−' : '') + Math.abs(v).toLocaleString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' $'
+    return (v < 0 ? '−' : '') + formatNombre(Math.abs(v), this.l.base, 2) + ' $'
   }
 
   nomMois(m: string): string {
     const [a, mm] = m.split('-').map(Number)
-    return new Date(a, mm - 1, 1).toLocaleDateString(this.l.base === 'fr' ? 'fr-CA' : 'en-CA', { month: 'short' })
+    return formatDate(new Date(a, mm - 1, 1), this.l.base, 'mois')
   }
 
   // Hauteur d'une barre du graphique (0 à 120)

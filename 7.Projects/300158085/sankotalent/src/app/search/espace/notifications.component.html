@@ -8,10 +8,18 @@
       </GridLayout>
     </WrapLayout>
     <Label *ngIf="langue && langue !== 'fr' && langue !== 'en'" [text]="l.t('notif.langue.note')" textWrap="true" class="formation-meta"></Label>
-    <ActivityIndicator *ngIf="chargement" busy="true" color="#22E39A" style="margin-top: 30"></ActivityIndicator>
+    <GridLayout columns="30, *, auto" class="carte" style="margin-top: 16" [nsRouterLink]="['../whatsapp']">
+      <Label col="0" text="&#xe116;" class="icone" verticalAlignment="center"></Label>
+      <StackLayout col="1">
+        <Label [text]="l.t('wa.titre')" class="nom" style="font-size: 15"></Label>
+        <Label [text]="l.t('wa.entree')" textWrap="true" class="formation-meta"></Label>
+      </StackLayout>
+      <Label col="2" text="&#xe06f;" class="icone chevron" verticalAlignment="center"></Label>
+    </GridLayout>
+    <ActivityIndicator *ngIf="chargement" busy="true" style="margin-top: 30"></ActivityIndicator>
     <Label *ngIf="erreur" [text]="erreur" textWrap="true" class="erreur"></Label>
     <StackLayout *ngIf="!chargement && !liste.length && !erreur" class="carte vide">
-      <Label text="&#xf0f3;" class="icone vide-icone"></Label>
+      <Label text="&#xe059;" class="icone vide-icone"></Label>
       <Label [text]="l.t('espace.notifications.vide')" textWrap="true" class="sous-titre" style="text-align: center"></Label>
     </StackLayout>
     <GridLayout *ngFor="let n of liste; let i = index" columns="44, *" class="carte" [class.non-lue]="!n.lue" (loaded)="apparaitre($event, i)">
@@ -20,6 +28,7 @@
         <Label [text]="titre(n)" textWrap="true" class="nom"></Label>
         <Label *ngIf="corps(n)" [text]="corps(n)" textWrap="true" class="sous-titre" style="margin-top: 2"></Label>
         <Label *ngIf="n.titreLocal" [text]="l.t(enFrancais.has(n.id) ? 'notif.voirTraduction' : 'notif.voirOriginal')" class="texte-accent" (tap)="basculer(n)"></Label>
+        <Label *ngIf="ouvrable(n)" [text]="l.t(ecranDe(n) ? libelleEcran(ecranDe(n)) : missionDe(n) ? 'notif.ouvrirMessages' : demandeDuLien(n.lien) ? 'notif.ouvrirDemande' : equipeDe(n) ? 'notif.ouvrirEquipe' : 'notif.ouvrirExamens')" class="texte-accent" (tap)="ouvrir(n)"></Label>
         <Label [text]="quand(n)" class="formation-meta"></Label>
       </StackLayout>
     </GridLayout>
