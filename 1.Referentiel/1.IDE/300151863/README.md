@@ -24,6 +24,3 @@ Le premier diff montre les changements non préparés. Le second donne la liste 
 
 Le laboratoire MonProjet relève du module Utilisation. Sa présence dans un autre dépôt ne peut pas être vérifiée à partir de ce dossier.
 
-## Assistance déclarée
-
-Codex a complété la documentation de tutorat en conservant le contenu antérieur. La validation des conditions de remise et de l’usage de l’IA reste en attente.
