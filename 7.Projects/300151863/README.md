@@ -127,7 +127,4 @@ Tests réalisés le 13 décembre 2026 sur Pixel_Android_36, Android API 36, écr
 - La panne réseau et le délai d’expiration sont gérés dans le code. Ces deux scénarios n’ont pas été simulés. Les essais concernent cet émulateur Android uniquement.
 - Les anciennes images situées directement dans images documentent le prototype précédent. Les nouvelles captures se trouvent dans images/travelmate.
 
-## Contributions et statut
-
-Exemple développé dans le cadre du tutorat de 300151863. Codex a adapté le prototype initial, écrit le code des fonctionnalités, créé les illustrations et les icônes, effectué les tests Android et rédigé ce README. Les motivations personnelles, l’appropriation du code par l’étudiant et les conditions d’utilisation de l’IA restent à valider avant une remise évaluée. Aucune publication n’a été effectuée.
 
