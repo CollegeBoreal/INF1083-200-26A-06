@@ -36,3 +36,5 @@ ns run android
 | Recettes | Portions | Favoris après relance |
 | --- | --- | --- |
 | ![Les trois recettes](images/01-recettes.png) | ![Crêpes pour six, 300 g de farine](images/02-portions.png) | ![Crêpes enregistrées](images/03-favoris.png) |
+<img width="498" height="855" alt="image" src="https://github.com/user-attachments/assets/d467fe0b-572a-440b-b727-638c95a921a9" />
+
