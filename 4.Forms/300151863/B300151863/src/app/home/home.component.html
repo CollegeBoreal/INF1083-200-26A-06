@@ -1,0 +1,9 @@
+<ActionBar title="Inscription"></ActionBar>
+<StackLayout padding="16" [formGroup]="signUpForm">
+ <Label text="INF1083   /   04" color="#087666"></Label>
+ <Label text="Mon profil" fontSize="28" color="#14364f"></Label>
+ <TextField hint="Courriel" keyboardType="email" formControlName="email"></TextField>
+ <TextField hint="Utilisateur" formControlName="username"></TextField>
+ <Button text="Sign up" (tap)="onButtonTap()"></Button>
+ <Label [text]="message()" textWrap="true" marginTop="10"></Label>
+</StackLayout>

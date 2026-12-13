@@ -1,0 +1,26 @@
+﻿<ScrollView>
+ <StackLayout class="page">
+  <GridLayout columns="32,*,42" height="42" marginBottom="14">
+   <Image src="res://tm_logo" width="30" height="30"></Image>
+   <Label col="1" text="TravelMate" class="brand" marginLeft="7" verticalAlignment="middle"></Label>
+   <Label col="2" class="avatar" [text]="(carnet.profil().prenom.charAt(0) || '✈').toUpperCase()" (tap)="ouvrir('profil')" accessibilityLabel="Profil"></Label>
+  </GridLayout>
+  <Label [text]="carnet.profil().prenom ? 'Bonjour, ' + carnet.profil().prenom + ' !' : 'Bienvenue !'" class="title"></Label>
+  <Label text="Mon compagnon de voyage" class="sub"></Label>
+  <Button text="Explorer les destinations   →" class="main" (tap)="ouvrir('explorer')"></Button>
+  <Label text="Idées d’évasion" class="section"></Label>
+  @for (s of suggestions; track s.nom) {
+   <GridLayout height="137" marginBottom="12" borderRadius="18" (tap)="explorer(s.nom)" [accessibilityLabel]="'Explorer ' + s.nom">
+    <Image [src]="s.image" stretch="aspectFill" height="137" borderRadius="18"></Image>
+    <GridLayout columns="*,36" verticalAlignment="bottom" padding="14">
+     <StackLayout>
+      <Label [text]="s.nom" color="white" fontSize="23" fontWeight="bold"></Label>
+      <Label [text]="s.ville" color="white" fontSize="13"></Label>
+     </StackLayout>
+     <Label col="1" text="↗" class="arrow" verticalAlignment="bottom"></Label>
+    </GridLayout>
+   </GridLayout>
+  }
+  <Button text="Planifier un voyage" class="secondary" (tap)="ouvrir('voyages')"></Button>
+ </StackLayout>
+</ScrollView>

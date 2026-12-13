@@ -1,0 +1,12 @@
+﻿<GridLayout rows="*,68" backgroundColor="#f6f7f5">
+ <page-router-outlet row="0"></page-router-outlet>
+ <GridLayout row="1" columns="*,*,*,*,*" backgroundColor="white" borderTopWidth="1" borderTopColor="#e0e8ea" paddingTop="6">
+  @for (item of onglets; track item.id; let i = $index) {
+   <StackLayout [col]="i" (tap)="aller(item.id)" [accessibilityLabel]="item.nom" accessible="true">
+    <Image [src]="'res://tm_' + item.icone + (active()===item.id ? '1' : '0')" width="23" height="23"></Image>
+    <Label [text]="item.nom" [color]="active()===item.id ? '#008680' : '#324964'" fontSize="11" textAlignment="center" marginTop="3"></Label>
+    <Label height="3" width="18" borderRadius="2" marginTop="3" [backgroundColor]="active()===item.id ? '#008680' : 'white'"></Label>
+   </StackLayout>
+  }
+ </GridLayout>
+</GridLayout>

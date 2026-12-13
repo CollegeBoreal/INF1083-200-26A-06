@@ -1,0 +1,13 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+<StackLayout padding="20">
+ <Label text="Animation CSS" fontSize="24" color="#14364f"></Label>
+ <Button class="background" text="{N}"></Button>
+ <Label text="Du rouge au vert en deux secondes." textWrap="true"></Label>
+</StackLayout>

@@ -1,0 +1,15 @@
+<ActionBar title="Search"></ActionBar>
+<GridLayout rows="auto,auto,auto,auto,*" padding="16">
+ <Label text="Pays par capitale" fontSize="24" color="#14364f"></Label>
+ <TextField row="1" hint="Capitale" [(ngModel)]="name" [isEnabled]="!busy()"></TextField>
+ <Button row="2" text="Search" (tap)="searchCapital()" [isEnabled]="!busy()" backgroundColor="#136955" color="white"></Button>
+ <Label row="3" [text]="message()" textWrap="true"></Label>
+ <ListView row="4" [items]="countries()">
+   <ng-template let-item="item">
+     <StackLayout padding="12">
+       <Label [text]="item.name" fontSize="22" color="#14364f"></Label>
+       <Label [text]="item.capital"></Label>
+     </StackLayout>
+   </ng-template>
+ </ListView>
+</GridLayout>

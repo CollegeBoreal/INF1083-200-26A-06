@@ -1,0 +1,7 @@
+﻿<main><small>INF1083 / ANGULAR</small>
+<h1>{{titre}}</h1>
+<button (click)="visible.set(!visible())">Cours</button>
+@if(visible()){<ul>@for(c of cours; track c){<li>{{c}}</li>}</ul>}
+<button (click)="charger()">Utilisateurs</button>
+@if(erreur()){<p>Service indisponible</p>}
+<ol>@for(p of personnes(); track p.name){<li>{{p.name}}</li>}</ol></main>

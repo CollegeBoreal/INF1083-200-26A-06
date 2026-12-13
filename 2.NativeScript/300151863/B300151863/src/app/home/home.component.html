@@ -1,0 +1,8 @@
+<ActionBar title="Hello World!"></ActionBar>
+<StackLayout padding="20">
+ <Label text="INF1083   /   02" color="#067863"></Label>
+ <Label text="Capitales" color="#14364f" fontSize="30" marginBottom="15"></Label>
+ @for (ville of villes; track ville; let i = $index) {
+   <Label [text]="(i + 1) + '   ' + ville" class="ville"></Label>
+ }
+</StackLayout>

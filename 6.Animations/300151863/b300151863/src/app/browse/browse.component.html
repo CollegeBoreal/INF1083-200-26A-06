@@ -1,0 +1,16 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Browse" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+<StackLayout padding="10">
+ <Label text="Animation impérative" fontSize="22" color="#14364f"></Label>
+ <AbsoluteLayout width="300" height="300" backgroundColor="#e4f3f1" borderRadius="20">
+  <Image #cible src="res://icon" width="52" height="52" left="34" top="34"></Image>
+ </AbsoluteLayout>
+ <Button text="Animate" (tap)="animate($any(cible))" [isEnabled]="!busy()" backgroundColor="#14364f" color="white"></Button>
+ <Label [text]="etat()" textWrap="true"></Label>
+</StackLayout>

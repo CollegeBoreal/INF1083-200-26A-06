@@ -1,0 +1,12 @@
+@keyframes fond {
+  from { background-color: red; }
+  to { background-color: green; }
+}
+.background {
+  animation-name: fond;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  color: white;
+  height: 80;
+  font-size: 24;
+}
