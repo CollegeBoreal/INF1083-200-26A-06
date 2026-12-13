@@ -1,7 +1,6 @@
 # Accueil Angular
 
-Collège Boréal · INF1083 · 300151863 · [Hannibalcarthage](https://github.com/Hannibalcarthage)
-
+Collège Boréal · INF1083 · 300151863 
 ## Objectif et fonctionnement
 
 Créer une page web Angular avec TypeScript, HTML et CSS. Dans src/app, app.routes.ts dirige la route vide vers le composant Accueil. Le fichier accueil.ts contient le titre, la liste de cours et les signaux. Le gabarit accueil.html utilise l’interpolation, @if et @for. Les règles de présentation sont dans accueil.css.
@@ -25,7 +24,7 @@ npm start
 
 Ouvrir http://localhost:4200 sur le PC. Pour Chrome Android, lancer aussi `adb -s emulator-5554 reverse tcp:4200 tcp:4200` puis ouvrir la même adresse sur l’émulateur.
 
-## Captures du 13 décembre 2026
+## Captures 
 
 ![Page initiale](images/accueil.png)
 
@@ -33,6 +32,4 @@ Ouvrir http://localhost:4200 sur le PC. Pour Chrome Android, lancer aussi `adb -
 
 ![Dix utilisateurs reçus de l’API](images/utilisateurs.png)
 
-## Assistance déclarée
 
-Exemple de tutorat préparé avec Codex à partir des consignes et des modèles du cours. Codex a adapté le code, effectué les essais décrits et rédigé cette documentation. La validation des conditions de remise et de l’usage de l’IA reste en attente.
