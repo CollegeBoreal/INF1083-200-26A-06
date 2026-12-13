@@ -1,0 +1,10 @@
+Page { background-color: #FFF9F0; color: #183F34; font-size: 17; }
+StackLayout { padding: 0 19 30; }
+.brand { background-color: #174638; color: #FFF9F0; padding: 17 22; font-size: 25; font-weight: bold; }
+.title { font-family: serif; font-size: 29; font-weight: bold; margin: 22 4 12; }
+.section { margin: 21 4 9; font-size: 13; font-weight: bold; color: #983B23; letter-spacing: 0.12; }
+Button { text-transform: none; font-size: 16; color: #174638; background-color: #E2ECDF; border-radius: 14; margin: 4; padding: 12 6; min-height: 48; android-elevation: 0; }
+.primary { background-color: #AD4125; color: white; }
+.active { background-color: #174638; color: white; }
+Button:disabled { opacity: 0.45; }
+.card { background-color: #F6EBD9; padding: 16; border-radius: 16; line-height: 8; margin: 0 4; }

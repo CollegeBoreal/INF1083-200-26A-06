@@ -1,0 +1,51 @@
+<Page actionBarHidden="true" loaded="load" xmlns="http://schemas.nativescript.org/tns.xsd">
+  <GridLayout rows="auto,*">
+    <Label class="brand" text="Recette Express"/>
+    <TabView row="1" id="tabs" tabBackgroundColor="#FFF9F0" selectedTabTextColor="#A6351B" androidSelectedTabHighlightColor="#A6351B" tabTextColor="#405348">
+      <TabViewItem title="Recettes">
+        <ScrollView><StackLayout>
+          <Label class="section" text="AU MENU"/>
+          <Button id="r0" tap="select"/>
+          <Button id="r1" tap="select"/>
+          <Button id="r2" tap="select"/>
+          <Label class="title" id="name" textWrap="true"/>
+          <Button class="primary" id="star" tap="toggle"/>
+          <Label class="section" id="base"/>
+          <Label class="card" id="list" textWrap="true"/>
+          <Label class="section" text="PRÉPARATION"/>
+          <Label class="card" id="steps" textWrap="true"/>
+        </StackLayout></ScrollView>
+      </TabViewItem>
+      <TabViewItem title="Portions">
+        <ScrollView><StackLayout>
+          <Label class="title" id="current" textWrap="true"/>
+          <GridLayout columns="68,*,68">
+            <Button id="minus" text="−" tap="change" class="primary"/>
+            <Label col="1" id="count" textAlignment="center" fontWeight="bold"/>
+            <Button col="2" id="plus" text="+" tap="change" class="primary"/>
+          </GridLayout>
+          <Label class="section" text="INGRÉDIENTS"/>
+          <Label class="card" id="scaled" textWrap="true"/>
+        </StackLayout></ScrollView>
+      </TabViewItem>
+      <TabViewItem title="Favoris">
+        <ScrollView><StackLayout>
+          <Label class="title" text="Mes favoris"/>
+          <Label id="empty" textWrap="true" text="Pour ajouter un favori, choisissez une recette dans l’onglet Recettes."/>
+          <GridLayout id="fav0" columns="*,90">
+            <Button id="f0" tap="openRecipe" textWrap="true"/>
+            <Button col="1" id="x0" text="Retirer" tap="remove" class="primary"/>
+          </GridLayout>
+          <GridLayout id="fav1" columns="*,90">
+            <Button id="f1" tap="openRecipe" textWrap="true"/>
+            <Button col="1" id="x1" text="Retirer" tap="remove" class="primary"/>
+          </GridLayout>
+          <GridLayout id="fav2" columns="*,90">
+            <Button id="f2" tap="openRecipe" textWrap="true"/>
+            <Button col="1" id="x2" text="Retirer" tap="remove" class="primary"/>
+          </GridLayout>
+        </StackLayout></ScrollView>
+      </TabViewItem>
+    </TabView>
+  </GridLayout>
+</Page>
