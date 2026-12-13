@@ -1,0 +1,18 @@
+﻿@keyframes bgAnimation {
+  from { background-color: red; }
+  to { background-color: green; }
+}
+
+.background {
+  width: 180;
+  height: 64;
+  border-radius: 12;
+  color: white;
+  font-size: 24;
+  background-color: red;
+  animation-delay: 1s;
+  animation-name: bgAnimation;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+}
+

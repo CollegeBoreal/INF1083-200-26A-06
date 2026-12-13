@@ -1,0 +1,18 @@
+﻿<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Browse" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+<ScrollView>
+  <StackLayout horizontalAlignment="center">
+    <AbsoluteLayout width="300" height="300" class="bg-primary m-15" borderRadius="20" backgroundColor="#164779">
+      <Image #cible src="res://logo" class="img-rounded" width="33" height="33" left="66" top="66"></Image>
+    </AbsoluteLayout>
+    <Button text="Animate" class="btn btn-primary btn-active" [isEnabled]="!animating"
+      (tap)="animate(cible)"></Button>
+  </StackLayout>
+</ScrollView>
+
+
