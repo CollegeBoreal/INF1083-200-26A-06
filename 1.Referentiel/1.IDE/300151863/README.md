@@ -1,6 +1,6 @@
 # Référentiel · IDE et Git
 
-Collège Boréal · INF1083 · 300151863 · [Hannibalcarthage](https://github.com/Hannibalcarthage)
+Collège Boréal · INF1083 · 300151863 
 
 Bonjour
 
