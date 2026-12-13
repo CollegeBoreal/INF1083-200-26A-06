@@ -1,6 +1,6 @@
 # Animations · CSS et TypeScript
 
-Collège Boréal · INF1083 · 300151863 · [Hannibalcarthage](https://github.com/Hannibalcarthage)
+Collège Boréal · INF1083 · 300151863 
 
 ## Objectif
 
@@ -32,7 +32,7 @@ ns run android --device emulator-5554 --no-hmr --no-watch
 
 Le fichier nativescript.config.ts définit l’identifiant Android propre à cet exercice. Les dépendances et leurs versions figurent dans package.json.
 
-## Captures du 13 décembre 2026
+## Captures 
 
 ![Début de la transition](images/couleur.png)
 
@@ -46,6 +46,4 @@ Le fichier nativescript.config.ts définit l’identifiant Android propre à cet
 
 ![Retour à la position initiale](images/fin.png)
 
-## Assistance déclarée
 
-Exemple de tutorat préparé avec Codex à partir des consignes et des modèles du cours. Codex a adapté le code, effectué les essais décrits et rédigé cette documentation. La validation des conditions de remise et de l’usage de l’IA reste en attente.
