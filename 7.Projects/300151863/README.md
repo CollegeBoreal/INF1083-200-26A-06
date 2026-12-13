@@ -1,6 +1,6 @@
 ﻿# TravelMate — Mon compagnon de voyage
 
-Collège Boréal · INF1083 · Module 7 · 300151863 · [Hannibalcarthage](https://github.com/Hannibalcarthage)
+Collège Boréal · INF1083 · Module 7 · 300151863 
 
 ## Présentation et contexte
 
