@@ -1,0 +1,57 @@
+<ScrollView backgroundColor="#FAEDE4">
+  <StackLayout padding="20">
+
+    <StackLayout (loaded)="animateWelcome($any($event))" marginBottom="20">
+      <GridLayout width="146" height="108">
+        <Label width="96" height="96" borderRadius="48" backgroundColor="#F5CFCE"></Label>
+        <Label class="fas" text="&#xf0c3;" fontSize="46" color="#CB5966" horizontalAlignment="center" verticalAlignment="center"></Label>
+        <Label class="fas" text="&#xf4d8;" fontSize="34" color="#849B50" horizontalAlignment="right" verticalAlignment="bottom" margin="10"></Label>
+        <Label class="fas" text="&#xf5d2;" fontSize="25" color="#654333" horizontalAlignment="left" margin="10"></Label>
+      </GridLayout>
+      <Label text="ChemVital" fontFamily="serif" fontSize="38" fontWeight="bold" color="#654333" textAlignment="center"></Label>
+      <Label text="La science dans votre assiette" fontSize="17" color="#526832" textWrap="true" textAlignment="center"></Label>
+    </StackLayout>
+    <Label text="Que contient une pomme ?" fontFamily="serif" fontSize="22" textWrap="true" color="#654333"></Label>
+    <Label text="Pesez une portion, découvrez ses molécules ou explorez son acidité." textWrap="true" fontSize="15" color="#654333" marginBottom="18"></Label>
+    <StackLayout backgroundColor="#F5CFCE"
+      (tap)="navigateTo('/browse')"
+      borderRadius="20" padding="18" marginBottom="15">
+
+      <Label text="🍎 NutriChem"
+        fontSize="22" fontWeight="bold" color="#CB5966"></Label>
+
+      <Label text="Découvrez la composition nutritionnelle des aliments."
+        textWrap="true" color="#654333" marginTop="8"></Label>
+    </StackLayout>
+
+    <StackLayout backgroundColor="#E5EBD4"
+      (tap)="navigateTo('/featured')"
+      borderRadius="20" padding="18" marginBottom="15">
+
+      <Label textWrap="true" text="🧬 Univers des molécules"
+        fontSize="22" fontWeight="bold" color="#526832"></Label>
+
+      <Label text="Explorez les molécules et leurs formules chimiques."
+        textWrap="true" color="#654333" marginTop="8"></Label>
+    </StackLayout>
+
+    <StackLayout backgroundColor="#FFF8F2"
+      (tap)="navigateTo('/search')"
+      borderRadius="20" padding="18" marginBottom="15">
+
+      <Label text="⚗️ BioLab"
+        fontSize="22" fontWeight="bold" color="#CB5966"></Label>
+
+      <Label text="Expérimentez la chimie et le pH des aliments."
+        textWrap="true" color="#654333" marginTop="8"></Label>
+    </StackLayout>
+
+    <Label text="Comprendre • Découvrir • Apprendre"
+      textAlignment="center"
+      color="#849B50"
+      marginTop="15"></Label>
+
+  </StackLayout>
+</ScrollView>
+
+

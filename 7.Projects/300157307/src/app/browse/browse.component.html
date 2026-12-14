@@ -1,0 +1,130 @@
+<ScrollView backgroundColor="#FAEDE4">
+  <StackLayout padding="20">
+
+    <Label text="NutriChem"
+      fontFamily="serif" fontSize="32" fontWeight="bold"
+      color="#654333" marginTop="15"></Label>
+
+    <Label text="Valeurs nutritionnelles approximatives"
+      fontSize="16" color="#849B50"
+      marginBottom="20"></Label>
+
+    <StackLayout backgroundColor="#FFF8F2"
+      borderRadius="20" padding="15">
+
+      <Label text="Choisissez un aliment"
+        fontSize="18" fontWeight="bold"
+        color="#654333"></Label>
+
+      <ListPicker
+        [items]="foodNames"
+        [selectedIndex]="0"
+        (selectedIndexChange)="selectFood($event)"
+        height="110"
+        color="#654333"></ListPicker>
+
+    </StackLayout>
+
+    <StackLayout *ngIf="nutrition$ | async as data">
+
+      <StackLayout backgroundColor="#F5CFCE"
+        borderRadius="20" padding="15"
+        marginTop="15">
+
+        <Label [text]="data.icon"
+          fontSize="44" textAlignment="center"></Label>
+
+        <Label [text]="data.name"
+          fontSize="26" fontWeight="bold"
+          color="#654333" textAlignment="center"></Label>
+
+        <Label [text]="'Quantité : ' + data.quantity + ' g'"
+          fontSize="18" color="#654333"
+          textAlignment="center" marginTop="15"></Label>
+
+        <Slider minValue="10" maxValue="500"
+          [value]="100"
+          (valueChange)="changeQuantity($event)"
+          color="#CB5966"
+          backgroundColor="#EAB4B7"></Slider>
+
+      </StackLayout>
+
+      <Label text="Valeurs nutritionnelles"
+        fontSize="22" fontWeight="bold"
+        color="#654333" marginTop="20"
+        marginBottom="10"></Label>
+
+      <GridLayout columns="*,*" rows="auto,auto">
+
+        <StackLayout row="0" col="0"
+          backgroundColor="#FFF8F2"
+          borderRadius="18" padding="15" margin="4">
+
+          <Label text="🔥 Calories" color="#654333"></Label>
+          <Label [text]="data.calories + ' kcal'"
+            fontSize="23" fontWeight="bold"
+            color="#CB5966"></Label>
+        </StackLayout>
+
+        <StackLayout row="0" col="1"
+          backgroundColor="#E5EBD4"
+          borderRadius="18" padding="15" margin="4">
+
+          <Label text="Protéines" color="#654333"></Label>
+          <Label [text]="data.proteins + ' g'"
+            fontSize="23" fontWeight="bold"
+            color="#526832"></Label>
+        </StackLayout>
+
+        <StackLayout row="1" col="0"
+          backgroundColor="#F5CFCE"
+          borderRadius="18" padding="15" margin="4">
+
+          <Label text="Glucides" color="#654333"></Label>
+          <Label [text]="data.carbs + ' g'"
+            fontSize="23" fontWeight="bold"
+            color="#CB5966"></Label>
+        </StackLayout>
+
+        <StackLayout row="1" col="1"
+          backgroundColor="#FFF8F2"
+          borderRadius="18" padding="15" margin="4">
+
+          <Label text="Lipides" color="#654333"></Label>
+          <Label [text]="data.fats + ' g'"
+            fontSize="23" fontWeight="bold"
+            color="#849B50"></Label>
+        </StackLayout>
+
+      </GridLayout>
+
+      <StackLayout backgroundColor="#E5EBD4"
+        borderRadius="20" padding="18"
+        marginTop="20">
+
+        <Label text="🧬 Molécule associée"
+          fontSize="20" fontWeight="bold"
+          color="#654333"></Label>
+
+        <Label [text]="data.molecule"
+          fontSize="22" color="#526832"
+          marginTop="10"></Label>
+
+        <Label [text]="data.formula"
+          fontSize="30" fontWeight="bold"
+          color="#654333"
+          textAlignment="center" margin="10"></Label>
+
+      </StackLayout>
+
+    </StackLayout>
+
+    <Label text="Valeurs nutritionnelles approximatives, à titre éducatif."
+      textWrap="true" fontSize="12"
+      color="#654333" textAlignment="center"
+      marginTop="20"></Label>
+
+  </StackLayout>
+</ScrollView>
+
