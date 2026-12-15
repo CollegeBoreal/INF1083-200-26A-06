@@ -1,0 +1,110 @@
+<ScrollView backgroundColor="#FAEDE4">
+  <StackLayout padding="20">
+
+    <Label text="Univers des molécules"
+      fontFamily="serif" fontSize="29"
+      fontWeight="bold"
+      color="#654333"
+      textWrap="true"
+      marginTop="15"></Label>
+
+    <Label text="Découvrez la chimie invisible des aliments."
+      fontSize="16"
+      color="#849B50"
+      textWrap="true"
+      marginBottom="20"></Label>
+
+    <StackLayout backgroundColor="#FFF8F2"
+      borderRadius="20"
+      padding="15"
+      marginBottom="20">
+
+      <Label class="fas" color="#CB5966" text="&#xf5d2;"
+        fontSize="60"
+        textAlignment="center"></Label>
+
+      <Label text="6 molécules à découvrir"
+        fontSize="20"
+        fontWeight="bold"
+        color="#654333"
+        textAlignment="center"></Label>
+
+      <Label text="Les molécules sont constituées d’atomes liés entre eux."
+        textWrap="true"
+        textAlignment="center"
+        color="#654333"
+        marginTop="8"></Label>
+
+    </StackLayout>
+
+    <StackLayout *ngFor="let molecule of molecules"
+      [backgroundColor]="molecule.color"
+      (tap)="animateCard($any($event))"
+      borderRadius="20"
+      padding="18"
+      marginBottom="15">
+
+      <GridLayout columns="*,65">
+
+        <StackLayout col="0">
+
+          <Label [text]="molecule.category"
+            fontSize="13"
+            color="#526832"></Label>
+
+          <Label [text]="molecule.name"
+            fontSize="23"
+            fontWeight="bold"
+            color="#654333"
+            textWrap="true"></Label>
+
+          <Label [text]="molecule.formula"
+            fontSize="25"
+            fontWeight="bold"
+            color="#CB5966"
+            marginTop="5"></Label>
+
+        </StackLayout>
+
+        <Label col="1"
+          [text]="molecule.icon"
+          fontSize="45"
+          verticalAlignment="center"
+          textAlignment="center"></Label>
+
+      </GridLayout>
+
+      <Label text="Rôle"
+        fontSize="16"
+        fontWeight="bold"
+        color="#654333"
+        marginTop="15"></Label>
+
+      <Label [text]="molecule.role"
+        textWrap="true"
+        fontSize="15"
+        color="#654333"></Label>
+
+      <Label text="Sources alimentaires"
+        fontSize="16"
+        fontWeight="bold"
+        color="#654333"
+        marginTop="12"></Label>
+
+      <Label [text]="molecule.sources"
+        textWrap="true"
+        fontSize="15"
+        color="#526832"></Label>
+
+    </StackLayout>
+
+    <Label text="ChemVital • La chimie au quotidien"
+      fontSize="13"
+      color="#849B50"
+      textAlignment="center"
+      margin="15"></Label>
+
+  </StackLayout>
+</ScrollView>
+
+

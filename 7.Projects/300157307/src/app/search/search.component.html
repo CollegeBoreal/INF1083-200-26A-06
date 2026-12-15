@@ -1,0 +1,168 @@
+<ScrollView backgroundColor="#FAEDE4">
+  <StackLayout padding="20">
+
+    <Label text="⚗️ BioLab"
+      fontFamily="serif" fontSize="32"
+      fontWeight="bold"
+      color="#654333"
+      marginTop="15"></Label>
+
+    <Label text="pH approximatif des aliments"
+      fontSize="16"
+      color="#849B50"
+      textWrap="true"
+      marginBottom="20"></Label>
+
+    <StackLayout backgroundColor="#FFF8F2"
+      borderRadius="20"
+      padding="15">
+
+      <Label text="Choisissez un aliment"
+        fontSize="18"
+        fontWeight="bold"
+        color="#654333"></Label>
+
+      <ListPicker
+        [items]="foodNames"
+        [selectedIndex]="selectedIndex"
+        (selectedIndexChange)="selectFood($event)"
+        height="110"
+        color="#654333"></ListPicker>
+
+    </StackLayout>
+
+    <StackLayout
+      (loaded)="registerView($any($event))"
+      borderRadius="25"
+      padding="20"
+      marginTop="20">
+
+      <Label [text]="selectedFood.icon"
+        fontSize="44"
+        textAlignment="center"></Label>
+
+      <Label [text]="selectedFood.name"
+        fontSize="24"
+        fontWeight="bold"
+        color="#654333"
+        textAlignment="center"></Label>
+
+      <Label text="Potentiel hydrogène"
+        fontSize="16"
+        color="#654333"
+        textAlignment="center"
+        marginTop="15"></Label>
+
+      <Label [text]="'pH ' + selectedFood.ph"
+        fontSize="45"
+        fontWeight="bold"
+        color="#654333"
+        textAlignment="center"></Label>
+
+      <Label [text]="acidity"
+        fontSize="22"
+        fontWeight="bold"
+        color="#654333"
+        textAlignment="center"></Label>
+
+    </StackLayout>
+
+    <StackLayout backgroundColor="#FFF8F2"
+      borderRadius="20"
+      padding="18"
+      marginTop="20">
+
+      <Label text="Échelle du pH à 25 °C"
+        fontSize="22"
+        fontWeight="bold"
+        color="#654333"
+        marginBottom="15"></Label>
+
+      <GridLayout columns="*,*,*,*,*,*,*" height="22">
+        <StackLayout col="0" backgroundColor="#E57373"></StackLayout>
+        <StackLayout col="1" backgroundColor="#F4A261"></StackLayout>
+        <StackLayout col="2" backgroundColor="#E9C46A"></StackLayout>
+        <StackLayout col="3" backgroundColor="#849B50"></StackLayout>
+        <StackLayout col="4" backgroundColor="#81B5C9"></StackLayout>
+        <StackLayout col="5" backgroundColor="#6495C9"></StackLayout>
+        <StackLayout col="6" backgroundColor="#967BB6"></StackLayout>
+      </GridLayout>
+
+      <GridLayout columns="*,*,*,*,*,*,*">
+        <Label col="0" text="0" textAlignment="left"></Label>
+        <Label col="3" text="7" textAlignment="center"></Label>
+        <Label col="6" text="14" textAlignment="right"></Label>
+      </GridLayout>
+
+      <GridLayout columns="*,*,*" marginTop="8">
+        <Label col="0" text="Acide" color="#CB5966"></Label>
+        <Label col="1" text="Neutre"
+          color="#526832" textAlignment="center"></Label>
+        <Label col="2" text="Basique"
+          color="#6495C9" textAlignment="right"></Label>
+      </GridLayout>
+
+    </StackLayout>
+
+    <StackLayout backgroundColor="#E5EBD4"
+      borderRadius="20"
+      padding="18"
+      marginTop="20">
+
+      <Label text="🧪 Calcul chimique"
+        fontSize="22"
+        fontWeight="bold"
+        color="#654333"></Label>
+
+      <Label text="Concentration en ions H₃O⁺"
+        fontSize="16"
+        textWrap="true"
+        color="#654333"
+        marginTop="10"></Label>
+
+      <Label text="[H₃O⁺] ≈ 10⁻ᵖᴴ"
+        fontSize="25"
+        fontWeight="bold"
+        color="#526832"
+        textAlignment="center"
+        margin="10"></Label>
+
+      <Label [text]="concentration + ' mol/L'"
+        fontSize="26"
+        fontWeight="bold"
+        color="#654333"
+        textAlignment="center"></Label>
+
+    </StackLayout>
+
+    <StackLayout backgroundColor="#F5CFCE"
+      borderRadius="20"
+      padding="18"
+      marginTop="20">
+
+      <Label text="Comprendre le pH"
+        fontSize="20"
+        fontWeight="bold"
+        color="#CB5966"></Label>
+
+      <Label text="Quand le pH diminue d'une unité, l'activité des ions H₃O⁺ est multipliée par dix." textWrap="true" color="#654333" marginTop="8"></Label>
+      <Label [text]="selectedFood.description"
+        fontSize="16"
+        color="#654333"
+        textWrap="true"
+        marginTop="10"></Label>
+
+    </StackLayout>
+
+    <Label text="Les valeurs du pH sont indicatives. Cette simulation ne remplace pas une mesure en laboratoire."
+      textWrap="true"
+      fontSize="12"
+      color="#654333"
+      textAlignment="center"
+      marginTop="20"
+      marginBottom="15"></Label>
+
+  </StackLayout>
+</ScrollView>
+
+

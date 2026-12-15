@@ -1,0 +1,65 @@
+
+<GridLayout rows="*,75" backgroundColor="#FAEDE4">
+
+  <page-router-outlet row="0"></page-router-outlet>
+
+  <GridLayout row="1"
+    columns="*,*,*,*"
+    backgroundColor="#FFF8F2"
+    padding="8">
+
+    <StackLayout col="0"
+      verticalAlignment="center"
+      (tap)="onNavItemTap('/home')">
+
+      <Label text="&#xf015;" class="fas"
+        fontSize="23" textAlignment="center"
+        [color]="isComponentSelected('/home') ? '#CB5966' : '#654333'"></Label>
+
+      <Label text="Accueil" fontSize="12"
+        textAlignment="center" color="#654333"></Label>
+
+    </StackLayout>
+
+    <StackLayout col="1"
+      verticalAlignment="center"
+      (tap)="onNavItemTap('/browse')">
+
+      <Label text="&#xf5d1;" class="fas"
+        fontSize="23" textAlignment="center"
+        [color]="isComponentSelected('/browse') ? '#CB5966' : '#654333'"></Label>
+
+      <Label text="NutriChem" fontSize="12"
+        textAlignment="center" color="#654333"></Label>
+
+    </StackLayout>
+
+    <StackLayout col="2"
+      verticalAlignment="center"
+      (tap)="onNavItemTap('/featured')">
+
+      <Label text="&#xf5d2;" class="fas"
+        fontSize="23" textAlignment="center"
+        [color]="isComponentSelected('/featured') ? '#CB5966' : '#654333'"></Label>
+
+      <Label text="Molécules" fontSize="12"
+        textAlignment="center" color="#654333"></Label>
+
+    </StackLayout>
+
+    <StackLayout col="3"
+      verticalAlignment="center"
+      (tap)="onNavItemTap('/search')">
+
+      <Label text="&#xf0c3;" class="fas"
+        fontSize="23" textAlignment="center"
+        [color]="isComponentSelected('/search') ? '#CB5966' : '#654333'"></Label>
+
+      <Label text="BioLab" fontSize="12"
+        textAlignment="center" color="#654333"></Label>
+
+    </StackLayout>
+
+  </GridLayout>
+</GridLayout>
+
